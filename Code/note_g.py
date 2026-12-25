@@ -20,7 +20,7 @@ import argparse
 from fractions import Fraction
 from math import comb
 
-__all__ = ["bernoulli_up_to", "note_g", "main"]
+__all__ = ["bernoulli_up_to", "note_g", "format_row", "main"]
 
 
 def bernoulli_up_to(m_max: int) -> list[Fraction]:
@@ -44,7 +44,10 @@ def bernoulli_up_to(m_max: int) -> list[Fraction]:
 
     b: list[Fraction] = [Fraction(1)]
     for m in range(1, m_max + 1):
-        total = sum(comb(m + 1, j) * b[j] for j in range(m))
+        total = sum(
+            (comb(m + 1, j) * b[j] for j in range(m)),
+            Fraction(0),
+        )
         b.append(-total / (m + 1))
     return b
 
@@ -63,7 +66,26 @@ def note_g(n: int) -> list[Fraction]:
     """
     if n < 0:
         raise ValueError("n must be non-negative")
-    return bernoulli_up_to(2 * n)[2::2]
+    table = bernoulli_up_to(2 * n)
+    return [table[2 * k] for k in range(1, n + 1)]
+
+
+def format_row(k: int, value: Fraction) -> str:
+    """Format the k-th Note G value with both Ada's and the modern subscript.
+
+    k is 1-based: k=1 gives Ada's B_1, which is the modern B_2.
+
+    >>> print(format_row(1, Fraction(1, 6)))
+    Ada B_1 = standard B_2 = 1/6  (~0.166667)
+    >>> print(format_row(2, Fraction(-1, 30)))
+    Ada B_3 = standard B_4 = -1/30  (~-0.033333)
+    """
+    ada_index = 2 * k - 1
+    std_index = 2 * k
+    return (
+        f"Ada B_{ada_index} = standard B_{std_index} = {value}"
+        f"  (~{float(value):.6f})"
+    )
 
 
 def non_negative_int(text: str) -> int:
@@ -75,6 +97,10 @@ def non_negative_int(text: str) -> int:
     Traceback (most recent call last):
     ...
     argparse.ArgumentTypeError: must be non-negative, got -2
+    >>> non_negative_int("x")
+    Traceback (most recent call last):
+    ...
+    argparse.ArgumentTypeError: not an integer: 'x'
     """
     try:
         value = int(text)
@@ -107,12 +133,7 @@ def main(argv: list[str] | None = None) -> None:
     args = parser.parse_args(argv)
 
     for k, value in enumerate(note_g(args.n), start=1):
-        ada_index = 2 * k - 1  # Ada's subscript in Note G
-        std_index = 2 * k      # standard modern subscript
-        print(
-            f"Ada B_{ada_index} = standard B_{std_index} = {value}"
-            f"  (~{float(value):.6f})"
-        )
+        print(format_row(k, value))
 
 
 if __name__ == "__main__":
