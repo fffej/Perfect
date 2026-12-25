@@ -32,17 +32,17 @@ A summer’s day sounds like high praise. For this speaker, it isn’t nearly hi
 | Lines | Rhyme | Step | In plain English |
 | :--- | :--- | :--- | :--- |
 | 1–4 | *ABAB* | **The comparison** | Should I compare you to summer? You are lovelier and gentler. Summer can be rough, and it is soon over. |
-| 5–8 | *CDCD* | **The loss** | The sun can scorch or cloud over, and everything beautiful fades sooner or later. |
+| 5–8 | *CDCD* | **The loss** | The sun can be scorching or clouded, and everything beautiful fades sooner or later. |
 | 9–12 | *EFEF* | **The turn** | But *your* summer will not fade, and Death will never boast of having you, because you will live in poetry. |
 | 13–14 | *GG* | **The promise** | As long as there are people to read this poem, you will live in it. |
 
-This is an English, or Shakespearean, sonnet: three quatrains (four-line units) and a closing couplet. Its main turn, or *volta*, arrives with “But” at line 9, where the older Italian (Petrarchan) sonnet usually turns. Shakespeare gets a decisive reversal there and still has a couplet in reserve to clinch the case.
+This is an English, or Shakespearean, sonnet: three quatrains (four-line units) and a closing couplet. Its main turn, or *volta*, arrives with “But” at line 9, where the Italian (Petrarchan) sonnet usually turns. Shakespeare gets a decisive reversal there and still has a couplet in reserve to clinch the case.
 
 ## Words to Know
 
 | Line | Word or phrase | Meaning |
 | ---: | :--- | :--- |
-| 1 | *thee*, *thou*, *thy* | “you” (object), “you” (subject) and “your”: familiar forms that could express intimacy |
+| 1–2 | *thee*, *thou* | “you” as object and subject (*thy* means “your”): familiar forms that could express intimacy |
 | 2 | *lovely* | beautiful; also lovable |
 | 2 | *temperate* | mild; also self-controlled |
 | 3 | *darling* | dearly loved |
@@ -71,7 +71,7 @@ This is an English, or Shakespearean, sonnet: three quatrains (four-line units) 
 ### The imagery
 
 - **The language of property.** “Lease,” “date,” “possession” and “ow’st” treat time and beauty as things held on terms. Summer’s lease runs out; the beloved’s hold on beauty never will.
-- **Fairness lost and kept.** “Fair” appears twice in line 7, where beauty slips away from itself, and returns in line 10, where the beloved keeps it.
+- **Fairness lost and kept.** In line 7, beauty slips away from “fair” things. In line 10, the beloved keeps it.
 - **Death denied a boast.** Death appears as a braggart who will never get to claim this prize. His “shade” also contrasts with the blazing sun of line 5.
 - **From one eye to many.** The changeable “eye of heaven” gives way to the human “eyes” of line 13. The beloved’s survival now rests with readers.
 
@@ -86,7 +86,7 @@ The meter is iambic pentameter: five feet per line, each typically an unstressed
 
 > Shall **I** | com**pare** | thee **to** | a **sum**- | mer’s **day**?
 
-This is the underlying pattern, not a script for performance: most readers put little weight on “to.” Line 3 can be heard to break the pattern by opening with two strong stresses, a foot called a *spondee*:
+This is the underlying pattern, not a script for performance: most readers put little weight on “to.” Line 3 breaks the pattern by opening with two strong stresses, a foot called a *spondee*:
 
 > **Rough winds** | do **shake** | the **dar**- | ling **buds** | of **May**
 
