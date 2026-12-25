@@ -3,9 +3,9 @@
 
 This program prints Bernoulli numbers as exact fractions. Note G includes a
 table showing how Charles Babbage's proposed machine could compute one of
-these numbers from the earlier ones: the one Lovelace called B7, which is the
-fourth that this program prints. The program follows the same mathematical
-method, but not the table step by step: each number is found from an equation
+them from the earlier ones: the number Lovelace called B7, which is the fourth
+one printed here. The program uses the same mathematical method without
+following the table step by step. It finds each number from an equation
 involving the numbers before it.
 
 Lovelace's B1, B3, B5, ... are the numbers now usually called B2, B4, B6, ...
@@ -237,9 +237,9 @@ def _print_working(labels: Sequence[str], values: Sequence[Fraction]) -> None:
 
     `values` holds the value of every number named in `labels`.
 
-    Show the equation with names. If there are any earlier numbers, then
-    show it again with their values filled in, and once more with the known
-    terms added up.
+    The first step is the equation written with names. If there are earlier
+    numbers, two more steps follow: their values are filled in, and then the
+    known terms are added up.
 
     >>> _print_working(["B1"], note_g(1))
         0 = -1/6 + B1
@@ -341,9 +341,8 @@ def _build_parser() -> argparse.ArgumentParser:
         "--working",
         action="store_true",
         help=(
-            "before each result, show the steps that lead to it: the "
-            "equation with names, then with any earlier values filled in "
-            "and added up"
+            "before each result, show its equation: first with names, then "
+            "with any earlier values filled in and added up"
         ),
     )
     return parser
