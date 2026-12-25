@@ -27,7 +27,7 @@ When in eternal lines to time thou grow’st:
 
 ## In Brief
 
-Should I compare you to a summer’s day? No: you are lovelier and gentler. Summer can be rough, scorching or overcast, and it is soon over. Everything beautiful eventually fades, but your beauty will not, because this poem will keep it alive for as long as there are people to read it.
+Should I compare you to a summer’s day? You are lovelier and gentler than that. Summer can be windy, scorching or overcast, and it is soon over. Everything beautiful eventually fades, but your beauty will not, because this poem will keep it alive for as long as there are people to read it.
 
 ## Glossary
 
@@ -66,20 +66,15 @@ Should I compare you to a summer’s day? No: you are lovelier and gentler. Summ
 - **A transformed image.** Summer begins as an outside standard of comparison. By line 9 it belongs to the beloved: “*thy* eternal summer.”
 - **A rule and its exception.** Line 7 says that *every* “fair” declines. Line 10 picks up the same word to insist that this one will not.
 - **The language of property.** “Lease,” “date,” “possession” and “ow’st” treat beauty as something held for a term. Summer’s lease is short, but the beloved’s has no end.
-- **Mounting complaints.** “And” opens lines 4, 6 and 7, as if the speaker could go on listing faults forever. “But” in line 9 stops the slide.
+- **Mounting complaints.** “And” opens lines 4, 6 and 7, as if the faults could be listed forever. “But” in line 9 stops the slide.
 - **Eternity twice over.** The “eternal summer” of line 9 depends on the “eternal lines” of line 12. The beauty lasts because the verse does.
 - **Plain words.** Every word in the couplet has just one syllable. The poem’s largest claim is made in its simplest language.
+- **Echoes that bind.** The couplet repeats “So long” and “this,” then turns “lives” into “life,” passing vitality from the poem to the beloved.
 - **The last word.** A poem that boasts of its own power still ends on “thee.”
-
-## Context
-
-Sonnet 18 belongs to the group usually called the “Fair Youth” sonnets (1–126), generally read as addressed to a young man, although this poem never specifies the beloved’s sex. The first seventeen chiefly urge him to have children so that his beauty will survive. Sonnets 15–17 begin to suggest that verse might preserve him too (Sonnet 15 ends “I engraft you new”), but in Sonnet 18 poetry takes on the task alone.
-
-The boast that poetry can outlast death was already old, found in classical poets such as Horace and Ovid. Here it has come true in an odd way. The verse has survived for centuries, but the beloved, never named and scarcely described, has never been identified for certain. What the poem preserves most vividly may be the act of praising.
 
 ## Form
 
-This is an English (Shakespearean) sonnet: three quatrains and a closing couplet, rhymed *ABAB CDCD EFEF GG*. The turn at line 9 also recalls the Italian (Petrarchan) sonnet, which typically pivots between its first eight lines and its last six.
+This is an English (Shakespearean) sonnet: three quatrains and a closing couplet, rhymed *ABAB CDCD EFEF GG*. The turn (or *volta*) at line 9 also recalls the Italian (Petrarchan) sonnet, which typically pivots between its first eight lines and its last six.
 
 The meter is iambic pentameter: five two-syllable feet per line, each typically stressed on the second syllable.
 
@@ -87,10 +82,16 @@ The meter is iambic pentameter: five two-syllable feet per line, each typically 
 
 This is the underlying pattern, though a natural reading would probably put less weight on “to.” Line 3 pushes the other way: “Rough winds” invites two heavy stresses where the pattern expects only one, so the line opens with a buffet.
 
+## Context
+
+Sonnet 18 belongs to the group usually called the “Fair Youth” sonnets (1–126), generally read as addressed to a young man, although this poem never specifies the beloved’s sex. The first seventeen chiefly urge him to have children so that his beauty will survive. Sonnets 15–17 begin to suggest that verse might preserve him too (Sonnet 15 ends “I engraft you new”), but in Sonnet 18 poetry takes on the task alone.
+
+The boast that poetry can outlast death was already old, found in classical poets such as Horace and Ovid. Here it has come true in an odd way. The verse has survived for centuries, but the beloved, never named and scarcely described, has never been identified for certain. What the poem preserves most vividly may be the act of praising.
+
 ## Questions to Consider
 
 1. Is the poem more a tribute to the beloved or to the poet’s own skill? Which lines support your view?
 2. What do we actually learn about the beloved? What kind of life can a poem give to someone it barely describes?
-3. The speaker opens with a question and ends with a promise of immortality. At what point does the confidence take over?
+3. At what point does the opening question give way to complete confidence?
 4. The promise holds only “So long as men can breathe, or eyes can see.” How eternal is that?
 5. Read the poem aloud. Where does your voice want to break from the regular meter, and what do those moments emphasize?
