@@ -56,7 +56,7 @@ This is an English (Shakespearean) sonnet: three quatrains and a closing couplet
 | Lines | Rhyme | Step | What happens |
 | :--- | :--- | :--- | :--- |
 | 1–4 | *ABAB* | **The comparison** | The beloved surpasses summer, which is rough and brief. |
-| 5–8 | *CDCD* | **The loss** | Summer is changeable too, and the complaint widens to all beautiful things. |
+| 5–8 | *CDCD* | **The loss** | Summer is inconstant too, and the complaint widens to all beautiful things. |
 | 9–12 | *EFEF* | **The turn** | “But” exempts the beloved from decay and death. |
 | 13–14 | *GG* | **The promise** | The poem reveals itself as the source of that immortality. |
 
@@ -65,12 +65,10 @@ The turn (or *volta*) falls at line 9, where an Italian (Petrarchan) sonnet typi
 ## Things to Notice
 
 - **A question that answers itself.** The speaker asks whether to make a comparison, shows why it falls short, and builds the whole poem on it anyway.
-- **Wrong in both directions.** The sun is “too hot” in line 5 and “dimm’d” in line 6. Summer lacks the balance that makes the beloved “temperate.”
 - **Summer changes owners.** It begins as an outside standard. By line 9 it belongs to the beloved: “*thy* eternal summer.”
 - **The language of property.** “Lease,” “date,” “possession” and “ow’st” treat beauty as something held for a term. Summer’s lease runs out; the beloved’s never does.
 - **Piling up, then pushing back.** “And” opens lines 4, 6 and 7, heaping one loss on another. “But” halts the slide, and “Nor,” used twice, holds it off.
 - **Two kinds of “eternal.”** The beloved’s “eternal summer” (line 9) depends on the poet’s “eternal lines” (line 12).
-- **A boast for a boast.** Death is denied the chance to brag. The poet, meanwhile, does some bragging of his own.
 - **Eyes above and below.** The changeable “eye of heaven” gives way to the human “eyes” of line 13. The beloved’s survival now rests with readers.
 - **A locking couplet.** “So long” and “this” are each repeated, and every word has just one syllable, so the largest claim is made in the simplest language. Even while celebrating its own power, the poem ends on “thee.”
 
