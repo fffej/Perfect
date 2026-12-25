@@ -5,6 +5,8 @@
  *
  * For illustration: on modern hardware, 1.0f / sqrtf(x) or a dedicated
  * reciprocal square root instruction is usually the better choice.
+ *
+ * Build: cc -std=c11 -O2 -Wall -Wextra rsqrt.c -lm
  */
 #include <float.h>
 #include <math.h>
@@ -26,15 +28,24 @@ static inline float Q_rsqrt(float number)
     /* Reinterpret the float's bits without breaking strict aliasing. */
     memcpy(&bits, &number, sizeof bits);
 
-    /* Shifting roughly halves the exponent; subtracting from the magic
-     * constant negates it, giving a first guess at 1/sqrt(number). */
+    /* A float's bit pattern is roughly a scaled and offset log2 of its value.
+     * Halving and negating that logarithm, with the magic constant correcting
+     * the offset, gives a first guess at 1/sqrt(number). */
     bits = UINT32_C(0x5f3759df) - (bits >> 1);
     memcpy(&y, &bits, sizeof y);
 
-    /* One Newton-Raphson step: relative error is then below about 0.18%. */
+    /* One Newton-Raphson step refines the guess. */
     y *= 1.5F - half * y * y;
 
     return y;
+}
+
+/* Error of the approximation relative to a double-precision reference. */
+static double relative_error(float x)
+{
+    const double exact = 1.0 / sqrt((double)x);
+
+    return fabs((double)Q_rsqrt(x) - exact) / exact;
 }
 
 int main(void)
@@ -45,12 +56,28 @@ int main(void)
 
     for (size_t i = 0; i < sizeof inputs / sizeof inputs[0]; i++) {
         const float x = inputs[i];
-        const float approx = Q_rsqrt(x);
-        const float exact = 1.0F / sqrtf(x);
-        const float error = fabsf(approx - exact) / exact;
 
-        printf("%8g %12.6f %12.6f %9.4f%%\n", x, approx, exact, 100.0F * error);
+        printf("%8g %12.6f %12.6f %9.4f%%\n",
+               x, Q_rsqrt(x), 1.0 / sqrt((double)x), 100.0 * relative_error(x));
     }
+
+    /* The relative error repeats each time x is multiplied by 4 (apart from
+     * rounding effects at the extremes), so testing every float in [1, 4)
+     * measures the worst case. */
+    double worst_error = 0.0;
+    float worst_x = 1.0F;
+
+    for (float x = 1.0F; x < 4.0F; x = nextafterf(x, 4.0F)) {
+        const double error = relative_error(x);
+
+        if (error > worst_error) {
+            worst_error = error;
+            worst_x = x;
+        }
+    }
+
+    printf("\nWorst error in [1, 4): %.4f%% at x = %.9g\n",
+           100.0 * worst_error, worst_x);
 
     return 0;
 }
