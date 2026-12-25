@@ -14,17 +14,17 @@ Cupped the coal, and scorched his wings?
 Who bent the ribs to cage that heat?
 Who strung the sinew, hinged the feet?
 And when thy heart began to drum,
-Whose steady hand fell still and numb?
+Whose hammer faltered, and fell dumb?
 
-Who worked the bellows, blow on blow,
-Until the skull was all aglow?
+Who leaned upon the bellows, slow,
+Until thy skull began to glow?
 Who drew thee, hissing, from the stream,
-Still striped with shadow, wreathed in steam?
+Barred black with shadow, wreathed in steam?
 
 When the stars threw down their spears
 And salted heaven with their tears,
 Did he who curled the lamb's soft fleece
-Feel thee wake, and pray for peace?
+Hear thee breathe, and pray for peace?
 
 Tyger Tyger, burning bright,
 In the forests of the night:
