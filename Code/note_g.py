@@ -6,8 +6,9 @@ for computing Bernoulli numbers under a subscript convention shifted from the
 modern one: Ada's B_k is the modern B_{2k}. So Ada's B_1 is the modern B_2,
 Ada's B_2 is the modern B_4, and so on.
 
-This module uses the modern convention B_1 = -1/2. Under it, every odd-indexed
-value B_m with m >= 3 is zero, so those values are skipped rather than computed.
+This module uses the modern convention, with B_1 = -1/2. Under it, every
+odd-indexed value B_m with m >= 3 is zero, so those values are skipped rather
+than computed.
 
 All arithmetic uses exact rational numbers (fractions.Fraction), so results
 have no floating-point error.
@@ -90,9 +91,15 @@ def _next_bernoulli(m: int, values: Sequence[Fraction]) -> Fraction:
     Traceback (most recent call last):
     ...
     ValueError: m must be at least 1
+    >>> _next_bernoulli(2, [Fraction(1)])
+    Traceback (most recent call last):
+    ...
+    ValueError: values must hold B_0 through B_1
     """
     if m < 1:
         raise ValueError("m must be at least 1")
+    if len(values) < m:
+        raise ValueError(f"values must hold B_0 through B_{m - 1}")
     if _is_known_zero(m):
         return _ZERO
 
@@ -239,9 +246,9 @@ def format_row(k: int, value: Fraction) -> str:
     k is 1-based and is also Ada's subscript.
 
     >>> print(format_row(1, Fraction(1, 6)))
-    Ada B_1 = standard B_2 = 1/6  (~0.166667)
+    Ada B_1 = modern B_2 = 1/6  (~0.166667)
     >>> print(format_row(2, Fraction(-1, 30)))
-    Ada B_2 = standard B_4 = -1/30  (~-0.033333)
+    Ada B_2 = modern B_4 = -1/30  (~-0.033333)
     >>> format_row(0, Fraction(1))
     Traceback (most recent call last):
     ...
@@ -251,7 +258,7 @@ def format_row(k: int, value: Fraction) -> str:
         raise ValueError("k must be at least 1")
 
     return (
-        f"Ada B_{k} = standard B_{_modern_index(k)} = {value}"
+        f"Ada B_{k} = modern B_{_modern_index(k)} = {value}"
         f"  (~{_format_decimal(value)})"
     )
 
@@ -260,11 +267,11 @@ def format_rows(values: Iterable[Fraction]) -> list[str]:
     """Format Note G values, numbering them from k=1.
 
     >>> format_rows([Fraction(1, 6)])
-    ['Ada B_1 = standard B_2 = 1/6  (~0.166667)']
+    ['Ada B_1 = modern B_2 = 1/6  (~0.166667)']
     >>> for line in format_rows([Fraction(1, 6), Fraction(-1, 30)]):
     ...     print(line)
-    Ada B_1 = standard B_2 = 1/6  (~0.166667)
-    Ada B_2 = standard B_4 = -1/30  (~-0.033333)
+    Ada B_1 = modern B_2 = 1/6  (~0.166667)
+    Ada B_2 = modern B_4 = -1/30  (~-0.033333)
     >>> format_rows([])
     []
     """
@@ -324,14 +331,14 @@ def main(argv: Sequence[str] | None = None) -> None:
     If argv is None, arguments are read from sys.argv. Output goes to stdout.
 
     >>> main(["3"])
-    Ada B_1 = standard B_2 = 1/6  (~0.166667)
-    Ada B_2 = standard B_4 = -1/30  (~-0.033333)
-    Ada B_3 = standard B_6 = 1/42  (~0.023810)
+    Ada B_1 = modern B_2 = 1/6  (~0.166667)
+    Ada B_2 = modern B_4 = -1/30  (~-0.033333)
+    Ada B_3 = modern B_6 = 1/42  (~0.023810)
     >>> main([])
-    Ada B_1 = standard B_2 = 1/6  (~0.166667)
-    Ada B_2 = standard B_4 = -1/30  (~-0.033333)
-    Ada B_3 = standard B_6 = 1/42  (~0.023810)
-    Ada B_4 = standard B_8 = -1/30  (~-0.033333)
+    Ada B_1 = modern B_2 = 1/6  (~0.166667)
+    Ada B_2 = modern B_4 = -1/30  (~-0.033333)
+    Ada B_3 = modern B_6 = 1/42  (~0.023810)
+    Ada B_4 = modern B_8 = -1/30  (~-0.033333)
     >>> main(["0"])  # prints nothing
     """
     args = _build_parser().parse_args(argv)
