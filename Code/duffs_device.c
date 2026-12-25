@@ -1,11 +1,11 @@
 /*
  * Duff's device (Tom Duff, 1983), with an exhaustive test.
  *
- * duff_copy(to, from, count) copies `count` shorts from `from` to `to`,
- * unrolled UNROLL ways. A switch on count % UNROLL jumps into the middle of a
- * do-while loop. The first pass copies the remainder, or a full UNROLL when the
- * remainder is zero. Every later pass copies a full UNROLL. The source and
- * destination must not overlap, as the `restrict` qualifiers promise.
+ * duff_copy(to, from, count) copies `count` shorts from `from` to `to`, unrolled
+ * UNROLL ways. A switch on count % UNROLL jumps into the middle of a do-while
+ * loop. The first pass copies the remainder, or a full UNROLL when the remainder
+ * is zero. Every later pass copies a full UNROLL. The source and destination must
+ * not overlap, as the `restrict` qualifiers promise.
  *
  * The test runs every count in [0, MAX_LEN] from every source offset in
  * [0, UNROLL) to every destination offset in [0, UNROLL): TOTAL_CASES cases.
@@ -78,17 +78,12 @@ static_assert(SRC_OFFSET >= SHRT_MIN && SRC_TOP <= SHRT_MAX,
 static_assert(SENTINEL <= SHRT_MAX && SENTINEL > SRC_TOP,
               "SENTINEL must fit in a short and lie above the source range");
 
-/* CLOBBER must fit in a short, differ from the sentinel, and lie outside the
- * residue class of the source values (modulo SRC_STEP). Every source value is
- * congruent to SRC_OFFSET modulo SRC_STEP, so a clobber from any other class
- * can never be mistaken for copied data. The double modulo keeps the result
- * non-negative when CLOBBER is below SRC_OFFSET. */
+/* CLOBBER must fit in a short and differ from the sentinel, or a clobbered
+ * slot would pass the sentinel check. */
 static_assert(CLOBBER >= SHRT_MIN && CLOBBER <= SHRT_MAX,
               "CLOBBER must fit in a short");
 static_assert(CLOBBER != SENTINEL,
               "CLOBBER must differ from SENTINEL, or a clobber would go unseen");
-static_assert((((CLOBBER - SRC_OFFSET) % SRC_STEP) + SRC_STEP) % SRC_STEP != 0,
-              "CLOBBER must not equal any source value");
 
 /* If the compiler does not support the attribute, -Wimplicit-fallthrough may
  * still warn, and -Werror will turn that into a build failure. */
@@ -231,16 +226,16 @@ static void partial_after_full_drops_one(short *restrict to, const short *restri
         duff_copy(to, from, count);
 }
 
-/* Broken copy: writes one short just past the end of the destination. Wrong in
- * every case, including count == 0. */
+/* Broken copy: writes one short just past the end of the copy. Wrong in every
+ * case, including count == 0. The slot lies inside the trailing guard. */
 static void write_past_end(short *restrict to, const short *restrict from, size_t count)
 {
     duff_copy(to, from, count);
     to[count] = CLOBBER;
 }
 
-/* Broken copy: writes one short just before the destination. Wrong in every
- * case, including count == 0. */
+/* Broken copy: writes one short just before dst[0]. Wrong in every case,
+ * including count == 0. The slot lies inside the leading guard. */
 static void write_before_dst(short *restrict to, const short *restrict from, size_t count)
 {
     duff_copy(to, from, count);
