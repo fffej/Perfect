@@ -14,12 +14,12 @@ Cupping in his palms that fire?
 And what shoulder, & what art,
 Could twist the sinews of thy heart?
 When it beat its first red drum,
-Did thy maker's heart fall dumb?
+Did thy maker's own fall dumb?
 
 Who the bellows bent to blow
 Till thy brain began to glow?
 Who, with tongs and smoking hand,
-Quenched a thought no lamb could stand?
+Quenched it hissing, black and grand?
 
 When the stars threw down their spears
 And salted heaven with their tears,
