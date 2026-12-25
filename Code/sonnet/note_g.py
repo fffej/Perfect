@@ -1,9 +1,12 @@
 """Ada Lovelace's Note G (1843): Bernoulli numbers on the Analytical Engine."""
 
+from __future__ import annotations
+
 import argparse
 import sys
 from collections.abc import Sequence
 from fractions import Fraction
+from math import comb
 
 
 def note_g(count: int) -> list[Fraction]:
@@ -41,24 +44,22 @@ def _next_bernoulli(n: int, earlier: Sequence[Fraction]) -> Fraction:
         A1 = 2n/2
         A3 = 2n(2n-1)(2n-2) / (2*3*4), and so on.
 
+    In general, for k = 1, 3, 5, ..., A(k) = C(2n, k) / (k+1), where C is the
+    binomial coefficient.
+
     Fractions keep the results exact, with no floating-point rounding.
     """
     # The published table inverts the division used to build A0 (operation 4),
     # often called the first computer bug. This is the corrected order.
-    total = Fraction(-(2 * n - 1), 2 * (2 * n + 1))  # A0
-    coefficient = Fraction(n)  # A1
+    a0 = Fraction(-(2 * n - 1), 2 * (2 * n + 1))
 
-    for j, previous in enumerate(earlier, start=1):
-        total += coefficient * previous
-
-        # Turn A(2j-1) into A(2j+1) for the next term.
-        coefficient *= Fraction(
-            (2 * n - 2 * j + 1) * (2 * n - 2 * j),
-            (2 * j + 1) * (2 * j + 2),
-        )
+    known_terms = sum(
+        Fraction(comb(2 * n, 2 * j - 1), 2 * j) * previous
+        for j, previous in enumerate(earlier, start=1)
+    )
 
     # B(2n-1) has a coefficient of 1, so it is what balances the sum.
-    return -total
+    return -(a0 + known_terms)
 
 
 def _non_negative_int(text: str) -> int:
