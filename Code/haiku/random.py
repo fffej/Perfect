@@ -14,8 +14,8 @@ __all__ = [
     "MAX_SIZE",
     "MIN_SIZE",
     "MOODS",
-    "Moon",
     "Mood",
+    "Moon",
     "format_moons",
     "main",
     "make_moon",
@@ -114,7 +114,8 @@ def make_moon(rng: random.Random | None = None) -> Moon:
     """Return a randomly generated Moon.
 
     Values are drawn in a fixed order (name, mood, size), so a seeded
-    generator always produces the same moon.
+    generator always produces the same moon. Without `rng`, the shared
+    module-level generator is used and results are not reproducible.
     """
     rng = _resolve_rng(rng)
     name = _make_name(rng)
