@@ -97,12 +97,14 @@ def count_paths(paths: Iterable[str]) -> Counter[str]:
     """Count the words in all the inputs together."""
     counts: Counter[str] = Counter()
     for path in paths:
+        source = "standard input" if path == "-" else path
         try:
             counts.update(read_counts(path))
-        except (OSError, UnicodeError) as e:
-            source = "standard input" if path == "-" else path
-            reason = getattr(e, "strerror", None) or e
-            raise ReadError(f"cannot read {source}: {reason}") from e
+        except UnicodeError as e:
+            # The codec's byte position is relative to an internal buffer, so omit it.
+            raise ReadError(f"cannot read {source}: not valid UTF-8 text") from e
+        except OSError as e:
+            raise ReadError(f"cannot read {source}: {e.strerror or e}") from e
     return counts
 
 
@@ -151,7 +153,10 @@ def positive_int(value: str) -> int:
 
 def build_parser() -> argparse.ArgumentParser:
     """Describe the command line interface."""
-    parser = argparse.ArgumentParser(description=__doc__)
+    parser = argparse.ArgumentParser(
+        description=__doc__,
+        epilog="Case is ignored. Words with equal counts are listed in code point order.",
+    )
     parser.add_argument(
         "paths",
         nargs="*",
