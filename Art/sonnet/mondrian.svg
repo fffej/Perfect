@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="560" height="720" viewBox="-80 -84 560 720" role="group" aria-labelledby="title" aria-describedby="desc">
   <title id="title">Composition with Red, Blue and Yellow, after Mondrian</title>
-  <desc id="desc">A painting in a pale wooden strip frame, hanging on a deep grey gallery wall under a domed brass picture lamp with a beaded pull chain that now and then stirs. As the scene opens, the lamp glows amber and then warms to full light, spreading down over the painting and revealing specks of dust that drift slowly on the air. Once in a while a pale moth flutters in to circle the light. A pinned museum label hangs below, above a dark skirting board and a polished oak plank floor that softly mirrors the painting's colours. A crimson rope hooked between two brass posts guards the work. A large red square at the upper right, a smaller blue square at the lower left and a small yellow rectangle at the lower right are divided by black bars on off-white, with a small painted monogram near the foot. Pointing at, tapping or focusing the painting hushes the room around it and sends a glint of light across the varnish, doing the same to the label brings it closer for reading, and doing so to the lamp or its chain switches it off: the chain dips, the filament cools, evening settles over the gallery, and moonlight from an unseen window falls across the wall and floor, picking out drifting dust and the moth, now resting on the wall, catching the edges of the frame, the brass and the rope, and dimming now and then as a cloud passes. Tapping the wall or floor returns the room to rest.</desc>
+  <desc id="desc">A painting in a pale wooden strip frame, hanging on a deep grey gallery wall under a domed brass picture lamp with a beaded pull chain that now and then stirs. As the scene opens, the lamp glows amber and then warms to full light, spreading down over the painting and revealing specks of dust that drift slowly on the air. Once in a while a pale moth flutters in to circle the light, its soft, enlarged shadow following across the wall and painting. A pinned museum label hangs below, above a dark skirting board and a polished oak plank floor that softly mirrors the painting's colours. A crimson rope hooked between two brass posts guards the work. A large red square at the upper right, a smaller blue square at the lower left and a small yellow rectangle at the lower right are divided by black bars on off-white, with a small painted monogram near the foot. Pointing at, tapping or focusing the painting hushes the room around it and sends a glint of light across the varnish, doing the same to the label brings it closer for reading, and doing so to the lamp or its chain switches it off: the chain dips, the filament cools, evening settles over the gallery, and moonlight from an unseen window falls across the wall and floor, picking out drifting dust and the moth, now resting on the wall, catching the edges of the frame, the brass, the label's pins and the rope, and dimming now and then as a cloud passes. Tapping the wall or floor returns the room to rest.</desc>
   <style>
     /* The picture lamp comes up once, like a filament warming: the hood first,
        then the light on the painting, then the dust it catches. Each lit element
@@ -37,7 +37,8 @@
       65% { transform: translate(-10px, -7px); opacity: 0.2; }
       100% { transform: translate(-19px, -12px); opacity: 0.6; }
     }
-    /* A moth drawn to the lamp: it wanders in, loops under the hood and leaves */
+    /* A moth drawn to the lamp: it wanders in, loops under the hood and leaves.
+       Its shadow shares the same path, so the two stay in step. */
     .moth { opacity: 0; animation: visit 36s linear 9s infinite backwards; }
     .wings { animation: flutter 0.11s ease-in-out infinite alternate; }
     @keyframes visit {
@@ -263,6 +264,9 @@
     </filter>
     <filter id="card-shadow" x="-10%" y="-30%" width="120%" height="160%">
       <feGaussianBlur stdDeviation="3.5"/>
+    </filter>
+    <filter id="moth-blur" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="1.1"/>
     </filter>
     <filter id="lamp-shadow" filterUnits="userSpaceOnUse" x="90" y="-60" width="220" height="100">
       <feGaussianBlur stdDeviation="4"/>
@@ -631,6 +635,14 @@
 
   <!-- Dust turning slowly in the lamplight; drawn without blending so it animates cheaply -->
   <g class="lit last" pointer-events="none">
+    <!-- The moth's shadow, thrown down from the lamp: larger and softer than the moth -->
+    <g class="moth">
+      <g transform="translate(4 30) scale(2.2)" opacity="0.2" filter="url(#moth-blur)">
+        <g class="wings">
+          <use href="#moth-wings" fill="#2a1c08"/>
+        </g>
+      </g>
+    </g>
     <g fill="url(#speck)">
       <circle class="mote" cx="146" cy="-8" r="1.5"/>
       <circle class="mote" cx="231" cy="-2" r="1.1"/>
@@ -825,9 +837,11 @@
         <path stroke-width="1" stroke-opacity="0.3" d="M-36,547 Q82,593 200,593"/>
         <path stroke-width="0.9" stroke-opacity="0.4" d="M-39.3,557 V613"/>
       </g>
-      <!-- A point of light on the chain's knob and on each post -->
+      <!-- A point of light on the chain's knob, the label's pins and each post -->
       <g fill="#dbe5ff">
         <circle cx="255.6" cy="-8.4" r="0.9" opacity="0.8"/>
+        <circle cx="74.3" cy="441.3" r="0.7" opacity="0.7"/>
+        <circle cx="324.3" cy="441.3" r="0.7" opacity="0.45"/>
         <circle cx="-38.5" cy="535" r="1.2" opacity="0.7"/>
         <circle cx="433.5" cy="535" r="1.2" opacity="0.45"/>
       </g>
