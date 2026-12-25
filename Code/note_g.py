@@ -17,7 +17,6 @@ Doctests:
 from __future__ import annotations
 
 import argparse
-from decimal import Decimal, localcontext
 from fractions import Fraction
 from math import comb
 
@@ -72,20 +71,27 @@ def note_g(n: int) -> list[Fraction]:
 
 
 def _approximate(value: Fraction, digits: int = 6) -> str:
-    """Return a fixed-point decimal approximation of value.
+    """Return value rounded half-up to `digits` decimal places.
 
-    Uses Decimal rather than float, so values too large for a float
-    (which grow factorially) still format instead of raising OverflowError.
+    Uses integer arithmetic only, so the result is exact and works for values
+    of any size (Bernoulli numbers grow factorially).
 
     >>> _approximate(Fraction(-1, 30))
     '-0.033333'
+    >>> _approximate(Fraction(1, 6))
+    '0.166667'
+    >>> _approximate(Fraction(-1, 10**9))
+    '0.000000'
     >>> _approximate(Fraction(10**400, 3))[:12]
     '333333333333'
     """
-    with localcontext() as ctx:
-        ctx.prec = 30
-        quotient = Decimal(value.numerator) / Decimal(value.denominator)
-    return f"{quotient:.{digits}f}"
+    scale = 10**digits
+    magnitude = abs(value.numerator) * scale
+    # Round half up: floor(magnitude / denominator + 1/2), in integers.
+    rounded = (2 * magnitude + value.denominator) // (2 * value.denominator)
+    int_part, frac_part = divmod(rounded, scale)
+    sign = "-" if value < 0 and rounded != 0 else ""
+    return f"{sign}{int_part}.{frac_part:0{digits}d}"
 
 
 def format_row(k: int, value: Fraction) -> str:
@@ -97,7 +103,13 @@ def format_row(k: int, value: Fraction) -> str:
     Ada B_1 = standard B_2 = 1/6  (~0.166667)
     >>> print(format_row(2, Fraction(-1, 30)))
     Ada B_3 = standard B_4 = -1/30  (~-0.033333)
+    >>> format_row(0, Fraction(1))
+    Traceback (most recent call last):
+    ...
+    ValueError: k must be at least 1
     """
+    if k < 1:
+        raise ValueError("k must be at least 1")
     ada_index = 2 * k - 1
     std_index = 2 * k
     return (
