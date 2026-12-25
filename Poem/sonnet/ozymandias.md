@@ -132,11 +132,20 @@ The hand is the sculptor’s. The heart is usually taken to be the king’s, fee
 
 **Irony** arises when words or events turn out to mean something different from what was intended. The king meant that rivals should despair of ever equalling his works. Among the ruins, the words suggest a different reason for despair: the rivals’ own works will fare no better. The inscription has not changed, but its surroundings have reversed its force.
 
-**Try it:** read line 11 aloud twice, first as the king intends it and then as it sounds among the ruins. What changes in your voice?
+**Try it:** read line 11 aloud twice, first as the king intends it and then as it sounds among the ruins. Which words do you stress each time?
 
 ### The last three lines
 
 The grandest claim in the poem is followed at once by its barest statement: “Nothing beside remains.” Neither the speaker nor the traveller states a moral. The eye simply moves outward, past the “colossal Wreck”, to sand that seems to have no end.
+
+**Notice:** “Wreck” has a capital letter, like “Works” in line 11. What happens if you set the two words side by side?
+
+<details>
+<summary>One way to answer</summary>
+
+The matching capitals invite us to compare them. The king points proudly to his “Works”; what the traveller finds is a “Wreck”. The second word seems to answer the first.
+
+</details>
 
 ### A restless sonnet
 
@@ -157,9 +166,9 @@ The poem’s **rhyme scheme** (the pattern of line endings, with a new letter fo
 | E | 9, 11, 13 | *appear, despair, bare* |
 | F | 12, 14 | *decay, away* |
 
-- As in an Italian sonnet, there is a turn (or ***volta***) around line 9, here from the face to the inscription. It is gentle, since the same sentence carries on across it.
+- As in an Italian sonnet, there is a turn (or ***volta***) around line 9, where the first eight lines (the **octave**) give way to the last six (the **sestet**). Here the poem moves from the face to the inscription. The turn is gentle, since the same sentence carries on across it.
 - The alternating rhymes suggest the English form, though there is no closing couplet.
-- The rhyme *things* / *Kings* crosses the division between the first eight lines and the last six, binding the two together and pairing royalty with lifeless objects.
+- The rhyme *things* / *Kings* crosses the division between octave and sestet, binding the two together and pairing royalty with lifeless objects.
 - Some rhymes are only approximate, such as *stone* / *frown* and *appear* / *despair*.
 
 ### Sound and rhythm
