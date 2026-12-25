@@ -6,11 +6,14 @@ example in formulas for sums of powers. In Note G, Lovelace set out a table
 showing how Charles Babbage's Analytical Engine, which was designed but never
 finished, could compute one of them from the earlier ones. This program uses
 the same mathematical method, without following her table step by step, and
-prints the results as exact fractions.
+prints the results as exact fractions. It also corrects a well-known misprint
+in the table, in which one division is written the wrong way round.
 
 Lovelace's B1, B3, B5, ... are the numbers now usually called B2, B4, B6, ...
 This program uses her labels unless you ask for modern ones with --modern.
 Her table computes B7 (today's B8), the fourth number in the sequence.
+(Today's B3, B5, B7, ... are all zero, and her sequence leaves them out, as
+well as today's B0 and B1.)
 
 Usage (requires Python 3.8 or later, and only the standard library):
 
