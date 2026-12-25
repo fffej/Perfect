@@ -21,7 +21,7 @@ The lone and level sands stretch far away.”
 
 ## In brief
 
-A traveller describes a shattered statue in an empty desert. Its inscription orders the mighty to look on the king’s works and despair, but no works are left to see. A monument built to display power now displays its loss.
+A traveller describes a shattered statue in a desert. The inscription on its pedestal tells the mighty to look on the king’s works and despair, but around it there is only sand. A monument built to display power now displays its loss.
 
 ## How the poem moves
 
@@ -40,7 +40,8 @@ A traveller describes a shattered statue in an empty desert. Its inscription ord
 | 1 | *antique* | ancient |
 | 2 | *trunkless* | without a torso |
 | 4 | *visage* | face |
-| 6 | *read* | perceived, understood (rhymes with *fed*, so pronounced “red”) |
+| 6 | *Tell* | show, bear witness (its subject is the frown, lip and sneer) |
+| 6 | *read* | perceived, understood (past tense, rhyming with *fed*) |
 | 7 | *survive* | outlive (what they outlive arrives in line 8) |
 | 8 | *mocked* | imitated, with a suggestion of “ridiculed” |
 | 8 | *fed* | nourished (the passions) |
@@ -52,7 +53,7 @@ A traveller describes a shattered statue in an empty desert. Its inscription ord
 
 ## Three close readings
 
-**Untangling lines 6–8.** The grammar is famously knotted. In plain order: *the sculptor read those passions well; stamped on lifeless stone, they have outlived both the hand that mocked them and the heart that fed them.* The hand is the sculptor’s and the heart is the king’s. Artist and subject are gone, but the sneer lives on. “Mocked” matters here: in faithfully copying his ruler, the sculptor may also have been exposing him.
+**Untangling lines 6–8.** The grammar is famously knotted. In plain order: *the sculptor read those passions well; stamped on lifeless stone, they have outlived both the hand that mocked them and the heart that fed them.* The hand is usually taken to be the sculptor’s and the heart the king’s. Both men are gone, but the sneer remains. “Mocked” matters here: in faithfully copying his ruler, the sculptor may also have been exposing him.
 
 **The irony of line 11.** The king meant that rivals should despair of ever equalling his works. Amid the ruins, the words suggest a different reason for despair: the rivals’ own works will fare no better. The inscription has not changed, but its surroundings have transformed its meaning.
 
@@ -77,15 +78,15 @@ Some rhymes are only approximate, such as *stone* / *frown* and *appear* / *desp
 - **The impermanence of power:** the monument meant to proclaim the king’s greatness now testifies to its end.
 - **The endurance and limits of art:** the sculpture has outlasted its maker and its subject, yet it too lies broken. The poem, made of words rather than stone, is still being read.
 - **Pride:** the sneer and the inscription present a ruler certain of his supremacy, a certainty the ruins expose as hollow.
-- **Time and nature:** without any open act of destruction, time and the desert have reduced the king’s works to almost nothing.
+- **Time and nature:** the poem names no enemy or act of destruction. The king’s works have simply vanished, and the desert remains.
 
 ## Background
 
-Shelley wrote the poem in late 1817 in a friendly competition with the writer Horace Smith, who produced a sonnet on the same subject. Shelley’s poem first appeared in *The Examiner* on 11 January 1818, under the pen name “Glirastes”, and was later collected in *Rosalind and Helen* (1819).
+Shelley wrote the poem in late 1817 in a friendly competition with the writer Horace Smith, who produced a sonnet on the same subject. Shelley’s poem first appeared in *The Examiner* on 11 January 1818, under the pen name “Glirastes” (“dormouse-lover”, a playful nod to his pet name for Mary Shelley). It was later collected in *Rosalind and Helen* (1819).
 
 The inscription echoes one recorded by the ancient Greek historian Diodorus Siculus: “King of Kings am I, Osymandias. If anyone would know how great I am and where I lie, let him surpass one of my works.” Shelley keeps the royal title and the challenge, but replaces the invitation to surpass the king with a command to despair.
 
-News that the British Museum was to receive a colossal bust of Ramesses II, known as the “Younger Memnon”, was also attracting interest at the time. However, the bust did not reach England until 1818, after the poem was written, so the sonnet should not be read as an eyewitness description of it.
+The British Museum’s acquisition of a colossal bust of Ramesses II, known as the “Younger Memnon”, was also attracting interest at the time. However, the bust did not reach England until 1818, after the poem was written, so the sonnet is not an eyewitness description of it.
 
 ## A companion poem
 
@@ -104,4 +105,4 @@ Smith takes us straight to the ruin, while Shelley places a traveller between us
 3. Why might Shelley place the inscription after the description of the broken statue? How would the effect change if it came first?
 4. What would be lost if the poem ended at line 11, with the inscription?
 5. Who holds the most power by the end of the poem: the ruler, the sculptor, the poet or time?
-6. Which is more effective: Smith’s direct warning or Shelley’s implied one? Why?
+6. Which warning do you find more effective, Smith’s direct one or Shelley’s implied one? Why?
