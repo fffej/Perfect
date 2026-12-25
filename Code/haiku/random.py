@@ -78,8 +78,7 @@ class Moon:
 
     def __post_init__(self) -> None:
         _require_non_empty_str(self.name, "name")
-        _require_non_empty_str(self.mood, "mood")
-        if self.mood not in _MOOD_SET:
+        if not isinstance(self.mood, str) or self.mood not in _MOOD_SET:
             raise ValueError(f"mood must be one of {MOODS}, got {self.mood!r}")
         _require_int(self.size, "size")
         if not MIN_SIZE <= self.size <= MAX_SIZE:
@@ -147,7 +146,9 @@ def _non_negative_int(value: str) -> int:
 
 def _build_parser() -> argparse.ArgumentParser:
     """Return the command-line argument parser."""
-    parser = argparse.ArgumentParser(description="Print random moons.")
+    parser = argparse.ArgumentParser(
+        description="Print random moons, each with a mood and a size bar."
+    )
     parser.add_argument(
         "-n",
         "--count",
