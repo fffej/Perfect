@@ -17,11 +17,11 @@ And when the heart began to drum,
 What hammer faltered, and fell dumb?
 
 Who honed the hooks, and sheathed them deep
-In paws as tender as their sleep?
+In paws that knead the dark in sleep?
 Who plunged thee, screaming, in the stream,
 And drew thee out, all stripe and steam?
 
-When every star stood sentry-still
+When leaves lay black, and ponds lay still,
 And frost came feeling down the hill,
 Did he who knelt where lambs are born
 Hear breathing underneath the thorn?
