@@ -33,6 +33,17 @@
         <feFuncA type="linear" slope="0" intercept="1"/>
       </feComponentTransfer>
     </filter>
+    <!-- Broad, faint variation in paint thickness, so no plane reads as a flat fill -->
+    <filter id="mottle" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency="0.018" numOctaves="4" seed="17"/>
+      <feColorMatrix type="saturate" values="0"/>
+      <feComponentTransfer>
+        <feFuncR type="linear" slope="1.6" intercept="-0.3"/>
+        <feFuncG type="linear" slope="1.6" intercept="-0.3"/>
+        <feFuncB type="linear" slope="1.6" intercept="-0.3"/>
+        <feFuncA type="linear" slope="0" intercept="1"/>
+      </feComponentTransfer>
+    </filter>
     <!-- Brushwork in two directions: stretched noise, lit to make shallow ridges -->
     <filter id="brush-across" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
       <feTurbulence type="fractalNoise" baseFrequency="0.012 0.22" numOctaves="3" seed="11" result="noise"/>
@@ -45,6 +56,15 @@
       <feDiffuseLighting in="noise" surfaceScale="1.6" diffuseConstant="0.707" lighting-color="#fff">
         <feDistantLight azimuth="200" elevation="45"/>
       </feDiffuseLighting>
+    </filter>
+    <!-- Darker streaks of wood figure, running along each strip -->
+    <filter id="wood-across" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency="0.007 0.35" numOctaves="3" seed="41"/>
+      <feColorMatrix type="matrix" values="0 0 0 0 0.45  0 0 0 0 0.36  0 0 0 0 0.22  3 0 0 0 -1.35"/>
+    </filter>
+    <filter id="wood-down" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency="0.35 0.007" numOctaves="3" seed="43"/>
+      <feColorMatrix type="matrix" values="0 0 0 0 0.45  0 0 0 0 0.36  0 0 0 0 0.22  3 0 0 0 -1.35"/>
     </filter>
     <!-- Fine age cracks: only the lowest values of the noise are kept, leaving thin lines -->
     <filter id="cracks" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
@@ -69,6 +89,11 @@
       <stop offset="0.5" stop-color="#fff" stop-opacity="0"/>
       <stop offset="1" stop-color="#000" stop-opacity="0.07"/>
     </linearGradient>
+    <!-- Old varnish, a little warmer toward the edges -->
+    <radialGradient id="varnish" cx="0.5" cy="0.5" r="0.72">
+      <stop offset="0.45" stop-color="#b89a55" stop-opacity="0"/>
+      <stop offset="1" stop-color="#b89a55" stop-opacity="0.16"/>
+    </radialGradient>
   </defs>
 
   <!-- Strip frame, set back behind the canvas as Mondrian often mounted his work -->
@@ -77,6 +102,14 @@
     <path fill="#ece9df" d="M0,0 H400 L392,8 H8 V392 L0,400 Z"/>
     <path fill="#b9b4a6" d="M400,0 V400 H0 L8,392 H392 V8 Z"/>
     <rect x="8" y="8" width="384" height="384" fill="#d3cfc3"/>
+    <g opacity="0.22" style="mix-blend-mode:multiply">
+      <g clip-path="url(#rails)">
+        <rect width="400" height="400" filter="url(#wood-across)"/>
+      </g>
+      <g clip-path="url(#stiles)">
+        <rect width="400" height="400" filter="url(#wood-down)"/>
+      </g>
+    </g>
     <g opacity="0.6" style="mix-blend-mode:soft-light">
       <g clip-path="url(#rails)">
         <rect width="400" height="400" filter="url(#brush-across)"/>
@@ -91,9 +124,15 @@
   <rect x="35" y="38" width="343" height="343" fill="#2b271e" opacity="0.3" filter="url(#shadow)"/>
   <rect x="30" y="31" width="345" height="345" fill="#2b271e" opacity="0.32" filter="url(#contact)"/>
 
-  <!-- Sides of the stretcher, showing the depth of the canvas -->
+  <!-- Sides of the stretcher, with the paint carried round the edges -->
   <path fill="#bcb8aa" d="M372,28 L375,31 V375 L372,372 Z"/>
   <path fill="#a7a294" d="M28,372 H372 L375,375 H31 Z"/>
+  <path fill="#ae2416" d="M372,28 L375,31 V285.6 L372,282.6 Z"/>
+  <path fill="#c19f0d" d="M372,333.3 L375,336.3 V375 L372,372 Z"/>
+  <path fill="#0e0e0d" d="M372,282.6 L375,285.6 V297.6 L372,294.6 Z M372,325.6 L375,328.6 V344 L372,341 Z"/>
+  <path fill="#0f3161" d="M28,372 H103.7 L106.7,375 H31 Z"/>
+  <path fill="#a98b0b" d="M353.1,372 H372 L375,375 H356.1 Z"/>
+  <path fill="#0b0b0a" d="M103.7,372 H112.3 L115.3,375 H106.7 Z M344.5,372 H353.1 L356.1,375 H347.5 Z"/>
 
   <!-- The painting, drawn on a 400-unit square and fitted into the frame -->
   <g transform="translate(28 28) scale(0.86)">
@@ -107,8 +146,10 @@
       <path fill="#d9291a" d="M93,0 H400 V303 H93 Z"/>
       <path fill="#164a91" d="M0,303 H93 V400 H0 Z"/>
       <path fill="#f2c80f" d="M373,355 H400 V400 H373 Z"/>
+      <!-- Uneven density of the paint -->
+      <rect width="400" height="400" filter="url(#mottle)" opacity="0.16" style="mix-blend-mode:soft-light" pointer-events="none"/>
       <!-- Brush direction changes from plane to plane; the joins sit under the bars -->
-      <g pointer-events="none" opacity="0.26" style="mix-blend-mode:soft-light">
+      <g pointer-events="none" opacity="0.3" style="mix-blend-mode:soft-light">
         <rect x="93" y="0" width="307" height="303" filter="url(#brush-across)"/>
         <rect x="0" y="133" width="93" height="170" filter="url(#brush-across)"/>
         <rect x="93" y="303" width="280" height="97" filter="url(#brush-across)"/>
@@ -132,7 +173,7 @@
           <rect x="373" y="346" width="32" height="18"/>
         </g>
         <!-- A faint sheen on the brush ridges of the black paint -->
-        <g pointer-events="none" opacity="0.07" style="mix-blend-mode:screen">
+        <g pointer-events="none" opacity="0.09" style="mix-blend-mode:screen">
           <g clip-path="url(#upright-bars)">
             <rect width="400" height="400" filter="url(#brush-down)"/>
           </g>
@@ -141,9 +182,10 @@
           </g>
         </g>
       </g>
-      <!-- Surface texture over paint and bars alike -->
+      <!-- Surface texture and varnish over paint and bars alike -->
       <g pointer-events="none">
         <rect width="400" height="400" filter="url(#grain)" opacity="0.18" style="mix-blend-mode:soft-light"/>
+        <rect width="400" height="400" fill="url(#varnish)" style="mix-blend-mode:multiply"/>
         <rect width="400" height="400" fill="url(#light)"/>
       </g>
     </g>
