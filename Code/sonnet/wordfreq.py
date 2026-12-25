@@ -89,12 +89,14 @@ SEPARATORS = (
     + "\u00a0\u00ab\u00bb\u2013\u2014\u2018\u201c\u201d\u2026"
     # Zero-width space, which marks word boundaries in some scripts, such as Khmer.
     + "\u200b"
-    # Hyphen and horizontal bar.
-    + "\u2010\u2015"
+    # Hyphen, non-breaking hyphen, figure dash and horizontal bar.
+    + "\u2010\u2011\u2012\u2015"
     # Inverted exclamation and question marks, low and single angle quotation marks.
     + "\u00a1\u00bf\u201a\u201e\u2039\u203a"
     # Arabic comma, semicolon, question mark and full stop.
     + "\u060c\u061b\u061f\u06d4"
+    # Hebrew hyphen (maqaf) and end of verse mark.
+    + "\u05be\u05c3"
     # Devanagari danda and double danda.
     + "\u0964\u0965"
     # Armenian, Myanmar and Ethiopic sentence punctuation.
