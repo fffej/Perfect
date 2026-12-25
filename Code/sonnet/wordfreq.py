@@ -22,6 +22,10 @@ JOINERS = "\u200c\u200d"
 IGNORED = dict.fromkeys(map(ord, "\u00ad\u2060\ufeff"))
 
 
+class ReadError(Exception):
+    """An input could not be read or decoded."""
+
+
 @functools.cache
 def word_pattern() -> re.Pattern[str]:
     """Build the regular expression matching a word, on first use only."""
@@ -39,17 +43,6 @@ def word_pattern() -> re.Pattern[str]:
 
     # Segments may be linked by a single internal apostrophe or joiner (e.g. "don't").
     return re.compile(rf"{segment}(?:['{JOINERS}]{segment})*")
-
-
-def positive_int(value: str) -> int:
-    """Parse a command-line argument as a whole number of at least 1."""
-    try:
-        number = int(value)
-    except ValueError:
-        raise argparse.ArgumentTypeError(f"not a whole number: {value!r}") from None
-    if number < 1:
-        raise argparse.ArgumentTypeError("must be at least 1")
-    return number
 
 
 def normalize(text: str) -> str:
@@ -83,6 +76,11 @@ def read_counts(path: str) -> Counter[str]:
     if sys.stdin is None:
         raise OSError("it is closed")
 
+    # Say what is happening, rather than appearing to hang.
+    # (If stderr were None, print would write the notice to standard output.)
+    if sys.stdin.isatty() and sys.stderr is not None:
+        print("Reading from standard input; finish with end-of-file.", file=sys.stderr)
+
     # A replacement stream, such as io.StringIO, is already decoded.
     if not hasattr(sys.stdin, "buffer"):
         return count_words(sys.stdin)
@@ -93,6 +91,19 @@ def read_counts(path: str) -> Counter[str]:
         return count_words(stdin)
     finally:
         stdin.detach()  # leave sys.stdin open
+
+
+def count_paths(paths: Iterable[str]) -> Counter[str]:
+    """Count the words in all the inputs together."""
+    counts: Counter[str] = Counter()
+    for path in paths:
+        try:
+            counts.update(read_counts(path))
+        except (OSError, UnicodeError) as e:
+            source = "standard input" if path == "-" else path
+            reason = getattr(e, "strerror", None) or e
+            raise ReadError(f"cannot read {source}: {reason}") from e
+    return counts
 
 
 def most_common(counts: Mapping[str, int], limit: int) -> list[tuple[str, int]]:
@@ -127,8 +138,19 @@ def discard_output() -> None:
             os.close(devnull)
 
 
-def main(argv: Sequence[str] | None = None) -> None:
-    """Run the command line interface, using sys.argv if argv is None."""
+def positive_int(value: str) -> int:
+    """Parse a command-line argument as a whole number of at least 1."""
+    try:
+        number = int(value)
+    except ValueError:
+        raise argparse.ArgumentTypeError(f"not a whole number: {value!r}") from None
+    if number < 1:
+        raise argparse.ArgumentTypeError("must be at least 1")
+    return number
+
+
+def build_parser() -> argparse.ArgumentParser:
+    """Describe the command line interface."""
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
         "paths",
@@ -144,32 +166,26 @@ def main(argv: Sequence[str] | None = None) -> None:
         default=10,
         help="number of words to show (default: %(default)s)",
     )
+    return parser
+
+
+def main(argv: Sequence[str] | None = None) -> None:
+    """Run the command line interface, using sys.argv if argv is None."""
+    parser = build_parser()
     args = parser.parse_args(argv)
 
+    # The command was valid, so report failures from here on without the usage text.
     try:
-        counts: Counter[str] = Counter()
-        for path in args.paths:
-            # Say what is happening, rather than appearing to hang.
-            if path == "-" and sys.stdin is not None and sys.stdin.isatty():
-                print("Reading from standard input; finish with end-of-file.", file=sys.stderr)
-
-            try:
-                counts.update(read_counts(path))
-            except (OSError, UnicodeError) as e:
-                # The command was valid, so report the failure without the usage text.
-                source = "standard input" if path == "-" else path
-                reason = getattr(e, "strerror", None) or e
-                parser.exit(1, f"{parser.prog}: error: cannot read {source}: {reason}\n")
-
-        try:
-            write_counts(most_common(counts, args.top))
-        except BrokenPipeError:
-            # The reader (e.g. "head") stopped early. Discard the rest quietly.
-            discard_output()
-        except OSError as e:
-            # For example, the disk is full.
-            discard_output()
-            parser.exit(1, f"{parser.prog}: error: cannot write output: {e.strerror or e}\n")
+        write_counts(most_common(count_paths(args.paths), args.top))
+    except ReadError as e:
+        parser.exit(1, f"{parser.prog}: error: {e}\n")
+    except BrokenPipeError:
+        # The reader (e.g. "head") stopped early. Discard the rest quietly.
+        discard_output()
+    except OSError as e:
+        # For example, the disk is full.
+        discard_output()
+        parser.exit(1, f"{parser.prog}: error: cannot write output: {e.strerror or e}\n")
     except KeyboardInterrupt:
         sys.exit(130)
 
