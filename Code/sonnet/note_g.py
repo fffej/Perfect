@@ -65,10 +65,11 @@ def _bernoulli_numbers() -> Iterator[Fraction]:
 
     and the other coefficients come from `_coefficients`. When n = 1 the
     relation is just 0 = -1/6 + B1, so B1 = 1/6. When n = 2 it is
-    0 = -3/10 + 2*(1/6) + B3, so B3 = -1/30.
+    0 = -3/10 + 2*(1/6) + B3, so B3 = -1/30. When n = 3 it is
+    0 = -5/14 + 3*(1/6) + 5*(-1/30) + B5, so B5 = 1/42.
 
-    >>> [str(b) for b in islice(_bernoulli_numbers(), 2)]
-    ['1/6', '-1/30']
+    >>> [str(b) for b in islice(_bernoulli_numbers(), 3)]
+    ['1/6', '-1/30', '1/42']
     """
     earlier: list[Fraction] = []
     for n in count(1):
@@ -90,7 +91,11 @@ def _bernoulli_numbers() -> Iterator[Fraction]:
 def _coefficients(n: int) -> Iterator[Fraction]:
     """Yield A1, A3, ..., A(2n-3), each built from the one before it.
 
-    As in Note G, A1 = 2n/2, A3 = A1 * (2n-1)(2n-2) / (3*4), and so on,
+    As in Note G, A1 = 2n/2, A3 = A1 * (2n-1)(2n-2) / (3*4), and so on.
+    In general, for odd k,
+
+        A(k+2) = A(k) * (2n-k)(2n-k-1) / ((k+2)(k+3))
+
     which avoids working out every coefficient from scratch.
 
     >>> [str(a) for a in _coefficients(4)]
@@ -136,6 +141,14 @@ def _unlimited_int_digits() -> Iterator[None]:
 
     Large Bernoulli numbers can exceed the default limit. The setting applies
     to the whole process, so the old value is restored afterwards.
+
+    >>> get_limit = getattr(sys, "get_int_max_str_digits", lambda: None)
+    >>> before = get_limit()
+    >>> with _unlimited_int_digits():
+    ...     len(str(10**5000))
+    5001
+    >>> get_limit() == before
+    True
     """
     if not hasattr(sys, "set_int_max_str_digits"):
         yield  # This version of Python has no limit.
