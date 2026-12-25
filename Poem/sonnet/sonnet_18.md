@@ -27,7 +27,17 @@ When in eternal lines to time thou grow’st:
 
 ## The Poem in Brief
 
-Should I compare you to a summer’s day? You are lovelier and gentler. Summer can be rough, scorching or overcast, it is soon over, and everything beautiful eventually fades. But *your* summer will not, because this poem will keep you alive for as long as there are people to read it.
+Should I compare you to a summer’s day? You are lovelier and gentler than that. Summer can be rough, scorching or overcast, and it is soon over. In fact, everything beautiful eventually fades. But *your* summer will not, because this poem will keep you alive for as long as there are people to read it.
+
+## How the Argument Moves
+
+| Lines | Step | What happens |
+| :--- | :--- | :--- |
+| 1–2 | **The question** | The speaker proposes a comparison and at once finds the beloved superior. |
+| 3–6 | **The case against summer** | Its winds are rough, its stay is short, its sun too hot or hidden. |
+| 7–8 | **Everything fades** | The complaint widens from summer to all beautiful things. |
+| 9–12 | **The turn** | “But” makes the beloved the exception, beyond the reach of time and Death. |
+| 13–14 | **The promise** | The source of that immortality is made plain: the poem itself. |
 
 ## Words to Know
 
@@ -49,16 +59,6 @@ Should I compare you to a summer’s day? You are lovelier and gentler. Summer c
 | 12 | *lines* | lines of verse; possibly also lines of descent or the threads of life |
 | 12 | *to time thou grow’st* | you are grafted onto time and become inseparable from it |
 | 14 | *this* | this poem |
-
-## How the Argument Moves
-
-| Lines | Step | What happens |
-| :--- | :--- | :--- |
-| 1–2 | **The question** | The speaker proposes a comparison and at once finds the beloved superior. |
-| 3–6 | **The case against summer** | Its winds are rough, its stay is short, its sun too hot or hidden. |
-| 7–8 | **Everything fades** | The complaint widens from summer to all beautiful things. |
-| 9–12 | **The turn** | “But” makes the beloved the exception, beyond the reach of time and Death. |
-| 13–14 | **The promise** | The source of that immortality is made plain: the poem itself. |
 
 ## Things to Notice
 
@@ -83,6 +83,8 @@ This is the underlying pattern, not a script for performance: most readers would
 > **Rough winds** | do **shake** | the **dar** | ling **buds** | of **May**
 
 “Rough winds” invites two heavy stresses where the pattern expects only one, so the line opens with a buffet.
+
+To keep the count at ten syllables, “heaven” in line 5 is squeezed into one (*heav’n*), a common habit in verse of the period.
 
 ## Context
 
