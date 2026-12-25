@@ -107,7 +107,7 @@ typedef struct {
 
 /* Outcome of one suite run. */
 typedef struct {
-    size_t rejected;    /* cases where the copy was rejected */
+    size_t rejected;    /* cases where the harness rejected the copy */
     size_t mismatches;  /* cases where the outcome differed from the prediction */
 } suite_result;
 
@@ -197,6 +197,16 @@ static void drop_last_short(short *restrict to, const short *restrict from, size
         duff_copy(to, from, count - 1);
 }
 
+/* Broken copy: mishandles only the zero-remainder path, which enters at case 0.
+ * Wrong exactly when count is a nonzero multiple of UNROLL. */
+static void zero_remainder_drops_one(short *restrict to, const short *restrict from, size_t count)
+{
+    if (count > 0 && count % UNROLL == 0)
+        duff_copy(to, from, count - 1);
+    else
+        duff_copy(to, from, count);
+}
+
 /* Broken copy: writes one short just past the end of the destination. Wrong in
  * every case, including count == 0. */
 static void write_past_end(short *restrict to, const short *restrict from, size_t count)
@@ -231,6 +241,13 @@ static bool always_rejected(const copy_case *c)
 static bool rejected_when_data_copied(const copy_case *c)
 {
     return c->n >= 1;
+}
+
+/* Predicate: zero_remainder_drops_one must be rejected exactly when the count
+ * is a nonzero multiple of UNROLL. */
+static bool rejected_when_full_passes(const copy_case *c)
+{
+    return c->n > 0 && c->n % UNROLL == 0;
 }
 
 /* Returns true if src[0..n) still holds its original values. */
@@ -354,9 +371,10 @@ static suite_result run_suite(copy_fn copy, reject_pred should_reject, diag_stat
 int main(void)
 {
     static const mutant mutants[] = {
-        { "drop_last_short",  drop_last_short,  rejected_when_data_copied },
-        { "write_past_end",   write_past_end,   always_rejected },
-        { "write_before_dst", write_before_dst, always_rejected },
+        { "drop_last_short",          drop_last_short,          rejected_when_data_copied },
+        { "zero_remainder_drops_one", zero_remainder_drops_one, rejected_when_full_passes },
+        { "write_past_end",           write_past_end,           always_rejected },
+        { "write_before_dst",         write_before_dst,         always_rejected },
     };
 
     /* Self-checks: each broken copy must be rejected in exactly the cases where
