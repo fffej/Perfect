@@ -14,7 +14,7 @@ import re
 import sys
 import unicodedata
 from collections import Counter
-from collections.abc import Iterable, Iterator, Mapping, Sequence
+from collections.abc import Collection, Iterable, Iterator, Mapping, Sequence
 from typing import NoReturn, TextIO
 
 # Kept separate from the docstring, which "python -OO" removes.
@@ -180,9 +180,21 @@ def read_lines(paths: Iterable[str]) -> Iterator[str]:
             raise ReadError(f"cannot read {source}: {describe_error(e)}") from e
 
 
-def most_common(counts: Mapping[str, int], limit: int) -> list[tuple[str, int]]:
-    """Return the most frequent words, listing ties in code point order."""
-    return heapq.nsmallest(limit, counts.items(), key=lambda item: (-item[1], item[0]))
+def most_common(
+    counts: Mapping[str, int],
+    limit: int,
+    *,
+    min_length: int = 1,
+    ignored: Collection[str] = (),
+) -> list[tuple[str, int]]:
+    """Return the most frequent eligible words, listing ties in code point order."""
+    excluded = frozenset(ignored)
+    eligible = (
+        (word, count)
+        for word, count in counts.items()
+        if len(word) >= min_length and word not in excluded
+    )
+    return heapq.nsmallest(limit, eligible, key=lambda item: (-item[1], item[0]))
 
 
 def write_counts(items: Iterable[tuple[str, int]], stream: TextIO | None) -> None:
@@ -335,15 +347,12 @@ def run(argv: Sequence[str] | None) -> None:
     except ReadError as e:
         fail(parser, str(e))
 
-    ignored = set(args.ignore)
-    selected = {
-        word: count
-        for word, count in counts.items()
-        if len(word) >= args.min_length and word not in ignored
-    }
+    results = most_common(
+        counts, args.top, min_length=args.min_length, ignored=args.ignore
+    )
 
     with handle_output_errors(parser):
-        write_counts(most_common(selected, args.top), sys.stdout)
+        write_counts(results, sys.stdout)
 
 
 def main(argv: Sequence[str] | None = None) -> None:
