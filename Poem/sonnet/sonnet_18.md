@@ -27,7 +27,7 @@ When in eternal lines to time thou grow’st:
 
 ## The Poem in Brief
 
-Should I compare you to a summer’s day? You are lovelier and gentler than that. Summer can be rough, scorching or overcast, and it is soon over. Everything beautiful eventually fades. But *your* summer won’t, because you live in this poem, and the poem will live as long as there are people to read it.
+Should I compare you to a summer’s day? No: you are lovelier and gentler. Summer can be rough, scorching or overcast, and it is soon over. Everything beautiful fades. But *your* summer won’t, because you live in this poem, and the poem will live as long as there are people to read it.
 
 ## How the Argument Moves
 
@@ -64,10 +64,9 @@ Should I compare you to a summer’s day? You are lovelier and gentler than that
 
 - **A question that answers itself.** Line 2 decides that summer falls short, yet the poem goes on using summer to measure the beloved.
 - **Summer changes owners.** It begins as an outside standard. By line 9 it belongs to the beloved: “*thy* eternal summer.”
-- **Abstractions get bodies.** The sun has an “eye” and a “complexion,” and Death can “brag.” Imagined as a person, Death becomes a rival who can be beaten.
+- **The sky gets a face, and so does Death.** The sun has an “eye” and a “complexion,” and Death can “brag.” Imagined as a person, Death becomes a rival who can be beaten.
 - **The language of property.** “Lease,” “date,” “possession” and “ow’st” treat beauty as something held for a term. Summer’s lease runs out; the beloved’s never does.
 - **Piling up, then pushing back.** “And” opens lines 4, 6 and 7, heaping one loss on another. “But” halts the slide, and two uses of “Nor” hold it off.
-- **“Eternal” twice.** The beloved’s summer is eternal (line 9) because it is set in eternal lines (line 12).
 - **A locking couplet.** “So long” is repeated, “this” meets “this,” and the *l* sounds run from “long” to “lives” to “life.” Every word has just one syllable, so the largest claim is made in the simplest language. Even while boasting of its own power, the poem ends on “thee.”
 
 ## Form and Sound
@@ -86,7 +85,7 @@ This is the underlying pattern, not a script for performance: most readers put l
 
 ## Context
 
-Sonnet 18 belongs to the so-called “Fair Youth” sonnets (1–126), generally read as addressed to a young man, although this poem never specifies the beloved’s sex. The first seventeen chiefly urge him to have children so that his beauty will survive. Sonnets 15–17 begin to suggest that verse might preserve him too. Sonnet 15 ends “I engraft you new,” an image of grafting that returns in “thou grow’st.” In Sonnet 18, children drop out of the picture and poetry takes on the task alone.
+Sonnet 18 belongs to the so-called “Fair Youth” sonnets (1–126), generally read as addressed to a young man, although this poem never specifies the beloved’s sex. The first seventeen chiefly urge him to have children so that his beauty will survive. Sonnets 15–17 begin to suggest that verse might preserve him too: Sonnet 15 ends “I engraft you new,” an image of grafting that returns in “thou grow’st.” In Sonnet 18, children drop out of the picture and poetry takes on the task alone.
 
 The boast that poetry can outlast death was already old. Horace claimed to have built “a monument more lasting than bronze” (*Odes* 3.30), and Ovid closed the *Metamorphoses* by predicting that his fame would keep him alive. Both celebrate their own survival; Shakespeare’s sonnet offers the gift to someone else.
 
