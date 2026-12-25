@@ -55,12 +55,11 @@ DEFAULT_COUNT: Final = 4
 DEFAULT_DIGITS: Final = 6
 
 _ZERO: Final = Fraction(0)
-_ONE: Final = Fraction(1)
 _HALF: Final = Fraction(1, 2)
 
 # Modern B_0, B_1, ... computed so far. The list only grows, so each value is
 # computed at most once per process. Callers never receive this list itself.
-_MODERN_VALUES: list[Fraction] = [_ONE]
+_MODERN_VALUES: list[Fraction] = [Fraction(1)]
 
 
 def _modern_index(k: int) -> int:
@@ -114,10 +113,10 @@ def _next_bernoulli(m: int, values: Sequence[Fraction]) -> Fraction:
     if _is_known_zero(m):
         return _ZERO
 
-    total = _ZERO
-    for j in range(m):
-        if not _is_known_zero(j):
-            total += comb(m + 1, j) * values[j]
+    total = sum(
+        (comb(m + 1, j) * values[j] for j in range(m) if not _is_known_zero(j)),
+        _ZERO,
+    )
     return -total / (m + 1)
 
 
