@@ -6,21 +6,22 @@
  *
  * Duff's original wrote every value to a single memory-mapped output register,
  * so `to` was never incremented. This version is a memory-to-memory copy.
- * In real code, use memcpy(). This is here to show the technique.
+ * It is here to show the technique. In real code, use memcpy().
  *
  * Requires C99 or later. The program tests itself and exits with a nonzero
- * status on failure. To also catch out-of-bounds accesses, build with GCC or
- * Clang using -fsanitize=address,undefined.
+ * status on failure. To also check for invalid memory accesses and undefined
+ * behavior, build with GCC or Clang like this:
+ *
+ *   cc -std=c99 -Wall -Wextra -g -fsanitize=address,undefined duff.c
  */
 #include <stdbool.h>
 #include <stddef.h>
 #include <stdio.h>
 #include <stdlib.h>
 
-/* Tell the compiler that falling through to the next case is intentional.
- * An attribute is used where available, since not every compiler recognizes a
- * "fall through" comment. Elsewhere this expands to a statement that does
- * nothing. */
+/* Mark intentional fallthrough. An attribute is used where available, since not
+ * every compiler recognizes a "fall through" comment. Elsewhere this expands to
+ * a statement that does nothing. */
 #if defined(__STDC_VERSION__) && __STDC_VERSION__ >= 202311L
 #  define FALLTHROUGH [[fallthrough]]
 #elif defined(__has_attribute)
@@ -44,8 +45,9 @@ static void duff_copy(short *restrict to, const short *restrict from,
     size_t passes = (count - 1) / 8 + 1;
 
     /* The first pass enters the loop body partway through, and every later
-     * pass runs all eight copies. A remainder of 0 means the first pass is a
-     * full one too. */
+     * pass runs all eight copies. For example, a count of 20 enters at case 4
+     * and copies 4 + 8 + 8 elements. A remainder of 0 means the first pass is
+     * a full one too. */
     switch (count % 8) {
     case 0: do { *to++ = *from++; FALLTHROUGH;
     case 7:      *to++ = *from++; FALLTHROUGH;
@@ -83,8 +85,8 @@ static bool check_length(const short *from, size_t len)
         const short expected = in_copy ? from[i - GUARD] : (short)SENTINEL;
 
         if (buf[i] != expected) {
-            /* Report the position relative to the start of the destination;
-             * a negative offset means an underrun. */
+            /* The offset is relative to the start of the destination, so a
+             * negative value means an underrun. */
             fprintf(stderr, "FAIL: len=%zu, offset=%d: got %d, want %d\n",
                     len, (int)i - GUARD, buf[i], expected);
             return false;
