@@ -40,9 +40,13 @@
 enum { UNROLL = 8 };
 
 /* The case labels and copy statements are written out by hand, so stop the
- * build if UNROLL is changed without them. A negative array size is an error,
- * which makes this a compile-time check that works in C99. */
+ * build if UNROLL is changed without them. Before C11, a negative array size
+ * serves as the compile-time check. */
+#if defined(__STDC_VERSION__) && __STDC_VERSION__ >= 201112L
+_Static_assert(UNROLL == 8, "update duff_copy to match UNROLL");
+#else
 typedef char unroll_must_match_duff_copy[UNROLL == 8 ? 1 : -1];
+#endif
 
 /* Copy `count` elements (not bytes) from `from` to `to`. Both regions must hold
  * at least `count` elements and must not overlap. If `count` is zero, neither
