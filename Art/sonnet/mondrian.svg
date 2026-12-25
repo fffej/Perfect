@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="560" height="720" viewBox="-80 -84 560 720" role="group" aria-labelledby="title" aria-describedby="desc">
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" viewBox="-80 -84 560 720" role="group" aria-labelledby="title" aria-describedby="desc">
   <title id="title">Composition with Red, Blue and Yellow, after Mondrian</title>
   <desc id="desc">A painting in a pale wooden frame on a deep grey gallery wall, lit by a brass picture lamp, with a museum label below, an oak floor and a crimson rope barrier. A large red square sits at the upper right, a smaller blue square at the lower left and a small yellow rectangle at the lower right, divided by black bars on off-white. Dust drifts in the lamplight and now and then a moth visits. Point at, tap or focus the painting to look closely, the label to read it, or the lamp to switch it off and see the gallery by moonlight. Tap the wall or floor to return.</desc>
   <style>
@@ -154,7 +154,7 @@
       <stop offset="1" stop-color="#fff6e0" stop-opacity="0"/>
     </linearGradient>
     <clipPath id="floor-area">
-      <rect x="-80" y="584" width="560" height="52"/>
+      <rect x="-720" y="584" width="1840" height="552"/>
     </clipPath>
     <!-- Mitred halves of the frame, so the wood grain follows each strip -->
     <clipPath id="rails">
@@ -334,7 +334,7 @@
       <stop offset="1" stop-color="#2a2928"/>
     </radialGradient>
     <!-- Oak floor, shaded where it meets the wall -->
-    <linearGradient id="oak" x1="0" y1="0" x2="0" y2="1">
+    <linearGradient id="oak" gradientUnits="userSpaceOnUse" x1="0" y1="584" x2="0" y2="636">
       <stop offset="0" stop-color="#4e3a25"/>
       <stop offset="0.3" stop-color="#86663f"/>
       <stop offset="1" stop-color="#a47f50"/>
@@ -431,35 +431,38 @@
   </defs>
 
   <!-- Wall, with the lamp's pool and fan of light and a plaster texture.
+       It runs well past the view box, so that the room fills a window of any shape.
        It can take focus, so that a tap here lets go of whatever was chosen. -->
   <g class="backdrop" tabindex="-1" style="isolation:isolate">
-    <rect x="-80" y="-84" width="560" height="720" fill="url(#wall)"/>
-    <rect x="-80" y="-84" width="560" height="720" filter="url(#mottle)" opacity="0.14" style="mix-blend-mode:soft-light"/>
+    <rect x="-720" y="-384" width="1840" height="1020" fill="url(#wall)"/>
+    <rect x="-720" y="-384" width="1840" height="1020" filter="url(#mottle)" opacity="0.14" style="mix-blend-mode:soft-light"/>
     <ellipse class="lit later" cx="200" cy="80" rx="280" ry="280" fill="url(#lamp)" opacity="0.8"/>
     <path class="lit later" d="M127,-33 H273 C353,10 427,150 456,410 H-56 C-27,150 47,10 127,-33 Z" fill="url(#beam)" filter="url(#beam-soft)"/>
     <ellipse class="lit" cx="200" cy="-13" rx="170" ry="48" fill="url(#lamp)"/>
     <!-- Light escaping upward from the back of the hood -->
     <ellipse class="lit" cx="200" cy="-55" rx="88" ry="14" fill="url(#lamp)" opacity="0.7"/>
-    <rect x="-80" y="-84" width="560" height="720" fill="url(#vignette)"/>
-    <rect x="-80" y="-84" width="560" height="720" filter="url(#grain)" opacity="0.2" style="mix-blend-mode:soft-light"/>
+    <rect x="-720" y="-384" width="1840" height="1020" fill="url(#vignette)"/>
+    <rect x="-720" y="-384" width="1840" height="1020" filter="url(#grain)" opacity="0.2" style="mix-blend-mode:soft-light"/>
   </g>
 
   <!-- Painted skirting board and oak plank floor -->
   <g class="backdrop" tabindex="-1" style="isolation:isolate">
-    <rect x="-80" y="566" width="560" height="18" fill="#34322e"/>
-    <path stroke="#8b857a" stroke-width="1" d="M-80,566.5 H480"/>
-    <path stroke="#1c1b19" stroke-width="1" d="M-80,570.5 H480"/>
-    <path stroke="#5a564e" stroke-width="0.7" d="M-80,571.6 H480"/>
-    <rect x="-80" y="584" width="560" height="52" fill="url(#oak)"/>
+    <rect x="-720" y="566" width="1840" height="18" fill="#34322e"/>
+    <path stroke="#8b857a" stroke-width="1" d="M-720,566.5 H1120"/>
+    <path stroke="#1c1b19" stroke-width="1" d="M-720,570.5 H1120"/>
+    <path stroke="#5a564e" stroke-width="0.7" d="M-720,571.6 H1120"/>
+    <rect x="-720" y="584" width="1840" height="552" fill="url(#oak)"/>
     <!-- Board-to-board variation in the oak -->
     <g clip-path="url(#floor-area)">
       <path fill="#3b260f" opacity="0.16" d="M-24,584 H20 L4.8,608 H-42.9 Z M64,584 H108 L91,636 H39 Z M195.5,613 H243.9 L247,636 H195 Z M284,584 H328 L352,636 H299 Z M372,584 H416 L430.6,603 H383.7 Z"/>
       <path fill="#ffdca3" opacity="0.1" d="M20,584 H64 L46.2,621 H-3.5 Z M152,584 H196 L195,636 H143 Z M240,584 H284 L288.6,600 H242.2 Z M416,584 H460 L508,636 H456 Z"/>
     </g>
-    <rect x="-80" y="584" width="560" height="52" filter="url(#wood-down)" opacity="0.45" style="mix-blend-mode:multiply"/>
+    <rect x="-720" y="584" width="1840" height="552" filter="url(#wood-down)" opacity="0.45" style="mix-blend-mode:multiply"/>
     <!-- Seams run toward a single vanishing point; end joints meet them exactly -->
     <g clip-path="url(#floor-area)" fill="none" stroke="#2a1d10" stroke-opacity="0.55" stroke-width="0.9">
-      <path d="M-68,584 L-117,636 M-24,584 L-65,636 M20,584 L-13,636 M64,584 L39,636 M108,584 L91,636 M152,584 L143,636 M196,584 L195,636 M240,584 L247,636 M284,584 L299,636 M328,584 L352,636 M372,584 L404,636 M416,584 L456,636 M460,584 L508,636"/>
+      <path d="M-68,584 L-578,1136 M-24,584 L-449,1136 M20,584 L-320,1136 M64,584 L-191,1136 M108,584 L-62,1136 M152,584 L67,1136 M196,584 V1136 M240,584 L325,1136 M284,584 L454,1136 M328,584 L583,1136 M372,584 L712,1136 M416,584 L841,1136 M460,584 L970,1136"/>
+      <path d="M-112,584 L-168,636 M-156,584 L-220,636 M-200,584 L-272,636 M-244,584 L-324,636 M-288,584 L-376,636 M-332,584 L-428,636 M-376,584 L-480,636 M-420,584 L-532,636 M-464,584 L-584,636 M-508,584 L-636,636 M-552,584 L-688,636 M-596,584 L-740,636 M-640,584 L-792,636"/>
+      <path d="M504,584 L560,636 M548,584 L612,636 M592,584 L664,636 M636,584 L716,636 M680,584 L768,636 M724,584 L820,636 M768,584 L872,636 M812,584 L924,636 M856,584 L976,636 M900,584 L1028,636 M944,584 L1080,636 M988,584 L1132,636 M1032,584 L1184,636"/>
       <path d="M-42.9,608 H4.8 M-3.5,621 H46.2 M103.8,597 H149.8 M195.5,613 H243.9 M242.2,600 H288.6 M346.9,625 H397.2 M383.7,603 H430.6"/>
     </g>
     <!-- Nail heads either side of the end joints -->
@@ -481,9 +484,9 @@
       </g>
     </g>
     <ellipse class="lit later" cx="200" cy="610" rx="230" ry="30" fill="url(#lamp)" opacity="0.55" style="mix-blend-mode:soft-light"/>
-    <rect x="-80" y="584" width="560" height="14" fill="url(#floor-shade)"/>
-    <rect x="-80" y="584" width="560" height="1.5" fill="#120d07" opacity="0.6"/>
-    <rect x="-80" y="566" width="560" height="70" fill="url(#vignette)"/>
+    <rect x="-720" y="584" width="1840" height="14" fill="url(#floor-shade)"/>
+    <rect x="-720" y="584" width="1840" height="1.5" fill="#120d07" opacity="0.6"/>
+    <rect x="-720" y="566" width="1840" height="570" fill="url(#vignette)"/>
   </g>
 
   <!-- Shadows of the hung frame: broad, directional and contact -->
@@ -794,7 +797,7 @@
 
   <!-- An unseen target over the painting; the shade it summons must stay directly after it -->
   <rect id="look" tabindex="0" role="img" aria-label="The painting: red, blue and yellow planes divided by black bars on off-white" width="405" height="405" fill="none" pointer-events="all"/>
-  <rect class="hush" x="-80" y="-84" width="560" height="720" fill="url(#hush)" pointer-events="none"/>
+  <rect class="hush" x="-720" y="-384" width="1840" height="1520" fill="url(#hush)" pointer-events="none"/>
   <!-- The glint starts just left of the canvas and crosses it once -->
   <g class="glint" clip-path="url(#picture)" style="mix-blend-mode:screen" pointer-events="none">
     <g class="band">
@@ -803,9 +806,9 @@
   </g>
 
   <!-- By night the eye loses colour: this draws it out of everything beneath -->
-  <rect class="drain" x="-80" y="-84" width="560" height="720" fill="#808080" style="mix-blend-mode:saturation" pointer-events="none"/>
+  <rect class="drain" x="-720" y="-384" width="1840" height="1520" fill="#808080" style="mix-blend-mode:saturation" pointer-events="none"/>
   <!-- Evening light for when the picture lamp is off -->
-  <rect class="dusk" x="-80" y="-84" width="560" height="720" fill="#0b1020" pointer-events="none"/>
+  <rect class="dusk" x="-720" y="-384" width="1840" height="1520" fill="#0b1020" pointer-events="none"/>
   <!-- The resting moth's small shadow, cast away from the window -->
   <g class="moon" pointer-events="none">
     <use href="#moth-wings" transform="translate(-19 116) rotate(28) scale(1.15)" fill="#04060c" opacity="0.6" filter="url(#moth-blur)"/>
@@ -862,6 +865,6 @@
 
   <!-- The lamp's unseen switch, taking in the hood and its pull chain -->
   <rect id="lamp-switch" tabindex="0" role="button" aria-label="Picture lamp: point at, tap or focus it to switch it off" x="118" y="-58" width="164" height="55" rx="8" fill="none" pointer-events="all">
-    <title>Switch off the picture lamp</title>
+    <title>Picture lamp</title>
   </rect>
 </svg>
