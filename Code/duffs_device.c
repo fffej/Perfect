@@ -10,9 +10,9 @@
  * [0, UNROLL), to every destination offset in [0, UNROLL). That is
  * UNROLL * (MAX_LEN + 1) * UNROLL cases.
  *
- *   - The destination lives in a heap buffer surrounded by sentinel words, so
- *     any write outside the destination range but inside the buffer is caught
- *     by value checks. Writes outside the buffer are caught by AddressSanitizer.
+ *   - The destination lives in a heap buffer surrounded by sentinel words. Any
+ *     write outside the destination range but inside the buffer is caught by
+ *     value checks. Writes outside the buffer are caught by AddressSanitizer.
  *   - Source values are all distinct, so a copy from the wrong place fails.
  *   - Each source is its own heap block of exactly soff + n shorts, so any
  *     read past the copied range is out of bounds. Value checks cannot see
@@ -32,21 +32,21 @@
 #include <stdlib.h>
 
 enum {
-    UNROLL      = 8,
-    MAX_LEN     = 40,
-    GUARD       = 8,                        /* sentinel words on each side of dst */
-    MAX_HEAD    = GUARD + UNROLL - 1,       /* largest index of dst[0] within buf */
-    BUF_LEN     = MAX_HEAD + MAX_LEN + GUARD,
-    SRC_MAX     = UNROLL - 1 + MAX_LEN,     /* largest soff + n, so source indices are below this */
-    MAX_REPORTS = 20,                       /* diagnostics printed at most */
+    UNROLL       = 8,
+    MAX_LEN      = 40,                       /* largest count tested */
+    GUARD        = 8,                        /* sentinel words on each side of dst */
+    MAX_HEAD     = GUARD + UNROLL - 1,       /* largest index of dst[0] within buf */
+    BUF_LEN      = MAX_HEAD + MAX_LEN + GUARD,
+    SRC_MAX      = UNROLL - 1 + MAX_LEN,     /* upper bound on soff + n; all source indices are below it */
+    MAX_REPORTS  = 20,                       /* diagnostics printed at most */
 
-    SRC_STEP    = 3,                        /* source value i is SRC_STEP * i + SRC_OFFSET */
-    SRC_OFFSET  = -50,
-    SRC_TOP     = SRC_STEP * (SRC_MAX - 1) + SRC_OFFSET,  /* largest source value any copy reads */
-    SENTINEL    = 12345
+    SRC_STEP     = 3,                        /* source value i is SRC_STEP * i + SRC_OFFSET */
+    SRC_OFFSET   = -50,
+    SRC_TOP      = SRC_STEP * (SRC_MAX - 1) + SRC_OFFSET,  /* largest source value any copy can read */
+    SENTINEL     = 12345
 };
 
-/* The case labels in duff_copy() are written for exactly UNROLL == 8. */
+/* The case labels in duff_copy() are written out for exactly UNROLL == 8. */
 static_assert(UNROLL == 8, "duff_copy's case labels assume UNROLL == 8");
 
 /* Source values must be distinct, so the step must be positive. */
@@ -83,14 +83,14 @@ typedef struct {
     size_t doff;
 } copy_case;
 
-static size_t reports_left = MAX_REPORTS;
+static size_t diagnostics_left = MAX_REPORTS;
 
 /* Prints a diagnostic for one case to stderr, at most MAX_REPORTS in total. */
 static void PRINTF_LIKE(2, 3) report_case(const copy_case *c, const char *fmt, ...)
 {
-    if (reports_left == 0)
+    if (diagnostics_left == 0)
         return;
-    reports_left--;
+    diagnostics_left--;
 
     fprintf(stderr, "src offset %zu, count %zu, dst offset %zu: ",
             c->soff, c->n, c->doff);
@@ -110,13 +110,14 @@ static short source_value(size_t i)
 
 /* Copies count shorts from `from` to `to`.
  *
- * A count that is a multiple of UNROLL enters at case 0, which copies a full
- * UNROLL on the first pass. Otherwise the switch enters at case rem, so the
- * first pass copies rem shorts and each later pass copies a full UNROLL. The
+ * A count that is a multiple of UNROLL enters at case 0, so the first pass
+ * copies a full UNROLL. Otherwise the switch enters at case rem, so the first
+ * pass copies rem shorts. Every later pass copies a full UNROLL. The
  * fall-throughs are intentional. */
 static void duff_copy(short *restrict to, const short *restrict from, size_t count)
 {
-    /* Zero is handled first. Otherwise the do-while body would run once. */
+    /* Zero is handled first. Otherwise the do-while body would run once, and
+     * the pass counter would wrap around. */
     if (count == 0)
         return;
 
@@ -163,8 +164,8 @@ static bool source_intact(const short *src, size_t n, const copy_case *c)
 }
 
 /* Returns true if buf holds the expected copy of c->n shorts starting at
- * index head, with SENTINEL everywhere else. The expected copy is source
- * values c->soff .. c->soff + c->n - 1. */
+ * index head, with SENTINEL everywhere else. The expected copy is the source
+ * values at indices c->soff .. c->soff + c->n - 1. */
 static bool destination_ok(const short *buf, size_t head, const copy_case *c)
 {
     for (size_t i = 0; i < BUF_LEN; i++) {
