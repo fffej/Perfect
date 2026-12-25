@@ -1,6 +1,6 @@
 Shall I compare thee to a summer's day?
 Thou art more lovely and more temperate.
-Rough winds do shake the darling buds of May,
+Rough winds shake the darling buds of May,
 And summer's lease hath all too short a date.
 
 Sometimes too hot the eye of heaven shines,
@@ -10,7 +10,7 @@ By chance or nature's changing course untrimmed.
 
 But thy eternal summer shall not fade,
 Nor lose possession of that grace thou owest;
-Nor shall Death brag thou wand'rest in his shade,
+Nor shall Death boast that thou wand'rest in his shade,
 When in eternal lines to time thou growest.
 
 So long as men can breathe or eyes can see,
