@@ -21,10 +21,10 @@ In paws that knead the moss in sleep?
 Who plunged thee, hissing, in the stream,
 And drew thee forth, all stripe and steam?
 
-When bracken, rusted on the hill,
-Lay stiff, and frost was at the sill,
-Did he who made thee, red from lambs,
-Hear thee go coughing past the rams?
+When bracken rusted on the hill,
+And frost grew ferns across the sill,
+Did he who made thee hear his rams
+Stampede, and smell thee, red from lambs?
 
 And did he rise, and bar the door,
 And count his flock, and count once more,
