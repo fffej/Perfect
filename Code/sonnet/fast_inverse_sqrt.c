@@ -473,7 +473,7 @@ static void print_usage(void)
          "A to B\n"
          "  -a, --all        summarize the errors over all 2.1 billion "
          "inputs (slow)\n"
-         "  -h, --help       show this usage\n");
+         "  -h, --help       show this usage, ignoring other arguments\n");
     printf("Each X, A and B must be a positive, normal, finite float "
            "(%s to %s),\n"
            "written in decimal or hexadecimal, and A must not exceed B.\n",
@@ -501,6 +501,18 @@ static bool is_option(const char *arg, const char *short_name,
                       const char *long_name)
 {
     return strcmp(arg, short_name) == 0 || strcmp(arg, long_name) == 0;
+}
+
+/* Whether any argument is a request for help. */
+static bool wants_help(int argc, char *const *argv)
+{
+    for (int i = 1; i < argc; i++) {
+        if (is_option(argv[i], "-h", "--help")) {
+            return true;
+        }
+    }
+
+    return false;
 }
 
 /* Compares the variants at the inputs given as text. Every input is checked
@@ -575,8 +587,8 @@ static bool run(int argc, char *const *argv)
         return true;
     }
 
-    /* As is customary, a request for help ignores any later arguments. */
-    if (is_option(argv[1], "-h", "--help")) {
+    /* Help takes priority, so it can be added to a partly typed command. */
+    if (wants_help(argc, argv)) {
         print_usage();
         return true;
     }
