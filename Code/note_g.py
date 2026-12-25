@@ -2,9 +2,9 @@
 
 Note G is one of the notes Lovelace appended to her 1843 translation of Luigi
 Menabrea's memoir on Charles Babbage's Analytical Engine. It gives a program
-for computing Bernoulli numbers under a subscript convention shifted from the
-modern one: Ada's B_k is the modern B_{2k}. So Ada's B_1 is the modern B_2,
-Ada's B_2 is the modern B_4, and so on.
+for the Bernoulli numbers under a subscript convention shifted from the modern
+one: Ada's B_k is the modern B_{2k}. So Ada's B_1 is the modern B_2, Ada's B_2
+is the modern B_4, and so on.
 
 This module does not simulate the engine. It computes the values that Note G's
 program is designed to produce, using the standard recurrence.
@@ -68,8 +68,6 @@ _CACHE_LOCK: Final = threading.Lock()
 def _modern_index(k: int) -> int:
     """Return the modern subscript for Ada's subscript k.
 
-    Ada's B_k is the modern B_{2k}.
-
     >>> [_modern_index(k) for k in range(1, 4)]
     [2, 4, 6]
     """
@@ -105,7 +103,7 @@ def _next_bernoulli(m: int, values: Sequence[Fraction]) -> Fraction:
     """Return the modern B_m from the previous values B_0, ..., B_{m-1}.
 
     Solves sum_{j=0}^{m} C(m+1, j) * B_j = 0 for B_m, using C(m+1, m) = m + 1.
-    Known-zero terms contribute nothing to the sum, so they are skipped.
+    Known-zero terms contribute nothing, so they are skipped.
 
     >>> _next_bernoulli(1, [Fraction(1)])
     Fraction(-1, 2)
@@ -199,9 +197,9 @@ def note_g(n: int) -> list[Fraction]:
     """Return the first n Note G values: Ada's B_1, ..., B_n.
 
     These are the modern B_2, B_4, ..., B_{2n}. Each modern value depends on
-    all lower-indexed values, so the whole modern table up to B_{2n} is built
-    and cached. Cost and the size of the numerators and denominators grow
-    quickly with n.
+    all lower-indexed values, so the modern table up to B_{2n} is built and
+    cached. Cost and the size of the numerators and denominators grow quickly
+    with n.
 
     >>> [str(b) for b in note_g(3)]
     ['1/6', '-1/30', '1/42']
@@ -285,8 +283,8 @@ def _format_decimal(value: Fraction, digits: int = DEFAULT_DIGITS) -> str:
 def format_row(k: int, value: Fraction, digits: int = DEFAULT_DIGITS) -> str:
     """Format the k-th Note G value with both Ada's and the modern subscript.
 
-    k is 1-based and is also Ada's subscript. The decimal approximation is
-    rounded to `digits` places.
+    k is 1-based and is Ada's subscript. The decimal approximation is rounded
+    to `digits` places.
 
     >>> print(format_row(1, Fraction(1, 6)))
     Ada B_1 = modern B_2 = 1/6  (~0.166667)
