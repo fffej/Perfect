@@ -25,9 +25,9 @@ When in eternal lines to time thou grow’st:
 
 ---
 
-## In Brief
+## The Poem in Brief
 
-You are lovelier and gentler than a summer’s day. Summer can be rough or scorching, it clouds over, and it is soon gone; every beautiful thing fades. But your summer will not, because this poem will keep you alive for as long as there are people to read it.
+You are lovelier and gentler than a summer’s day. Summer is windy, too hot or clouded over, and soon gone, and every beautiful thing fades. But your summer will not, because this poem will keep you alive for as long as there are people to read it.
 
 ## How the Argument Moves
 
@@ -47,6 +47,7 @@ You are lovelier and gentler than a summer’s day. Summer can be rough or scorc
 | 2 | *temperate* | mild; also moderate and self-controlled |
 | 3 | *May* | in the calendar England then used, May ran into what is now early June |
 | 4 | *lease*, *date* | a term of tenancy, and how long it lasts |
+| 5 | *Sometime* | sometimes |
 | 5 | *eye of heaven* | the sun |
 | 6 | *his* | the sun’s (*his* could also mean “its”) |
 | 6 | *complexion* | face or appearance; also temperament, which links back to *temperate* |
@@ -69,7 +70,7 @@ You are lovelier and gentler than a summer’s day. Summer can be rough or scorc
 
 ## Form and Sound
 
-This is an English (Shakespearean) sonnet: three quatrains and a closing couplet, rhymed *ABAB CDCD EFEF GG*. The turn (or *volta*) at line 9 falls where an Italian (Petrarchan) sonnet typically pivots. The couplet then adds a second, smaller step, from declaring that the beloved will endure to explaining how.
+This is an English (Shakespearean) sonnet: three quatrains and a closing couplet, rhymed *ABAB CDCD EFEF GG*. The turn (or *volta*) comes at line 9, where an Italian (Petrarchan) sonnet typically pivots. The couplet then adds a second step, moving from *that* the beloved will endure to *how*.
 
 The meter is iambic pentameter: five two-syllable feet per line, each typically stressed on the second syllable (shown here in bold).
 
@@ -87,7 +88,7 @@ Sonnet 18 belongs to the group usually called the “Fair Youth” sonnets (1–
 
 The boast that poetry can outlast death was already old. Horace claimed to have built “a monument more lasting than bronze” (*Odes* 3.30), and Ovid closed the *Metamorphoses* by predicting that he would live on through his fame. Both celebrate their own survival; Shakespeare’s sonnet offers the gift to someone else.
 
-The promise has come true in an odd way. The verse has lasted for centuries, but the beloved, never named and scarcely described, has never been identified for certain. The 1609 edition carries a dedication to a mysterious “Mr. W.H.”, signed with the publisher Thomas Thorpe’s initials. Readers have often proposed Henry Wriothesley, Earl of Southampton, or William Herbert, Earl of Pembroke, as the young man. Neither case is proven. The poem promised life to a person, and what it most vividly preserves may be the act of praising one.
+The promise has come true in an odd way. The verse has lasted for centuries, but the beloved, never named and scarcely described, has never been identified for certain. The 1609 edition carries a dedication to a mysterious “Mr. W.H.”, signed with the initials of the publisher, Thomas Thorpe. Henry Wriothesley, Earl of Southampton, and William Herbert, Earl of Pembroke, are often proposed as the young man, but neither case is proven. The poem promised life to a person, and what it most vividly preserves may be the act of praising one.
 
 ## Questions to Consider
 
