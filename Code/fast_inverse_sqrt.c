@@ -27,7 +27,6 @@
  *   failure if it exceeds MAX_REL_ERR.
  */
 
-#include <assert.h>
 #include <float.h>
 #include <inttypes.h>
 #include <math.h>
@@ -100,7 +99,8 @@ static inline float bits_to_float(uint32_t u)
  */
 static float Q_rsqrt(float x)
 {
-    if (isnan(x) || x < 0.0F)
+    /* Written as !(x >= 0) so that NaN is caught along with negatives. */
+    if (!(x >= 0.0F))
         return NAN;
     if (x == 0.0F)
         return INFINITY;
@@ -115,7 +115,7 @@ static float Q_rsqrt(float x)
     return y * (1.5F - half * y * y);
 }
 
-/* Exact 1/sqrt(x), computed in double precision. */
+/* Reference 1/sqrt(x), computed in double precision. */
 static double exact_rsqrt(double x)
 {
     return 1.0 / sqrt(x);
@@ -186,20 +186,15 @@ typedef struct {
 /*
  * Exhaustive sweep over all positive normal floats. Their bit patterns are
  * contiguous from FIRST_NORMAL_BITS to LAST_NORMAL_BITS, so each is visited
- * exactly once. LAST_NORMAL_BITS + 1 fits in uint32_t, so the loop cannot
- * overflow.
+ * exactly once. The loop bound LAST_NORMAL_BITS + 1 fits in uint32_t, so the
+ * increment cannot overflow.
  */
 static SweepResult sweep(void)
 {
     SweepResult r = {
-        .count        = 0,
-        .nonfinite    = 0,
-        .worst_x      = FLT_MIN,
-        .worst_approx = 0.0F,
-        .worst_rel    = 0.0,
-        .max_abs_rel  = 0.0,
-        .min_rel      = INFINITY,
-        .max_rel      = -INFINITY,
+        .worst_x = FLT_MIN,
+        .min_rel = INFINITY,
+        .max_rel = -INFINITY,
     };
 
     fputs("sweeping", stderr);
@@ -235,8 +230,6 @@ static SweepResult sweep(void)
     }
 
     fputc('\n', stderr);
-
-    assert(r.count == NORMAL_COUNT);
     return r;
 }
 
@@ -268,8 +261,11 @@ int main(void)
            (double)r.worst_approx, exact_rsqrt((double)r.worst_x));
 
     bool ok = true;
+
+    ok &= check(r.count == NORMAL_COUNT, "did not visit every normal float");
+
     ok &= check(r.nonfinite == 0,
-                "some inputs produced NaN or infinity (see count below)");
+                "some inputs produced NaN or infinity");
     if (r.nonfinite != 0)
         fprintf(stderr, "      %" PRIu64 " inputs affected\n", r.nonfinite);
 
