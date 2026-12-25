@@ -11,16 +11,18 @@
  * With the original constant 0x5f3759df, the worst-case relative error over
  * all positive normal floats is about 0.175%. This program checks special
  * cases, prints sample values, then exhaustively tests every positive normal
- * float (2,130,706,432 values; typically tens of seconds).
+ * float (2,130,706,432 values, typically tens of seconds).
  *
- * Requires C11 and IEEE 754 binary32 floats. The binary32 layout is checked
- * at compile time and at run time.
- *
- * Do not build with -ffast-math. It assumes there are no NaNs or infinities,
- * which can break the special-case checks.
+ * Requirements:
+ *   - C11 and IEEE 754 binary32 floats. The layout is checked at compile
+ *     time and at run time.
+ *   - Do not build with -ffast-math. It assumes there are no NaNs or
+ *     infinities, which breaks the special-case checks.
  *
  * Build:   cc -std=c11 -O2 -Wall -Wextra -Wpedantic -o rsqrt rsqrt.c -lm
  * Compare: cc ... -DRSQRT_MAGIC=0x5f375a86 ...
+ *          (the program reports the error for the chosen constant; it exits
+ *          with failure if the error exceeds MAX_REL_ERR)
  */
 #include <assert.h>
 #include <float.h>
@@ -36,15 +38,12 @@ static_assert(sizeof(float) == sizeof(uint32_t), "float must be 32 bits");
 static_assert(FLT_RADIX == 2 && FLT_MANT_DIG == 24 && FLT_MAX_EXP == 128,
               "float must be IEEE 754 binary32");
 
-/*
- * Magic constant for the initial guess. Quake used 0x5f3759df. Lomont's
- * refined value, 0x5f375a86, gives a smaller worst-case error after one step.
- */
+/* Magic constant for the initial guess. Override with -DRSQRT_MAGIC=... */
 #ifndef RSQRT_MAGIC
 #define RSQRT_MAGIC UINT32_C(0x5f3759df)
 #endif
 
-/* Documented bound, with headroom over the measured worst case (~1.75e-3). */
+/* Pass threshold, with headroom over the measured worst case (~1.75e-3). */
 #define MAX_REL_ERR 2.0e-3
 
 /* Positive normal floats occupy bit patterns FIRST_NORMAL_BITS..LAST_NORMAL_BITS. */
@@ -78,7 +77,7 @@ static float bits_to_float(uint32_t u)
  *   - Zero (including -0.0) returns +infinity.
  *   - +infinity returns 0.
  *
- * Subnormal inputs are accepted, but the error bound is only verified for
+ * Subnormal inputs are accepted, but the error bound is verified only for
  * normal floats.
  */
 static float Q_rsqrt(float x)
@@ -118,7 +117,7 @@ static int check(int ok, const char *msg)
     return ok;
 }
 
-/* Verifies the documented special-case behavior of Q_rsqrt. Reports every failure. */
+/* Verifies the documented special-case behavior. Reports every failure. */
 static int check_special_cases(void)
 {
     int ok = 1;
@@ -157,13 +156,13 @@ typedef struct {
     uint32_t worst_bits;   /* bit pattern of the finite input with the largest error */
     double   worst_rel;    /* signed relative error at worst_bits                    */
     double   max_abs_rel;  /* |worst_rel|                                            */
-    uint64_t nonfinite;    /* number of inputs whose result was NaN or infinite      */
+    uint64_t nonfinite;    /* number of inputs whose error was NaN or infinite       */
 } SweepResult;
 
 /*
  * Exhaustive sweep over all positive normal floats. Their bit patterns are
  * contiguous from FIRST_NORMAL_BITS to LAST_NORMAL_BITS, so each is visited
- * exactly once. The loop breaks after LAST_NORMAL_BITS is processed, so the
+ * exactly once. The loop exits after LAST_NORMAL_BITS is processed, so the
  * counter never wraps around.
  */
 static SweepResult sweep(void)
