@@ -60,9 +60,10 @@ def bernoulli_up_to(m_max: int) -> list[Fraction]:
     if m_max < 0:
         raise ValueError("m_max must be non-negative")
 
-    b: list[Fraction] = [Fraction(1)]
+    b: list[Fraction] = [Fraction(1)]  # B_0
     for m in range(1, m_max + 1):
         if m > 1 and m % 2 == 1:
+            # Odd-indexed Bernoulli numbers beyond B_1 vanish.
             b.append(Fraction(0))
             continue
         total = sum(
@@ -78,7 +79,8 @@ def note_g(n: int) -> list[Fraction]:
 
     The recurrence needs every lower index, so this computes B_0 through B_{2n}
     and keeps the even-indexed values from B_2 onward. The odd values B_3, B_5,
-    ... are zero and are discarded.
+    ... are zero and are discarded. Cost grows quickly with n because the
+    numerators and denominators grow, so this is intended for modest n.
 
     >>> [str(b) for b in note_g(3)]
     ['1/6', '-1/30', '1/42']
@@ -187,6 +189,7 @@ def main(argv: list[str] | None = None) -> None:
     Ada B_1 = standard B_2 = 1/6  (~0.166667)
     Ada B_3 = standard B_4 = -1/30  (~-0.033333)
     Ada B_5 = standard B_6 = 1/42  (~0.023810)
+    >>> main(["0"])
     """
     parser = argparse.ArgumentParser(
         description="Print the Bernoulli numbers from Ada Lovelace's Note G."
