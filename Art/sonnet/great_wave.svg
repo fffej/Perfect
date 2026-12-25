@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="840" height="600" viewBox="-10 -10 420 300" role="img" aria-labelledby="print-title print-desc">
   <title id="print-title">The Great Wave off Kanagawa, after Hokusai</title>
-  <desc id="print-desc">A towering wave with flickering claws and fine lace of foam curls over three rowing boats, dripping into its own hollow and flinging spray as it breaks into churning surf at its foot, with snow-capped Mount Fuji small in the distance, one flank in shadow and its reflection broken on a band of moving open sea where two tiny sails pass, against a dark sky where the last stars fade and a red sun lifts out of the haze, fanning faint rays across the sky, warming the crest and the gunwales and laying a broken path of light on the water, beneath banks of pale cloud and drifting mist, while a small flight of plovers crosses the sky and the rowers pull at their oars. The picture is mounted on a margin of old, lightly foxed paper.</desc>
+  <desc id="print-desc">A towering wave with flickering claws and fine lace of foam curls over three rowing boats, dripping into its own hollow and flinging spray as it breaks into churning surf at its foot, with snow-capped Mount Fuji small in the distance, one flank in shadow and its reflection broken on a band of moving open sea where two tiny sails pass, against a dark sky where the last stars fade and a red sun lifts out of the haze, fanning faint rays across the sky, warming the crest and the gunwales and laying a broken path of light across the water toward the viewer, beneath banks of pale cloud and drifting mist, while a small flight of plovers crosses the sky and the rowers pull at their oars, their straw-wrapped cargo lashed in the sterns. The picture is mounted on a margin of old, lightly foxed paper flecked with fibres.</desc>
   <style>
     /* A slow swell: the great wave gathers and its claws reach and flicker, water drips from the curl, spray bursts from the lip at the height of each surge, the boats pitch and the oars sweep, the sun lifts and its rays breathe, the stars twinkle, the sea ripples, and the clouds, mist and plovers slide */
     @media (prefers-reduced-motion: no-preference) {
@@ -305,6 +305,12 @@
       <circle cx="-5" cy="-3.5" r="2.8" fill="#e8c9a0" stroke="#173a63" stroke-width="0.8"/>
       <path d="M-7.6,-4.5 Q-5.5,-8 -2.4,-5.3" stroke="#1d1a16" stroke-width="1.3" fill="none" stroke-linecap="round"/>
     </g>
+    <!-- A straw-wrapped bale of cargo, roped twice round -->
+    <g id="bale">
+      <rect x="-7" y="-4.5" width="14" height="9" rx="3.5" fill="#c7a867" stroke="#4a321c" stroke-width="0.8"/>
+      <path d="M-5.5,-2 H5.5 M-6,0.5 H6 M-5.5,3 H5.5" stroke="#8b6c42" stroke-width="0.4" fill="none"/>
+      <path d="M-3,-4.5 Q-1.8,0 -3,4.5 M3,-4.5 Q4.2,0 3,4.5" stroke="#4a321c" stroke-width="0.8" fill="none"/>
+    </g>
     <!-- A single hooked tendril of foam, for the finest reach of the crest -->
     <g id="tendril">
       <path d="M-7,1.5 C-3,-4 5,-5 8,0 C9.5,3 8,6 6,7 C7,3 5,0 2,0 C-1,-0.5 -4,0 -7,1.5 Z" fill="#f9f4e4" stroke="#173a63" stroke-width="0.6" stroke-linejoin="round"/>
@@ -466,6 +472,10 @@
       <use href="#tendril" transform="translate(357,179) rotate(-48) scale(0.45)"/>
       <use href="#tendril" transform="translate(376,168) rotate(-22) scale(0.55)"/>
     </g>
+    <!-- Spindrift running along the far crest -->
+    <path class="stream" d="M316,212 C336,202 350,184 370,177 C384,172 394,175 402,179" fill="none" stroke="#fbf7ea" stroke-width="1.2" stroke-linecap="round" stroke-dasharray="0.1 7"/>
+    <!-- The sun's path carried on toward the viewer -->
+    <path class="shimmer" d="M225,240 h18 M232,244 h14 M222,248.5 h9 M236,251.5 h7" fill="none" stroke="#e9a06c" stroke-width="1" stroke-linecap="round" opacity="0.7"/>
 
     <!-- Third boat, far off and sinking behind the swell -->
     <g class="bob bob-far">
@@ -514,6 +524,11 @@
             <path d="M134,238 C112,214 103,185 109,156"/>
             <path d="M165,238 C145,225 130,208 123,190"/>
             <path d="M150,207 C200,240 280,232 334,224"/>
+          </g>
+          <!-- Comb-like hatching, cut across the grain of the rising water -->
+          <g stroke="#6f9fc2" stroke-width="4.5" stroke-linecap="butt" stroke-dasharray="0.45 3.8" opacity="0.5">
+            <path d="M20,232 C24,160 56,100 112,74"/>
+            <path d="M68,246 C62,198 74,156 101,124"/>
           </g>
           <!-- Fine secondary cuts between the broad bands -->
           <g stroke="#b9d0dc" stroke-width="0.55" opacity="0.7">
@@ -746,6 +761,7 @@
       <!-- Shaded inside of the hull -->
       <path d="M106,223 C132,246 173,251 216,234 L215,237 C174,253 134,249 108,227 Z" fill="#4a321c" opacity="0.55"/>
       <path d="M104,221 L98,212 Q105,215 113,227 Z" fill="#1d3552" stroke="#10243d" stroke-width="0.6" stroke-linejoin="round"/>
+      <use href="#bale" transform="translate(209,235) rotate(-20) scale(0.8)"/>
       <g class="lean">
         <use href="#rower" transform="translate(140,240) rotate(16) scale(0.85)"/>
         <use href="#rower-duck" transform="translate(155,244) rotate(8) scale(0.85)"/>
@@ -778,6 +794,7 @@
       <path d="M222,226 C250,251 318,259 390,216 L389,219 C320,261 253,254 224,230 Z" fill="#4a321c" opacity="0.55"/>
       <path d="M220,224 L231,233 L226,236 Z M392,214 L379,223 L386,227 Z" fill="#1d3552"/>
       <path d="M220,224 L213,214 Q221,217 230,230 Z" fill="#1d3552" stroke="#10243d" stroke-width="0.7" stroke-linejoin="round"/>
+      <use href="#bale" transform="translate(373,224) rotate(-30)"/>
       <!-- Each rower is placed on the gunwale and tilted with it -->
       <g class="lean">
         <use href="#rower" transform="translate(250,242) rotate(18)"/>
@@ -796,6 +813,8 @@
       <path d="M228,237 C262,260 325,260 387,224" fill="none" stroke="#4a321c" stroke-width="0.9"/>
       <path d="M235,246 C270,265 326,263 378,233" fill="none" stroke="#8a6638" stroke-width="0.6"/>
       <path d="M248,246 l-1,8 M277,254 l-0.5,8 M308,254 l0.5,8 M339,247 l2,8 M366,235 l3,7" stroke="#6b4a26" stroke-width="0.7" fill="none"/>
+      <!-- Rope lashings binding the gunwale -->
+      <path d="M239.5,237 l-1.5,4.5 M241.5,238 l-1.5,4.5 M267.5,245.5 l-0.8,4.8 M269.8,246 l-0.8,4.8 M300,246.2 v4.8 M302.3,246.2 v4.8 M337.5,239.8 l1.3,4.6 M339.7,239.2 l1.3,4.6 M367.5,228.5 l2.4,4.2 M369.5,227.4 l2.4,4.2" stroke="#4a321c" stroke-width="0.7" fill="none" stroke-linecap="round"/>
       <!-- Spray breaking over the prow -->
       <g class="splash" fill="none" stroke="#f7f1df" stroke-linecap="round">
         <path d="M213,231 q4,3 7,10 q4,6 10,8" stroke-width="1.3"/>
@@ -825,6 +844,8 @@
           <path d="M188,272 C215,262 235,262 258,270"/>
           <path d="M312,275 C342,272 368,260 398,252"/>
         </g>
+        <!-- The same comb hatching on the small peak, tying the two waves together -->
+        <path d="M14,268 C46,256 72,236 90,214 M150,268 C130,254 112,236 101,216" fill="none" stroke="#6f9fc2" stroke-width="4" stroke-dasharray="0.45 3.6" opacity="0.45" clip-path="url(#fore-clip)"/>
         <g fill="none" stroke="#8fb4cf" stroke-width="0.6" stroke-linecap="round" opacity="0.7">
           <path d="M20,262 C48,250 68,236 82,222"/>
           <path d="M50,270 C70,256 84,240 91,224"/>
@@ -888,4 +909,7 @@
   </g>
   <!-- Key-block border where the printed image meets the margin -->
   <rect width="400" height="280" fill="none" stroke="#3a2e1f" stroke-width="1.4"/>
+  <rect x="-2.6" y="-2.6" width="405.2" height="285.2" fill="none" stroke="#3a2e1f" stroke-width="0.35" opacity="0.4"/>
+  <!-- Long plant fibres caught in the handmade sheet -->
+  <path d="M-7,72 q3,2 2,7 M-4,158 q-2,4 1,8 M403,44 q4,1 5,6 M407,176 q-4,3 -3,8 M48,-7 q5,2 9,0 M178,285 q4,-3 9,-1 M309,-5 q3,-3 8,-2 M118,93 q4,1 6,5 M364,104 q-5,0 -7,4 M262,46 q2,4 7,4" fill="none" stroke="#8a6430" stroke-width="0.3" stroke-linecap="round" opacity="0.4"/>
 </svg>
