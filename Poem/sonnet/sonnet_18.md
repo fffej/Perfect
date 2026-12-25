@@ -27,7 +27,7 @@ When in eternal lines to time thou grow’st:
 
 ## In Brief
 
-Should I compare you to a summer’s day? You are lovelier and more even-tempered than that. Summer can be rough or scorching or dull, and it soon ends, as all beauty does. Yours will not, because this poem will preserve it.
+Should I compare you to a summer’s day? You are lovelier and more even-tempered than that. Summer can be rough, scorching or overcast, and it is soon over. All beauty fades in time. Yours will not, because this poem will preserve it.
 
 ## Glossary
 
@@ -55,12 +55,13 @@ Should I compare you to a summer’s day? You are lovelier and more even-tempere
 - **Lines 1–4: The comparison falls short.** The speaker proposes a likeness and at once finds it inadequate. The beloved is gentler than summer, and summer ends too soon.
 - **Lines 5–8: Everything fades.** The complaint widens from summer to all beautiful things. The sun can be too hot or clouded over, and beauty declines through accident or the course of nature.
 - **Lines 9–12: The turn.** With “But,” the speaker declares the beloved an exception. Their “eternal summer” will not fade, and Death will never be able to boast of claiming them.
-- **Lines 13–14: The promise.** The couplet seals the argument: the poem will keep the beloved alive as long as there are people to read it.
+- **Lines 13–14: The promise.** The couplet reveals how this can be true: the poem will keep the beloved alive as long as there are people to read it.
 
 ### Things to notice
 
 - **A transformed image:** Summer begins as something outside the beloved, a standard of comparison. By line 9 it has become a quality the beloved owns (“thy eternal summer”).
 - **A rule and its exception:** Line 7 says that *every* “fair” declines. Line 10 uses the same word to insist that this one will not.
+- **Too much and too little:** Summer is “too short” and its sun “too hot,” while the beloved is “more temperate,” avoiding extremes.
 - **Personification:** The sun has an “eye” and a “complexion,” and Death can “brag.”
 - **Legal and financial language:** “Lease,” “date,” “possession,” and “ow’st” treat beauty as property. Summer holds only a short lease, but the beloved will never lose possession.
 - **Repetition:** “Nor … Nor” builds the defiance of the third quatrain, while “So long … So long” and “this … this” give the couplet its air of certainty.
@@ -69,11 +70,11 @@ Should I compare you to a summer’s day? You are lovelier and more even-tempere
 
 Sonnet 18 belongs to the group usually called the “Fair Youth” sonnets (1–126), generally read as addressed to a young man, although this poem itself never specifies the beloved’s sex. The first seventeen chiefly urge him to have children so that his beauty will survive. The idea that verse might also preserve him surfaces in Sonnets 15–17, but in Sonnet 18 poetry takes on the task alone.
 
-The poem is as much about the power of poetry as about the beloved. We learn almost nothing about what this person looks like, and the sonnet never names them. Its boast has therefore come true in an odd way: the verse has survived for centuries, while the identity of its subject remains uncertain.
+The boast that poetry can outlast death was an old one, found in classical poets such as Horace and Ovid. Here it serves a poem that is as much about the power of verse as about the beloved. We learn almost nothing about what this person looks like, and the sonnet never names them. Its promise has therefore come true in an odd way: the verse has survived for centuries, while the identity of its subject remains uncertain.
 
 ## Form
 
-An English (Shakespearean) sonnet: three quatrains and a closing couplet, rhymed *ABAB CDCD EFEF GG*. The turn at line 9 also recalls the Italian (Petrarchan) sonnet, which typically pivots between its first eight lines and its last six.
+This is an English (Shakespearean) sonnet: three quatrains and a closing couplet, rhymed *ABAB CDCD EFEF GG*. The turn at line 9 also recalls the Italian (Petrarchan) sonnet, which typically pivots between its first eight lines and its last six.
 
 The meter is iambic pentameter: five two-syllable feet per line, each typically stressed on the second syllable.
 
@@ -87,3 +88,4 @@ This shows the underlying pattern. A reader speaking the line naturally would pr
 2. What kind of life can a poem give someone it never names or describes in detail?
 3. The speaker opens by asking whether to make a comparison but ends by explaining how beauty can last. How does the poem get from one to the other?
 4. The promise holds only “So long as men can breathe, or eyes can see.” How eternal is that?
+5. Read the poem aloud. Where does your voice want to break from the regular meter, and what do those moments emphasize?
