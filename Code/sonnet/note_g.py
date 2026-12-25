@@ -73,7 +73,7 @@ def _non_negative_int(text: str) -> int:
     except ValueError:
         raise argparse.ArgumentTypeError(f"not an integer: {text!r}") from None
     if value < 0:
-        raise argparse.ArgumentTypeError("must be non-negative")
+        raise argparse.ArgumentTypeError(f"must be non-negative: {text!r}")
     return value
 
 
@@ -106,6 +106,7 @@ def main(argv: Sequence[str] | None = None) -> None:
     B3 = -1/30
     B5 = 1/42
     B7 = -1/30
+    >>> main(["0"])
     """
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
@@ -119,8 +120,10 @@ def main(argv: Sequence[str] | None = None) -> None:
     args = parser.parse_args(argv)
 
     with _unlimited_int_digits():
-        values = islice(_bernoulli_numbers(), args.count)
-        for index, value in zip(count(1, 2), values):
+        # A range has no upper size limit (unlike islice), and putting it
+        # first stops zip from computing one number more than is needed.
+        indices = range(1, 2 * args.count, 2)
+        for index, value in zip(indices, _bernoulli_numbers()):
             print(f"B{index} = {value}", flush=True)
 
 
