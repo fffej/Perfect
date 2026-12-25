@@ -61,7 +61,7 @@ _HALF: Final = Fraction(1, 2)
 # Modern B_0, B_1, ... computed so far. The list only grows, so each value is
 # computed at most once per process, even when called from several threads.
 # Callers never receive this list itself; they get copies.
-_MODERN_VALUES: list[Fraction] = [Fraction(1)]
+_MODERN_VALUES: Final[list[Fraction]] = [Fraction(1)]
 _CACHE_LOCK: Final = threading.Lock()
 
 
@@ -187,7 +187,7 @@ def note_g(n: int) -> list[Fraction]:
 
     These are the modern B_2, B_4, ..., B_{2n}. Each modern value depends on
     all lower-indexed values, so the whole modern table up to B_{2n} is built
-    (and cached). Cost and the size of the numerators and denominators grow
+    and cached. Cost and the size of the numerators and denominators grow
     quickly with n.
 
     >>> [str(b) for b in note_g(3)]
