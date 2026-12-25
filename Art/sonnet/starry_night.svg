@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 400 300" role="img" aria-labelledby="title desc">
   <title id="title">The Starry Night, after Van Gogh</title>
-  <desc id="desc">A swirling night sky, glowing at the hearts of its curls and crossed by the faint band of the Milky Way, with glints of light riding its currents, a dusting of faint stars, twinkling stars ringed in deep blue, a sparkling evening star, shooting stars and a glowing crescent moon veiled by drifting wisps of cloud, above layered blue mountains wreathed in mist, rising paper lanterns, flitting bats, a turning windmill, pine-crested hills dotted with orchards, haystacks, a split-rail fence and sleeping sheep, a winding river shimmering with moonlight and starlight, where a heron watches the water and a fish leaps near a lantern-lit rowboat beneath a stone bridge, a pale lane where two villagers carry a lantern home through low drifting mist to a lamplit village with a church clock and a cat on a rooftop, a painter in a straw hat copying the night onto his canvas while moths circle his lantern, sunflowers, wind-stirred grasses and wildflowers, drifting fireflies and a tall cypress swaying in the wind, where a small owl blinks from a branch.</desc>
+  <desc id="desc">A swirling night sky of glowing stars, a crescent moon, the Milky Way and shooting stars, above layered blue mountains. In the valley, a moonlit river runs under a stone bridge to a lamplit village with a church steeple, while paper lanterns rise, a windmill turns and sheep sleep on the hills. A heron, a rowboat, two villagers with a lantern and a painter at his easel share the night, and an owl blinks from a tall cypress swaying in the wind.</desc>
   <style>
     @media (prefers-reduced-motion: no-preference) {
       .f10 { animation: f10 2.4s linear infinite; }
@@ -122,6 +122,11 @@
     <radialGradient id="violet">
       <stop offset="0" stop-color="#5b3f9e" stop-opacity="0.45"/>
       <stop offset="1" stop-color="#5b3f9e" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="swirl-light">
+      <stop offset="0" stop-color="#8fd0e0" stop-opacity="0.5"/>
+      <stop offset="0.55" stop-color="#4f92cc" stop-opacity="0.28"/>
+      <stop offset="1" stop-color="#4f92cc" stop-opacity="0"/>
     </radialGradient>
     <linearGradient id="distant-hill" x1="0" y1="110" x2="0" y2="210" gradientUnits="userSpaceOnUse">
       <stop offset="0" stop-color="#55799f"/>
@@ -309,6 +314,9 @@
     <ellipse cx="70" cy="30" rx="140" ry="65" fill="url(#violet)"/>
     <ellipse cx="260" cy="95" rx="120" ry="60" fill="url(#violet)" opacity="0.6"/>
 
+    <!-- A turquoise radiance that makes the great swirl the heart of the sky -->
+    <ellipse class="pulse" cx="194" cy="124" rx="125" ry="82" fill="url(#swirl-light)"/>
+
     <!-- The Milky Way, a faint river of light behind the wind -->
     <g transform="rotate(-23 140 55)">
       <ellipse cx="140" cy="55" rx="190" ry="27" fill="url(#mist)" opacity="0.8"/>
@@ -446,10 +454,21 @@
           <use href="#eddy" y="9"/>
           <use href="#tail" y="11"/>
         </g>
+        <!-- Thick flecks of turquoise and ochre thrown off the curls -->
+        <g class="f21" stroke="#7fd0cc" stroke-width="2" stroke-dasharray="3 18" opacity="0.85">
+          <use href="#swirl" x="-2" y="-9"/>
+          <use href="#eddy" x="2" y="-8"/>
+          <use href="#tail" y="-10"/>
+        </g>
+        <g class="f19" stroke="#e8b84a" stroke-width="1.5" stroke-dasharray="2 17" opacity="0.8">
+          <use href="#swirl" x="3" y="7"/>
+          <use href="#eddy" x="-3" y="-4"/>
+          <use href="#tail" y="8"/>
+        </g>
       </g>
 
       <!-- Light welling up at the hearts of the two curls -->
-      <g opacity="0.5">
+      <g opacity="0.65">
         <circle class="pulse" cx="191" cy="128" r="23" fill="url(#pale-glow)"/>
         <circle class="pulse" style="--delay:-2.4s" cx="266" cy="133" r="19" fill="url(#glow)"/>
       </g>
@@ -850,7 +869,7 @@
         <path class="flicker-b" fill="#ffd34d" d="M174,264 h7 v8 h-7 Z M229,264 h5 v9 h-5 Z M270,269 h7 v7 h-7 Z M370,274 h6 v6 h-6 Z"/>
         <path class="flicker-c" fill="#ffc43a" d="M211,271 h6 v7 h-6 Z M245,264 h5 v9 h-5 Z M326,263 h7 v8 h-7 Z"/>
       </g>
-      <path fill="none" stroke="#8a5a1e" stroke-width="0.8" d="M177.5,264 v8 M192.5,264 v8 M273.5,269 v7 M294.5,269 v7 M329.5,263 v8"/>
+      <path fill="none" stroke="#8a5a1e" stroke-width="0.8" d="M177.5,264 v8 M192.5,264 v8 M273.5,269 v7 M294.5,269 v7 M329.5,263 v8 M189,268 h7 M291,272.5 h7 M341,267 h6"/>
       <path class="flicker-c" fill="none" stroke="#e9a93a" stroke-width="1.5" stroke-linecap="round" opacity="0.7" d="M173,287 h9 M189,288 h8 M269,289 h10 M290,289 h9 M325,288 h9 M229,287 h6"/>
 
       <!-- Olive trees -->
