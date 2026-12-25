@@ -7,11 +7,12 @@
  * The source and destination ranges must not overlap; `restrict` promises this.
  *
  * The test runs every length in [0, MAX_LEN], from every source offset in
- * [0, UNROLL), to every destination offset in [0, UNROLL):
+ * [0, UNROLL), to every destination offset in [0, UNROLL). That is
+ * UNROLL * (MAX_LEN + 1) * UNROLL cases.
  *
  *   - The destination lives in a heap buffer surrounded by sentinel words, so
- *     any write outside the destination range but inside buf is caught by
- *     value checks. Writes outside buf are caught by AddressSanitizer.
+ *     any write outside the destination range but inside the buffer is caught
+ *     by value checks. Writes outside the buffer are caught by AddressSanitizer.
  *   - Source values are all distinct, so a copy from the wrong place fails.
  *   - Each source is its own heap block of exactly soff + n shorts, so any
  *     read past the copied range is out of bounds. Value checks cannot see
@@ -19,7 +20,7 @@
  *   - After each copy, the whole source block is checked for modification.
  *
  * Build and run:
- *   cc -std=c11 -Wall -Wextra -g -fsanitize=address,undefined duff_test.c -o duff_test
+ *   cc -std=c11 -Wall -Wextra -Werror -g -fsanitize=address,undefined duff_test.c -o duff_test
  *   ./duff_test
  */
 #include <assert.h>
@@ -36,7 +37,7 @@ enum {
     GUARD       = 8,                        /* sentinel words on each side of dst */
     MAX_HEAD    = GUARD + UNROLL - 1,       /* largest index of dst[0] within buf */
     BUF_LEN     = MAX_HEAD + MAX_LEN + GUARD,
-    SRC_MAX     = UNROLL - 1 + MAX_LEN,     /* largest soff + n */
+    SRC_MAX     = UNROLL - 1 + MAX_LEN,     /* largest soff + n, so source indices are below this */
     MAX_REPORTS = 20,                       /* diagnostics printed at most */
 
     SRC_STEP    = 3,                        /* source value i is SRC_STEP * i + SRC_OFFSET */
@@ -115,8 +116,7 @@ static short source_value(size_t i)
  * fall-throughs are intentional. */
 static void duff_copy(short *restrict to, const short *restrict from, size_t count)
 {
-    /* Zero is handled first. Otherwise the do-while body would run once,
-     * and the pass counter would wrap around. */
+    /* Zero is handled first. Otherwise the do-while body would run once. */
     if (count == 0)
         return;
 
@@ -191,7 +191,7 @@ static bool destination_ok(const short *buf, size_t head, const copy_case *c)
  * only if both pass. */
 static bool check_copy(const copy_case *c)
 {
-    /* The heap block ends exactly where the copy's input ends. */
+    /* The source block ends exactly where the copy's input ends. */
     const size_t src_len = c->soff + c->n;
 
     /* Index of dst[0] within buf. */
