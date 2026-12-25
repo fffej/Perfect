@@ -88,23 +88,21 @@ static bool check_length(size_t len)
         actual[i] = expected[i] = SENTINEL;
 
     /* An exact-size allocation lets a sanitizer catch reads on either side of
-     * the source. An empty copy uses null for both pointers. */
+     * the source. An empty copy has no source, so it uses a null pointer. */
     short *from = NULL;
-    short *to = NULL;
     if (len > 0) {
         from = malloc(len * sizeof *from);
         if (from == NULL) {
             fprintf(stderr, "FAIL: len=%zu: out of memory\n", len);
             return false;
         }
-        to = actual + GUARD;
     }
 
     /* Distinct values expose misplaced or repeated elements. */
     for (size_t i = 0; i < len; i++)
         from[i] = expected[GUARD + i] = (short)i;
 
-    duff_copy(to, from, len);
+    duff_copy(actual + GUARD, from, len);
     free(from);
 
     for (size_t i = 0; i < BUF_LEN; i++) {
@@ -121,25 +119,13 @@ static bool check_length(size_t len)
     return true;
 }
 
-/* An empty copy must also write nothing when the pointers are valid. */
-static bool check_empty_with_valid_pointers(void)
-{
-    const short from = 0;
-    short to = SENTINEL;
-
-    duff_copy(&to, &from, 0);
-
-    if (to != SENTINEL) {
-        fprintf(stderr, "FAIL: empty copy wrote to the destination\n");
-        return false;
-    }
-    return true;
-}
-
 int main(void)
 {
+    /* An empty copy must accept null pointers. */
+    duff_copy(NULL, NULL, 0);
+
     /* Keep going after a failure to show which lengths are affected. */
-    int failures = !check_empty_with_valid_pointers();
+    int failures = 0;
     for (size_t len = 0; len <= MAX_LEN; len++)
         failures += !check_length(len);
 
