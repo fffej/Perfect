@@ -37,8 +37,13 @@ def bernoulli_up_to(m_max: int) -> list[Fraction]:
     This convention gives B_1 = -1/2. Every B_n with n >= 2 is the same under
     either B_1 convention, so the values Note G uses are unaffected.
 
+    Odd-indexed values B_m with m >= 3 are zero, so they are filled in directly
+    rather than computed.
+
     >>> [str(b) for b in bernoulli_up_to(4)]
     ['1', '-1/2', '1/6', '0', '-1/30']
+    >>> [str(b) for b in bernoulli_up_to(0)]
+    ['1']
     >>> bernoulli_up_to(-1)
     Traceback (most recent call last):
     ...
@@ -49,6 +54,9 @@ def bernoulli_up_to(m_max: int) -> list[Fraction]:
 
     b: list[Fraction] = [Fraction(1)]
     for m in range(1, m_max + 1):
+        if m > 1 and m % 2 == 1:
+            b.append(Fraction(0))
+            continue
         total = sum(
             (comb(m + 1, j) * b[j] for j in range(m)),
             Fraction(0),
@@ -81,8 +89,8 @@ def note_g(n: int) -> list[Fraction]:
 def _format_decimal(value: Fraction, digits: int = DEFAULT_DIGITS) -> str:
     """Return value as a decimal string rounded to `digits` places.
 
-    Ties round away from zero. Uses integer arithmetic only, so the result is
-    exact and works for values of any size (Bernoulli numbers grow factorially).
+    Ties round away from zero. The rounding uses integer arithmetic only, so
+    it introduces no floating-point error and works for any size of value.
 
     >>> _format_decimal(Fraction(-1, 30))
     '-0.033333'
