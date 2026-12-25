@@ -1,24 +1,91 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="400" height="300" viewBox="0 0 400 300">
   <title>The Starry Night, after Van Gogh</title>
-  <rect width="400" height="300" fill="#1b2f6b"/>
-  <g fill="none" stroke="#7fa7d9" stroke-width="8" stroke-linecap="round">
-    <path d="M70,110 C130,60 190,80 200,120 C208,150 170,155 165,135 C162,120 180,112 188,122"/>
-    <path d="M90,135 C150,110 200,190 280,140 C310,122 340,130 390,120"/>
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0e1a4a"/>
+      <stop offset="0.55" stop-color="#22459a"/>
+      <stop offset="0.8" stop-color="#5b8ac4"/>
+    </linearGradient>
+    <radialGradient id="glow">
+      <stop offset="0" stop-color="#fff6b0" stop-opacity="1"/>
+      <stop offset="0.4" stop-color="#f2d65a" stop-opacity="0.6"/>
+      <stop offset="1" stop-color="#f2d65a" stop-opacity="0"/>
+    </radialGradient>
+    <g id="star">
+      <circle r="20" fill="url(#glow)"/>
+      <circle r="12" fill="none" stroke="#f7e27a" stroke-width="1.8" stroke-dasharray="6 4" stroke-linecap="round" opacity="0.8"/>
+      <circle r="5" fill="#fff3a6"/>
+    </g>
+  </defs>
+
+  <rect width="400" height="300" fill="url(#sky)"/>
+
+  <!-- Brushstrokes across the sky -->
+  <g fill="none" stroke-linecap="round" stroke-width="2.5">
+    <path stroke="#4f76bd" stroke-dasharray="14 8" d="M0,20 C60,5 110,25 170,12 S290,0 400,18 M0,75 C30,65 50,90 90,72 S150,40 190,55 M220,65 C250,50 280,45 310,65 S370,110 400,90"/>
+    <path stroke="#7fa7d9" stroke-dasharray="10 9" d="M0,150 C50,125 90,170 140,160 S220,190 280,170 S350,145 400,160 M0,170 C60,150 100,195 170,182 S260,205 400,175"/>
   </g>
-  <circle cx="345" cy="50" r="28" fill="#f7d046"/>
-  <circle cx="355" cy="42" r="22" fill="#1b2f6b"/>
-  <g fill="#f7e27a">
-    <circle cx="40" cy="40" r="8"/><circle cx="100" cy="30" r="6"/><circle cx="160" cy="45" r="9"/>
-    <circle cx="235" cy="35" r="7"/><circle cx="275" cy="85" r="10"/><circle cx="30" cy="110" r="7"/>
+
+  <!-- The great swirl -->
+  <g fill="none" stroke-linecap="round">
+    <g stroke="#6f9bd6" stroke-width="7" opacity="0.85">
+      <path d="M62,108 C115,55 195,62 218,108 C232,150 190,178 163,158 C142,140 155,110 180,112 C198,115 199,139 182,139"/>
+      <path d="M80,138 C140,115 170,195 235,172 C285,155 275,110 310,108 C340,108 350,135 400,122"/>
+    </g>
+    <g stroke="#c9e0ee" stroke-width="2.5" stroke-dasharray="16 7">
+      <path d="M65,118 C118,68 188,75 207,112 C218,142 190,164 170,150 C158,138 164,123 178,123"/>
+      <path d="M72,98 C125,42 210,50 232,105 C244,148 215,172 195,176"/>
+      <path d="M85,148 C140,130 172,208 240,184 C295,165 283,122 312,120 C340,118 355,148 400,136"/>
+      <path d="M105,128 C145,130 185,180 232,160 C265,143 262,100 305,95 C340,92 355,118 400,108"/>
+    </g>
   </g>
-  <path d="M0,220 C80,170 150,215 220,200 C290,185 340,160 400,190 L400,300 L0,300 Z" fill="#23406e"/>
+
+  <!-- Stars -->
+  <use href="#star" transform="translate(40 40)"/>
+  <use href="#star" transform="translate(100 28) scale(0.75)"/>
+  <use href="#star" transform="translate(158 40) scale(1.1)"/>
+  <use href="#star" transform="translate(235 35) scale(0.85)"/>
+  <use href="#star" transform="translate(275 78) scale(1.25)"/>
+  <use href="#star" transform="translate(30 112) scale(0.9)"/>
+  <use href="#star" transform="translate(112 180) scale(1.2)"/>
+
+  <!-- Crescent moon -->
+  <circle cx="348" cy="50" r="48" fill="url(#glow)"/>
+  <circle cx="348" cy="50" r="31" fill="none" stroke="#f7d046" stroke-width="3" stroke-dasharray="11 6" stroke-linecap="round"/>
+  <path d="M345,28 A23,23 0 1 1 328,61 C350,66 362,45 345,28 Z" fill="#ffc933"/>
+
+  <!-- Hills -->
+  <path d="M0,205 C45,190 80,160 130,185 C165,203 200,195 235,185 C290,170 340,145 400,170 L400,300 L0,300 Z" fill="#31589a"/>
+  <path d="M0,230 C80,190 150,230 220,213 C290,198 340,185 400,208 L400,300 L0,300 Z" fill="#23406e"/>
+  <g fill="none" stroke="#6f9bd6" stroke-width="2" stroke-linecap="round" stroke-dasharray="12 7" opacity="0.7">
+    <path d="M0,212 C45,197 80,168 130,193 S200,202 235,193 S340,153 400,178"/>
+    <path d="M0,240 C80,200 150,240 220,222 S340,196 400,218"/>
+  </g>
+
+  <!-- Trees around the village -->
+  <path d="M95,300 L95,265 Q110,245 128,262 Q142,240 162,262 Q180,252 200,272 Q230,260 255,276 Q290,258 320,276 Q350,255 372,270 Q388,255 400,265 L400,300 Z" fill="#17342f"/>
+
+  <!-- Village -->
   <g fill="#14233f">
-    <rect x="170" y="245" width="40" height="30"/><rect x="220" y="238" width="30" height="37"/>
-    <rect x="262" y="250" width="45" height="25"/><rect x="320" y="243" width="35" height="32"/>
-    <polygon points="235,238 242,195 249,238"/>
+    <path d="M165,280 V256 L183,242 L201,256 V280 Z"/>
+    <path d="M205,282 V264 L215,255 L226,264 V282 Z"/>
+    <path d="M222,280 V245 H254 V280 Z M230,245 L242,185 L251,245 Z"/>
+    <path d="M262,284 V261 L284,248 L307,261 V284 Z"/>
+    <path d="M320,282 V254 L338,239 L355,254 V282 Z"/>
+    <path d="M360,286 V268 L372,258 L386,268 V286 Z"/>
   </g>
-  <g fill="#f7d046">
-    <rect x="182" y="255" width="7" height="8"/><rect x="230" y="250" width="7" height="8"/><rect x="332" y="254" width="7" height="8"/>
+  <g fill="none" stroke="#6f8fc4" stroke-width="1.5" stroke-linejoin="round">
+    <path d="M165,256 L183,242 L201,256 M205,264 L215,255 L226,264 M230,245 L242,185 L251,245 M262,261 L284,248 L307,261 M320,254 L338,239 L355,254 M360,268 L372,258 L386,268"/>
   </g>
-  <path d="M55,300 C30,250 60,230 50,190 C45,160 65,140 60,90 C80,130 70,160 85,190 C100,225 75,245 95,300 Z" fill="#0f2418"/>
+  <g fill="#ffd34d">
+    <path d="M173,261 h7 v8 h-7 Z M187,261 h7 v8 h-7 Z M212,268 h6 v7 h-6 Z M234,256 h6 v10 h-6 Z M272,267 h7 v7 h-7 Z M291,267 h7 v7 h-7 Z M329,259 h7 v8 h-7 Z M369,272 h6 v6 h-6 Z"/>
+  </g>
+
+  <!-- Cypress -->
+  <path d="M35,300 C25,270 48,255 40,230 C32,205 58,195 50,170 C45,145 65,130 58,105 C56,80 68,60 72,35 C76,65 90,80 82,108 C78,132 98,145 88,170 C82,192 108,210 96,235 C90,255 118,270 105,300 Z" fill="#0c1d14"/>
+  <g fill="none" stroke="#2c5238" stroke-width="2.5" stroke-linecap="round">
+    <path d="M55,290 C40,260 70,245 58,215 C50,195 75,180 65,155 C60,135 78,120 70,95 C66,80 72,70 72,55"/>
+    <path d="M80,292 C95,265 70,250 85,225 C95,205 68,190 78,168 C85,150 68,135 76,115"/>
+    <path d="M68,280 C62,260 80,240 70,220"/>
+  </g>
 </svg>
