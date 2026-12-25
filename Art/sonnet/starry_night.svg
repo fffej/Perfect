@@ -2,37 +2,57 @@
   <title>The Starry Night, after Van Gogh</title>
   <defs>
     <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#0b1441"/>
-      <stop offset="0.45" stop-color="#1d3a8a"/>
-      <stop offset="0.68" stop-color="#3f6fb5"/>
+      <stop offset="0" stop-color="#0a1038"/>
+      <stop offset="0.4" stop-color="#1b347e"/>
+      <stop offset="0.66" stop-color="#3766ad"/>
       <stop offset="0.8" stop-color="#8fb8cf"/>
     </linearGradient>
     <radialGradient id="glow">
       <stop offset="0" stop-color="#fffbd0"/>
-      <stop offset="0.3" stop-color="#f6dc5c" stop-opacity="0.75"/>
-      <stop offset="0.65" stop-color="#b9cf8a" stop-opacity="0.3"/>
+      <stop offset="0.3" stop-color="#f6dc5c" stop-opacity="0.8"/>
+      <stop offset="0.65" stop-color="#b9cf8a" stop-opacity="0.35"/>
       <stop offset="1" stop-color="#b9cf8a" stop-opacity="0"/>
     </radialGradient>
+    <radialGradient id="lamp">
+      <stop offset="0" stop-color="#ffc94a" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#ffc94a" stop-opacity="0"/>
+    </radialGradient>
+
     <g id="star" fill="none" stroke-linecap="round">
-      <circle r="23" fill="url(#glow)"/>
-      <circle r="16" stroke="#a9c9d8" stroke-width="1.6" stroke-dasharray="5 5" opacity="0.7"/>
-      <circle r="11.5" stroke="#e9e99a" stroke-width="2.2" stroke-dasharray="6 3.5"/>
-      <circle r="7.5" stroke="#f7d046" stroke-width="2.4" stroke-dasharray="4 2.5"/>
-      <circle r="4.5" fill="#fff6b8"/>
-      <circle cx="-1" cy="-1" r="2" fill="#fffdf0"/>
+      <circle r="25" fill="url(#glow)"/>
+      <circle r="20" stroke="#6f9fd0" stroke-width="1.8" stroke-dasharray="6 4" opacity="0.7"/>
+      <circle r="16" stroke="#b4d3d6" stroke-width="2" stroke-dasharray="5 3.5" opacity="0.8"/>
+      <circle r="12" stroke="#e9e99a" stroke-width="2.4" stroke-dasharray="6 2.5"/>
+      <circle r="8" stroke="#f7d046" stroke-width="2.8" stroke-dasharray="4 2"/>
+      <circle r="4.8" fill="#fff0a0"/>
+      <circle cx="-1" cy="-1" r="2.4" fill="#fffdf0"/>
     </g>
-    <!-- Gives painted edges a hand-brushed wobble -->
+
+    <!-- Flow lines, reused to build up layers of paint -->
+    <path id="upper" d="M-10,14 C40,-4 100,30 160,12 S260,-6 300,14 S370,12 410,2"/>
+    <path id="middle" d="M-10,72 C25,48 55,92 95,68 S150,26 205,46 S255,66 282,46 S340,8 410,30"/>
+    <path id="low" d="M-10,142 C35,116 60,166 120,154 S175,200 250,188 S345,135 410,148"/>
+    <path id="swirl" d="M48,108 C80,75 140,48 195,64 C238,78 252,132 222,160 C196,184 148,174 143,138 C140,106 172,90 198,101 C222,113 218,148 193,149 C174,149 169,127 184,121 C193,118 200,126 194,132"/>
+    <path id="eddy" d="M70,132 C130,118 160,196 230,188 C285,181 302,152 292,128 C282,104 246,108 243,131 C242,150 268,154 273,139 C275,130 266,126 261,132"/>
+    <path id="tail" d="M222,92 C250,72 300,84 322,108 S375,136 410,108"/>
+
     <filter id="brush" x="-10%" y="-10%" width="120%" height="120%">
-      <feTurbulence type="fractalNoise" baseFrequency="0.07" numOctaves="2" seed="7" result="noise"/>
+      <feTurbulence type="fractalNoise" baseFrequency="0.08" numOctaves="2" seed="7" result="noise"/>
       <feDisplacementMap in="SourceGraphic" in2="noise" scale="4" xChannelSelector="R" yChannelSelector="G"/>
     </filter>
-    <!-- Canvas grain -->
-    <filter id="grain" x="0" y="0" width="100%" height="100%">
-      <feTurbulence type="fractalNoise" baseFrequency="0.5 0.8" numOctaves="3" seed="3"/>
-      <feColorMatrix type="saturate" values="0"/>
+    <!-- Raised, lit canvas texture -->
+    <filter id="impasto" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency="0.25 0.4" numOctaves="3" seed="3" result="t"/>
+      <feDiffuseLighting in="t" surfaceScale="2.2" diffuseConstant="1.15" lighting-color="#ffffff">
+        <feDistantLight azimuth="225" elevation="55"/>
+      </feDiffuseLighting>
     </filter>
     <clipPath id="frame">
       <rect width="400" height="300"/>
+    </clipPath>
+    <path id="cypress-shape" d="M16,310 C8,272 45,258 34,230 C22,208 54,196 44,170 C36,146 62,132 54,107 C50,82 70,56 74,14 C80,52 94,72 86,106 C80,130 102,144 91,170 C84,192 112,208 98,235 C91,255 124,272 112,310 Z"/>
+    <clipPath id="cypress-clip">
+      <use href="#cypress-shape"/>
     </clipPath>
   </defs>
 
@@ -40,106 +60,147 @@
     <rect width="400" height="300" fill="url(#sky)"/>
 
     <g filter="url(#brush)">
-      <!-- Brushstrokes across the sky -->
+      <!-- Sky currents -->
       <g fill="none" stroke-linecap="round">
-        <g stroke="#3458a8" stroke-width="3.5" stroke-dasharray="13 6">
-          <path d="M-10,12 C50,-2 110,20 170,6 S300,-8 410,10"/>
-          <path d="M-10,62 C30,52 50,80 90,62 S140,22 195,42 S250,70 270,50 S320,10 410,28"/>
-          <path d="M-10,88 C20,76 45,96 75,86"/>
-          <path d="M225,62 C255,44 290,42 312,68 S370,108 410,88"/>
-          <path d="M-10,135 C30,120 60,148 90,152"/>
+        <g stroke="#2c4c9c" stroke-width="4" stroke-dasharray="14 5">
+          <use href="#upper"/>
+          <use href="#upper" y="18"/>
+          <use href="#middle" y="-12"/>
+          <use href="#middle" y="14"/>
+          <use href="#middle" y="42"/>
+          <use href="#low" y="-24"/>
         </g>
-        <g stroke="#5c86c6" stroke-width="2.5" stroke-dasharray="9 7">
-          <path d="M-10,22 C60,7 110,30 170,16 S290,6 410,20"/>
-          <path d="M-10,74 C30,64 50,90 90,72 S140,36 190,54"/>
-          <path d="M222,74 C252,56 280,54 308,76 S370,120 410,100"/>
+        <g stroke="#5c86c6" stroke-width="2.4" stroke-dasharray="9 6">
+          <use href="#upper" y="7"/>
+          <use href="#upper" y="31"/>
+          <use href="#middle"/>
+          <use href="#middle" y="27"/>
+          <use href="#low" y="-11"/>
         </g>
-        <g stroke="#9cc3d8" stroke-width="3" stroke-dasharray="10 6" opacity="0.85">
-          <path d="M-10,152 C50,127 90,172 140,162 S220,194 280,172 S350,143 410,158"/>
-          <path d="M-10,166 C60,146 100,192 170,180 S260,204 410,166"/>
-          <path d="M-10,180 C40,168 80,192 130,184"/>
+        <g stroke="#8fbbd8" stroke-width="3" stroke-dasharray="10 5">
+          <use href="#low"/>
+          <use href="#low" y="13"/>
+          <use href="#low" y="27" opacity="0.7"/>
+        </g>
+        <g stroke="#cfe2df" stroke-width="1.4" stroke-dasharray="6 11" opacity="0.75">
+          <use href="#upper" y="23"/>
+          <use href="#middle" y="6"/>
+          <use href="#low" y="6"/>
+          <use href="#low" y="20"/>
         </g>
       </g>
 
       <!-- The great swirl -->
       <g fill="none" stroke-linecap="round">
-        <g stroke="#4a78c0" stroke-width="12" opacity="0.8">
-          <path d="M62,110 C115,52 195,60 220,108 C234,152 190,182 162,160 C140,140 155,108 182,110 C200,113 200,138 182,140"/>
-          <path d="M80,140 C140,115 170,197 235,174 C285,157 275,110 310,108 C340,108 350,135 410,120"/>
+        <g stroke="#3f6cb8" stroke-width="17">
+          <use href="#swirl"/>
+          <use href="#eddy"/>
+          <use href="#tail"/>
         </g>
-        <g stroke="#8db5da" stroke-width="4" stroke-dasharray="17 5">
-          <path d="M62,108 C115,55 195,62 218,108 C232,150 190,178 163,158 C142,140 155,110 180,112 C198,115 199,139 182,139"/>
-          <path d="M80,138 C140,115 170,195 235,172 C285,155 275,110 310,108 C340,108 350,135 410,120"/>
+        <g stroke="#7ba7d6" stroke-width="3.5" stroke-dasharray="15 4">
+          <use href="#swirl" y="-6"/>
+          <use href="#swirl" y="5"/>
+          <use href="#eddy" y="-6"/>
+          <use href="#eddy" y="5"/>
+          <use href="#tail" y="-6"/>
+          <use href="#tail" y="5"/>
         </g>
-        <g stroke="#dcebe4" stroke-width="2.2" stroke-dasharray="12 8">
-          <path d="M65,118 C118,68 188,75 207,112 C218,142 190,164 170,150 C158,138 164,123 178,123"/>
-          <path d="M72,98 C125,42 210,50 232,105 C244,148 215,172 195,176"/>
-          <path d="M85,148 C140,130 172,208 240,184 C295,165 283,122 312,120 C340,118 355,148 410,134"/>
-          <path d="M105,128 C145,130 185,180 232,160 C265,143 262,100 305,95 C340,92 355,118 410,106"/>
+        <g stroke="#dcebe4" stroke-width="2.8" stroke-dasharray="11 7">
+          <use href="#swirl"/>
+          <use href="#eddy"/>
+          <use href="#tail"/>
         </g>
-        <path stroke="#e8e6a0" stroke-width="1.8" stroke-dasharray="6 10" d="M98,95 C135,65 185,72 205,100 M150,170 C135,145 145,103 180,100 C205,100 212,135 190,149 M262,140 C270,118 285,98 320,101"/>
+        <g stroke="#e8e6a0" stroke-width="1.6" stroke-dasharray="5 12">
+          <use href="#swirl" x="3" y="-3"/>
+          <use href="#eddy" x="-3" y="2"/>
+          <use href="#tail" y="-2"/>
+        </g>
+        <g stroke="#1d3a86" stroke-width="2" stroke-dasharray="13 9">
+          <use href="#swirl" y="10"/>
+          <use href="#eddy" y="11"/>
+          <use href="#tail" y="11"/>
+        </g>
       </g>
 
       <!-- Stars -->
-      <use href="#star" transform="translate(40 40)"/>
-      <use href="#star" transform="translate(100 28) scale(0.75)"/>
-      <use href="#star" transform="translate(158 36) scale(1.05)"/>
-      <use href="#star" transform="translate(230 30) scale(0.8)"/>
-      <use href="#star" transform="translate(272 80) scale(1.2)"/>
-      <use href="#star" transform="translate(28 112) scale(0.85)"/>
-      <use href="#star" transform="translate(112 180) scale(1.25)"/>
+      <use href="#star" transform="translate(32 36)"/>
+      <use href="#star" transform="translate(98 26) scale(0.7)"/>
+      <use href="#star" transform="translate(148 30) scale(1.05)"/>
+      <use href="#star" transform="translate(228 28) scale(0.8)"/>
+      <use href="#star" transform="translate(276 66) scale(1.2)"/>
+      <use href="#star" transform="translate(24 106) scale(0.85)"/>
+      <use href="#star" transform="translate(116 174) scale(1.3)"/>
 
       <!-- Crescent moon -->
-      <circle cx="348" cy="50" r="55" fill="url(#glow)"/>
+      <circle cx="350" cy="50" r="58" fill="url(#glow)"/>
       <g fill="none" stroke-linecap="round">
-        <circle cx="348" cy="50" r="40" stroke="#c4d79a" stroke-width="2" stroke-dasharray="7 7" opacity="0.7"/>
-        <circle cx="348" cy="50" r="33" stroke="#f0e27a" stroke-width="3.5" stroke-dasharray="11 5"/>
-        <circle cx="348" cy="50" r="27" stroke="#f7c838" stroke-width="3" stroke-dasharray="8 4"/>
+        <circle cx="350" cy="50" r="47" stroke="#7fabd0" stroke-width="2.2" stroke-dasharray="9 6" opacity="0.7"/>
+        <circle cx="350" cy="50" r="41" stroke="#c4d79a" stroke-width="2.6" stroke-dasharray="8 5"/>
+        <circle cx="350" cy="50" r="35" stroke="#f0e27a" stroke-width="4" stroke-dasharray="11 4"/>
+        <circle cx="350" cy="50" r="29" stroke="#f7c838" stroke-width="4" stroke-dasharray="8 3"/>
+        <circle cx="350" cy="50" r="23" stroke="#f9da55" stroke-width="5" stroke-dasharray="6 2"/>
       </g>
-      <path d="M345,28 A23,23 0 1 1 328,61 C350,66 362,45 345,28 Z" fill="#ffbe2e"/>
-      <path d="M356,33 C373,48 364,70 340,68" fill="none" stroke="#ffe36a" stroke-width="4" stroke-linecap="round"/>
-
-      <!-- Hills -->
-      <path d="M-10,208 C45,190 80,160 130,185 C165,203 200,195 235,185 C290,170 340,145 410,172 L410,310 L-10,310 Z" fill="#2d5291"/>
-      <g fill="none" stroke-linecap="round" stroke-width="2.5" stroke-dasharray="11 6">
-        <path stroke="#82abd3" d="M-10,213 C45,195 80,167 130,192 S200,202 235,192 S340,153 410,179"/>
-        <path stroke="#1c3566" d="M-10,222 C45,204 80,177 130,201 S200,210 240,201 S340,164 410,190"/>
-      </g>
-      <path d="M-10,232 C80,190 150,230 220,213 C290,198 340,185 410,210 L410,310 L-10,310 Z" fill="#1f3961"/>
-      <g fill="none" stroke-linecap="round" stroke-width="2.5" stroke-dasharray="9 6">
-        <path stroke="#5f8fc0" d="M-10,240 C80,198 150,238 220,221 S340,195 410,219"/>
-        <path stroke="#3f7468" d="M-10,252 C80,215 150,250 220,233 S340,210 410,233"/>
+      <path d="M347,28 A23,23 0 1 1 330,61 C352,68 366,45 347,28 Z" fill="#ffae22"/>
+      <g fill="none" stroke-linecap="round">
+        <path d="M358,33 C375,48 367,69 343,69" stroke="#ffe36a" stroke-width="4"/>
+        <path d="M361,43 C365,55 358,62 347,63" stroke="#f08a1c" stroke-width="2" stroke-dasharray="5 3"/>
       </g>
 
-      <!-- Trees around the village -->
-      <path d="M-10,310 L-10,272 Q15,252 35,270 Q60,250 95,268 Q110,245 128,262 Q142,240 162,262 Q180,252 200,272 Q230,260 255,276 Q290,258 320,276 Q350,255 372,270 Q388,255 410,265 L410,310 Z" fill="#132e2c"/>
-      <path fill="none" stroke="#3d6b52" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="5 6" d="M100,272 Q112,254 128,269 Q143,249 160,270 M188,273 Q196,268 202,278 M255,283 Q270,268 290,276 M308,277 Q318,270 324,283 M354,272 Q366,262 374,278 M385,270 Q395,262 405,272 M110,290 Q135,275 160,290 T215,292 T270,295 T325,293 T405,290"/>
+      <!-- Mountains -->
+      <path d="M-10,208 C45,190 80,158 130,184 C165,203 200,196 235,184 C262,174 285,160 305,166 C335,175 350,148 378,154 C392,158 400,168 410,170 L410,310 L-10,310 Z" fill="#294a8a"/>
+      <g fill="none" stroke-linecap="round" stroke-dasharray="11 4">
+        <path stroke="#0f1f4a" stroke-width="2.5" d="M-10,208 C45,190 80,158 130,184 C165,203 200,196 235,184 C262,174 285,160 305,166 C335,175 350,148 378,154 C392,158 400,168 410,170"/>
+        <path stroke="#82abd3" stroke-width="2.5" d="M-10,215 C45,197 80,166 130,192 S200,204 235,192 S285,169 305,174 S355,158 376,162 S400,176 410,179"/>
+        <path stroke="#426cae" stroke-width="4" d="M-10,224 C45,206 80,176 130,201 S205,212 240,200 S290,178 308,183 S355,167 377,172 S400,185 410,189"/>
+        <path stroke="#172e62" stroke-width="3" d="M140,213 C185,220 230,207 265,194 S330,190 370,181 S400,196 410,198"/>
+      </g>
+      <path d="M-10,234 C80,192 150,230 220,214 C290,198 340,188 410,208 L410,310 L-10,310 Z" fill="#1d3459"/>
+      <g fill="none" stroke-linecap="round" stroke-width="3" stroke-dasharray="9 5">
+        <path stroke="#5f8fc0" d="M-10,240 C80,199 150,237 220,221 S340,196 410,216"/>
+        <path stroke="#3f7468" d="M-10,250 C80,213 150,248 220,232 S340,209 410,229"/>
+        <path stroke="#2c5560" d="M-10,260 C80,228 150,260 220,243 S340,224 410,242"/>
+      </g>
 
-      <!-- Village -->
-      <g fill="#152344">
-        <path d="M165,280 V256 L183,242 L201,256 V280 Z"/>
-        <path d="M205,282 V264 L215,255 L226,264 V282 Z"/>
-        <path d="M222,280 V245 H254 V280 Z M236,246 L242,178 L248,246 Z"/>
-        <path d="M262,284 V261 L284,248 L307,261 V284 Z"/>
-        <path d="M320,282 V254 L338,239 L355,254 V282 Z"/>
-        <path d="M360,286 V268 L372,258 L386,268 V286 Z"/>
+      <!-- Village glow -->
+      <ellipse cx="190" cy="268" rx="34" ry="20" fill="url(#lamp)"/>
+      <ellipse cx="290" cy="271" rx="40" ry="20" fill="url(#lamp)"/>
+      <ellipse cx="362" cy="270" rx="34" ry="18" fill="url(#lamp)"/>
+
+      <!-- Village walls -->
+      <g fill="#1b2c52" stroke="#0a1430" stroke-width="1.5">
+        <path d="M140,286 V267 H160 V286 Z M168,284 V258 H202 V284 Z M204,286 V266 H224 V286 Z M224,284 V250 H252 V284 Z M262,286 V262 H308 V286 Z M320,285 V256 H352 V285 Z M358,288 V268 H388 V288 Z"/>
       </g>
-      <g fill="none" stroke="#7d9fcf" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round">
-        <path d="M165,256 L183,242 L201,256 M205,264 L215,255 L226,264 M222,246 H236 L242,178 L248,246 H254 M262,261 L284,248 L307,261 M320,254 L338,239 L355,254 M360,268 L372,258 L386,268"/>
+      <!-- Roofs -->
+      <g stroke="#0a1430" stroke-width="1.5" stroke-linejoin="round">
+        <path fill="#35558c" d="M137,268 L150,256 L163,268 Z M201,267 L214,254 L227,267 Z M259,263 L285,247 L311,263 Z M355,269 L373,256 L391,269 Z"/>
+        <path fill="#4a3f5c" d="M165,259 L185,242 L205,259 Z M317,257 L336,239 L355,257 Z"/>
+        <path fill="#2b477c" d="M222,251 L238,240 L254,251 Z"/>
       </g>
-      <g fill="#ffd34d">
-        <path d="M173,261 h7 v8 h-7 Z M187,261 h7 v8 h-7 Z M212,268 h6 v7 h-6 Z M234,256 h6 v10 h-6 Z M272,267 h7 v7 h-7 Z M291,267 h7 v7 h-7 Z M329,259 h7 v8 h-7 Z M369,272 h6 v6 h-6 Z"/>
+      <!-- Church steeple -->
+      <path d="M231,244 L238,176 L246,244 Z" fill="#101d3d"/>
+      <path d="M238,178 L233,243 M165,259 L185,242 M259,263 L285,247 M317,257 L336,239" fill="none" stroke="#83a8d6" stroke-width="1.4" stroke-linecap="round"/>
+
+      <!-- Windows -->
+      <path fill="#ffd34d" stroke="#e8861e" stroke-width="1" d="M145,272 h5 v6 h-5 Z M174,264 h7 v8 h-7 Z M189,264 h7 v8 h-7 Z M211,271 h6 v7 h-6 Z M229,259 h5 v10 h-5 Z M242,259 h5 v10 h-5 Z M270,269 h7 v7 h-7 Z M291,269 h7 v7 h-7 Z M326,263 h7 v8 h-7 Z M341,263 h6 v8 h-6 Z M370,274 h6 v6 h-6 Z"/>
+
+      <!-- Olive trees -->
+      <path d="M-10,310 L-10,272 Q15,252 35,270 Q60,250 95,268 Q110,252 128,270 Q142,276 158,280 Q180,272 200,286 Q230,276 255,288 Q290,274 320,288 Q350,276 372,286 Q388,268 410,272 L410,310 Z" fill="#112927"/>
+      <g fill="none" stroke-linecap="round" stroke-dasharray="6 4">
+        <path stroke="#3d6b52" stroke-width="3" d="M100,273 Q112,258 126,274 M135,286 Q147,274 160,287 M172,287 Q188,276 200,292 M208,290 Q230,278 250,293 M262,291 Q286,277 304,292 M312,292 Q332,281 346,293 M354,289 Q368,277 380,290 M386,279 Q396,270 406,279"/>
+        <path stroke="#2a5247" stroke-width="3.5" d="M105,285 Q135,270 160,297 T215,299 T270,301 T325,298 T405,292"/>
+        <path stroke="#6d8a5a" stroke-width="1.5" d="M118,279 Q135,274 150,290 M180,295 Q195,285 212,298 M280,296 Q295,284 310,299 M360,297 Q378,283 398,291"/>
       </g>
 
       <!-- Cypress -->
-      <path d="M22,310 C12,272 45,255 36,230 C26,208 55,195 46,170 C40,145 62,130 55,105 C54,80 70,55 73,18 C79,55 92,75 84,108 C80,132 100,145 90,170 C84,192 110,210 97,235 C91,255 122,272 108,310 Z" fill="#0b1b13"/>
-      <g fill="none" stroke-linecap="round">
-        <path stroke="#2f5a3a" stroke-width="3" d="M55,298 C38,262 72,245 58,215 C48,195 75,180 63,155 C58,135 78,120 68,95 C65,75 73,60 73,38 M82,298 C100,265 68,250 85,225 C97,205 66,190 78,168 C87,150 66,135 76,115"/>
-        <path stroke="#5a4a28" stroke-width="2" d="M68,285 C58,262 82,240 68,220 C62,205 74,195 68,180 M42,292 C36,275 50,268 48,252 M92,285 C98,270 86,262 92,250"/>
-        <path stroke="#1d3f2a" stroke-width="2.5" d="M45,240 C58,228 40,210 58,195 M92,232 C80,218 98,205 82,190 M62,148 C55,135 70,125 63,112 M80,100 C85,85 72,72 75,58"/>
+      <use href="#cypress-shape" fill="#0a180f"/>
+      <g clip-path="url(#cypress-clip)" fill="none" stroke-linecap="round">
+        <path stroke="#2f5a3a" stroke-width="3.5" stroke-dasharray="18 4" d="M55,305 C36,262 74,245 58,215 C46,195 76,180 63,155 C56,135 80,120 68,95 C63,75 74,55 74,25 M82,305 C102,265 66,250 85,225 C99,205 64,190 78,168 C89,150 64,135 77,112 C86,96 74,80 78,60 M32,305 C20,275 55,265 42,240 M100,305 C112,280 80,265 96,242"/>
+        <path stroke="#6a4f27" stroke-width="2" stroke-dasharray="10 6" d="M68,300 C56,262 84,240 68,220 C60,205 76,195 68,180 C60,165 76,150 68,135 M42,295 C34,275 52,268 46,248 M94,292 C100,270 84,262 92,246"/>
+        <path stroke="#1d432a" stroke-width="3" stroke-dasharray="12 3" d="M45,290 C68,260 30,240 56,215 C70,195 42,185 54,165 M98,295 C78,270 112,250 90,232 C74,215 104,200 84,182 C70,170 96,150 80,135 M60,150 C50,130 75,120 62,105 M76,110 C92,90 70,75 75,50"/>
+        <path stroke="#4c7446" stroke-width="1.3" stroke-dasharray="7 8" d="M50,285 C45,265 68,255 55,235 M76,260 C88,240 68,228 80,205 M58,180 C50,160 72,150 64,130 M82,160 C92,140 70,128 80,105 M70,80 C66,65 75,55 73,35"/>
       </g>
     </g>
 
-    <rect width="400" height="300" filter="url(#grain)" opacity="0.18" style="mix-blend-mode:soft-light"/>
+    <rect width="400" height="300" filter="url(#impasto)" opacity="0.32" style="mix-blend-mode:multiply"/>
   </g>
 </svg>
