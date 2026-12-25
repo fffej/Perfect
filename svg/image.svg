@@ -16,6 +16,11 @@
       <stop offset="0" stop-color="#c62828"/>
       <stop offset="1" stop-color="#8e1b1b"/>
     </linearGradient>
+    <linearGradient id="treeTrunk" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#6d4c41"/>
+      <stop offset="0.5" stop-color="#8d6e63"/>
+      <stop offset="1" stop-color="#6d4c41"/>
+    </linearGradient>
     <radialGradient id="sun" cx="0.5" cy="0.5" r="0.5">
       <stop offset="0" stop-color="#fff59d"/>
       <stop offset="0.6" stop-color="#ffeb3b"/>
@@ -23,12 +28,27 @@
     </radialGradient>
   </defs>
 
+  <!-- Sky and ground -->
   <rect width="400" height="200" fill="url(#sky)"/>
   <rect y="200" width="400" height="100" fill="url(#grass)"/>
+
+  <!-- Soft clouds -->
+  <g fill="#ffffff" opacity="0.9">
+    <ellipse cx="60" cy="50" rx="28" ry="12"/>
+    <ellipse cx="80" cy="44" rx="20" ry="11"/>
+    <ellipse cx="44" cy="46" rx="16" ry="9"/>
+  </g>
+  <g fill="#ffffff" opacity="0.7">
+    <ellipse cx="200" cy="30" rx="22" ry="9"/>
+    <ellipse cx="216" cy="26" rx="14" ry="8"/>
+  </g>
 
   <!-- Sun -->
   <circle cx="330" cy="60" r="50" fill="url(#sun)"/>
   <circle cx="330" cy="60" r="28" fill="#ffeb3b"/>
+
+  <!-- Distant hills -->
+  <path d="M0 200 Q60 170 130 195 T260 190 T400 185 L400 200 L0 200 Z" fill="#7cc46a" opacity="0.6"/>
 
   <!-- House -->
   <rect x="80" y="140" width="120" height="90" fill="url(#wall)"/>
@@ -36,9 +56,14 @@
   <polygon points="66,142 140,78 214,142" fill="url(#roof)"/>
   <polygon points="140,78 214,142 140,142" fill="#000" opacity="0.1"/>
 
-  <!-- Door with knob -->
+  <!-- Chimney -->
+  <rect x="170" y="90" width="14" height="30" fill="#8e4a2a"/>
+  <rect x="168" y="88" width="18" height="5" fill="#6d3a20"/>
+
+  <!-- Door with knob and step -->
   <rect x="125" y="180" width="30" height="50" rx="3" fill="#5d4037"/>
   <circle cx="149" cy="206" r="2" fill="#ffd54f"/>
+  <rect x="120" y="228" width="40" height="5" rx="1" fill="#9e9e9e"/>
 
   <!-- Windows with frames and cross panes -->
   <rect x="88" y="165" width="22" height="22" fill="#cfefff" stroke="#6d4c2a" stroke-width="3"/>
@@ -48,11 +73,22 @@
   <line x1="183" y1="165" x2="183" y2="187" stroke="#6d4c2a" stroke-width="2"/>
   <line x1="172" y1="176" x2="194" y2="176" stroke="#6d4c2a" stroke-width="2"/>
 
+  <!-- Flowers -->
+  <g>
+    <circle cx="106" cy="236" r="3" fill="#ff7043"/>
+    <circle cx="112" cy="242" r="3" fill="#ffca28"/>
+    <circle cx="180" cy="238" r="3" fill="#ec407a"/>
+    <circle cx="188" cy="244" r="3" fill="#ff7043"/>
+  </g>
+
   <!-- Tree -->
-  <rect x="278" y="170" width="24" height="60" rx="3" fill="#795548"/>
+  <rect x="278" y="170" width="24" height="60" rx="3" fill="url(#treeTrunk)"/>
   <ellipse cx="290" cy="150" rx="42" ry="40" fill="#2e7d32"/>
   <ellipse cx="275" cy="140" rx="18" ry="14" fill="#43a047" opacity="0.7"/>
+  <ellipse cx="305" cy="158" rx="12" ry="9" fill="#1b5e20" opacity="0.35"/>
 
-  <!-- Ground shadow -->
+  <!-- Ground shadows -->
   <ellipse cx="200" cy="278" rx="170" ry="8" fill="#000" opacity="0.12"/>
+  <ellipse cx="290" cy="232" rx="36" ry="6" fill="#000" opacity="0.15"/>
+  <ellipse cx="140" cy="236" rx="60" ry="6" fill="#000" opacity="0.12"/>
 </svg>
