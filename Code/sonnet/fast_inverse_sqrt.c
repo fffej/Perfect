@@ -485,8 +485,8 @@ static bool print_given_samples(int count, char **texts)
     float x = 0.0F;
 
     for (int i = 0; i < count; i++) {
-        /* The call comes first, so that it is never short-circuited. */
-        all_valid = read_input(texts[i], &x) && all_valid;
+        /* Unlike &&, this never skips the call after an earlier failure. */
+        all_valid &= read_input(texts[i], &x);
     }
     if (!all_valid) {
         return false;
@@ -548,11 +548,16 @@ static bool run(int argc, char **argv, const char *program)
         return true;
     }
 
-    const bool help = is_option(argv[1], "-h", "--help");
+    /* As is customary, a request for help ignores any later arguments. */
+    if (is_option(argv[1], "-h", "--help")) {
+        print_usage(program);
+        return true;
+    }
+
     const bool all = is_option(argv[1], "-a", "--all");
     const bool range = is_option(argv[1], "-r", "--range");
 
-    if (!help && !all && !range) {
+    if (!all && !range) {
         return print_given_samples(argc - 1, argv + 1);
     }
 
@@ -569,11 +574,7 @@ static bool run(int argc, char **argv, const char *program)
     if (range) {
         return print_given_range(argv[2], argv[3]);
     }
-    if (all) {
-        print_error_summaries(FLT_MIN, FLT_MAX);
-    } else {
-        print_usage(program);
-    }
+    print_error_summaries(FLT_MIN, FLT_MAX);
 
     return true;
 }
