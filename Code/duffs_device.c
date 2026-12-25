@@ -1,5 +1,5 @@
 /*
- * Duff's device (Tom Duff, 1983) and a test for it.
+ * Duff's device (Tom Duff, 1983) and an exhaustive test for it.
  *
  * duff_copy() copies `count` shorts from `from` to `to`, unrolled eight ways.
  * A switch on count % UNROLL jumps into the middle of a do-while loop. The
@@ -61,6 +61,10 @@ static_assert(SRC_OFFSET >= SHRT_MIN && SRC_TOP <= SHRT_MAX,
 static_assert(SENTINEL <= SHRT_MAX && SENTINEL > SRC_TOP,
               "SENTINEL must fit in a short and lie above the source range");
 
+/* The destination and its right guard must fit in buf for every case. */
+static_assert(MAX_HEAD + MAX_LEN + GUARD == BUF_LEN,
+              "BUF_LEN must cover the largest destination and both guards");
+
 #if defined(__has_attribute)
 #  if __has_attribute(fallthrough)
 #    define FALL_THROUGH __attribute__((fallthrough))
@@ -109,9 +113,10 @@ static short source_value(size_t i)
 
 /* Copies count shorts from `from` to `to`.
  *
- * Entering the do-while at case rem performs the rem leftover copies on the
- * first pass. Each later pass performs UNROLL copies. The fall-throughs are
- * intentional. */
+ * A count that is a multiple of UNROLL enters at case 0, which copies a full
+ * UNROLL on the first pass. Otherwise the switch enters at case rem, so the
+ * first pass copies rem shorts and each later pass copies a full UNROLL. The
+ * fall-throughs are intentional. */
 static void duff_copy(short *restrict to, const short *restrict from, size_t count)
 {
     /* Zero is handled first. Otherwise the do-while body would run once,
@@ -194,9 +199,6 @@ static bool check_copy(const copy_case *c)
 
     /* Index of dst[0] within buf. */
     const size_t head = GUARD + c->doff;
-
-    /* The destination and its right guard must fit in buf. */
-    assert(head + c->n + GUARD <= BUF_LEN);
 
     /* Allocate at least one element. malloc(0) may return NULL, which would
      * be mistaken for an allocation failure. */
