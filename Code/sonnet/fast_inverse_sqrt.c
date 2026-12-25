@@ -242,11 +242,12 @@ static bool read_input(const char *text, float *x)
 }
 
 struct error_stats {
-    double lowest;  /* most negative signed error */
-    double highest; /* most positive signed error */
-    double worst;   /* largest error magnitude */
-    double total;   /* sum of error magnitudes */
-    float worst_x;  /* first input with the largest magnitude */
+    double lowest;        /* most negative signed error */
+    double highest;       /* most positive signed error */
+    double worst;         /* largest error magnitude */
+    double total;         /* sum of error magnitudes */
+    double total_squared; /* sum of squared errors */
+    float worst_x;        /* first input with the largest magnitude */
 };
 
 /* Includes the signed error found at x in the statistics. */
@@ -255,6 +256,7 @@ static inline void add_error(struct error_stats *stats, float x, double error)
     const double magnitude = fabs(error);
 
     stats->total += magnitude;
+    stats->total_squared += error * error;
     if (magnitude > stats->worst) {
         stats->worst = magnitude;
         stats->worst_x = x;
@@ -304,9 +306,9 @@ static void measure_errors(float first, uint32_t count,
 /* Summarizes the errors over every float from first to last, inclusive. Both
  * must be positive and finite, with first <= last.
  *
- * The mean error gives each float equal weight. Floats are twice as dense in
- * [1, 2) as in [2, 4), for example, so this differs from a mean over evenly
- * spaced values of x. */
+ * The mean and root mean square (RMS) errors give each float equal weight.
+ * Floats are twice as dense in [1, 2) as in [2, 4), for example, so these
+ * differ from averages over evenly spaced values of x. */
 static void print_error_summaries(float first, float last)
 {
     const uint32_t count = float_bits(last) - float_bits(first) + 1;
@@ -326,19 +328,21 @@ static void print_error_summaries(float first, float last)
     }
     measure_errors(first, count, stats);
 
-    printf("%-8s %12s %6s %14s %12s %12s %12s\n",
-           "variant", "worst", "bits", "worst at x", "mean", "lowest",
+    printf("%-8s %12s %6s %14s %12s %12s %12s %12s\n",
+           "variant", "worst", "bits", "worst at x", "mean", "RMS", "lowest",
            "highest");
 
     for (size_t v = 0; v < ARRAY_LEN(variants); v++) {
         char worst_text[FLOAT_TEXT_SIZE];
 
-        printf("%-8s %11.4g%% %6.1f %14s %11.4g%% %+11.4g%% %+11.4g%%\n",
+        printf("%-8s %11.4g%% %6.1f %14s %11.4g%% %11.4g%% "
+               "%+11.4g%% %+11.4g%%\n",
                variants[v].name, 100.0 * stats[v].worst,
                -log2(stats[v].worst),
                format_float(stats[v].worst_x, worst_text),
-               100.0 * stats[v].total / count, 100.0 * stats[v].lowest,
-               100.0 * stats[v].highest);
+               100.0 * stats[v].total / count,
+               100.0 * sqrt(stats[v].total_squared / count),
+               100.0 * stats[v].lowest, 100.0 * stats[v].highest);
     }
 }
 
@@ -374,7 +378,9 @@ static void print_usage(const char *program)
          "Errors are relative to 1/sqrt(x) computed in double precision. A "
          "positive\n"
          "signed error means the result is too large. The bits column is\n"
-         "-log2 of the worst error, or inf if no error was measured.\n"
+         "-log2 of the worst error, or inf if no error was measured. The "
+         "mean column\n"
+         "averages error magnitudes, and RMS is the root mean square error.\n"
          "Long measurements report their progress on standard error.\n");
     printf("Exit status: %d on success, %d if the output could not be "
            "written,\n"
