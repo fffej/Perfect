@@ -12,7 +12,7 @@ from collections.abc import Iterable, Sequence
 from typing import TextIO
 
 # A run of letters or digits in any script, optionally joined by apostrophes
-# ("don't", "o'clock"). \w would include underscore, so [^\W_] excludes it.
+# ("don't", "o'clock"). \w includes underscore, so [^\W_] excludes it.
 WORD_PATTERN = re.compile(r"[^\W_]+(?:'[^\W_]+)*")
 
 # Map typographic apostrophes to ASCII so "don’t" and "don't" count as one word.
