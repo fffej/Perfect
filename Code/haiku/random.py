@@ -78,6 +78,7 @@ class Moon:
 
     def __post_init__(self) -> None:
         _require_str(self.name, "name")
+        _require_str(self.mood, "mood")
         if self.mood not in _MOOD_SET:
             raise ValueError(f"mood must be one of {MOODS}, got {self.mood!r}")
         _require_int(self.size, "size")
