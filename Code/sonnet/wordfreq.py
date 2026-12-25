@@ -1,6 +1,7 @@
 """Print the most common words in a file."""
 
 import argparse
+import functools
 import heapq
 import io
 import os
@@ -9,26 +10,30 @@ import sys
 import unicodedata
 from collections import Counter
 
-# Combining marks (accents, vowel signs) are part of a word, but \w leaves them out.
-# Scan the basic and supplementary multilingual planes, plus the variation selectors.
-MARKS = "".join(
-    c
-    for block in (range(0x20000), range(0xE0100, 0xE01F0))
-    for c in map(chr, block)
-    if unicodedata.category(c).startswith("M")
-)
-
 # Zero-width (non-)joiners occur inside words in Persian and several Indic scripts.
 JOINERS = "\u200c\u200d"
 
 # A soft hyphen only suggests where a line may break, so it never separates words.
 SOFT_HYPHEN = "\u00ad"
 
-# A letter or digit, then any more letters, digits and marks. Underscores are separators.
-SEGMENT = rf"[^\W_](?:[^\W_]|[{MARKS}])*"
 
-# Segments may be linked by a single internal apostrophe or joiner (e.g. "don't").
-WORD_RE = re.compile(rf"{SEGMENT}(?:['{JOINERS}]{SEGMENT})*")
+@functools.cache
+def word_pattern():
+    """Build the regular expression matching a word, on first use only."""
+    # Combining marks (accents, vowel signs) are part of a word, but \w leaves them out.
+    # Scan the basic and supplementary multilingual planes, plus the variation selectors.
+    marks = "".join(
+        c
+        for block in (range(0x20000), range(0xE0100, 0xE01F0))
+        for c in map(chr, block)
+        if unicodedata.category(c).startswith("M")
+    )
+
+    # A letter or digit, then any more letters, digits and marks. Underscores are separators.
+    segment = rf"[^\W_](?:[^\W_]|[{marks}])*"
+
+    # Segments may be linked by a single internal apostrophe or joiner (e.g. "don't").
+    return re.compile(rf"{segment}(?:['{JOINERS}]{segment})*")
 
 
 def positive_int(value):
@@ -44,13 +49,14 @@ def positive_int(value):
 
 def count_words(lines):
     """Count words, ignoring case and canonical differences in character encoding."""
+    pattern = word_pattern()
     counts = Counter()
     for line in lines:
         line = line.replace(SOFT_HYPHEN, "")
         # Normalize before and after case folding, as either order alone can miss matches.
         text = unicodedata.normalize("NFD", line).casefold()
         text = unicodedata.normalize("NFC", text)
-        counts.update(WORD_RE.findall(text.replace("’", "'")))
+        counts.update(pattern.findall(text.replace("’", "'")))
     return counts
 
 
@@ -90,7 +96,9 @@ def main(argv=None):
             parser.exit(1, f"{parser.prog}: error: cannot read {source}: {reason}\n")
 
         # Write UTF-8 too, so that non-English words can't fail to print.
-        sys.stdout.reconfigure(encoding="utf-8")
+        # A replacement stream, such as io.StringIO, has no encoding to change.
+        if isinstance(sys.stdout, io.TextIOWrapper):
+            sys.stdout.reconfigure(encoding="utf-8")
 
         for word, count in most_common(counts, args.top):
             print(word, count)
