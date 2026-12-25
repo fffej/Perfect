@@ -11,18 +11,18 @@
  * With the original constant 0x5f3759df, the worst-case relative error over
  * all positive normal floats is about 0.175%. This program checks special
  * cases, prints sample values, then exhaustively tests every positive normal
- * float (2,130,706,432 values, typically tens of seconds).
+ * float (2,130,706,432 values; typically tens of seconds).
  *
  * Requirements:
  *   - C11 and IEEE 754 binary32 floats. The layout is checked at compile
  *     time and at run time.
- *   - Do not build with -ffast-math. It assumes there are no NaNs or
- *     infinities, which breaks the special-case checks.
+ *   - Do not build with -ffast-math. It assumes no NaNs or infinities, which
+ *     breaks the special-case checks. The build is rejected if it is enabled.
  *
  * Build:   cc -std=c11 -O2 -Wall -Wextra -Wpedantic -o rsqrt rsqrt.c -lm
  * Compare: cc ... -DRSQRT_MAGIC=0x5f375a86 ...
- *          (the program reports the error for the chosen constant; it exits
- *          with failure if the error exceeds MAX_REL_ERR)
+ *          The program reports the error for the chosen constant and exits
+ *          with failure if the error exceeds MAX_REL_ERR.
  */
 #include <assert.h>
 #include <float.h>
@@ -34,6 +34,10 @@
 #include <stdlib.h>
 #include <string.h>
 
+#if defined(__FAST_MATH__)
+#error "Do not compile this program with -ffast-math"
+#endif
+
 static_assert(sizeof(float) == sizeof(uint32_t), "float must be 32 bits");
 static_assert(FLT_RADIX == 2 && FLT_MANT_DIG == 24 && FLT_MAX_EXP == 128,
               "float must be IEEE 754 binary32");
@@ -42,6 +46,7 @@ static_assert(FLT_RADIX == 2 && FLT_MANT_DIG == 24 && FLT_MAX_EXP == 128,
 #ifndef RSQRT_MAGIC
 #define RSQRT_MAGIC UINT32_C(0x5f3759df)
 #endif
+static_assert(RSQRT_MAGIC <= UINT32_MAX, "RSQRT_MAGIC must fit in 32 bits");
 
 /* Pass threshold, with headroom over the measured worst case (~1.75e-3). */
 #define MAX_REL_ERR 2.0e-3
@@ -50,6 +55,7 @@ static_assert(FLT_RADIX == 2 && FLT_MANT_DIG == 24 && FLT_MAX_EXP == 128,
 #define FIRST_NORMAL_BITS UINT32_C(0x00800000)
 #define LAST_NORMAL_BITS  UINT32_C(0x7F7FFFFF)
 #define NORMAL_COUNT      ((uint64_t)LAST_NORMAL_BITS - FIRST_NORMAL_BITS + 1)
+static_assert(NORMAL_COUNT == UINT64_C(2130706432), "unexpected normal count");
 
 /* A progress dot is written to stderr every 2^PROGRESS_SHIFT values. */
 #define PROGRESS_SHIFT 24
