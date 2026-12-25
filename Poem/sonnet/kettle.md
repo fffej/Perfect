@@ -16,7 +16,7 @@ I drank too soon and burned my tongue.
 
 The yard came back in streaks and drops:
 the gate, the bins, next door's one light.
-The kettle, settled on its base,
-clicked now and then as it grew cold.
+The kettle, quiet on the ring,
+gave small clicks as the metal cooled.
 I'd filled the other mug. I stood
-and held it till it didn't steam.
+and held it till the steaming stopped.
