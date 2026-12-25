@@ -168,10 +168,13 @@ static float tuned_rsqrt(float x)
     return (float)(y * (TUNED_SCALE * (TUNED_OFFSET - x * y * y)));
 }
 
-/* The baseline: a square root and a division in single precision. */
+/* The baseline: a square root and a division, each rounded to single
+ * precision. */
 static float library_rsqrt(float x)
 {
-    return (float)(1.0F / sqrtf(x));
+    const float root = sqrtf(x);
+
+    return (float)(1.0F / root);
 }
 
 /* The functions to compare. All reports, and the list of variants in the
@@ -219,7 +222,7 @@ static const char *format_float(float x, char text[FLOAT_TEXT_SIZE])
 
 static void print_sample_header(void)
 {
-    puts("Signed relative error at sample inputs:");
+    puts("Signed relative error at each input:");
     printf("%14s %12s", "x", "exact");
     for (size_t v = 0; v < ARRAY_LEN(variants); v++) {
         printf(" %*s error", NAME_WIDTH, variants[v].name);
