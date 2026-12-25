@@ -70,12 +70,10 @@ def note_g(how_many: int) -> list[Fraction]:
 
     The results agree with the usual modern recurrence:
 
-    >>> from math import factorial
-    >>> def choose(n, k):
-    ...     return factorial(n) // (factorial(k) * factorial(n - k))
+    >>> from math import comb
     >>> modern = [Fraction(1)]
     >>> for m in range(1, 41):
-    ...     total = sum(choose(m + 1, k) * modern[k] for k in range(m))
+    ...     total = sum(comb(m + 1, k) * modern[k] for k in range(m))
     ...     modern.append(-total / (m + 1))
     >>> note_g(20) == modern[2::2]
     True
@@ -131,13 +129,21 @@ def _coefficients(n: int) -> Iterator[Fraction]:
 
         A(k+2) = A(k) * (2n-k)(2n-k-1) / ((k+2)(k+3))
 
-    In modern notation, A(k) is the binomial coefficient C(2n, k) divided
-    by k+1.
-
     >>> [str(a) for a in _coefficients(4)]
     ['4', '14', '28/3']
     >>> list(_coefficients(1))
     []
+
+    In modern notation, A(k) is the binomial coefficient C(2n, k) divided
+    by k+1:
+
+    >>> from math import comb
+    >>> all(
+    ...     list(_coefficients(n))
+    ...     == [Fraction(comb(2 * n, k), k + 1) for k in range(1, 2 * n - 1, 2)]
+    ...     for n in range(1, 20)
+    ... )
+    True
     """
     coefficient = Fraction(n)  # A1 = 2n/2
     for k in range(1, 2 * n - 1, 2):
