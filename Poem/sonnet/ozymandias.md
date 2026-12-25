@@ -21,7 +21,7 @@ The lone and level sands stretch far away.”
 
 ## In brief
 
-A traveller describes a ruined statue in the desert: two legs still standing, a broken face nearby, and an inscription boasting of a king’s great works. Around it there is only sand.
+A traveller describes a ruined statue in the desert: two legs still standing, a shattered face nearby, and an inscription boasting of a king’s great works. Of those works nothing is left, only the broken statue and the empty sand.
 
 ## Notes
 
@@ -32,12 +32,12 @@ A traveller describes a ruined statue in the desert: two legs still standing, a 
 | 4 | *visage* | face |
 | 8 | *mocked* | imitated, with a suggestion of “ridiculed” |
 | 8 | *the heart that fed* | the king’s heart, which nourished those passions |
-| 10 | *Ozymandias* | a Greek name for the pharaoh Ramesses II |
+| 10 | *Ozymandias* | a Greek name for the pharaoh Ramesses II, derived from part of his throne name |
 | 12 | *Nothing beside remains* | nothing else is left |
 
-**Untangling lines 6–8.** The sculptor read the king’s passions well. Those passions, stamped on the stone, have outlived (*survive*) both the sculptor’s *hand*, which “mocked” them, and the king’s *heart*, which fed them. In copying his ruler’s face so faithfully, the sculptor may also have exposed his arrogance.
+**Untangling lines 6–8.** The sculptor read the king’s passions well. Those passions, stamped on the stone, have outlived (*survive*) both the sculptor’s *hand*, which “mocked” them, and the king’s *heart*, which fed them. In copying his ruler’s face so faithfully, the sculptor may also have exposed the king’s arrogance.
 
-**The irony of line 11.** The king meant that other rulers should despair of ever matching his works. Amid the ruins, his words carry a second warning: even the greatest power will not last.
+**The irony of line 11.** The king meant that other rulers should despair of ever matching his works. Amid the ruins, his words carry a very different warning: even the greatest power will not last.
 
 ## Form and style
 
@@ -50,14 +50,14 @@ The poem is a **sonnet**, written mainly in iambic pentameter, with an unusual i
 ## Themes
 
 - **The impermanence of power:** the king’s boast survives, but the works it celebrates have vanished.
-- **The endurance and limits of art:** the sculpture has lasted longer than the empire, yet it too lies broken.
+- **The endurance and limits of art:** the sculpture has lasted longer than the king’s power, yet it too lies broken.
 - **Time and nature:** the final image widens the view from the ruin to the empty desert, which dwarfs all that remains of the king.
 
 ## Background
 
-Shelley wrote the poem in late 1817 in a friendly competition with his friend Horace Smith, who produced a sonnet on the same subject. The inscription echoes one recorded by the ancient Greek historian Diodorus Siculus: “King of Kings am I, Osymandias. If anyone would know how great I am and where I lie, let him surpass one of my works.”
+Shelley wrote the poem in late 1817 in a friendly competition with Horace Smith, who produced a sonnet on the same subject. The inscription echoes one recorded by the ancient Greek historian Diodorus Siculus: “King of Kings am I, Osymandias. If anyone would know how great I am and where I lie, let him surpass one of my works.”
 
-The British Museum’s acquisition of a colossal bust of Ramesses II, known as the “Younger Memnon”, was also attracting interest at the time. The bust did not reach London until 1818, after the poem was written, so Shelley’s statue is not a description of it.
+The British Museum’s acquisition of a colossal bust of Ramesses II, known as the “Younger Memnon”, was also attracting interest at the time. The bust did not reach London until 1818, after the poem was written, so Shelley had not seen it, and his sonnet should not be read as a description of it.
 
 ## Publication
 
@@ -66,5 +66,5 @@ The poem first appeared in *The Examiner* on 11 January 1818, under the pen name
 ## Questions for discussion
 
 1. How does hearing the story secondhand affect your sense of the king?
-2. Who holds more power by the end of the poem: the ruler, the sculptor, the poet, or time?
-3. What would change if the poem ended with the inscription at line 11?
+2. Who holds the most power by the end of the poem: the ruler, the sculptor, the poet, or time?
+3. What would be lost if the poem ended with the inscription at line 11?
