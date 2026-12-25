@@ -31,7 +31,6 @@ examples:
   %(prog)s -n 20 -i the -i and chapter1.txt chapter2.txt
   %(prog)s --stop-words common.txt book.txt
   %(prog)s --min-length 4 book.txt
-  %(prog)s --all book.txt
   %(prog)s --all --min-count 5 book.txt
   %(prog)s --percent book.txt
   cat notes.txt | %(prog)s
@@ -207,11 +206,6 @@ def iter_words(pieces: Iterable[str]) -> Iterator[str]:
     return itertools.chain.from_iterable(map(find_words, pieces))
 
 
-def count_words(pieces: Iterable[str]) -> Counter[str]:
-    """Count words, ignoring case and canonical differences in character encoding."""
-    return Counter(iter_words(pieces))
-
-
 def word_length(word: str) -> int:
     """Count the characters in a word, not counting combining marks or joiners."""
     if word.isascii():
@@ -252,18 +246,17 @@ def most_common(
 # Input
 
 
-def expand_wildcards(path: str) -> list[str]:
-    """Expand a pattern such as "*.txt" on Windows, where shells leave that to us."""
-    # A file which exists is taken literally, as names may contain brackets.
-    if os.name != "nt" or path == STDIN_PATH or os.path.exists(path):
-        return [path]
-    # Keep a pattern which matches nothing, so that it is reported as unreadable.
-    return sorted(glob.glob(path)) or [path]
-
-
-def expand_all(paths: Iterable[str]) -> list[str]:
-    """Expand any wildcards in a list of paths, keeping their order."""
-    return [match for path in paths for match in expand_wildcards(path)]
+def expand_wildcards(paths: Iterable[str]) -> list[str]:
+    """Expand patterns such as "*.txt" on Windows, where shells leave that to us."""
+    expanded: list[str] = []
+    for path in paths:
+        # A file which exists is taken literally, as names may contain brackets.
+        if os.name != "nt" or path == STDIN_PATH or os.path.exists(path):
+            expanded.append(path)
+        else:
+            # Keep a pattern which matches nothing, to report it as unreadable.
+            expanded.extend(sorted(glob.glob(path)) or [path])
+    return expanded
 
 
 def show_stdin_hint() -> None:
@@ -624,8 +617,8 @@ def parse_arguments(
     if not paths and STDIN_PATH in args.stop_words:
         parser.error('name a file to count when stop words come from "-"')
 
-    args.paths = expand_all(paths or [STDIN_PATH])
-    args.stop_words = expand_all(args.stop_words)
+    args.paths = expand_wildcards(paths or [STDIN_PATH])
+    args.stop_words = expand_wildcards(args.stop_words)
 
     # Standard input can only be read once, so reject any attempt to use it twice.
     if (args.paths + args.stop_words).count(STDIN_PATH) > 1:
@@ -634,16 +627,11 @@ def parse_arguments(
     return args
 
 
-def collect_ignored(words: Iterable[str], paths: Iterable[str]) -> set[str]:
-    """Combine individually ignored words with those found in stop word files."""
-    return set(words).union(iter_words(read_inputs(paths)))
-
-
 def select_words(args: argparse.Namespace) -> tuple[list[tuple[str, int]], int]:
     """Count the inputs, returning the chosen words and the total number of words."""
     # Read the stop words first, to report any problem before the slower counting.
-    ignored = collect_ignored(args.ignore, args.stop_words)
-    counts = count_words(read_inputs(args.paths))
+    ignored = {*args.ignore, *iter_words(read_inputs(args.stop_words))}
+    counts = Counter(iter_words(read_inputs(args.paths)))
     results = most_common(
         counts,
         args.top,
