@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="800" height="560" viewBox="0 0 400 280" role="img" aria-labelledby="print-title print-desc">
   <title id="print-title">The Great Wave off Kanagawa, after Hokusai</title>
-  <desc id="print-desc">A towering wave with claws of foam curls over three rowing boats, with Mount Fuji small in the distance.</desc>
+  <desc id="print-desc">A towering wave with claws of foam curls over three rowing boats, with Mount Fuji small in the distance beneath banks of pale cloud.</desc>
   <style>
     /* A slow swell: the great wave gathers and its claws reach, its foam streams, the boats pitch and row, the clouds slide and the spray falls */
     @media (prefers-reduced-motion: no-preference) {
@@ -67,6 +67,11 @@
       <stop offset="0" stop-color="#d98f6a" stop-opacity="0.3"/>
       <stop offset="1" stop-color="#d98f6a" stop-opacity="0"/>
     </radialGradient>
+    <!-- The billowing cloud bank, fading into the haze below -->
+    <linearGradient id="cumulus" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f8f0da"/>
+      <stop offset="1" stop-color="#e6d7b3" stop-opacity="0"/>
+    </linearGradient>
     <!-- Sea mist lying at the foot of the mountain -->
     <radialGradient id="mist">
       <stop offset="0" stop-color="#eee2c2" stop-opacity="0.75"/>
@@ -167,6 +172,9 @@
       <path d="M232,75 C250,72 258,62 276,67 C288,54 310,58 316,68 C334,62 350,70 352,76 C372,72 392,76 412,68 L412,84 C370,90 340,80 312,86 C282,90 260,78 232,75 Z" fill="#f7efd9" opacity="0.65"/>
       <path d="M246,108 C266,105 280,112 300,111 M318,120 C340,116 362,122 392,114 M270,72 C284,68 298,74 308,73" fill="none" stroke="#c9b88f" stroke-width="0.7" stroke-linecap="round" opacity="0.7"/>
     </g>
+    <!-- Towering cloud rolling up from the horizon -->
+    <path d="M250,178 C258,166 272,166 278,170 C276,156 292,148 302,156 C300,138 322,130 333,143 C336,124 364,122 369,140 C380,132 396,138 394,152 C402,150 410,153 414,158 L414,200 L250,200 Z" fill="url(#cumulus)" opacity="0.85"/>
+    <path d="M302,156 q6,1 9,7 M333,143 q7,1 10,8 M369,140 q6,3 7,9 M278,170 q5,0 8,4" fill="none" stroke="#c4b088" stroke-width="0.7" stroke-linecap="round" opacity="0.7"/>
 
     <!-- Mount Fuji, small and distant -->
     <ellipse cx="258" cy="200" rx="128" ry="56" fill="url(#gloom)"/>
@@ -248,6 +256,13 @@
             <path d="M97,247 C84,208 85,166 105,133"/>
             <path d="M140,210 C185,240 270,239 370,224"/>
           </g>
+          <!-- Forked tongues of foam running down the back -->
+          <g stroke="#f7f1df" stroke-width="1.3" opacity="0.85">
+            <path d="M14,170 q2,-18 13,-31 m-9,17 q-4,-7 -3,-13 m7,4 q7,-3 9,-9"/>
+            <path d="M48,142 q7,-19 22,-30 m-15,15 q-3,-8 0,-14 m9,6 q8,-1 12,-6"/>
+            <path d="M88,104 q11,-15 28,-20 m-20,9 q-1,-8 4,-12 m9,6 q7,2 12,-1"/>
+            <path d="M28,212 q0,-16 8,-28 m-6,15 q-5,-5 -5,-11"/>
+          </g>
           <g class="stream" stroke="#f7f1df" stroke-width="1.6" stroke-dasharray="0.1 7">
             <path d="M8,178 C24,116 66,70 130,54"/>
             <path d="M24,240 C32,170 60,116 110,82"/>
@@ -296,8 +311,10 @@
         <use href="#claw" transform="translate(52,66) rotate(-44) scale(0.3)"/>
         <use href="#claw-long" transform="translate(73,49) rotate(-34) scale(0.42)"/>
         <use href="#claw" transform="translate(97,33) rotate(-22) scale(0.6)"/>
-        <!-- The reaching lip -->
-        <g class="grasp">
+      </g>
+      <!-- The reaching lip -->
+      <g class="grasp">
+        <g filter="url(#carve)">
           <!-- Fingers hanging from the lip into the hollow -->
           <use href="#claw-long" transform="translate(211,79) rotate(98) scale(0.45)"/>
           <use href="#claw" transform="translate(189,68) rotate(92) scale(0.4)"/>
@@ -345,7 +362,7 @@
         <circle cx="220" cy="106" r="0.7"/><circle cx="195" cy="88" r="0.7"/><circle cx="282" cy="112" r="0.7"/>
         <circle cx="292" cy="141" r="0.6"/><circle cx="181" cy="112" r="0.6"/><circle cx="244" cy="163" r="0.5"/>
         <circle cx="196" cy="24" r="0.8"/><circle cx="161" cy="10" r="0.7"/><circle cx="186" cy="13" r="1"/>
-        <circle cx="221" cy="19" r="0.6"/><circle cx="244" cy="35" r="0.7"/>
+        <circle cx="221" dy="0" cy="19" r="0.6"/><circle cx="244" cy="35" r="0.7"/>
       </g>
       <!-- Loose flecks shaken from the lip -->
       <g class="fall">
@@ -362,6 +379,7 @@
     <g class="bob">
       <path d="M110,238 C132,266 176,272 213,247 C184,280 126,278 110,238 Z" fill="#0a203b" opacity="0.55"/>
       <path d="M104,221 C130,245 172,251 218,233 L211,246 C174,266 130,261 112,238 Z" fill="#bd965f" stroke="#4a321c" stroke-width="1.2" stroke-linejoin="round"/>
+      <path d="M104,221 L98,212 Q105,215 113,227 Z" fill="#1d3552" stroke="#10243d" stroke-width="0.6" stroke-linejoin="round"/>
       <use href="#rower" transform="translate(140,240) rotate(16) scale(0.85)"/>
       <use href="#rower-duck" transform="translate(155,244) rotate(8) scale(0.85)"/>
       <use href="#rower" transform="translate(170,245) scale(0.85)"/>
@@ -372,12 +390,14 @@
       <path d="M114,238 C133,258 173,262 209,245" fill="none" stroke="#6b4a26" stroke-width="3" stroke-linecap="round" opacity="0.35"/>
       <path d="M110,232 C136,254 176,257 214,240" fill="none" stroke="#4a321c" stroke-width="0.8"/>
       <path d="M108,227 C134,249 174,253 215,237" fill="none" stroke="#e6c994" stroke-width="1.6"/>
+      <path d="M126,241 l-1,7 M148,249 l-0.5,7 M172,250 l0.5,7 M195,244 l1.5,7" stroke="#6b4a26" stroke-width="0.6" fill="none"/>
     </g>
 
     <!-- Near boat with crouching rowers -->
     <g class="bob bob-near">
       <path d="M220,224 C248,250 318,258 392,214 L384,232 C330,272 258,268 230,244 Z" fill="#d1ab72" stroke="#4a321c" stroke-width="1.4" stroke-linejoin="round"/>
       <path d="M220,224 L231,233 L226,236 Z M392,214 L379,223 L386,227 Z" fill="#1d3552"/>
+      <path d="M220,224 L213,214 Q221,217 230,230 Z" fill="#1d3552" stroke="#10243d" stroke-width="0.7" stroke-linejoin="round"/>
       <!-- Each rower is placed on the gunwale and tilted with it -->
       <use href="#rower" transform="translate(250,242) rotate(18)"/>
       <use href="#rower-duck" transform="translate(268,247) rotate(10)"/>
@@ -392,6 +412,7 @@
       <path d="M224,230 C253,254 320,261 389,219" fill="none" stroke="#ecd3a0" stroke-width="2.4"/>
       <path d="M228,237 C262,260 325,260 387,224" fill="none" stroke="#4a321c" stroke-width="0.9"/>
       <path d="M235,246 C270,265 326,263 378,233" fill="none" stroke="#8a6638" stroke-width="0.6"/>
+      <path d="M248,246 l-1,8 M277,254 l-0.5,8 M308,254 l0.5,8 M339,247 l2,8 M366,235 l3,7" stroke="#6b4a26" stroke-width="0.7" fill="none"/>
       <!-- Oars biting into the sea -->
       <g class="row" fill="none" stroke="#8a6638" stroke-linecap="round">
         <path d="M253,241 L239,268 M271,246 L259,274 M289,247 L279,275 M307,246 L299,274 M325,243 L320,270" stroke-width="1.3"/>
