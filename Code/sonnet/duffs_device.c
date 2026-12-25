@@ -6,7 +6,8 @@
  *
  * Duff's original wrote every value to one memory-mapped output register, so it
  * never incremented `to`. This version copies memory to memory, to show the
- * technique. In real code, use memcpy().
+ * technique. In real code, use memcpy(), which is clearer and which compilers
+ * and C libraries can optimize for the target machine.
  *
  * Requires C99 or later. The program tests itself and exits with a nonzero
  * status on failure. To also check for invalid memory accesses and undefined
@@ -34,7 +35,7 @@
 #endif
 
 /* Copy `count` shorts from `from` to `to`. The regions must not overlap.
- * If `count` is zero, neither pointer is dereferenced. */
+ * If `count` is zero, neither pointer is used, so both may be null. */
 static void duff_copy(short *restrict to, const short *restrict from,
                       size_t count)
 {
@@ -44,8 +45,9 @@ static void duff_copy(short *restrict to, const short *restrict from,
     /* Round up without the overflow that (count + 7) / 8 could cause. */
     size_t passes = (count - 1) / 8 + 1;
 
-    /* The first pass enters partway through the loop body. For example, a count
-     * of 20 enters at case 4 and copies 4 + 8 + 8 elements. */
+    /* The first pass enters partway through the loop body; later passes start
+     * at the `do` and ignore the case labels. For example, a count of 20 enters
+     * at case 4 and copies 4 + 8 + 8 elements. */
     switch (count % 8) {
     case 0: do { *to++ = *from++; FALLTHROUGH;
     case 7:      *to++ = *from++; FALLTHROUGH;
@@ -68,12 +70,12 @@ enum {
 static const short SENTINEL = -1; /* does not occur in the source data */
 
 /* Copy `len` elements into the middle of a sentinel-filled buffer, then check
- * that they arrived and that every other element is untouched.
+ * that they arrived and that the elements around them are untouched.
  * `len` must not exceed MAX_LEN. */
 static bool check_length(size_t len)
 {
     /* An exact-size allocation lets a sanitizer catch reads on either side of
-     * the source. A null source checks that an empty copy never reads it. */
+     * the source. */
     short *from = NULL;
     if (len > 0) {
         from = malloc(len * sizeof *from);
@@ -94,7 +96,7 @@ static bool check_length(size_t len)
     duff_copy(buf + GUARD, from, len);
 
     bool ok = true;
-    for (size_t i = 0; i < BUF_LEN && ok; i++) {
+    for (size_t i = 0; i < BUF_LEN; i++) {
         const bool in_copy = i >= GUARD && i - GUARD < len;
         const short expected = in_copy ? from[i - GUARD] : SENTINEL;
 
@@ -103,6 +105,7 @@ static bool check_length(size_t len)
             fprintf(stderr, "FAIL: len=%zu, offset=%td: got %d, want %d\n",
                     len, (ptrdiff_t)i - GUARD, buf[i], expected);
             ok = false;
+            break; /* one report per length is enough */
         }
     }
 
@@ -112,6 +115,9 @@ static bool check_length(size_t len)
 
 int main(void)
 {
+    /* An empty copy must not touch either pointer. */
+    duff_copy(NULL, NULL, 0);
+
     /* Test every length, covering each remainder several times. */
     int failures = 0;
     for (size_t len = 0; len <= MAX_LEN; len++) {
