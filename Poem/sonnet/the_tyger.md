@@ -27,11 +27,11 @@ Did he who knelt where lambs are born
 Hear thee breathing in the corn?
 
 Did he rise and bar the door,
-And count his lambs, and count once more,
+And count his lambs, and count them more,
 And hold the smallest close till light,
-While at the sill, two coals burned bright?
+While at the sill two coals burned bright?
 
 Tyger Tyger, burning bright,
 In the forests of the night:
 What immortal hand or eye,
-Having framed thee, closed that eye?
+Having framed thee, dared to close that eye?
