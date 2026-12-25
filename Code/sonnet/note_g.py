@@ -1,6 +1,10 @@
 #!/usr/bin/env python3
 """Ada Lovelace's Note G (1843): Bernoulli numbers on the Analytical Engine.
 
+Note G is a table of operations showing how Charles Babbage's proposed
+machine could compute these numbers. This program follows the same
+mathematical method, but not the table step by step.
+
 By default the output uses Lovelace's numbering: her B1, B3, B5, ... are the
 numbers now usually called B2, B4, B6, ... Use --modern to label them the
 modern way. Results are exact fractions.
@@ -19,7 +23,7 @@ from contextlib import contextmanager
 from fractions import Fraction
 from itertools import count, islice
 
-# Lovelace's program computes B7 (modern B8), the fourth number printed.
+# Lovelace's table computes her B7 (modern B8), the fourth number printed.
 _DEFAULT_COUNT = 4
 
 
@@ -167,24 +171,8 @@ def _unlimited_int_digits() -> Iterator[None]:
         sys.set_int_max_str_digits(old_limit)
 
 
-def main(argv: Sequence[str] | None = None) -> None:
-    """Print Bernoulli numbers, taking arguments from `argv` or the command line.
-
-    Each number is printed as soon as it has been computed.
-
-    >>> main([])
-    B1 = 1/6
-    B3 = -1/30
-    B5 = 1/42
-    B7 = -1/30
-    >>> main(["2"])
-    B1 = 1/6
-    B3 = -1/30
-    >>> main(["--modern", "2"])
-    B2 = 1/6
-    B4 = -1/30
-    >>> main(["0"])
-    """
+def _build_parser() -> argparse.ArgumentParser:
+    """Describe the command-line interface."""
     parser = argparse.ArgumentParser(
         description=__doc__,
         epilog=(
@@ -207,7 +195,28 @@ def main(argv: Sequence[str] | None = None) -> None:
         action="store_true",
         help="label the results B2, B4, B6, ... as is usual today",
     )
-    args = parser.parse_args(argv)
+    return parser
+
+
+def main(argv: Sequence[str] | None = None) -> None:
+    """Print Bernoulli numbers, taking arguments from `argv` or the command line.
+
+    Each number is printed as soon as it has been computed.
+
+    >>> main([])
+    B1 = 1/6
+    B3 = -1/30
+    B5 = 1/42
+    B7 = -1/30
+    >>> main(["2"])
+    B1 = 1/6
+    B3 = -1/30
+    >>> main(["--modern", "2"])
+    B2 = 1/6
+    B4 = -1/30
+    >>> main(["0"])
+    """
+    args = _build_parser().parse_args(argv)
 
     first_index = 2 if args.modern else 1
     with _unlimited_int_digits():
