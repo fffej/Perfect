@@ -240,6 +240,14 @@ def build_parser() -> argparse.ArgumentParser:
         metavar="N",
         help="number of words to show (default: %(default)s)",
     )
+    parser.add_argument(
+        "-i",
+        "--ignore",
+        action="append",
+        default=[],
+        metavar="WORD",
+        help='leave a word such as "the" out of the results (may be repeated)',
+    )
     return parser
 
 
@@ -266,6 +274,10 @@ def run(argv: Sequence[str] | None) -> None:
         counts = count_words(read_lines(args.paths))
     except ReadError as e:
         fail(parser, str(e))
+
+    # Split and normalize ignored words like the input, so that they match it.
+    for word in count_words(args.ignore):
+        del counts[word]  # a Counter allows deleting a word it doesn't contain
 
     with handle_output_errors(parser):
         write_counts(most_common(counts, args.top), sys.stdout)
