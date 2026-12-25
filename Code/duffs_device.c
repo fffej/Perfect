@@ -3,19 +3,24 @@
  *
  * duff_copy() copies `count` shorts from `from` to `to`, unrolled eight ways.
  * The switch jumps into the middle of the do-while, so the leftover
- * (count % 8) copies run first, then the loop runs full passes of eight.
+ * (count % UNROLL) copies run first, then the loop runs full passes of UNROLL.
  * The ranges must not overlap, which `restrict` expresses.
  */
 #include <stddef.h>
 #include <stdio.h>
 
-#define UNROLL   8
-#define SENTINEL ((short)-1)
+enum {
+    UNROLL  = 8,
+    MAX_LEN = 40,
+    GUARD   = 8,                    /* sentinel words on each side of the destination */
+    BUF_LEN = GUARD + MAX_LEN + GUARD
+};
+
+#define SENTINEL ((short)0x5A5A)    /* outside the source value range below */
 
 static void duff_copy(short *restrict to, const short *restrict from, size_t count)
 {
-    /* Required: with count == 0 the do-while would run once, and --passes
-     * would wrap around to SIZE_MAX. */
+    /* With count == 0 the do-while would run once, and --passes would wrap. */
     if (count == 0)
         return;
 
@@ -37,29 +42,41 @@ static void duff_copy(short *restrict to, const short *restrict from, size_t cou
     }
 }
 
-/* Copies n shorts and returns the number of mismatches or stray writes. */
-static int check_copy(const short *from, size_t n)
+static short source[MAX_LEN];
+
+/* Copies n shorts into the middle of a guarded buffer and returns the number
+ * of mismatches or stray writes. */
+static int check_copy(size_t n)
 {
-    enum { PAD = 8, BUF = 40 + PAD };
-    short to[BUF];
+    short buf[BUF_LEN];
+    short *to = buf + GUARD;
     int failures = 0;
 
-    for (size_t i = 0; i < BUF; i++)
-        to[i] = SENTINEL;   /* detects writes past the end */
+    for (size_t i = 0; i < BUF_LEN; i++)
+        buf[i] = SENTINEL;
 
-    duff_copy(to, from, n);
+    duff_copy(to, source, n);
 
     for (size_t i = 0; i < n; i++) {
-        if (to[i] != from[i]) {
+        if (to[i] != source[i]) {
             fprintf(stderr, "count %zu: to[%zu] = %hd, expected %hd\n",
-                    n, i, to[i], from[i]);
+                    n, i, to[i], source[i]);
             failures++;
         }
     }
 
-    for (size_t i = n; i < BUF; i++) {
-        if (to[i] != SENTINEL) {
-            fprintf(stderr, "count %zu: wrote past end at index %zu\n", n, i);
+    for (size_t i = 0; i < GUARD; i++) {
+        if (buf[i] != SENTINEL) {
+            fprintf(stderr, "count %zu: wrote before start at offset %zu\n",
+                    n, i);
+            failures++;
+        }
+    }
+
+    for (size_t i = GUARD + n; i < BUF_LEN; i++) {
+        if (buf[i] != SENTINEL) {
+            fprintf(stderr, "count %zu: wrote past end at offset %zu\n",
+                    n, i - GUARD);
             failures++;
         }
     }
@@ -69,19 +86,20 @@ static int check_copy(const short *from, size_t n)
 
 int main(void)
 {
-    enum { MAX = 40 };
-    short from[MAX];
     int failures = 0;
 
-    for (size_t i = 0; i < MAX; i++)
-        from[i] = (short)((int)i * 3 - 50);
+    for (size_t i = 0; i < MAX_LEN; i++)
+        source[i] = (short)((int)i * 3 - 50);
 
-    /* Test every count from 0 to MAX so that all eight remainders are hit. */
-    for (size_t n = 0; n <= MAX; n++)
-        failures += check_copy(from, n);
+    /* Test every count from 0 to MAX_LEN so that all eight remainders
+     * are hit, with multiple passes for each. */
+    for (size_t n = 0; n <= MAX_LEN; n++)
+        failures += check_copy(n);
 
     if (failures == 0)
-        printf("all copy sizes 0..%d passed\n", MAX);
+        printf("all copy sizes 0..%d passed\n", MAX_LEN);
+    else
+        fprintf(stderr, "%d failure(s)\n", failures);
 
     return failures == 0 ? 0 : 1;
 }
