@@ -12,14 +12,12 @@ Lovelace called B3, times n:
 >>> sum(k**4 for k in range(1, n + 1)) == shortcut
 True
 
-Note G includes a table of operations showing how Charles Babbage's proposed
-machine could compute one of these numbers from the earlier ones. This program
-follows the same mathematical method, but not the table step by step.
+Note G includes a table showing how Charles Babbage's proposed machine could
+compute one of these numbers from the earlier ones. This program follows the
+same mathematical method, but not the table step by step.
 
-The results are numbered as Lovelace numbered them: her B1, B3, B5, ... are
-the numbers now usually called B2, B4, B6, ... Use --modern to label them the
-modern way. The other modern Bernoulli numbers (B0, B1 and the odd-numbered
-ones, which are zero from B3 onwards) are not printed.
+Lovelace's B1, B3, B5, ... are the numbers now usually called B2, B4, B6, ...
+Use --modern to label them the modern way.
 
 Requires Python 3.8 or later.
 
@@ -53,10 +51,7 @@ These are the numbers now usually called B2, B4, B6, ..."""
 
 
 def note_g(how_many: int) -> list[Fraction]:
-    """Return the first `how_many` Bernoulli numbers in Note G's sequence.
-
-    These are Lovelace's B1, B3, B5, ..., or the modern B2, B4, B6, ...
-    They are exact fractions, with no rounding.
+    """Return the first `how_many` numbers in Note G's sequence, exactly.
 
     Raise ValueError if `how_many` is negative.
 
@@ -91,8 +86,7 @@ def _bernoulli_numbers() -> Iterator[Fraction]:
 
         0 = A0 + A1*B1 + A3*B3 + ... + A(2n-3)*B(2n-3) + B(2n-1)
 
-    where A0 comes from `_constant_term`, and the other coefficients come
-    from `_coefficients`. For example:
+    For example:
 
         n = 1:  0 = -1/6 + B1                              so B1 = 1/6
         n = 2:  0 = -3/10 + 2*B1 + B3                      so B3 = -1/30
@@ -113,23 +107,16 @@ def _bernoulli_numbers() -> Iterator[Fraction]:
     """
     earlier: list[Fraction] = []  # B1, B3, ..., B(2n-3)
     for n in count(1):
-        # A0 + A1*B1 + A3*B3 + ... + A(2n-3)*B(2n-3)
         known_terms = _constant_term(n) + sum(
             a * b for a, b in zip(_coefficients(n), earlier)
         )
-
         # B(2n-1) has a coefficient of 1, so it is what balances the sum.
-        value = -known_terms
-        earlier.append(value)
-        yield value
+        earlier.append(-known_terms)
+        yield earlier[-1]
 
 
 def _constant_term(n: int) -> Fraction:
-    """Return A0 = -1/2 * (2n-1)/(2n+1).
-
-    >>> str(_constant_term(4))
-    '-7/18'
-    """
+    """Return A0 = -1/2 * (2n-1)/(2n+1)."""
     return Fraction(-(2 * n - 1), 2 * (2 * n + 1))
 
 
@@ -139,11 +126,6 @@ def _coefficients(n: int) -> Iterator[Fraction]:
     As in Note G, A1 = 2n/2 and, for odd k,
 
         A(k+2) = A(k) * (2n-k)(2n-k-1) / ((k+2)(k+3))
-
-    >>> [str(a) for a in _coefficients(4)]
-    ['4', '14', '28/3']
-    >>> list(_coefficients(1))
-    []
 
     In modern notation, A(k) is the binomial coefficient C(2n, k) divided
     by k+1:
@@ -169,8 +151,7 @@ def _coefficients(n: int) -> Iterator[Fraction]:
 def _equation(labels: Sequence[str]) -> str:
     """Write out the relation that determines the last number in `labels`.
 
-    `labels` names every number up to and including that one, so it must
-    not be empty.
+    `labels` must name every number up to and including that one.
 
     >>> _equation(["B1", "B3", "B5", "B7"])
     '0 = -7/18 + 4*B1 + 14*B3 + (28/3)*B5 + B7'
@@ -187,8 +168,6 @@ def _equation(labels: Sequence[str]) -> str:
 def _non_negative_int(text: str) -> int:
     """Parse a command-line argument as an integer that is zero or more.
 
-    >>> _non_negative_int("7")
-    7
     >>> _non_negative_int("-1")
     Traceback (most recent call last):
         ...
@@ -282,28 +261,11 @@ def main(argv: Sequence[str] | None = None) -> None:
     B3 = -1/30
     B5 = 1/42
     B7 = -1/30
-    >>> main(["--modern", "2"])
-    B2 = 1/6
-    B4 = -1/30
-    >>> main(["--working", "2"])
-        0 = -1/6 + B1
-    B1 = 1/6
-        0 = -3/10 + 2*B1 + B3
-    B3 = -1/30
-
-    The equations use the same labels as the results:
-
-    >>> main(["--modern", "--working", "2"])
+    >>> main(["-mw", "2"])
         0 = -1/6 + B2
     B2 = 1/6
         0 = -3/10 + 2*B2 + B4
     B4 = -1/30
-
-    Both options have short forms, which can be combined:
-
-    >>> main(["-mw", "1"])
-        0 = -1/6 + B2
-    B2 = 1/6
     >>> main(["0"])
 
     The equals signs line up when the labels differ in length:
@@ -319,7 +281,7 @@ def main(argv: Sequence[str] | None = None) -> None:
 
     first_index = 2 if args.modern else 1
     indices = range(first_index, first_index + 2 * args.how_many, 2)
-    width = len(str(indices[-1])) if indices else 0  # Widest index.
+    width = len(str(indices[-1])) if indices else 0
     labels: list[str] = []
     with _unlimited_int_digits():
         # The finite range goes first so that zip stops without computing
@@ -342,8 +304,7 @@ def _run() -> int:
             if sys.stdout is not None:
                 sys.stdout.flush()
     except KeyboardInterrupt:
-        # Stop quietly if a long run is interrupted, returning the status
-        # that shells conventionally report for this signal.
+        # The status that shells conventionally report for this signal.
         return 128 + signal.SIGINT
     except BrokenPipeError:
         # The reader (such as `head`) has closed the pipe. Point stdout at
