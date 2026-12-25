@@ -506,9 +506,9 @@ def parse_arguments(
 
     args.paths = args.paths + literal_paths or [STDIN_PATH]
 
-    # Standard input can only be read once, so it can't serve both purposes.
-    if STDIN_PATH in args.paths and STDIN_PATH in args.stop_words:
-        parser.error("standard input can't supply both the text and the stop words")
+    # Standard input can only be read once, so reject any attempt to use it twice.
+    if (args.paths + args.stop_words).count(STDIN_PATH) > 1:
+        parser.error('standard input ("-") can only be used once')
 
     return args
 
