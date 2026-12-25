@@ -223,30 +223,19 @@ static void print_default_samples(void)
 }
 
 /* Converts a whole string to an input that the approximations support.
- * Returns false, leaving *x unchanged, if that is not possible. */
-static bool parse_input(const char *text, float *x)
+ * Returns false, after describing the problem and leaving *x unchanged, if
+ * that is not possible. */
+static bool read_input(const char *text, float *x)
 {
     char *end;
     const float value = strtof(text, &end);
 
-    if (end == text || *end != '\0' || !isnormal(value) || value <= 0.0F) {
-        return false;
-    }
-    *x = value;
-
-    return true;
-}
-
-/* Like parse_input, but also describes the problem if there is one. */
-static bool read_input(const char *text, float *x)
-{
-    if (parse_input(text, x)) {
+    if (end != text && *end == '\0' && isnormal(value) && value > 0.0F) {
+        *x = value;
         return true;
     }
 
     /* Tell a mistyped or misplaced option apart from a negative number. */
-    char *end;
-    (void)strtof(text, &end);
     const char *problem = text[0] == '-' && end == text
         ? "unknown or misused option"
         : "not a positive, normal, finite float";
@@ -357,30 +346,27 @@ static void print_error_summaries(float first, float last)
     }
 }
 
-static void print_usage(FILE *stream, const char *program)
+static void print_usage(const char *program)
 {
     char min_text[FLOAT_TEXT_SIZE];
     char max_text[FLOAT_TEXT_SIZE];
 
-    fprintf(stream, "Usage: %s [X... | -r A B | -a | -h]\n", program);
-    fputs("  (no arguments)   compare at sample inputs and summarize the "
-          "errors\n"
-          "  X...             compare at the given inputs only\n"
-          "  -r, --range A B  summarize the errors over every float from "
-          "A to B\n"
-          "  -a, --all        summarize the errors over every supported "
-          "input (slow)\n"
-          "  -h, --help       show this usage\n",
-          stream);
-    fprintf(stream,
-            "Each X, A and B must be a positive, normal, finite float "
-            "(%s to %s),\n"
-            "and A must not exceed B.\n",
-            format_float(FLT_MIN, min_text), format_float(FLT_MAX, max_text));
-    fputs("Variants compared:\n", stream);
+    printf("Usage: %s [X... | -r A B | -a | -h]\n", program);
+    puts("  (no arguments)   compare at sample inputs and summarize the "
+         "errors\n"
+         "  X...             compare at the given inputs only\n"
+         "  -r, --range A B  summarize the errors over every float from "
+         "A to B\n"
+         "  -a, --all        summarize the errors over every supported "
+         "input (slow)\n"
+         "  -h, --help       show this usage");
+    printf("Each X, A and B must be a positive, normal, finite float "
+           "(%s to %s),\n"
+           "and A must not exceed B.\n",
+           format_float(FLT_MIN, min_text), format_float(FLT_MAX, max_text));
+    puts("Variants compared:");
     for (size_t v = 0; v < ARRAY_LEN(variants); v++) {
-        fprintf(stream, "  %-8s  %s\n",
-                variants[v].name, variants[v].description);
+        printf("  %-8s  %s\n", variants[v].name, variants[v].description);
     }
 }
 
@@ -409,10 +395,8 @@ static bool print_given_samples(int count, char **texts)
 
     print_sample_header();
     for (int i = 0; i < count; i++) {
-        /* Always true after the check above. */
-        if (parse_input(texts[i], &x)) {
-            print_sample(x);
-        }
+        /* Already validated, so the conversion cannot fail. */
+        print_sample(strtof(texts[i], NULL));
     }
 
     return true;
@@ -483,7 +467,7 @@ static bool run(int argc, char **argv, const char *program)
     if (all) {
         print_error_summaries(FLT_MIN, FLT_MAX);
     } else {
-        print_usage(stdout, program);
+        print_usage(program);
     }
 
     return true;
@@ -507,7 +491,8 @@ int main(int argc, char **argv)
     const char *program = argc > 0 ? argv[0] : "rsqrt";
 
     if (!run(argc, argv, program)) {
-        print_usage(stderr, program);
+        /* A short hint keeps the error messages from scrolling away. */
+        fprintf(stderr, "Try '%s --help' for more information.\n", program);
         return EXIT_USAGE;
     }
 
