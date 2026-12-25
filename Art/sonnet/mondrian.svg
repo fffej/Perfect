@@ -1,26 +1,44 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="560" height="720" viewBox="-80 -84 560 720" role="img" aria-labelledby="title desc">
   <title id="title">Composition with Red, Blue and Yellow, after Mondrian</title>
-  <desc id="desc">A painting in a pale wooden strip frame, hanging on a deep grey gallery wall under a domed brass picture lamp that warms up as the scene opens, then throws a soft fan of light where specks of dust drift slowly, with a pinned museum label below, above a dark skirting board and a polished oak plank floor. A crimson rope hooked between two brass posts, mirrored in the floor, guards the work. A large red square at the upper right, a smaller blue square at the lower left and a small yellow rectangle at the lower right are divided by black bars on off-white, with a small painted monogram near the foot.</desc>
+  <desc id="desc">A painting in a pale wooden strip frame, hanging on a deep grey gallery wall under a domed brass picture lamp. As the scene opens, the lamp glows amber and then warms to full light, spreading down over the painting and revealing specks of dust that drift slowly on the air. A pinned museum label hangs below, above a dark skirting board and a polished oak plank floor that softly mirrors the painting's colours. A crimson rope hooked between two brass posts guards the work. A large red square at the upper right, a smaller blue square at the lower left and a small yellow rectangle at the lower right are divided by black bars on off-white, with a small painted monogram near the foot.</desc>
   <style>
-    /* The picture lamp comes up once, like a filament warming. Each lit
-       element fades to its own resting opacity, so nothing changes afterwards. */
+    /* The picture lamp comes up once, like a filament warming: the hood first,
+       then the light on the painting, then the dust it catches. Each lit element
+       fades to its own resting opacity, so the light holds steady afterwards. */
     .lit { animation: warm-up 2.6s cubic-bezier(0.45, 0, 0.25, 1) 0.5s backwards; }
+    .lit.later { animation-delay: 0.95s; }
+    .lit.last { animation-delay: 2.2s; animation-duration: 3.4s; }
     @keyframes warm-up {
       from { opacity: 0; }
+    }
+    /* The amber of a cold filament, gone once the lamp is up */
+    .ember { opacity: 0; animation: ember 2.4s ease-in-out 0.15s; }
+    @keyframes ember {
+      0% { opacity: 0; }
+      30% { opacity: 0.95; }
+      100% { opacity: 0; }
     }
     .mote { opacity: 0.35; animation: drift 16s ease-in-out infinite alternate; }
     .mote:nth-of-type(3n) { animation-duration: 21s; animation-delay: -8s; }
     .mote:nth-of-type(3n+1) { animation-duration: 18s; animation-delay: -13s; }
     .mote:nth-of-type(4n) { animation-direction: alternate-reverse; animation-delay: -4s; }
     .mote:nth-of-type(5n) { animation-duration: 27s; animation-delay: -19s; }
+    .mote:nth-of-type(7n+2) { animation-name: eddy; }
+    .mote:nth-of-type(7n+5) { animation-name: eddy; animation-duration: 24s; }
     @keyframes drift {
       0% { transform: translate(0, 0); opacity: 0.05; }
       45% { opacity: 0.8; }
       70% { opacity: 0.25; }
       100% { transform: translate(9px, 22px); opacity: 0.55; }
     }
+    @keyframes eddy {
+      0% { transform: translate(0, 0); opacity: 0.1; }
+      35% { transform: translate(-8px, 3px); opacity: 0.7; }
+      65% { transform: translate(-10px, -7px); opacity: 0.2; }
+      100% { transform: translate(-19px, -12px); opacity: 0.6; }
+    }
     @media (prefers-reduced-motion: reduce) {
-      .mote, .lit { animation: none; }
+      .mote, .lit, .ember { animation: none; }
     }
   </style>
   <defs>
@@ -271,6 +289,7 @@
       <rect x="-6" y="546" width="12" height="8" rx="1.5" fill="url(#pole)"/>
       <rect x="-5" y="543" width="10" height="3" rx="1.2" fill="url(#brass)"/>
       <circle cx="0" cy="537.5" r="6.5" fill="url(#pin)"/>
+      <circle cx="-2" cy="535.3" r="1.1" fill="#fffbe8" opacity="0.85"/>
     </g>
     <!-- Old varnish, a little warmer toward the edges -->
     <radialGradient id="varnish" cx="0.5" cy="0.5" r="0.72">
@@ -283,8 +302,8 @@
   <g style="isolation:isolate">
     <rect x="-80" y="-84" width="560" height="720" fill="url(#wall)"/>
     <rect x="-80" y="-84" width="560" height="720" filter="url(#mottle)" opacity="0.14" style="mix-blend-mode:soft-light"/>
-    <ellipse class="lit" cx="200" cy="80" rx="280" ry="280" fill="url(#lamp)" opacity="0.8"/>
-    <path class="lit" d="M127,-33 H273 C353,10 427,150 456,410 H-56 C-27,150 47,10 127,-33 Z" fill="url(#beam)" filter="url(#beam-soft)"/>
+    <ellipse class="lit later" cx="200" cy="80" rx="280" ry="280" fill="url(#lamp)" opacity="0.8"/>
+    <path class="lit later" d="M127,-33 H273 C353,10 427,150 456,410 H-56 C-27,150 47,10 127,-33 Z" fill="url(#beam)" filter="url(#beam-soft)"/>
     <ellipse class="lit" cx="200" cy="-13" rx="170" ry="48" fill="url(#lamp)"/>
     <!-- Light escaping upward from the back of the hood -->
     <ellipse class="lit" cx="200" cy="-55" rx="88" ry="14" fill="url(#lamp)" opacity="0.7"/>
@@ -314,15 +333,21 @@
     <g fill="#24180c" opacity="0.5">
       <path stroke="#24180c" stroke-width="1.6" stroke-linecap="round" d="M-31,605 h0 M-7,605 h0 M-33,611 h0 M-9,611 h0 M10,618 h0 M34,618 h0 M8,624 h0 M32,624 h0 M116,594 h0 M138,594 h0 M115,600 h0 M137,600 h0 M208,610 h0 M232,610 h0 M208,616 h0 M232,616 h0 M254,597 h0 M276,597 h0 M255,603 h0 M277,603 h0 M360,622 h0 M384,622 h0 M363,628 h0 M387,628 h0 M395,600 h0 M418,600 h0 M398,606 h0 M421,606 h0"/>
     </g>
-    <!-- The pale frame and lamplight, softly mirrored in the polish -->
-    <g class="lit" clip-path="url(#floor-area)" style="mix-blend-mode:screen">
-      <g filter="url(#polish)" fill="#fff0cc">
-        <rect x="60" y="590" width="280" height="10" opacity="0.1"/>
-        <rect x="100" y="606" width="200" height="14" opacity="0.07"/>
-        <rect x="170" y="588" width="60" height="44" opacity="0.08"/>
+    <!-- The frame, painted planes and lamplight, softly mirrored in the polish.
+         The foot of the painting reflects nearest the wall. -->
+    <g class="lit later" clip-path="url(#floor-area)" style="mix-blend-mode:screen">
+      <g filter="url(#polish)">
+        <rect x="34" y="588" width="66" height="14" fill="#2b66c4" opacity="0.2"/>
+        <rect x="350" y="587" width="20" height="8" fill="#f6c908" opacity="0.16"/>
+        <rect x="112" y="603" width="254" height="40" fill="#e0301c" opacity="0.13"/>
+        <g fill="#fff0cc">
+          <rect x="60" y="590" width="280" height="10" opacity="0.08"/>
+          <rect x="100" y="606" width="200" height="14" opacity="0.05"/>
+          <rect x="170" y="588" width="60" height="44" opacity="0.08"/>
+        </g>
       </g>
     </g>
-    <ellipse class="lit" cx="200" cy="610" rx="230" ry="30" fill="url(#lamp)" opacity="0.55" style="mix-blend-mode:soft-light"/>
+    <ellipse class="lit later" cx="200" cy="610" rx="230" ry="30" fill="url(#lamp)" opacity="0.55" style="mix-blend-mode:soft-light"/>
     <rect x="-80" y="584" width="560" height="14" fill="url(#floor-shade)"/>
     <rect x="-80" y="584" width="560" height="1.5" fill="#120d07" opacity="0.6"/>
     <rect x="-80" y="566" width="560" height="70" fill="url(#vignette)"/>
@@ -330,7 +355,7 @@
 
   <!-- Shadows of the hung frame: broad, directional and contact -->
   <rect x="14" y="38" width="372" height="390" fill="#15130f" opacity="0.38" filter="url(#ambient)"/>
-  <rect class="lit" x="6" y="18" width="394" height="400" fill="#15130f" opacity="0.44" filter="url(#cast)"/>
+  <rect class="lit later" x="6" y="18" width="394" height="400" fill="#15130f" opacity="0.44" filter="url(#cast)"/>
   <rect x="3" y="6" width="402" height="402" fill="#15130f" opacity="0.48" filter="url(#contact)"/>
 
   <!-- Depth of the frame: its outer right side and underside -->
@@ -459,7 +484,7 @@
         <rect width="400" height="400" filter="url(#grain)" opacity="0.12" style="mix-blend-mode:soft-light"/>
         <rect width="400" height="400" fill="url(#varnish)" style="mix-blend-mode:multiply"/>
         <rect width="400" height="400" fill="url(#light)"/>
-        <rect class="lit" width="400" height="400" fill="url(#sheen)" style="mix-blend-mode:screen"/>
+        <rect class="lit later" width="400" height="400" fill="url(#sheen)" style="mix-blend-mode:screen"/>
       </g>
     </g>
     <!-- Edges of the stretched canvas catching the light -->
@@ -468,18 +493,18 @@
   </g>
 
   <!-- Lamplight washing down over the picture, dimming toward the foot -->
-  <g class="lit" clip-path="url(#canvas)" style="mix-blend-mode:soft-light" pointer-events="none">
+  <g class="lit later" clip-path="url(#canvas)" style="mix-blend-mode:soft-light" pointer-events="none">
     <ellipse cx="200" cy="0" rx="260" ry="270" fill="url(#lamp)"/>
   </g>
-  <g class="lit" clip-path="url(#canvas)" style="mix-blend-mode:screen" pointer-events="none">
+  <g class="lit later" clip-path="url(#canvas)" style="mix-blend-mode:screen" pointer-events="none">
     <ellipse cx="200" cy="0" rx="220" ry="150" fill="url(#lamp)" opacity="0.12"/>
   </g>
-  <rect class="lit" width="400" height="400" fill="url(#falloff)" style="mix-blend-mode:multiply" pointer-events="none"/>
+  <rect class="lit later" width="400" height="400" fill="url(#falloff)" style="mix-blend-mode:multiply" pointer-events="none"/>
   <!-- The top edge of the frame, nearest the lamp, catches the most light -->
-  <ellipse class="lit" cx="200" cy="1" rx="153" ry="1.6" fill="url(#lamp)" pointer-events="none"/>
+  <ellipse class="lit later" cx="200" cy="1" rx="153" ry="1.6" fill="url(#lamp)" pointer-events="none"/>
 
   <!-- Dust turning slowly in the lamplight; drawn without blending so it animates cheaply -->
-  <g class="lit" pointer-events="none">
+  <g class="lit last" pointer-events="none">
     <g fill="url(#speck)">
       <circle class="mote" cx="146" cy="-8" r="1.5"/>
       <circle class="mote" cx="231" cy="-2" r="1.1"/>
@@ -525,10 +550,11 @@
     <path fill="url(#brass)" d="M134,-29 C134,-39 143,-44 156,-44 H244 C257,-44 266,-39 266,-29 Z"/>
     <path fill="url(#hood-ends)" d="M134,-29 C134,-39 143,-44 156,-44 H244 C257,-44 266,-39 266,-29 Z"/>
     <!-- A blurred hint of the painting's red mirrored in the polished brass -->
-    <rect class="lit" x="202" y="-35" width="48" height="3" rx="1.5" fill="#a5301b" opacity="0.28" filter="url(#glow)"/>
+    <rect class="lit later" x="202" y="-35" width="48" height="3" rx="1.5" fill="#a5301b" opacity="0.28" filter="url(#glow)"/>
     <!-- Rolled lower lip and the lit slot beneath it -->
     <rect x="132.5" y="-30.5" width="135" height="3" rx="1.5" fill="url(#brass)"/>
     <rect x="142" y="-27.8" width="116" height="1.8" rx="0.9" fill="#8c7a52"/>
+    <rect class="ember" x="142" y="-28" width="116" height="2.4" rx="1.2" fill="#ff8a2a"/>
     <rect class="lit" x="142" y="-27.8" width="116" height="1.8" rx="0.9" fill="#fff7df"/>
     <ellipse class="lit" cx="200" cy="-25" rx="70" ry="5" fill="url(#lamp)"/>
     <!-- Turned finials -->
@@ -577,10 +603,10 @@
     <g fill="#15100a" filter="url(#card-shadow)">
       <ellipse cx="-33" cy="623" rx="25" ry="5" opacity="0.5"/>
       <ellipse cx="439" cy="623" rx="25" ry="5" opacity="0.5"/>
-      <ellipse class="lit" cx="-52" cy="626" rx="34" ry="4" opacity="0.24"/>
-      <ellipse class="lit" cx="452" cy="626" rx="34" ry="4" opacity="0.24"/>
+      <ellipse class="lit later" cx="-52" cy="626" rx="34" ry="4" opacity="0.24"/>
+      <ellipse class="lit later" cx="452" cy="626" rx="34" ry="4" opacity="0.24"/>
     </g>
-    <path class="lit" fill="none" stroke="#15100a" stroke-width="7" opacity="0.22" filter="url(#card-shadow)" d="M-36,562 Q200,654 436,562"/>
+    <path class="lit later" fill="none" stroke="#15100a" stroke-width="7" opacity="0.22" filter="url(#card-shadow)" d="M-36,562 Q200,654 436,562"/>
     <g opacity="0.24" filter="url(#contact)">
       <use href="#post" transform="translate(-36 1244) scale(1 -1)"/>
       <use href="#post" transform="translate(436 1244) scale(1 -1)"/>
@@ -591,7 +617,7 @@
       <path stroke="#8e1c28" stroke-width="6" d="M-36,549 Q200,641 436,549"/>
       <path stroke="#35060b" stroke-width="7" stroke-opacity="0.35" stroke-dasharray="1.5 5.5" d="M-36,549.5 Q200,641.5 436,549.5"/>
       <path stroke="#c2434c" stroke-width="4" stroke-opacity="0.4" stroke-dasharray="1.5 5.5" stroke-dashoffset="3.5" d="M-36,548.5 Q200,640.5 436,548.5"/>
-      <path class="lit" stroke="#e07a7c" stroke-width="1.2" stroke-opacity="0.7" d="M-36,547 Q200,639 436,547"/>
+      <path class="lit later" stroke="#e07a7c" stroke-width="1.2" stroke-opacity="0.7" d="M-36,547 Q200,639 436,547"/>
     </g>
     <use href="#post" x="-36"/>
     <use href="#post" x="436"/>
