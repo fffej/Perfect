@@ -14,19 +14,19 @@ And bore them, spitting, blistering, back?
 Who bent the ribs to cage that heat?
 Who strung the hocks and hushed the feet?
 And when the heart began to drum,
-Whose hammer faltered, and hung dumb?
+Whose hammer stopped above it, dumb?
 
 Who honed the hooks, and sheathed them deep
-In paws that knead the dark in sleep?
+In paws that knead the moss in sleep?
 Who plunged thee, screaming, in the stream,
 And drew thee out, all stripe and steam?
 
-When leaves turned black, and ponds grew still,
-And frost came feeling down the hill,
+When bracken rusted on the hill
+And frost came feeling for the sill,
 Did he who knelt where lambs are born
 Hear breathing underneath the thorn?
 
-And did he rise, and bar the door,
+Then did he rise, and bar the door,
 And count his lambs, and count once more,
 And hold the least beneath his chin
 While something mewed to be let in?
