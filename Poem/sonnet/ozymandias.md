@@ -45,6 +45,7 @@ The lone and level sands stretch far away.”
 | 5 | *sneer* | a scornful curl of the lip |
 | 6 | *Tell* | show, make clear |
 | 6 | *read* | understood (past tense, said “red”) |
+| 6 | *passions* | strong feelings |
 | 7 | *yet* | still |
 | 7 | *stamped* | pressed or carved into |
 | 8 | *mocked* | imitated or copied; also ridiculed |
@@ -56,6 +57,7 @@ The lone and level sands stretch far away.”
 | 12 | *Nothing beside* | nothing else |
 | 12 | *decay* | decayed remains |
 | 13 | *colossal* | gigantic |
+| 14 | *lone* | lonely, empty of other things |
 
 ---
 
@@ -139,7 +141,7 @@ Both men are gone, but the sneer remains.
 
 ### Then and now
 
-Underline the verbs. Which describe the past, and which the present? What has stopped, and what is still going on?
+Find the verbs. Which describe the past, and which the present? What has stopped, and what is still going on?
 
 <details>
 <summary>One way to answer</summary>
@@ -175,7 +177,7 @@ The full stop in the middle of line 12 is a **caesura** (a pause within a line).
 <details>
 <summary>One way to answer</summary>
 
-The king points proudly to his “Works”; what the traveller finds is a “Wreck”. The second word seems to answer the first. Capitals appear elsewhere in the poem, so treat the visual link as support for this contrast rather than proof of it.
+The king points proudly to his “Works”; what the traveller finds is a “Wreck”. The second word seems to answer the first. Capitals appear elsewhere in the poem and vary between editions, so treat the visual link as support for this contrast rather than proof of it.
 
 </details>
 
@@ -220,7 +222,7 @@ The scheme is *ABABACDCEDEFEF*:
 
 This interlocking pattern follows neither of the two best-known sonnet forms, but recalls both:
 
-- An **Italian (Petrarchan)** sonnet has a turn (***volta***, a shift in direction) where its first eight lines (the **octave**) give way to its last six (the **sestet**). Here the poem moves from the face to the inscription at line 9. The turn is gentle, since one sentence carries on across it.
+- An **Italian (Petrarchan)** sonnet is built from an **octave** (eight lines) and a **sestet** (six), often with a ***volta*** (a turn or shift in direction) between them. Here the poem moves from the face to the inscription at line 9. The turn is gentle, since one sentence carries on across it.
 - The alternating rhymes suggest the **English (Shakespearean)** form, though there is no closing couplet.
 
 The rhyme *things* / *Kings* crosses from octave to sestet, binding the two together and pairing royalty with lifeless objects.
@@ -251,7 +253,7 @@ Which of these readings do you find strongest? Test each one, and the objection 
 
 **The poet and the contest.** Shelley was a political radical and a fierce critic of monarchy and tyranny. He wrote the poem in late 1817 in a friendly competition with the writer Horace Smith, who produced a sonnet on the same subject. Shelley’s poem first appeared in *The Examiner* on 11 January 1818, under the pen name “Glirastes” (“dormouse-lover”, a playful nod to his pet name for Mary Shelley). It was later collected in *Rosalind and Helen* (1819).
 
-**The king.** Ramesses II ruled Egypt for more than sixty years in the thirteenth century BCE and was a great builder of monuments. The poem’s inscription echoes one recorded by the ancient Greek historian Diodorus Siculus: “King of Kings am I, Osymandias. If anyone would know how great I am and where I lie, let him surpass one of my works.” Shelley keeps the royal title and the challenge, but replaces the invitation to surpass the king with a command to despair. What difference does that make to the king’s character?
+**The king.** Ramesses II ruled Egypt for more than sixty years in the thirteenth century BCE and was a great builder of monuments. The ancient Greek historian Diodorus Siculus recorded an inscription that the poem’s words echo: “King of Kings am I, Osymandias. If anyone would know how great I am and where I lie, let him surpass one of my works.” Shelley keeps the royal title and the challenge, but replaces the invitation to surpass the king with a command to despair. What difference does that make to the king’s character?
 
 <details>
 <summary>One way to answer</summary>
@@ -404,6 +406,6 @@ Finally, answer the big question in a sentence or two: **what lasts, and who dec
 <details>
 <summary>Compare with one possible answer</summary>
 
-What lasts may not be what we hoped would last, and others help to decide what it means. Ozymandias wanted to be remembered for his “Works”, but what we see is his “sneer”, as a sculptor read it and a traveller retold it.
+What lasts may not be what we hoped would last, and others help to decide what it means. Ozymandias wanted to be remembered for his “Works”, but what reaches us is his “sneer”, as a sculptor read it and a traveller retold it.
 
 </details>
