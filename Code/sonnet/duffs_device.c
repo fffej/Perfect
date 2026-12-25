@@ -84,6 +84,11 @@ static bool check_length(size_t len)
 {
     assert(len <= MAX_LEN);
 
+    short actual[BUF_LEN];
+    short expected[BUF_LEN];
+    for (size_t i = 0; i < BUF_LEN; i++)
+        actual[i] = expected[i] = SENTINEL;
+
     /* An exact-size allocation lets a sanitizer catch out-of-bounds reads.
      * An empty copy has no source data, so `source` stays null. */
     short *source = NULL;
@@ -94,11 +99,6 @@ static bool check_length(size_t len)
             return false;
         }
     }
-
-    short actual[BUF_LEN];
-    short expected[BUF_LEN];
-    for (size_t i = 0; i < BUF_LEN; i++)
-        actual[i] = expected[i] = SENTINEL;
 
     /* Distinct values expose misplaced or repeated elements. */
     for (size_t i = 0; i < len; i++)
