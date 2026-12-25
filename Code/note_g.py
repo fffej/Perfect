@@ -14,7 +14,7 @@ Usage:
 Run the doctests with:
     python -m doctest -v note_g.py
 
-Doctests:
+Example:
     >>> [str(b) for b in note_g(5)]
     ['1/6', '-1/30', '1/42', '-1/30', '5/66']
 """
@@ -40,6 +40,18 @@ DEFAULT_COUNT: Final = 4
 DEFAULT_DIGITS: Final = 6
 
 
+def _is_zero_index(m: int) -> bool:
+    """Return True if the modern B_m is known to vanish without computation.
+
+    Every odd index m >= 3 has B_m = 0. B_1 is not included: it equals -1/2
+    under the convention used here.
+
+    >>> [_is_zero_index(m) for m in range(6)]
+    [False, False, False, True, False, True]
+    """
+    return m >= 3 and m % 2 == 1
+
+
 def bernoulli_up_to(m_max: int) -> list[Fraction]:
     """Return [B_0, B_1, ..., B_m_max] as exact Fractions.
 
@@ -52,8 +64,8 @@ def bernoulli_up_to(m_max: int) -> list[Fraction]:
         B_m = -(sum_{j<m} C(m+1, j) * B_j) / (m + 1).
 
     At m = 1 this reads 1 + 2*B_1 = 0, so it forces B_1 = -1/2. That is the
-    sign convention used here. Every odd index m >= 3 is exactly zero, so those
-    terms are skipped in the sums and set to zero directly.
+    sign convention used here. Odd indices m >= 3 are exactly zero, so they
+    are set directly and skipped in the sums.
 
     >>> [str(b) for b in bernoulli_up_to(4)]
     ['1', '-1/2', '1/6', '0', '-1/30']
@@ -77,12 +89,11 @@ def bernoulli_up_to(m_max: int) -> list[Fraction]:
 
     b: list[Fraction] = [Fraction(1)]  # B_0
     for m in range(1, m_max + 1):
-        if m >= 3 and m % 2 == 1:
-            b.append(Fraction(0))  # odd index >= 3: known to vanish
+        if _is_zero_index(m):
+            b.append(Fraction(0))
             continue
-        # Only B_0, B_1, and even-indexed terms can be nonzero.
         total = sum(
-            (comb(m + 1, j) * b[j] for j in range(m) if j < 2 or j % 2 == 0),
+            (comb(m + 1, j) * b[j] for j in range(m) if not _is_zero_index(j)),
             Fraction(0),
         )
         b.append(-total / (m + 1))
@@ -122,8 +133,10 @@ def _format_decimal(value: Fraction, digits: int = DEFAULT_DIGITS) -> str:
     '0.166667'
     >>> _format_decimal(Fraction(1, 4), 1)
     '0.3'
-    >>> _format_decimal(Fraction(-1, 4), 1)
-    '-0.3'
+    >>> _format_decimal(Fraction(1, 20), 1)
+    '0.1'
+    >>> _format_decimal(Fraction(-1, 20), 1)
+    '-0.1'
     >>> _format_decimal(Fraction(-1, 10**9))
     '0.000000'
     >>> _format_decimal(Fraction(10**400, 3))[:12]
@@ -137,13 +150,13 @@ def _format_decimal(value: Fraction, digits: int = DEFAULT_DIGITS) -> str:
         raise ValueError("digits must be at least 1")
 
     scale = 10**digits
-    # floor(|value| * scale + 1/2), computed exactly with integer division.
-    # Adding 1/2 before flooring is what sends ties away from zero.
-    numerator = abs(value.numerator) * scale
-    rounded = (2 * numerator + value.denominator) // (2 * value.denominator)
+    # floor(|value| * scale + 1/2), computed exactly with integer arithmetic.
+    # Adding 1/2 before flooring sends ties away from zero.
+    scaled = abs(value.numerator) * scale
+    rounded = (2 * scaled + value.denominator) // (2 * value.denominator)
 
     int_part, frac_part = divmod(rounded, scale)
-    # Omit the sign when the result rounds to zero, so "-0.000000" never appears.
+    # Drop the sign when the result rounds to zero, so "-0.000000" never appears.
     sign = "-" if value < 0 and rounded != 0 else ""
     return f"{sign}{int_part}.{frac_part:0{digits}d}"
 
