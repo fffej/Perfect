@@ -8,8 +8,8 @@ Could frame thy fearful symmetry?
 
 In what deeps, what starless skies,
 Smouldered first thy lantern eyes?
-Who on wings of smoke would rise?
-Whose bare hand would seize the prize?
+Who on wings of smoke would rise,
+Reaching bare-hand for the prize?
 
 And what shoulder, & what art,
 Could twist the sinews of thy heart?
@@ -18,8 +18,8 @@ Did thy maker thrill, or dread?
 
 What the hammer? what the chain?
 In what furnace seethed thy brain?
-What the anvil? whose the grip
-Dared not let thee writhe and slip?
+What the anvil? what the grip
+Held thee, writhing, lest thou slip?
 
 When the stars threw down their spears
 And salted heaven with their tears,
