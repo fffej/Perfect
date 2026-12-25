@@ -18,7 +18,7 @@ What hammer, hearing it, fell dumb?
 
 Who honed the hooks, and sheathed them deep
 In paws as innocent as sleep?
-Who quenched thee, hissing, in the stream,
+Who plunged thee, screaming, in the stream,
 And drew thee out, still striped with steam?
 
 When all the stars stood sentry-still
@@ -28,10 +28,10 @@ Hear breathing underneath the thorn?
 
 And did he rise and bar the door,
 And count his lambs, and count once more,
-And tuck the least beneath his chin
+And hold the least beneath his chin
 While something purred to be let in?
 
 Tyger Tyger, burning bright,
 In the forests of the night:
 What immortal heart could bear
-To love thee, and to leave thee there?
+To make thee, love thee, leave thee there?
