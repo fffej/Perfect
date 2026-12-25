@@ -114,6 +114,9 @@
     <filter id="contact" x="-5%" y="-10%" width="110%" height="120%">
       <feGaussianBlur stdDeviation="1.2"/>
     </filter>
+    <filter id="card-shadow" x="-10%" y="-30%" width="120%" height="160%">
+      <feGaussianBlur stdDeviation="3.5"/>
+    </filter>
     <filter id="lamp-shadow" filterUnits="userSpaceOnUse" x="90" y="-50" width="220" height="80">
       <feGaussianBlur stdDeviation="4"/>
     </filter>
@@ -163,6 +166,13 @@
       <stop offset="0.76" stop-color="#79602a"/>
       <stop offset="0.9" stop-color="#5a431b"/>
       <stop offset="1" stop-color="#9a7c38"/>
+    </linearGradient>
+    <!-- Darkening toward the turned-away ends of the hood -->
+    <linearGradient id="hood-ends" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#2e2008" stop-opacity="0.45"/>
+      <stop offset="0.2" stop-color="#2e2008" stop-opacity="0"/>
+      <stop offset="0.75" stop-color="#2e2008" stop-opacity="0"/>
+      <stop offset="1" stop-color="#2e2008" stop-opacity="0.55"/>
     </linearGradient>
     <!-- Upright brass rod, lit from the left -->
     <linearGradient id="stem" x1="0" y1="0" x2="1" y2="0">
@@ -316,6 +326,8 @@
     <ellipse cx="200" cy="0" rx="260" ry="270" fill="url(#lamp)"/>
   </g>
   <rect width="400" height="400" fill="url(#falloff)" style="mix-blend-mode:multiply" pointer-events="none"/>
+  <!-- The top edge of the frame, nearest the lamp, catches the most light -->
+  <ellipse cx="200" cy="1" rx="130" ry="1.6" fill="url(#lamp)" pointer-events="none"/>
 
   <!-- Brass picture lamp, its stems rising from behind the frame -->
   <g fill="#24211b" opacity="0.28" filter="url(#lamp-shadow)">
@@ -332,6 +344,7 @@
   </g>
   <ellipse cx="200" cy="-27" rx="82" ry="9" fill="url(#lamp)"/>
   <rect x="132" y="-41" width="136" height="13" rx="4" fill="url(#brass)"/>
+  <rect x="132" y="-41" width="136" height="13" rx="4" fill="url(#hood-ends)"/>
   <!-- Turned end caps and their finials -->
   <g fill="url(#brass)">
     <rect x="130" y="-42" width="8" height="15" rx="2.5"/>
@@ -346,7 +359,8 @@
   <ellipse cx="200" cy="-26" rx="66" ry="4" fill="url(#lamp)"/>
 
   <!-- Gallery label, held by two small brass pins -->
-  <rect x="114" y="440" width="172" height="44" fill="#24211b" opacity="0.28" filter="url(#contact)"/>
+  <rect x="116" y="443" width="170" height="44" fill="#24211b" opacity="0.2" filter="url(#card-shadow)"/>
+  <rect x="114" y="439" width="171" height="43" fill="#24211b" opacity="0.24" filter="url(#contact)"/>
   <rect x="113" y="437" width="172" height="44" rx="0.8" fill="#f1efe8"/>
   <rect x="113" y="437" width="172" height="44" rx="0.8" fill="url(#light)"/>
   <g fill="url(#brass)">
@@ -354,8 +368,8 @@
     <circle cx="280" cy="442" r="1.7"/>
   </g>
   <g font-family="Helvetica Neue, Helvetica, Arial, sans-serif" text-anchor="middle">
-    <text x="199" y="451.5" font-size="7.2" font-weight="bold" fill="#24221e" textLength="146" lengthAdjust="spacingAndGlyphs">Composition with Red, Blue and Yellow</text>
+    <text x="199" y="451.5" font-size="7.2" font-weight="bold" font-style="italic" fill="#24221e" textLength="146" lengthAdjust="spacingAndGlyphs">Composition with Red, Blue and Yellow</text>
     <text x="199" y="463" font-size="6.4" fill="#4b4842">after Piet Mondrian (1872–1944)</text>
-    <text x="199" y="473.5" font-size="5.8" fill="#6b675f">Original: 1930, oil on canvas</text>
+    <text x="199" y="473.5" font-size="5.6" fill="#6b675f">Original: 1930, oil on canvas, Kunsthaus Zürich</text>
   </g>
 </svg>
