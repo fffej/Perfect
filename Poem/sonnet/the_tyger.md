@@ -9,7 +9,7 @@ Could frame thy fearful symmetry?
 Beneath what seas, what sunless skies,
 Lay banked the furnace of thine eyes?
 Who reached bare-armed into the black
-And bore it, blistered, blazing, back?
+And bore it, blistering, blazing, back?
 
 Who bent the ribs to cage that heat?
 Who strung the hocks and hushed the feet?
@@ -27,11 +27,12 @@ Did he who knelt where lambs are born
 Hear thee breathing in the corn?
 
 Did he rise and bar the door,
-And count his lambs, and count them more,
+And count his lambs, then count once more,
 And clutch the smallest, wool to chin,
 While something purred to be let in?
 
 Tyger Tyger, burning bright,
 In the forests of the night:
 What immortal hand or eye,
-Having loosed thee, dared to shut that eye?
+Having loosed thee, dares to lie
+Down in the dark, and close that eye?
