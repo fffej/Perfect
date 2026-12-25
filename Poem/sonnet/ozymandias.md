@@ -4,13 +4,13 @@
 
 **The big question:** what lasts, and who decides how we are remembered?
 
+**Before you read:** picture a statue built to make people afraid. What expression is on its face? What is written underneath? Jot down your answers. You will return to them at the end.
+
 **In this guide:** [The poem](#the-poem) · [First responses](#first-responses) · [Looking closer](#looking-closer) · [Background](#background) · [A companion poem](#a-companion-poem) · [Your response](#your-response) · [One last look](#one-last-look)
 
 **How to use it:** try each question before opening the answer beneath it. Answers to interpretive questions are suggestions, so disagree with them if the text lets you.
 
 **Short on time?** Read the poem, try [First responses](#first-responses) and [lines 6–8](#untangling-lines-68), then finish with [One last look](#one-last-look).
-
-**Before you read:** picture a statue built to make people afraid. What expression is on its face? What is written underneath? Jot down your answers. You will return to them at the end.
 
 ---
 
@@ -40,6 +40,7 @@ The lone and level sands stretch far away.”
 | 1 | *antique* | ancient |
 | 2 | *trunkless* | without a torso |
 | 4 | *visage* | face |
+| 5 | *sneer* | a scornful curl of the lip |
 | 6 | *Tell* | show, make clear |
 | 6 | *read* | understood (past tense, said “red”) |
 | 7 | *yet* | still |
@@ -113,7 +114,7 @@ The king addresses the “Mighty” directly, yet others now decide how he is he
 
 The grammar here is famously knotted. Take it one step at a time:
 
-1. What is doing the telling?
+1. What is doing the telling? (Look back to line 5 and earlier.)
 2. What *survives* what? (Try reading *survive* as “outlive”.)
 3. Whose are the “hand” and the “heart”?
 
@@ -211,9 +212,18 @@ This interlocking pattern follows neither of the two best-known sonnet forms, bu
 
 The rhyme *things* / *Kings* crosses from octave to sestet, binding the two together and pairing royalty with lifeless objects.
 
+**Think about it:** why might a poem about a broken monument not fit neatly into either form?
+
+<details>
+<summary>One way to answer</summary>
+
+The borrowed and mismatched patterns can feel like fragments of older structures, much as the statue survives only in pieces. Yet the poem still holds together as fourteen lines, so you might argue instead that its form outlasts the breakage.
+
+</details>
+
 ### Themes
 
-Test each reading, and the objection to it, against the text.
+Which of these readings do you find strongest? Test each one, and the objection to it, against the text.
 
 | Theme | In the poem | One reading | But consider |
 |---|---|---|---|
@@ -350,7 +360,7 @@ One possible reply: what survives is not the picture of himself that the king wa
 - Does the first sentence make a claim that someone could disagree with?
 - Is each quotation exact and worked into your own sentence?
 - Do you explain what particular words do, not just what they mean?
-- Does your last sentence return to your claim?
+- Does your last sentence return to your claim and add something to it?
 
 ### Try it yourself
 
