@@ -105,6 +105,7 @@ static float Q_rsqrt(float x)
         return NAN;
     if (x == 0.0F)
         return INFINITY;
+    /* Must be handled explicitly: the bit trick does not map +inf to 0. */
     if (isinf(x))
         return 0.0F;
 
@@ -152,8 +153,8 @@ static bool check_special_cases(void)
     ok &= check(Q_rsqrt(INFINITY) == 0.0F,  "Q_rsqrt(+inf) is not 0");
 
     /* Subnormals are outside the verified range but should not blow up. */
-    const float tiny = FLT_TRUE_MIN;
-    ok &= check(isfinite(Q_rsqrt(tiny)) && Q_rsqrt(tiny) > 0.0F,
+    const float sub = Q_rsqrt(FLT_TRUE_MIN);
+    ok &= check(isfinite(sub) && sub > 0.0F,
                 "Q_rsqrt(smallest subnormal) is not a positive finite value");
 
     return ok;
@@ -182,6 +183,7 @@ static void print_samples(void)
 typedef struct {
     uint64_t count;        /* inputs visited                                 */
     uint64_t nonfinite;    /* inputs whose error was NaN or infinite         */
+    uint64_t finite;       /* inputs whose error was finite                  */
     float    worst_x;      /* finite input with the largest |relative error| */
     float    worst_approx; /* Q_rsqrt(worst_x)                               */
     double   worst_rel;    /* signed relative error at worst_x               */
@@ -193,9 +195,8 @@ typedef struct {
 /*
  * Exhaustive sweep over all positive normal floats. Their bit patterns are
  * contiguous from FIRST_NORMAL_BITS to LAST_NORMAL_BITS, so each is visited
- * exactly once. The loop bound is inclusive and the increment past
- * LAST_NORMAL_BITS produces 0x7F800000 (+infinity), which fits in uint32_t,
- * so the counter never wraps.
+ * exactly once. The loop cannot overflow: after LAST_NORMAL_BITS the counter
+ * reaches 0x7F800000 (+infinity), which fits in uint32_t and fails the test.
  */
 static SweepResult sweep(void)
 {
@@ -218,11 +219,12 @@ static SweepResult sweep(void)
 
         /*
          * NaN or infinite errors would compare unpredictably against the
-         * extremes, so count them separately.
+         * extremes, so they are counted separately and excluded from the
+         * statistics.
          */
-        if (!isfinite(rel)) {
-            r.nonfinite++;
-        } else {
+        if (isfinite(rel)) {
+            r.finite++;
+
             if (rel < r.min_rel)
                 r.min_rel = rel;
             if (rel > r.max_rel)
@@ -233,6 +235,8 @@ static SweepResult sweep(void)
                 r.worst_x      = x;
                 r.worst_approx = approx;
             }
+        } else {
+            r.nonfinite++;
         }
 
         if (((bits - FIRST_NORMAL_BITS) & PROGRESS_MASK) == 0)
@@ -277,6 +281,8 @@ int main(void)
     ok &= check(r.nonfinite == 0, "some inputs produced NaN or infinity");
     if (r.nonfinite != 0)
         fprintf(stderr, "      %" PRIu64 " inputs affected\n", r.nonfinite);
+
+    ok &= check(r.finite > 0, "no finite errors were measured");
 
     ok &= check(r.max_abs_rel <= MAX_REL_ERR, "maximum error exceeds bound");
     if (r.max_abs_rel > MAX_REL_ERR)
