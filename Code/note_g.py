@@ -1,10 +1,10 @@
 """Bernoulli numbers from Ada Lovelace's Note G (1843), computed exactly.
 
-Note G is one of the notes appended to Lovelace's translation of Luigi
+Note G is one of the notes Lovelace appended to her translation of Luigi
 Menabrea's memoir on Charles Babbage's Analytical Engine. It gives a program
 for computing Bernoulli numbers under a subscript convention shifted from the
-modern one: Note G's B_k is the modern B_{2k}. So Ada's B_1 is the modern B_2,
-Ada's B_2 is the modern B_4, and so on.
+modern one: Note G's B_k is the modern B_{2k}. Ada's B_1 is therefore the
+modern B_2, Ada's B_2 is the modern B_4, and so on.
 
 This module uses the convention B_1 = -1/2. Under it, every odd-indexed modern
 value B_m with m >= 3 is zero, so those values are skipped rather than computed.
@@ -138,11 +138,11 @@ def bernoulli_up_to(m_max: int) -> list[Fraction]:
 
 
 def note_g(n: int) -> list[Fraction]:
-    """Return the first n Note G values, modern B_2, B_4, ..., B_{2n}.
+    """Return the first n Note G values: modern B_2, B_4, ..., B_{2n}.
 
-    The recurrence needs every lower index, so this computes B_0 through
+    The recurrence depends on every lower index, so this computes B_0 through
     B_{2n} and keeps the even-indexed values from B_2 onward. Numerators and
-    denominators grow quickly with n, so this suits modest n.
+    denominators grow quickly with n, so this is practical only for modest n.
 
     >>> [str(b) for b in note_g(3)]
     ['1/6', '-1/30', '1/42']
@@ -172,8 +172,8 @@ def _format_decimal(value: Fraction, digits: int = DEFAULT_DIGITS) -> str:
     """Return value as a decimal string rounded to `digits` places.
 
     Ties round away from zero. Rounding uses integer arithmetic only, so it
-    introduces no floating-point error. A result that rounds to zero is
-    never printed with a minus sign.
+    introduces no floating-point error. A value that rounds to zero is never
+    printed with a minus sign.
 
     >>> _format_decimal(Fraction(0))
     '0.000000'
@@ -209,7 +209,7 @@ def _format_decimal(value: Fraction, digits: int = DEFAULT_DIGITS) -> str:
     magnitude = abs(value)
 
     # floor(|value| * scale + 1/2), computed exactly in integers. Doubling
-    # the numerator and denominator keeps the 1/2 in integer form.
+    # numerator and denominator keeps the 1/2 in integer form.
     rounded = (
         2 * magnitude.numerator * scale + magnitude.denominator
     ) // (2 * magnitude.denominator)
@@ -223,7 +223,7 @@ def format_row(k: int, value: Fraction) -> str:
     """Format the k-th Note G value with both Ada's and the modern subscript.
 
     k is 1-based. Ada's B_{2k-1} is the modern B_{2k}, so k=1 gives
-    Ada's B_1 = standard B_2.
+    Ada's B_1, which is the standard B_2.
 
     >>> print(format_row(1, Fraction(1, 6)))
     Ada B_1 = standard B_2 = 1/6  (~0.166667)
