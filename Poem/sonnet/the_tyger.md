@@ -16,17 +16,17 @@ Who strung the hocks and hushed the feet?
 And when thy heart began to drum,
 What hammer, hearing it, fell dumb?
 
-Who honed the claw, and bade it sleep
-Sheathed in a paw as soft as sheep?
+Who honed the claw, then hid it deep
+Inside a paw as soft as sleep?
 Who drew thee, hissing, from the stream,
-Barred by the tongs and robed in steam?
+Striped by the tongs and robed in steam?
 
 When the stars threw down their spears
 And salted all the dark with tears,
 Did he who knelt to fold the fleece
 Hear thee wake, and whisper, *Peace*?
-Or did he count his flock by night,
-And count again, and bar it tight?
+Or did he count his lambs that night,
+Then count again by candlelight?
 
 Tyger Tyger, burning bright,
 In the forests of the night:
