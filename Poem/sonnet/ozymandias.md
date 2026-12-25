@@ -21,7 +21,7 @@ The lone and level sands stretch far away.”
 
 ## In brief
 
-A traveller describes a shattered statue in the desert. Its inscription tells the mighty to look on the king’s works and despair, but no works are left to see.
+A traveller describes a broken statue in the desert. Its inscription orders the mighty to look on the king’s works and despair, but there are no works left to see.
 
 ## How the poem moves
 
@@ -41,12 +41,12 @@ A traveller describes a shattered statue in the desert. Its inscription tells th
 | 2 | *trunkless* | without a torso |
 | 4 | *visage* | face |
 | 6 | *read* | perceived, understood |
-| 7 | *survive* | outlive (what they outlive is the *hand* and *heart* of line 8) |
+| 7 | *survive* | outlive (a verb whose objects arrive in line 8) |
 | 8 | *mocked* | imitated, with a suggestion of “ridiculed” |
-| 8 | *the heart that fed* | the king’s heart, which nourished those passions |
+| 8 | *fed* | nourished (the passions) |
 | 10 | *Ozymandias* | a Greek name for the pharaoh Ramesses II, derived from part of his throne name |
 | 11 | *ye Mighty* | other powerful rulers |
-| 12 | *Nothing beside remains* | nothing else is left |
+| 12 | *Nothing beside* | nothing else |
 | 13 | *colossal* | gigantic |
 
 ## Three close readings
@@ -55,7 +55,7 @@ A traveller describes a shattered statue in the desert. Its inscription tells th
 
 **The irony of line 11.** The king meant that rival rulers should despair of ever equalling his works. Amid the ruins, the words suggest a different reason for despair: the rivals’ own works will fare no better. The inscription has not changed, but its surroundings have transformed its meaning.
 
-**The last three lines.** “Nothing beside remains” is the barest statement in the poem, and it follows immediately after the grandest. Neither the speaker nor the traveller states a moral. The eye simply moves outward, past the “colossal Wreck”, to sand that seems to have no end.
+**The last three lines.** The barest statement in the poem, “Nothing beside remains,” follows immediately after the grandest. Neither the speaker nor the traveller states a moral. The eye simply moves outward, past the “colossal Wreck”, to sand that seems to have no end.
 
 ## Form and sound
 
@@ -73,9 +73,9 @@ Some rhymes are only approximate, such as *stone* / *frown* and *appear* / *desp
 
 ## Themes
 
-- **The impermanence of power:** the works meant to proclaim the king’s greatness now testify to its end.
-- **The endurance and limits of art:** the sculpture has outlasted the king’s power, yet it too lies broken. The poem, made of words rather than stone, is still being read.
-- **Pride:** the “sneer of cold command” and the inscription present a ruler certain of his supremacy, a certainty the ruins expose as hollow.
+- **The impermanence of power:** the monument meant to proclaim the king’s greatness now testifies to its end.
+- **The endurance and limits of art:** the sculpture has outlasted its maker and its subject, yet it too lies broken. The poem, made of words rather than stone, is still being read.
+- **Pride:** the sneer and the inscription present a ruler certain of his supremacy, a certainty the ruins expose as hollow.
 - **Time and nature:** the desert dwarfs all that is left of him.
 
 ## Background
@@ -84,7 +84,7 @@ Shelley wrote the poem in late 1817 in a friendly competition with the writer Ho
 
 The inscription echoes one recorded by the ancient Greek historian Diodorus Siculus: “King of Kings am I, Osymandias. If anyone would know how great I am and where I lie, let him surpass one of my works.” Shelley keeps the royal title and the challenge, but replaces the invitation to surpass the king with a command to despair.
 
-News that the British Museum was to receive a colossal bust of Ramesses II, known as the “Younger Memnon”, was also attracting interest at the time. However, the bust did not reach England until 1818, after the poem was written, so the sonnet should not be read as an eyewitness description of it.
+News that the British Museum was to receive a colossal bust of Ramesses II, known as the “Younger Memnon”, was also attracting interest at the time. The bust did not reach England until 1818, however, after the poem was written, so the sonnet should not be read as an eyewitness description of it.
 
 ## A companion poem
 
