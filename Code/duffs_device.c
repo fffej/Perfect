@@ -9,8 +9,9 @@
  * The test runs every length in [0, MAX_LEN] from every source offset in
  * [0, UNROLL) to every destination offset in [0, UNROLL):
  *
- *   - Each destination is a heap buffer with sentinel words on both sides, so
- *     any write outside the destination range is caught by value checks.
+ *   - Each destination lives in a heap buffer with sentinel words on both
+ *     sides, so any write outside the destination range is caught by value
+ *     checks.
  *   - Source values are all distinct, so a copy from the wrong place fails.
  *   - Each source is a separate heap block of exactly soff + n shorts, so any
  *     read past the copied range is out of bounds. Value checks cannot see
@@ -43,7 +44,7 @@ enum {
     SENTINEL    = 12345
 };
 
-/* The largest source value. Source value i is SRC_STEP * i + SRC_OFFSET. */
+/* Largest source value. Source value i is SRC_STEP * i + SRC_OFFSET. */
 #define SRC_TOP (SRC_STEP * (SRC_MAX - 1) + SRC_OFFSET)
 
 /* The case labels in duff_copy() are written for exactly UNROLL == 8. */
@@ -101,6 +102,7 @@ static void PRINTF_LIKE(2, 3) report_case(const copy_case *c, const char *fmt, .
     va_end(ap);
 }
 
+/* Value stored at index i of the source. */
 static short source_value(size_t i)
 {
     return (short)(SRC_STEP * (int)i + SRC_OFFSET);
@@ -157,9 +159,9 @@ static bool source_intact(const short *src, size_t n, const copy_case *c)
     return true;
 }
 
-/* Returns true if buf holds the expected copy of c->n shorts at index head,
- * with SENTINEL everywhere else. The expected copy is source values
- * c->soff .. c->soff + c->n - 1. */
+/* Returns true if buf holds the expected copy of c->n shorts starting at
+ * index head, with SENTINEL everywhere else. The expected copy is source
+ * values c->soff .. c->soff + c->n - 1. */
 static bool destination_ok(const short *buf, size_t head, const copy_case *c)
 {
     for (size_t i = 0; i < BUF_LEN; i++) {
@@ -194,26 +196,22 @@ static bool check_copy(const copy_case *c)
      * pointer. */
     short *src_mem = malloc((src_len ? src_len : 1) * sizeof *src_mem);
     short *buf = malloc(BUF_LEN * sizeof *buf);
+    bool ok = false;
+
     if (src_mem == NULL || buf == NULL) {
         report_case(c, "out of memory\n");
-        free(src_mem);
-        free(buf);
-        return false;
+    } else {
+        for (size_t i = 0; i < src_len; i++)
+            src_mem[i] = source_value(i);
+
+        for (size_t i = 0; i < BUF_LEN; i++)
+            buf[i] = SENTINEL;
+
+        duff_copy(buf + head, src_mem + c->soff, c->n);
+
+        ok = destination_ok(buf, head, c)
+          && source_intact(src_mem, src_len, c);
     }
-
-    for (size_t i = 0; i < src_len; i++)
-        src_mem[i] = source_value(i);
-
-    for (size_t i = 0; i < BUF_LEN; i++)
-        buf[i] = SENTINEL;
-
-    const short *src = src_mem + c->soff;
-    short *dst = buf + head;
-
-    duff_copy(dst, src, c->n);
-
-    bool ok = destination_ok(buf, head, c)
-           && source_intact(src_mem, src_len, c);
 
     free(src_mem);
     free(buf);
