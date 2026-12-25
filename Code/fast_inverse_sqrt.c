@@ -2,10 +2,14 @@
  * Fast inverse square root, popularized by Quake III Arena.
  *
  * Computes 1/sqrt(x) by reinterpreting the bits of a float as an integer to
- * get a rough initial guess, then refining it with one Newton-Raphson step.
- * The worst-case relative error is about 0.175%. main() checks this by
- * testing every positive normal float (about 2^31 values; expect tens of
- * seconds at -O2).
+ * get a rough initial guess, then refining it with one Newton-Raphson step:
+ *
+ *     y0 = bits_to_float(MAGIC - (float_to_bits(x) >> 1))
+ *     y1 = y0 * (1.5 - 0.5 * x * y0 * y0)
+ *
+ * The worst-case relative error is about 0.175%. main() first checks the
+ * special-case behavior, then tests every positive normal float (about 2.1
+ * billion values, roughly a minute at -O2).
  *
  * Requires C11 and IEEE 754 binary32 floats (checked at compile time).
  *
@@ -26,21 +30,23 @@ static_assert(FLT_RADIX == 2 && FLT_MANT_DIG == 24 && FLT_MAX_EXP == 128,
               "float must be IEEE 754 binary32");
 
 /*
- * Magic constant for the initial guess. The original Quake value is
- * 0x5f3759df. Lomont's refined value, 0x5f375a86, yields a smaller error
- * after one step. Define RSQRT_MAGIC on the compiler command line to compare.
+ * Magic constant for the initial guess. Quake used 0x5f3759df. Lomont's
+ * refined value, 0x5f375a86, gives a smaller error after one step.
+ * Override on the command line to compare, e.g. -DRSQRT_MAGIC=0x5f375a86.
  */
 #ifndef RSQRT_MAGIC
-#define RSQRT_MAGIC  UINT32_C(0x5f3759df)
+#define RSQRT_MAGIC UINT32_C(0x5f3759df)
 #endif
 
-/* Documented bound, with headroom over the measured worst case of ~1.75e-3. */
-#define MAX_REL_ERR  2.0e-3
+/* Documented bound, with headroom over the measured worst case (~1.75e-3). */
+#define MAX_REL_ERR 2.0e-3
 
-/* Positive normal floats: bit patterns 0x00800000..0x7F7FFFFF inclusive. */
-#define NORMAL_COUNT UINT64_C(0x7F000000)
+/* Positive normal floats occupy bit patterns 0x00800000..0x7F7FFFFF inclusive. */
+#define FIRST_NORMAL_BITS UINT32_C(0x00800000)
+#define LAST_NORMAL_BITS  UINT32_C(0x7F7FFFFF)
+#define NORMAL_COUNT      (UINT64_C(0x7F7FFFFF) - UINT64_C(0x00800000) + 1)
 
-/* A progress dot is printed to stderr every 2^PROGRESS_SHIFT values. */
+/* A progress dot is written to stderr every 2^PROGRESS_SHIFT values. */
 #define PROGRESS_SHIFT 24
 
 static uint32_t float_to_bits(float f)
@@ -78,10 +84,10 @@ static float Q_rsqrt(float x)
         return 0.0F;
 
     const float    half = 0.5F * x;
-    const uint32_t i    = RSQRT_MAGIC - (float_to_bits(x) >> 1);  /* magic initial guess */
+    const uint32_t i    = RSQRT_MAGIC - (float_to_bits(x) >> 1);
     const float    y    = bits_to_float(i);
 
-    return y * (1.5F - half * y * y);                             /* one Newton-Raphson step */
+    return y * (1.5F - half * y * y);
 }
 
 /* Signed relative error of approx against the exact value, computed in double. */
@@ -91,8 +97,38 @@ static double rel_error(float x, float approx)
     return ((double)approx - exact) / exact;
 }
 
+#define CHECK(cond, msg)                                \
+    do {                                                \
+        if (!(cond)) {                                  \
+            fprintf(stderr, "FAIL: %s\n", (msg));       \
+            return 0;                                   \
+        }                                               \
+    } while (0)
+
+/* Verifies the documented special-case behavior of Q_rsqrt. */
+static int check_special_cases(void)
+{
+    CHECK(isnan(Q_rsqrt(NAN)),        "Q_rsqrt(NaN) is not NaN");
+    CHECK(isnan(Q_rsqrt(-1.0F)),      "Q_rsqrt(-1) is not NaN");
+    CHECK(isnan(Q_rsqrt(-INFINITY)),  "Q_rsqrt(-inf) is not NaN");
+    CHECK(Q_rsqrt(0.0F) == INFINITY,  "Q_rsqrt(+0) is not +inf");
+    CHECK(Q_rsqrt(-0.0F) == INFINITY, "Q_rsqrt(-0) is not +inf");
+    CHECK(Q_rsqrt(INFINITY) == 0.0F,  "Q_rsqrt(+inf) is not 0");
+    return 1;
+}
+
 int main(void)
 {
+    if (!check_special_cases())
+        return EXIT_FAILURE;
+
+    /* Confirm the hard-coded bit boundaries match this platform's float format. */
+    if (float_to_bits(FLT_MIN) != FIRST_NORMAL_BITS ||
+        float_to_bits(FLT_MAX) != LAST_NORMAL_BITS) {
+        fprintf(stderr, "internal error: unexpected float encoding\n");
+        return EXIT_FAILURE;
+    }
+
     static const float samples[] = {
         0.01F, 0.25F, 1.0F, 2.0F, 4.0F, 100.0F, 1.0e6F
     };
@@ -114,19 +150,15 @@ int main(void)
      * visits each one exactly once. Subnormals, infinity, and NaN are
      * excluded.
      *
-     * The loop breaks after testing `last` rather than using `b <= last`,
-     * so it cannot wrap even if `last` were ever 0xFFFFFFFF.
+     * The loop breaks after testing LAST_NORMAL_BITS before incrementing,
+     * so it cannot wrap around.
      */
-    const uint32_t first = float_to_bits(FLT_MIN);
-    const uint32_t last  = float_to_bits(FLT_MAX);
-
     double   max_rel    = 0.0;
-    uint32_t worst_bits = first;
+    uint32_t worst_bits = FIRST_NORMAL_BITS;
     uint64_t tested     = 0;
 
     fprintf(stderr, "sweeping");
-    uint32_t b = first;
-    for (;;) {
+    for (uint32_t b = FIRST_NORMAL_BITS; ; b++) {
         const float  x   = bits_to_float(b);
         const double rel = fabs(rel_error(x, Q_rsqrt(x)));
 
@@ -138,15 +170,14 @@ int main(void)
         if ((tested & ((UINT64_C(1) << PROGRESS_SHIFT) - 1)) == 0)
             fputc('.', stderr);
 
-        if (b == last)
+        if (b == LAST_NORMAL_BITS)
             break;
-        b++;
     }
     fputc('\n', stderr);
 
     if (tested != NORMAL_COUNT) {
         fprintf(stderr, "internal error: tested %" PRIu64 " values, expected %" PRIu64 "\n",
-                tested, NORMAL_COUNT);
+                tested, (uint64_t)NORMAL_COUNT);
         return EXIT_FAILURE;
     }
 
