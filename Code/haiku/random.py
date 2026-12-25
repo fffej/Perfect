@@ -22,8 +22,15 @@ DEFAULT_COUNT: Final[int] = 5
 _DEFAULT_RNG: Final = random.Random()
 
 
+def _resolve_rng(rng: random.Random | None) -> random.Random:
+    """Return `rng`, or the shared module-level generator if it is None."""
+    return _DEFAULT_RNG if rng is None else rng
+
+
 @dataclass(frozen=True, slots=True)
 class Moon:
+    """A named moon with a mood and a size from MIN_SIZE to MAX_SIZE."""
+
     name: str
     mood: Mood
     size: int
@@ -49,11 +56,10 @@ class Moon:
 
 def make_moon(rng: random.Random | None = None) -> Moon:
     """Return a randomly generated Moon."""
-    if rng is None:
-        rng = _DEFAULT_RNG
-    name = rng.choice(STARTS) + rng.choice(ENDS)
-    mood = rng.choice(MOODS)
-    size = rng.randint(MIN_SIZE, MAX_SIZE)
+    r = _resolve_rng(rng)
+    name = r.choice(STARTS) + r.choice(ENDS)
+    mood = r.choice(MOODS)
+    size = r.randint(MIN_SIZE, MAX_SIZE)
     return Moon(name, mood, size)
 
 
@@ -61,9 +67,8 @@ def make_moons(count: int, rng: random.Random | None = None) -> list[Moon]:
     """Return a list of `count` randomly generated Moons."""
     if count < 0:
         raise ValueError(f"count must be non-negative, got {count}")
-    if rng is None:
-        rng = _DEFAULT_RNG
-    return [make_moon(rng) for _ in range(count)]
+    r = _resolve_rng(rng)
+    return [make_moon(r) for _ in range(count)]
 
 
 def format_moons(moons: Sequence[Moon]) -> str:
@@ -73,7 +78,9 @@ def format_moons(moons: Sequence[Moon]) -> str:
 
 def main(count: int = DEFAULT_COUNT, rng: random.Random | None = None) -> None:
     """Print `count` random moons, separated by blank lines."""
-    print(format_moons(make_moons(count, rng)))
+    text = format_moons(make_moons(count, rng))
+    if text:
+        print(text)
 
 
 def _non_negative_int(value: str) -> int:
@@ -86,7 +93,7 @@ def _non_negative_int(value: str) -> int:
     return number
 
 
-def _cli(argv: list[str] | None = None) -> None:
+def _cli(argv: Sequence[str] | None = None) -> None:
     parser = argparse.ArgumentParser(description="Print random moons.")
     parser.add_argument(
         "-n",
