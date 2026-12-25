@@ -145,11 +145,13 @@ def _bernoulli_numbers() -> Iterator[Fraction]:
 def _sum_of_known_terms(n: int, earlier: Sequence[Fraction]) -> Fraction:
     """Return A0 + A1*B1 + ... + A(2n-3)*B(2n-3).
 
-    `earlier` holds B1, B3, ..., B(2n-3).
+    `earlier` must hold exactly B1, B3, ..., B(2n-3).
 
     >>> str(_sum_of_known_terms(4, note_g(3)))
     '1/30'
     """
+    # zip would silently drop terms if the lengths did not match.
+    assert len(earlier) == n - 1, "need every earlier number"
     terms = (a * b for a, b in zip(_coefficients(n), earlier))
     return sum(terms, _constant_term(n))
 
@@ -195,8 +197,8 @@ def _equation(labels: Sequence[str], known: Sequence[Fraction] = ()) -> str:
     """Write out the relation that determines the last number in `labels`.
 
     `labels` must name every number up to and including that one. If the
-    values of the earlier numbers are given in `known`, write them in place
-    of their names.
+    values of all the earlier numbers are given in `known`, write them in
+    place of their names.
 
     >>> _equation(["B1", "B3", "B5", "B7"])
     '0 = -7/18 + 4*B1 + 14*B3 + (28/3)*B5 + B7'
@@ -204,6 +206,7 @@ def _equation(labels: Sequence[str], known: Sequence[Fraction] = ()) -> str:
     '0 = -5/14 + 3*(1/6) + 5*(-1/30) + B5'
     """
     n = len(labels)
+    assert not known or len(known) == n - 1, "need every earlier value or none"
     operands = [f"({value})" for value in known] if known else labels[:-1]
     terms = [str(_constant_term(n))]
     for a, operand in zip(_coefficients(n), operands):
