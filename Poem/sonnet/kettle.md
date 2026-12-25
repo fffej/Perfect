@@ -19,8 +19,8 @@ the gate, the bin, next door's one light.
 The kettle, talked out for the night,
 still clicked, with longer, longer stops.
 
-I set yours down beside your chair.
+I set yours there, beside your chair.
 *Wait,* you would say, and catch my sleeve,
-and blow, and eye me through the steam.
+and blow, and watch me through the steam.
 A skin has closed across the cream.
 I'm waiting. Look. I didn't leave.
