@@ -16,19 +16,20 @@
  *     slot must still hold SENTINEL, so a stray write inside the buffer is
  *     caught. Writes outside the buffer are reported by AddressSanitizer.
  *   - Source reads. The source is its own heap block of exactly soff + n shorts
- *     (at least one). AddressSanitizer reports and aborts on any read past the
- *     block, so a run that finishes under ASan has no overreads. Value checks
- *     cannot see overreads, so the harness refuses to run without ASan.
+ *     (at least one). AddressSanitizer aborts on any read past the block, so a
+ *     run that finishes under ASan has no overreads. Value checks cannot see
+ *     overreads, so the harness refuses to run without ASan.
  *   - Source writes. The source is re-checked after the copy, so a write
  *     anywhere in it is caught.
  *
- * Source values are all distinct, so copying from the wrong place fails.
- * An empty copy reads nothing, so its source pointer is one past the end of
- * its block; any read through it is out of bounds.
+ * Source values are all distinct, so copying from the wrong place fails. An
+ * empty copy reads nothing, so its source pointer is one past the end of its
+ * block; any read through it is out of bounds.
  *
- * Before the real run, seven deliberately broken copies must each be rejected
- * exactly where they are wrong, and accepted everywhere else. This shows that
- * the harness can fail, and that it fails in the right places.
+ * Before the real run, every mutant (a deliberately broken copy) must be
+ * rejected exactly in the cases where it is wrong, and accepted everywhere
+ * else. This shows that the harness can fail, and that it fails in the right
+ * places.
  *
  * Build and run:
  *   cc -std=c11 -Wall -Wextra -Werror -g -fsanitize=address,undefined duff_test.c -o duff_test
@@ -41,6 +42,7 @@
 #include <stddef.h>
 #include <stdio.h>
 #include <stdlib.h>
+#include <stdnoreturn.h>
 
 enum {
     UNROLL      = 8,
@@ -130,7 +132,7 @@ static_assert(CLOBBER < SRC_OFFSET || CLOBBER > SRC_TOP
 
 /* Prints a message to stderr and exits. Used for internal errors and for
  * running out of memory, which say nothing about the copy under test. */
-static _Noreturn void fatal(const char *fmt, ...)
+static noreturn void fatal(const char *fmt, ...)
 {
     va_list ap;
     va_start(ap, fmt);
@@ -232,21 +234,21 @@ static void duff_copy(short *restrict to, const short *restrict from, size_t cou
     }
 }
 
-/* Broken copy: drops the last short. Wrong exactly when count >= 1. */
+/* Mutant: drops the last short. Wrong exactly when count >= 1. */
 static void drop_last_short(short *restrict to, const short *restrict from, size_t count)
 {
     if (count > 0)
         duff_copy(to, from, count - 1);
 }
 
-/* Broken copy: forgets the partial pass, so the remainder is never copied.
- * Wrong exactly when count % UNROLL != 0. */
+/* Mutant: forgets the partial pass, so the remainder is never copied. Wrong
+ * exactly when count % UNROLL != 0. */
 static void drop_partial_pass(short *restrict to, const short *restrict from, size_t count)
 {
     duff_copy(to, from, count - count % UNROLL);
 }
 
-/* Broken copy: mishandles only the zero-remainder path, which enters at case 0.
+/* Mutant: mishandles only the zero-remainder path, which enters at case 0.
  * Wrong exactly when count is a nonzero multiple of UNROLL. */
 static void zero_remainder_drops_one(short *restrict to, const short *restrict from, size_t count)
 {
@@ -256,8 +258,8 @@ static void zero_remainder_drops_one(short *restrict to, const short *restrict f
         duff_copy(to, from, count);
 }
 
-/* Broken copy: mishandles only counts that need a partial pass after at least
- * one full pass. Wrong exactly when count > UNROLL and count % UNROLL != 0.
+/* Mutant: mishandles only counts that need a partial pass after at least one
+ * full pass. Wrong exactly when count > UNROLL and count % UNROLL != 0.
  * Single-pass counts are correct, so only multi-pass cases can catch it. */
 static void partial_after_full_drops_one(short *restrict to, const short *restrict from, size_t count)
 {
@@ -267,29 +269,29 @@ static void partial_after_full_drops_one(short *restrict to, const short *restri
         duff_copy(to, from, count);
 }
 
-/* Broken copy: writes CLOBBER at dst[count], just past the end of the copy.
- * Wrong in every case, including count == 0. The slot lies inside buf, so
- * ASan does not report it. The sentinel check does. */
+/* Mutant: writes CLOBBER at dst[count], just past the end of the copy. Wrong
+ * in every case, including count == 0. The slot lies inside buf, so ASan does
+ * not report it. The sentinel check does. */
 static void write_past_end(short *restrict to, const short *restrict from, size_t count)
 {
     duff_copy(to, from, count);
     to[count] = CLOBBER;
 }
 
-/* Broken copy: writes CLOBBER at dst[-1], just before the copy. Wrong in every
- * case, including count == 0. The slot lies inside buf, since head >= GUARD >= 1,
- * so the sentinel check catches it. */
+/* Mutant: writes CLOBBER at dst[-1], just before the copy. Wrong in every case,
+ * including count == 0. The slot lies inside buf, since head >= GUARD >= 1, so
+ * the sentinel check catches it. */
 static void write_before_dst(short *restrict to, const short *restrict from, size_t count)
 {
     duff_copy(to, from, count);
     to[-1] = CLOBBER;
 }
 
-/* Broken copy: changes its own source after copying. The destination is
- * correct, so only the source re-check can catch it. Wrong exactly when
- * count >= 1, since only then is from[0] a copied source short. The new value
- * is not a source value, so the re-check sees it. The source block is
- * allocated non-const, so writing through the cast pointer is defined. */
+/* Mutant: changes its own source after copying. The destination is correct, so
+ * only the source re-check can catch it. Wrong exactly when count >= 1, since
+ * only then is from[0] a copied source short. The new value is not a source
+ * value, so the re-check sees it. The source block is allocated non-const, so
+ * writing through the cast pointer is defined. */
 static void write_into_source(short *restrict to, const short *restrict from, size_t count)
 {
     duff_copy(to, from, count);
@@ -341,15 +343,16 @@ static bool source_intact(const short *src, size_t alloc, size_t len, char *why)
         const bool in_source = i < len;
         const short expected = in_source ? source_value(i) : SENTINEL;
 
-        if (src[i] != expected) {
-            if (in_source)
-                snprintf(why, WHY_LEN, "source[%zu] modified: %hd, expected %hd",
-                         i, src[i], expected);
-            else
-                snprintf(why, WHY_LEN, "spare source slot modified: %hd, expected sentinel %d",
-                         src[i], SENTINEL);
-            return false;
-        }
+        if (src[i] == expected)
+            continue;
+
+        if (in_source)
+            snprintf(why, WHY_LEN, "source[%zu] modified: %hd, expected %hd",
+                     i, src[i], expected);
+        else
+            snprintf(why, WHY_LEN, "spare source slot modified: %hd, expected sentinel %d",
+                     src[i], SENTINEL);
+        return false;
     }
     return true;
 }
