@@ -27,7 +27,7 @@
  *   failure if it exceeds MAX_REL_ERR.
  */
 
-#include <assert.h>   /* provides the static_assert macro in C11 */
+#include <assert.h>   /* static_assert (C11) */
 #include <float.h>
 #include <inttypes.h>
 #include <math.h>
@@ -141,12 +141,12 @@ static bool check_special_cases(void)
 {
     bool ok = true;
 
-    ok &= check(isnan(Q_rsqrt(NAN)),        "Q_rsqrt(NaN) is not NaN");
-    ok &= check(isnan(Q_rsqrt(-1.0F)),      "Q_rsqrt(-1) is not NaN");
-    ok &= check(isnan(Q_rsqrt(-INFINITY)),  "Q_rsqrt(-inf) is not NaN");
-    ok &= check(Q_rsqrt(0.0F) == INFINITY,  "Q_rsqrt(+0) is not +inf");
-    ok &= check(Q_rsqrt(-0.0F) == INFINITY, "Q_rsqrt(-0) is not +inf");
-    ok &= check(Q_rsqrt(INFINITY) == 0.0F,  "Q_rsqrt(+inf) is not 0");
+    ok = check(isnan(Q_rsqrt(NAN)),        "Q_rsqrt(NaN) is not NaN")      && ok;
+    ok = check(isnan(Q_rsqrt(-1.0F)),      "Q_rsqrt(-1) is not NaN")       && ok;
+    ok = check(isnan(Q_rsqrt(-INFINITY)),  "Q_rsqrt(-inf) is not NaN")     && ok;
+    ok = check(Q_rsqrt(0.0F) == INFINITY,  "Q_rsqrt(+0) is not +inf")      && ok;
+    ok = check(Q_rsqrt(-0.0F) == INFINITY, "Q_rsqrt(-0) is not +inf")      && ok;
+    ok = check(Q_rsqrt(INFINITY) == 0.0F,  "Q_rsqrt(+inf) is not 0")       && ok;
 
     return ok;
 }
@@ -162,12 +162,12 @@ static void print_samples(void)
     printf("%12s %14s %14s %12s\n",
            "x", "Q_rsqrt(x)", "1/sqrt(x)", "rel. error");
     for (size_t k = 0; k < n; k++) {
-        const double x      = samples[k];
-        const double approx = Q_rsqrt((float)x);
-        const double exact  = exact_rsqrt(x);
+        const float  x      = samples[k];
+        const double approx = Q_rsqrt(x);
+        const double exact  = exact_rsqrt((double)x);
 
         printf("%12.6g %14.9g %14.9g %+12.4e\n",
-               x, approx, exact, rel_error(approx, exact));
+               (double)x, approx, exact, rel_error(approx, exact));
     }
 }
 
@@ -205,9 +205,8 @@ static SweepResult sweep(void)
         const double   rel   = rel_error((double)Q_rsqrt(x), exact);
 
         /*
-         * A NaN or infinite error compares unpredictably against the extremes,
-         * so count those inputs separately rather than letting them skip the
-         * comparisons.
+         * A NaN or infinite error would compare unpredictably against the
+         * extremes, so count such inputs separately instead.
          */
         if (!isfinite(rel)) {
             r.nonfinite++;
