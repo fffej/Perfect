@@ -1,4 +1,4 @@
-# *Ozymandias*
+# “Ozymandias”
 
 *Percy Bysshe Shelley (1792–1822)*
 
@@ -6,7 +6,16 @@
 
 **Before you read:** picture a statue built to make people afraid. What expression is on its face? What is written underneath? What surrounds it? Jot down your answers. You will return to them at the end.
 
-**In this guide:** [The poem](#the-poem) · [First responses](#first-responses) · [Looking closer](#looking-closer) · [Themes](#themes) · [Background](#background) · [A companion poem](#a-companion-poem) · [Your response](#your-response) · [One last look](#one-last-look)
+**In this guide**
+
+1. [The poem](#the-poem)
+2. [First responses](#first-responses)
+3. [Looking closer](#looking-closer): [lines 6–8](#untangling-lines-68) · [verbs](#then-and-now) · [irony](#the-irony-of-line-11) · [ending](#the-last-three-lines) · [rhythm](#rhythm-and-sound) · [form](#a-restless-sonnet)
+4. [Themes](#themes)
+5. [Background](#background)
+6. [A companion poem](#a-companion-poem)
+7. [Your response](#your-response)
+8. [One last look](#one-last-look)
 
 **How to use it:** try each question before opening the answer beneath it. Answers to interpretive questions are suggestions, so disagree with them if the text lets you.
 
@@ -187,7 +196,7 @@ The grandest claim in the poem is followed at once by its barest statement: “N
 
 The full stop in the middle of line 12 is a **caesura** (a pause within a line). It cuts the statement off, as if there were nothing more to show. The next sentence then runs across line endings (**enjambment**) to the close, and the eye travels with it over sand that seems to have no end. Repeated opening sounds (**alliteration**) in “boundless and bare” and “lone and level” help to draw out the expanse.
 
-“Wreck” seems to answer “Works”: what the king points to with pride, the traveller finds in pieces. Capital letters vary between editions, so treat the visual link as support for this contrast rather than proof of it.
+“Wreck” seems to answer “Works”: what the king points to with pride, the traveller finds in pieces. The shared opening sound links the two words. Their capital letters may strengthen the link, but these vary between editions.
 
 </details>
 
@@ -268,6 +277,16 @@ Which of these readings do you find strongest? Test each one, and the objection 
 | **Art** | “its sculptor well those passions read” | Art can outlast its maker and subject. | Even stone breaks, and the sculptor is left unnamed. |
 | **Time and nature** | “Nothing beside remains”; “lone and level sands” | Time defeats every human achievement. | Some things do remain: legs, face, words and a traveller’s story. |
 | **Memory and storytelling** | “I met a traveller”; “Who said” | Reputation depends on those who pass it on. | The inscription still lets the king speak in his own words. |
+
+<details>
+<summary>Stuck for evidence? Some places to look</summary>
+
+- **Power and pride:** “ye Mighty” (line 11) shows that the king measured himself against other rulers.
+- **Art:** “stamped on these lifeless things” (line 7) stresses both the skill of the carving and the deadness of the stone.
+- **Time and nature:** “Half sunk” (line 4) suggests that the desert is covering what is left.
+- **Memory and storytelling:** “antique land” (line 1) makes the story sound distant before it has begun.
+
+</details>
 
 ---
 
