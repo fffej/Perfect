@@ -44,6 +44,14 @@ def _require_str(value: object, field: str) -> str:
     return value
 
 
+def _require_count(count: object) -> int:
+    """Return `count` if it is a non-negative int, otherwise raise an error."""
+    number = _require_int(count, "count")
+    if number < 0:
+        raise ValueError(f"count must be non-negative, got {number}")
+    return number
+
+
 @dataclass(frozen=True, slots=True)
 class Moon:
     """A named moon with a mood and a size from MIN_SIZE to MAX_SIZE."""
@@ -62,11 +70,17 @@ class Moon:
                 f"size must be between {MIN_SIZE} and {MAX_SIZE}, got {self.size}"
             )
 
+    @property
+    def title(self) -> str:
+        """Return the one-line title for this moon."""
+        return f"{self.name} is a {self.mood} moon"
+
     def render(self) -> str:
         """Return a two-line description with the size bar centered under the title."""
-        indent = " " * ((MAX_SIZE - self.size) // 2)
-        bar = BAR_CHAR * self.size
-        return f"{self.name} is a {self.mood} moon\n{indent}({bar})"
+        title = self.title
+        bar = f"({BAR_CHAR * self.size})"
+        indent = " " * max(0, (len(title) - len(bar)) // 2)
+        return f"{title}\n{indent}{bar}"
 
 
 def make_moon(rng: random.Random | None = None) -> Moon:
@@ -80,11 +94,9 @@ def make_moon(rng: random.Random | None = None) -> Moon:
 
 def make_moons(count: int, rng: random.Random | None = None) -> list[Moon]:
     """Return a list of `count` randomly generated Moons."""
-    _require_int(count, "count")
-    if count < 0:
-        raise ValueError(f"count must be non-negative, got {count}")
+    number = _require_count(count)
     rng = _resolve_rng(rng)
-    return [make_moon(rng) for _ in range(count)]
+    return [make_moon(rng) for _ in range(number)]
 
 
 def format_moons(moons: Sequence[Moon]) -> str:
