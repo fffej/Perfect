@@ -27,6 +27,7 @@ WORD_RE = re.compile(rf"{SEGMENT}(?:['{JOINERS}]{SEGMENT})*")
 
 
 def positive_int(value):
+    """Parse a command-line argument as a whole number of at least 1."""
     try:
         number = int(value)
     except ValueError:
@@ -61,6 +62,11 @@ def read_counts(path):
         stdin.detach()  # leave sys.stdin open
 
 
+def most_common(counts, limit):
+    """Return the most frequent words, listing ties in code point order."""
+    return heapq.nsmallest(limit, counts.items(), key=lambda item: (-item[1], item[0]))
+
+
 def main():
     parser = argparse.ArgumentParser(description="Print the most common words in a file.")
     parser.add_argument("path", nargs="?", default="-", help="UTF-8 text file to read (default: standard input)")
@@ -68,25 +74,23 @@ def main():
     args = parser.parse_args()
 
     try:
-        counts = read_counts(args.path)
-    except (OSError, UnicodeError) as e:
-        source = "standard input" if args.path == "-" else args.path
-        parser.error(f"cannot read {source}: {e}")
-    except KeyboardInterrupt:
-        sys.exit(130)
+        try:
+            counts = read_counts(args.path)
+        except (OSError, UnicodeError) as e:
+            source = "standard input" if args.path == "-" else args.path
+            parser.error(f"cannot read {source}: {e}")
 
-    # Write UTF-8 too, so that non-English words can't fail to print.
-    sys.stdout.reconfigure(encoding="utf-8")
+        # Write UTF-8 too, so that non-English words can't fail to print.
+        sys.stdout.reconfigure(encoding="utf-8")
 
-    # Most frequent first; ties are listed in code point order.
-    top = heapq.nsmallest(args.top, counts.items(), key=lambda item: (-item[1], item[0]))
-    try:
-        for word, count in top:
+        for word, count in most_common(counts, args.top):
             print(word, count)
         sys.stdout.flush()
     except BrokenPipeError:
         # The reader (e.g. "head") stopped early. Discard the rest quietly.
         os.dup2(os.open(os.devnull, os.O_WRONLY), sys.stdout.fileno())
+    except KeyboardInterrupt:
+        sys.exit(130)
 
 
 if __name__ == "__main__":
