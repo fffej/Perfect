@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 400 300" role="img" aria-labelledby="title desc">
   <title id="title">The Starry Night, after Van Gogh</title>
-  <desc id="desc">A swirling night sky crossed by the faint band of the Milky Way, with glints of light riding its currents, a dusting of faint stars, twinkling stars, a sparkling evening star, shooting stars and a glowing crescent moon veiled by drifting wisps of cloud, above layered blue mountains wreathed in mist, rising paper lanterns, flitting bats, a turning windmill, pine-crested hills dotted with orchards, haystacks, a split-rail fence and sleeping sheep, a winding river shimmering with moonlight and starlight, where a fish leaps near a lantern-lit rowboat beneath a stone bridge, a pale lane where two villagers carry a lantern home through low drifting mist to a lamplit village with a church clock and a cat on a rooftop, a painter in a straw hat copying the night onto his canvas while moths circle his lantern, sunflowers, wind-stirred grasses and wildflowers, drifting fireflies and a tall cypress swaying in the wind, where a small owl blinks from a branch.</desc>
+  <desc id="desc">A swirling night sky, glowing at the hearts of its curls and crossed by the faint band of the Milky Way, with glints of light riding its currents, a dusting of faint stars, twinkling stars, a sparkling evening star, shooting stars and a glowing crescent moon veiled by drifting wisps of cloud, above layered blue mountains wreathed in mist, rising paper lanterns, flitting bats, a turning windmill, pine-crested hills dotted with orchards, haystacks, a split-rail fence and sleeping sheep, a winding river shimmering with moonlight and starlight, where a heron watches the water and a fish leaps near a lantern-lit rowboat beneath a stone bridge, a pale lane where two villagers carry a lantern home through low drifting mist to a lamplit village with a church clock and a cat on a rooftop, a painter in a straw hat copying the night onto his canvas while moths circle his lantern, sunflowers, wind-stirred grasses and wildflowers, drifting fireflies and a tall cypress swaying in the wind, where a small owl blinks from a branch.</desc>
   <style>
     @media (prefers-reduced-motion: no-preference) {
       .f10 { animation: f10 2.4s linear infinite; }
@@ -25,6 +25,7 @@
       .tail { animation: tail 3.6s ease-in-out infinite alternate; transform-origin: 196px 251px; }
       .dab { animation: dab 3.2s ease-in-out infinite alternate; transform-origin: -2px -16px; }
       .bob { animation: bob 3.4s ease-in-out infinite alternate; }
+      .peer { animation: peer 12s ease-in-out infinite; transform-origin: -2px -8px; }
       .cloud { animation: cloud 34s ease-in-out var(--delay, 0s) infinite alternate; }
       .shoot { animation: shoot 11s ease-in 3s infinite; }
       .shoot-b { animation: shoot 17s ease-in 9.5s infinite; }
@@ -56,6 +57,7 @@
     @keyframes tail { from { transform: rotate(-9deg); } to { transform: rotate(12deg); } }
     @keyframes dab { from { transform: rotate(-7deg); } to { transform: rotate(5deg); } }
     @keyframes bob { from { transform: translate(-1px, 0.4px) rotate(-3deg); } to { transform: translate(1px, -0.4px) rotate(3deg); } }
+    @keyframes peer { 0%, 62%, 86%, 100% { transform: rotate(0deg); } 70%, 78% { transform: rotate(-38deg); } }
     @keyframes cloud { from { transform: translateX(-18px); } to { transform: translateX(16px); } }
     @keyframes drift {
       0% { transform: translate(0, 0); }
@@ -108,13 +110,19 @@
   </style>
   <defs>
     <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#080726"/>
-      <stop offset="0.14" stop-color="#0d1650"/>
-      <stop offset="0.3" stop-color="#172a78"/>
+      <stop offset="0" stop-color="#070521"/>
+      <stop offset="0.14" stop-color="#0d134c"/>
+      <stop offset="0.3" stop-color="#182878"/>
+      <stop offset="0.44" stop-color="#21439a"/>
       <stop offset="0.55" stop-color="#2c5cab"/>
       <stop offset="0.68" stop-color="#5f93bf"/>
-      <stop offset="0.8" stop-color="#a6ccd4"/>
+      <stop offset="0.75" stop-color="#89b9cc"/>
+      <stop offset="0.8" stop-color="#b4d3cf"/>
     </linearGradient>
+    <radialGradient id="violet">
+      <stop offset="0" stop-color="#5b3f9e" stop-opacity="0.45"/>
+      <stop offset="1" stop-color="#5b3f9e" stop-opacity="0"/>
+    </radialGradient>
     <linearGradient id="distant-hill" x1="0" y1="110" x2="0" y2="210" gradientUnits="userSpaceOnUse">
       <stop offset="0" stop-color="#55799f"/>
       <stop offset="0.45" stop-color="#5f89b9"/>
@@ -293,6 +301,10 @@
   <g clip-path="url(#frame)">
     <rect width="400" height="300" fill="url(#sky)"/>
 
+    <!-- Violet depths in the upper sky -->
+    <ellipse cx="70" cy="30" rx="140" ry="65" fill="url(#violet)"/>
+    <ellipse cx="260" cy="95" rx="120" ry="60" fill="url(#violet)" opacity="0.6"/>
+
     <!-- The Milky Way, a faint river of light behind the wind -->
     <g transform="rotate(-23 140 55)">
       <ellipse cx="140" cy="55" rx="190" ry="27" fill="url(#mist)" opacity="0.8"/>
@@ -421,6 +433,12 @@
           <use href="#eddy" y="9"/>
           <use href="#tail" y="11"/>
         </g>
+      </g>
+
+      <!-- Light welling up at the hearts of the two curls -->
+      <g opacity="0.5">
+        <circle class="pulse" cx="191" cy="128" r="23" fill="url(#pale-glow)"/>
+        <circle class="pulse" style="--delay:-2.4s" cx="266" cy="133" r="19" fill="url(#glow)"/>
       </g>
 
       <!-- Glints of light riding the currents -->
@@ -652,6 +670,21 @@
         <path d="M102,255 Q126,247 152,255 M102,258 Q126,251 152,258" stroke="#6d7f8c" stroke-width="0.8"/>
       </g>
 
+      <!-- A heron fishing in the shallows -->
+      <g transform="translate(253 245)" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M-6,1.5 h5 M1,1.5 h5 M-3,3.5 h6" fill="none" stroke="#cfe2df" stroke-width="0.6" opacity="0.8"/>
+        <path d="M-0.5,-5 L-1,1 M2,-5 L2.5,-2 L2,1" fill="none" stroke="#0a1430" stroke-width="0.8"/>
+        <path d="M-3,-8 Q1,-10.5 4,-7 L8,-4 Q2,-3.5 -1,-4.5 Q-3,-5.5 -3,-8 Z" fill="#8ea9bd" stroke="#0a1430" stroke-width="0.6"/>
+        <path d="M-1,-7.5 Q3,-8 6,-4.8" fill="none" stroke="#e4f0e6" stroke-width="0.6"/>
+        <g class="peer">
+          <path d="M-2,-7.5 C-5,-9 -1,-11 -3.5,-13.5" fill="none" stroke="#0a1430" stroke-width="2"/>
+          <path d="M-2,-7.5 C-5,-9 -1,-11 -3.5,-13.5" fill="none" stroke="#cfe2df" stroke-width="1"/>
+          <circle cx="-3.8" cy="-13.8" r="1.3" fill="#cfe2df" stroke="#0a1430" stroke-width="0.5"/>
+          <path d="M-4.8,-13.8 L-9,-12.6" fill="none" stroke="#f0a23a" stroke-width="0.8"/>
+          <path d="M-3.5,-15 L-0.5,-15.4" fill="none" stroke="#0a1430" stroke-width="0.6"/>
+        </g>
+      </g>
+
       <!-- A fish leaping in the moonlit water (hidden when motion is reduced) -->
       <g transform="translate(227 248)">
         <g fill="none" stroke="#e4f0e6" stroke-width="0.7">
@@ -879,6 +912,8 @@
           <path stroke="#7a5a2a" stroke-width="2" stroke-dasharray="10 6" d="M68,300 C56,262 84,240 68,220 C60,205 76,195 68,180 C60,165 76,150 68,135 M42,295 C34,275 52,268 46,248 M94,292 C100,270 84,262 92,246"/>
           <path stroke="#1d432a" stroke-width="3" stroke-dasharray="12 3" d="M45,290 C68,260 30,240 56,215 C70,195 42,185 54,165 M98,295 C78,270 112,250 90,232 C74,215 104,200 84,182 C70,170 96,150 80,135 M60,150 C50,130 75,120 62,105 M76,110 C92,90 70,75 75,40"/>
           <path stroke="#4c7446" stroke-width="1.3" stroke-dasharray="7 8" d="M50,285 C45,265 68,255 55,235 M76,260 C88,240 68,228 80,205 M58,180 C50,160 72,150 64,130 M82,160 C92,140 70,128 80,105 M70,80 C66,65 75,55 74,30"/>
+          <!-- Night-blue reflections deep in the foliage -->
+          <path stroke="#34477a" stroke-width="1.6" stroke-dasharray="6 9" d="M38,300 C30,278 52,262 40,246 M62,270 C74,250 52,236 66,214 M48,220 C40,204 62,190 52,172 M74,190 C86,172 62,158 74,138 M64,120 C58,102 76,92 70,72"/>
           <!-- Cool moonlit edge -->
           <path stroke="#5f8f86" stroke-width="3.5" stroke-dasharray="9 4" opacity="0.7" d="M75,6 C80,26 84,40 82,56 C96,74 82,86 90,102 C104,118 86,132 96,148 C102,162 88,168 94,180 M106,128 C108,150 118,164 110,186 C104,202 122,214 108,234 C102,250 130,268 118,310"/>
         </g>
