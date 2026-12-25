@@ -9,20 +9,24 @@
  *
  * The test runs every count in [0, MAX_LEN] from every source offset in
  * [0, UNROLL) to every destination offset in [0, UNROLL): TOTAL_CASES cases.
+ * Each case checks three things:
  *
- *   - The destination is a heap buffer surrounded by sentinel shorts. A stray
- *     write anywhere in the buffer is caught by value checks.
- *   - Source values are all distinct, so copying from the wrong place fails.
- *   - Each source is a separate heap block of exactly soff + n shorts, so an
- *     overread of a non-empty source is out of bounds. Value checks cannot see
- *     overreads; AddressSanitizer can. An empty source gets one spare short,
- *     because malloc(0) may return NULL. Overreads of an empty source are
- *     therefore not detectable.
- *   - The source is checked for modification after each copy.
- *   - Before the real run, deliberately broken copies (mutants) must each be
- *     rejected in exactly the cases where they are wrong, and accepted
- *     everywhere else. This shows that the harness can fail, and that it fails
- *     in the right places.
+ *   - Destination: a heap buffer surrounded by sentinel shorts. The copied
+ *     range must match, and every other slot must still hold SENTINEL, so a
+ *     stray write anywhere in the buffer is caught.
+ *   - Source: each source is a separate heap block of exactly soff + n shorts,
+ *     so an overread of a non-empty source is out of bounds. Value checks
+ *     cannot see overreads; AddressSanitizer can. An empty source gets one spare
+ *     short, because malloc(0) may return NULL, so overreads of an empty source
+ *     go undetected. The source values are also re-checked after the copy, to
+ *     catch writes into the source.
+ *   - Values: source values are all distinct, so copying from the wrong place
+ *     fails.
+ *
+ * Before the real run, four deliberately broken copies ("mutants") and two that
+ * write outside the copy must each be rejected in exactly the cases where they
+ * are wrong, and accepted everywhere else. This shows that the harness can
+ * fail, and that it fails in the right places.
  *
  * Build and run:
  *   cc -std=c11 -Wall -Wextra -Werror -g -fsanitize=address,undefined duff_test.c -o duff_test
@@ -49,7 +53,7 @@ enum {
     SRC_OFFSET  = -50,
     SRC_TOP     = SRC_STEP * (SRC_LIMIT - 1) + SRC_OFFSET,  /* largest source value */
     SENTINEL    = 12345,                           /* marks untouched destination slots */
-    CLOBBER     = 0                                /* value written by the broken copies */
+    CLOBBER     = 0                                /* value written by the out-of-bounds mutants */
 };
 
 #define TOTAL_CASES ((size_t)UNROLL * (MAX_LEN + 1) * UNROLL)
@@ -61,8 +65,8 @@ static_assert(UNROLL == 8, "duff_copy's case labels are written for UNROLL == 8"
  * once for some remainders. */
 static_assert(MAX_LEN >= 2 * UNROLL, "MAX_LEN must cover several passes");
 
-/* The broken copies write one short before and one short after the copy, so
- * the buffer must have room on both sides of dst. */
+/* The out-of-bounds mutants write one short before and one short after the
+ * copy, so the buffer must have room on both sides of dst. */
 static_assert(GUARD >= 1, "GUARD must hold the out-of-bounds writes of the mutants");
 
 /* Source values must be distinct, so the step must be positive. */
@@ -301,8 +305,8 @@ static bool source_intact(const short *src, size_t n, char *why)
     for (size_t i = 0; i < n; i++) {
         const short expected = source_value(i);
         if (src[i] != expected) {
-            snprintf(why, WHY_LEN, "source[%zu] modified: %hd, expected %hd",
-                     i, src[i], expected);
+            snprintf(why, WHY_LEN, "source[%zu] modified: %d, expected %d",
+                     i, (int)src[i], (int)expected);
             return false;
         }
     }
@@ -322,14 +326,14 @@ static bool destination_ok(const short *buf, const copy_case *c, char *why)
             const size_t k = i - head;
             const short expected = source_value(c->soff + k);
             if (buf[i] != expected) {
-                snprintf(why, WHY_LEN, "dst[%zu] = %hd, expected %hd",
-                         k, buf[i], expected);
+                snprintf(why, WHY_LEN, "dst[%zu] = %d, expected %d",
+                         k, (int)buf[i], (int)expected);
                 return false;
             }
         } else if (buf[i] != SENTINEL) {
-            snprintf(why, WHY_LEN, "%s: buf[%zu] = %hd, expected sentinel %d",
+            snprintf(why, WHY_LEN, "%s: buf[%zu] = %d, expected sentinel %d",
                      i < head ? "wrote before dst" : "wrote past dst",
-                     i, buf[i], SENTINEL);
+                     i, (int)buf[i], SENTINEL);
             return false;
         }
     }
@@ -377,12 +381,13 @@ static bool run_case(const copy_case *c, copy_fn copy, char *why)
     return ok;
 }
 
-/* Prints one mismatch: the case, what the copy did, and what it had to do. */
-static void print_mismatch(const copy_case *c, bool passed, bool must_reject,
-                           const char *why)
+/* Prints one mismatch: which copy, the case, what the copy did, and what it
+ * had to do. */
+static void print_mismatch(const char *name, const copy_case *c, bool passed,
+                           bool must_reject, const char *why)
 {
-    fprintf(stderr, "src offset %zu, count %zu, dst offset %zu: ",
-            c->soff, c->n, c->doff);
+    fprintf(stderr, "%s: src offset %zu, count %zu, dst offset %zu: ",
+            name, c->soff, c->n, c->doff);
     if (passed)
         fprintf(stderr, "accepted");
     else
@@ -393,7 +398,7 @@ static void print_mismatch(const copy_case *c, bool passed, bool must_reject,
 /* Runs every case through copy. A case is a mismatch when its outcome
  * (rejected or accepted) differs from should_reject(case). The first
  * MAX_REPORTS mismatches are printed, and the rest are counted. */
-static suite_result run_suite(copy_fn copy, reject_pred should_reject)
+static suite_result run_suite(const char *name, copy_fn copy, reject_pred should_reject)
 {
     suite_result res = { .rejected = 0, .mismatches = 0 };
     size_t total = 0;
@@ -417,7 +422,7 @@ static suite_result run_suite(copy_fn copy, reject_pred should_reject)
                 if (passed == must_reject) {
                     res.mismatches++;
                     if (res.mismatches <= MAX_REPORTS)
-                        print_mismatch(&c, passed, must_reject, why);
+                        print_mismatch(name, &c, passed, must_reject, why);
                 }
             }
         }
@@ -431,8 +436,8 @@ static suite_result run_suite(copy_fn copy, reject_pred should_reject)
     }
 
     if (res.mismatches > MAX_REPORTS)
-        fprintf(stderr, "(%zu further mismatches not shown)\n",
-                res.mismatches - MAX_REPORTS);
+        fprintf(stderr, "%s: (%zu further mismatches not shown)\n",
+                name, res.mismatches - MAX_REPORTS);
 
     return res;
 }
@@ -440,24 +445,12 @@ static suite_result run_suite(copy_fn copy, reject_pred should_reject)
 int main(void)
 {
     static const mutant mutants[] = {
-        { "drop_last_short",
-          drop_last_short,
-          rejected_when_data_copied },
-        { "drops_partial_pass",
-          drops_partial_pass,
-          rejected_when_remainder },
-        { "zero_remainder_drops_one",
-          zero_remainder_drops_one,
-          rejected_when_full_passes },
-        { "partial_after_full_drops_one",
-          partial_after_full_drops_one,
-          rejected_when_partial_after_full },
-        { "write_past_end",
-          write_past_end,
-          always_rejected },
-        { "write_before_dst",
-          write_before_dst,
-          always_rejected },
+        { "drop_last_short",             drop_last_short,             rejected_when_data_copied },
+        { "drops_partial_pass",          drops_partial_pass,          rejected_when_remainder },
+        { "zero_remainder_drops_one",    zero_remainder_drops_one,    rejected_when_full_passes },
+        { "partial_after_full_drops_one", partial_after_full_drops_one, rejected_when_partial_after_full },
+        { "write_past_end",              write_past_end,              always_rejected },
+        { "write_before_dst",            write_before_dst,            always_rejected },
     };
 
     if (!HAVE_ASAN)
@@ -467,7 +460,8 @@ int main(void)
     /* Self-checks: each broken copy must be rejected in exactly the cases where
      * it is wrong, and accepted everywhere else. */
     for (size_t m = 0; m < ARRAY_LEN(mutants); m++) {
-        const suite_result check = run_suite(mutants[m].copy, mutants[m].should_reject);
+        const suite_result check =
+            run_suite(mutants[m].name, mutants[m].copy, mutants[m].should_reject);
 
         if (check.mismatches != 0) {
             fprintf(stderr,
@@ -480,7 +474,7 @@ int main(void)
                mutants[m].name, check.rejected);
     }
 
-    const suite_result real = run_suite(duff_copy, never_rejected);
+    const suite_result real = run_suite("duff_copy", duff_copy, never_rejected);
 
     if (real.mismatches == 0) {
         printf("duff_copy: all %zu cases passed "
