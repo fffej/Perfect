@@ -10,5 +10,5 @@ and rubbed away the yard, the rain.
 I drowned the teabag, watched it bleed
 from amber into saddle brown,
 then, palms around the only heat
-the house had left for me to need,
+the house still had for one in need,
 I drank the morning slowly down.
