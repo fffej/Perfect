@@ -10,12 +10,13 @@
  *
  * The worst-case relative error over all positive normal floats is about
  * 0.175%. main() checks the special-case behavior, then exhaustively tests
- * every positive normal float (about 2.1 billion values, which takes tens of
+ * every positive normal float (about 2.1 billion values; this takes tens of
  * seconds on a typical machine).
  *
  * Requires C11 and IEEE 754 binary32 floats (checked at compile time).
  *
  * Build: cc -std=c11 -O2 -Wall -Wextra -Wpedantic -o rsqrt rsqrt.c -lm
+ * Compare magic constants: cc ... -DRSQRT_MAGIC=0x5f375a86 ...
  */
 #include <assert.h>
 #include <float.h>
@@ -33,8 +34,7 @@ static_assert(FLT_RADIX == 2 && FLT_MANT_DIG == 24 && FLT_MAX_EXP == 128,
 
 /*
  * Magic constant for the initial guess. Quake used 0x5f3759df. Lomont's
- * refined value, 0x5f375a86, gives a smaller error after one step.
- * Override on the command line to compare, e.g. -DRSQRT_MAGIC=0x5f375a86.
+ * refined value, 0x5f375a86, gives a smaller worst-case error after one step.
  */
 #ifndef RSQRT_MAGIC
 #define RSQRT_MAGIC UINT32_C(0x5f3759df)
@@ -119,18 +119,9 @@ static int check_special_cases(void)
     return 1;
 }
 
-int main(void)
+/* Prints a few hand-picked values so the approximation can be eyeballed. */
+static void print_samples(void)
 {
-    if (!check_special_cases())
-        return EXIT_FAILURE;
-
-    /* Confirm the hard-coded bit boundaries match this platform's float format. */
-    if (float_to_bits(FLT_MIN) != FIRST_NORMAL_BITS ||
-        float_to_bits(FLT_MAX) != LAST_NORMAL_BITS) {
-        fprintf(stderr, "internal error: unexpected float encoding\n");
-        return EXIT_FAILURE;
-    }
-
     static const float samples[] = {
         0.01F, 0.25F, 1.0F, 2.0F, 4.0F, 100.0F, 1.0e6F
     };
@@ -145,36 +136,63 @@ int main(void)
         printf("%12.6g %14.8f %14.8f %+12.4e\n",
                (double)x, (double)approx, exact, rel_error(x, approx));
     }
+}
 
-    /*
-     * Exhaustive sweep over all positive normal floats. Their bit patterns
-     * are contiguous from FLT_MIN to FLT_MAX, so indexing from the first
-     * pattern visits each one exactly once, with no risk of overflow at the
-     * top of the range. Subnormals, infinity, and NaN are excluded.
-     */
+/*
+ * Exhaustive sweep over all positive normal floats. Their bit patterns are
+ * contiguous from FIRST_NORMAL_BITS to LAST_NORMAL_BITS, so the loop visits
+ * each one exactly once. The loop variable is tested against the last
+ * pattern before incrementing, so it never overflows.
+ */
+static void sweep(double *max_rel_out, uint32_t *worst_bits_out)
+{
     double   max_rel    = 0.0;
     uint32_t worst_bits = FIRST_NORMAL_BITS;
 
     fprintf(stderr, "sweeping");
-    for (uint64_t i = 0; i < NORMAL_COUNT; i++) {
-        const uint32_t b   = FIRST_NORMAL_BITS + (uint32_t)i;
-        const float    x   = bits_to_float(b);
-        const double   rel = fabs(rel_error(x, Q_rsqrt(x)));
+    for (uint32_t b = FIRST_NORMAL_BITS; ; b++) {
+        const float  x   = bits_to_float(b);
+        const double rel = fabs(rel_error(x, Q_rsqrt(x)));
 
         if (rel > max_rel) {
             max_rel    = rel;
             worst_bits = b;
         }
-        if ((i & ((UINT64_C(1) << PROGRESS_SHIFT) - 1)) == 0)
+        if ((b & ((UINT32_C(1) << PROGRESS_SHIFT) - 1)) == 0)
             fputc('.', stderr);
+        if (b == LAST_NORMAL_BITS)
+            break;
     }
     fputc('\n', stderr);
 
-    const uint64_t tested     = NORMAL_COUNT;
-    const float    worst_x      = bits_to_float(worst_bits);
-    const float    worst_approx = Q_rsqrt(worst_x);
+    *max_rel_out   = max_rel;
+    *worst_bits_out = worst_bits;
+}
 
-    printf("\ntested %" PRIu64 " positive normal floats\n", tested);
+int main(void)
+{
+    if (!check_special_cases()) {
+        return EXIT_FAILURE;
+    }
+
+    /* Confirm the hard-coded bit boundaries match this platform's float format. */
+    if (float_to_bits(FLT_MIN) != FIRST_NORMAL_BITS ||
+        float_to_bits(FLT_MAX) != LAST_NORMAL_BITS) {
+        fprintf(stderr, "internal error: unexpected float encoding\n");
+        return EXIT_FAILURE;
+    }
+
+    printf("magic: 0x%08" PRIx32 "\n\n", (uint32_t)RSQRT_MAGIC);
+    print_samples();
+
+    double   max_rel;
+    uint32_t worst_bits;
+    sweep(&max_rel, &worst_bits);
+
+    const float worst_x      = bits_to_float(worst_bits);
+    const float worst_approx = Q_rsqrt(worst_x);
+
+    printf("\ntested %" PRIu64 " positive normal floats\n", (uint64_t)NORMAL_COUNT);
     printf("max relative error: %.4e (%.4f%%)\n", max_rel, max_rel * 100.0);
     printf("worst case: x = %.9g (bits 0x%08" PRIx32 "), "
            "Q_rsqrt(x) = %.9g, 1/sqrt(x) = %.9g\n",
