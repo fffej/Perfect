@@ -8,22 +8,21 @@
  * ranges must not overlap, as the `restrict` qualifiers promise.
  *
  * The test runs every length in [0, MAX_LEN] from every source offset in
- * [0, UNROLL) to every destination offset in [0, UNROLL), which is TOTAL_CASES
- * cases in all.
+ * [0, UNROLL) to every destination offset in [0, UNROLL): TOTAL_CASES cases.
  *
  *   - The destination lives in a heap buffer surrounded by sentinel shorts.
  *     Stray writes inside the buffer are caught by value checks.
  *   - Source values are all distinct, so a copy from the wrong place fails.
  *   - Each source is its own heap block of exactly soff + n shorts, so any
  *     overread of a non-empty source is out of bounds. Value checks cannot see
- *     overreads, but AddressSanitizer can. A zero-length source must still be
- *     allocated (malloc(0) may return NULL), so it gets one spare short, and
- *     overreads of an empty source are not detectable.
+ *     overreads; AddressSanitizer can. An empty source gets one spare short,
+ *     because malloc(0) may return NULL, so overreads of an empty source are
+ *     not detectable.
  *   - After each copy, the source is checked for modification.
  *   - Before the real run, deliberately broken copies must each be rejected in
  *     exactly the cases where they are wrong, and accepted everywhere else.
  *     This shows that the harness can fail, and that it fails in the right
- *     places.
+ *     places. Any mismatch in a self-check is reported case by case.
  *
  * Build and run:
  *   cc -std=c11 -Wall -Wextra -Werror -g -fsanitize=address,undefined duff_test.c -o duff_test
@@ -46,13 +45,14 @@ enum {
     MAX_HEAD    = GUARD + UNROLL - 1,          /* largest index of dst[0] within buf */
     BUF_LEN     = MAX_HEAD + MAX_LEN + GUARD,  /* fits the largest head, count, and trailing guard */
     SRC_MAX     = UNROLL - 1 + MAX_LEN,        /* upper bound on soff + n */
-    MAX_REPORTS = 20,                          /* diagnostics printed per suite */
+    MAX_REPORTS = 20,                          /* diagnostics printed per category per suite */
     TOTAL_CASES = UNROLL * (MAX_LEN + 1) * UNROLL,
 
     SRC_STEP    = 3,                           /* source value i is SRC_STEP * i + SRC_OFFSET */
     SRC_OFFSET  = -50,
     SRC_TOP     = SRC_STEP * (SRC_MAX - 1) + SRC_OFFSET,  /* largest source value */
-    SENTINEL    = 12345
+    SENTINEL    = 12345,                       /* marks untouched destination slots */
+    CLOBBER     = 0                            /* value written by the broken copies */
 };
 
 /* duff_copy()'s case labels are written out for exactly UNROLL == 8. */
@@ -74,13 +74,14 @@ static_assert(SRC_OFFSET >= SHRT_MIN && SRC_TOP <= SHRT_MAX,
 static_assert(SENTINEL <= SHRT_MAX && SENTINEL > SRC_TOP,
               "SENTINEL must fit in a short and lie above the source range");
 
-/* A zero-filled buffer must never pass as copied data, so no source value may
- * be zero. A source value is zero exactly when -SRC_OFFSET is a non-negative
- * multiple of SRC_STEP whose quotient is an index below SRC_MAX. */
+/* CLOBBER must not equal any source value, or a broken copy that writes it
+ * could pass for a correct copy. The source value at index i equals zero
+ * exactly when -SRC_OFFSET is a non-negative multiple of SRC_STEP whose
+ * quotient is an index below SRC_MAX. */
 static_assert(!(SRC_OFFSET <= 0 &&
                 (-SRC_OFFSET) % SRC_STEP == 0 &&
                 (-SRC_OFFSET) / SRC_STEP < SRC_MAX),
-              "source values must not include zero");
+              "CLOBBER (zero) must not equal any source value");
 
 #if defined(__has_attribute)
 #  if __has_attribute(fallthrough)
@@ -112,8 +113,8 @@ typedef void (*copy_fn)(short *restrict to, const short *restrict from, size_t c
 /* Says whether the harness must reject a case. */
 typedef bool (*reject_pred)(const copy_case *c);
 
-/* Controls diagnostic output for one suite. Passed explicitly, so there is no
- * global state. */
+/* Controls diagnostic output for one category. Passed explicitly, so there is
+ * no global state. */
 typedef struct {
     bool enabled;
     size_t left;      /* diagnostics that may still be printed */
@@ -133,7 +134,7 @@ typedef struct {
     reject_pred should_reject;
 } mutant;
 
-/* Prints a diagnostic for one case to stderr, at most MAX_REPORTS per suite.
+/* Prints a diagnostic for one case to stderr, at most MAX_REPORTS per category.
  * Later diagnostics are counted so the summary can mention them. */
 static void PRINTF_LIKE(3, 4) report(diag_state *d, const copy_case *c,
                                      const char *fmt, ...)
@@ -154,6 +155,13 @@ static void PRINTF_LIKE(3, 4) report(diag_state *d, const copy_case *c,
     va_start(ap, fmt);
     vfprintf(stderr, fmt, ap);
     va_end(ap);
+}
+
+/* Prints how many diagnostics were suppressed, if any. */
+static void report_dropped(const diag_state *d, const char *what)
+{
+    if (d->enabled && d->dropped > 0)
+        fprintf(stderr, "(%zu further %s not shown)\n", d->dropped, what);
 }
 
 /* Value stored at index i of the source. i must be below SRC_MAX. */
@@ -240,7 +248,7 @@ static void partial_after_full_drops_one(short *restrict to, const short *restri
 static void write_past_end(short *restrict to, const short *restrict from, size_t count)
 {
     duff_copy(to, from, count);
-    to[count] = 0;
+    to[count] = CLOBBER;
 }
 
 /* Broken copy: writes one short just before the destination. Wrong in every
@@ -248,7 +256,7 @@ static void write_past_end(short *restrict to, const short *restrict from, size_
 static void write_before_dst(short *restrict to, const short *restrict from, size_t count)
 {
     duff_copy(to, from, count);
-    to[-1] = 0;
+    to[-1] = CLOBBER;
 }
 
 /* Predicate: the real copy must never be rejected. */
@@ -369,10 +377,13 @@ static bool run_case(diag_state *d, const copy_case *c, copy_fn copy)
 }
 
 /* Runs every case through copy. A case counts as a mismatch when its outcome
- * (rejected or accepted) differs from should_reject(case). */
+ * (rejected or accepted) differs from should_reject(case). Rejection reasons
+ * go to d, if enabled. Each mismatch is always reported, so a failed
+ * self-check shows exactly where the harness went wrong. */
 static suite_result run_suite(copy_fn copy, reject_pred should_reject, diag_state *d)
 {
     suite_result res = { .rejected = 0, .mismatches = 0 };
+    diag_state mismatch = { .enabled = true, .left = MAX_REPORTS, .dropped = 0 };
     size_t total = 0;
 
     d->left = MAX_REPORTS;
@@ -391,8 +402,13 @@ static suite_result run_suite(copy_fn copy, reject_pred should_reject, diag_stat
                 total++;
                 if (!passed)
                     res.rejected++;
-                if (passed == expect_reject)
+
+                if (passed == expect_reject) {
                     res.mismatches++;
+                    report(&mismatch, &c, "%s, but it must be %s\n",
+                           passed ? "accepted" : "rejected",
+                           expect_reject ? "rejected" : "accepted");
+                }
             }
         }
     }
@@ -405,8 +421,8 @@ static suite_result run_suite(copy_fn copy, reject_pred should_reject, diag_stat
         exit(EXIT_FAILURE);
     }
 
-    if (d->enabled && d->dropped > 0)
-        fprintf(stderr, "(%zu further diagnostics not shown)\n", d->dropped);
+    report_dropped(d, "rejection diagnostics");
+    report_dropped(&mismatch, "mismatches");
 
     return res;
 }
@@ -422,8 +438,8 @@ int main(void)
     };
 
     /* Self-checks: each broken copy must be rejected in exactly the cases where
-     * it is wrong, and accepted everywhere else. Diagnostics stay off because
-     * rejection is expected. */
+     * it is wrong, and accepted everywhere else. Rejection reasons stay quiet
+     * because rejection is expected. Mismatches are always printed. */
     for (size_t m = 0; m < ARRAY_LEN(mutants); m++) {
         diag_state quiet = { .enabled = false };
         const suite_result check =
