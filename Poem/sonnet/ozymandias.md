@@ -2,13 +2,13 @@
 
 *Percy Bysshe Shelley (1792–1822)*
 
-**In this guide:** [The poem](#the-poem) · [First responses](#first-responses) · [Looking closer](#looking-closer) · [Background](#background) · [A companion poem](#a-companion-poem) · [Your response](#your-response) · [One last look](#one-last-look)
-
 **The big question:** what lasts, and who decides how we are remembered?
 
-**How to use this guide:** try each question before opening the answer beneath it. Answers to interpretive questions are suggestions, so disagree with them if the text lets you.
+**In this guide:** [The poem](#the-poem) · [First responses](#first-responses) · [Looking closer](#looking-closer) · [Background](#background) · [A companion poem](#a-companion-poem) · [Your response](#your-response) · [One last look](#one-last-look)
 
-**Short on time?** Read the poem, try [First responses](#first-responses), [untangle lines 6–8](#untangling-lines-68), then finish with [One last look](#one-last-look).
+**How to use it:** try each question before opening the answer beneath it. Answers to interpretive questions are suggestions, so disagree with them if the text lets you.
+
+**Short on time?** Read the poem, try [First responses](#first-responses) and [lines 6–8](#untangling-lines-68), then finish with [One last look](#one-last-look).
 
 **Before you read:** picture a statue built to make people afraid. What expression is on its face? What is written underneath? Jot down your answers. You will return to them at the end.
 
@@ -16,7 +16,7 @@
 
 ## The poem
 
-Read it aloud, following the punctuation instead of pausing at the end of every line. Notice where your voice changes. (*Ozymandias* is often said *oz-ee-MAN-dee-us*, though in line 10 the last two syllables slide together to fit the rhythm.)
+Read it aloud, following the punctuation instead of pausing at the end of every line. Notice where your voice changes.
 
 I met a traveller from an antique land,\
 Who said—“Two vast and trunkless legs of stone\
@@ -44,16 +44,14 @@ The lone and level sands stretch far away.”
 | 6 | *read* | understood (past tense, said “red”) |
 | 7 | *yet* | still |
 | 7 | *survive* | continue to exist; also *outlive* |
-| 7 | *stamped* | pressed or marked permanently |
 | 8 | *mocked* | imitated or copied; also ridiculed |
 | 8 | *fed* | nourished |
 | 9 | *pedestal* | the base on which a statue stands |
-| 10 | *Ozymandias* | a Greek name for the pharaoh Ramesses II, taken from part of his throne name |
-| 10 | *King of Kings* | a ruler above all other rulers |
+| 10 | *Ozymandias* | a Greek name for the pharaoh Ramesses II (often said *oz-ee-MAN-dee-us*, with the last two syllables run together here to fit the rhythm) |
 | 11 | *ye Mighty* | you powerful people, especially rulers |
 | 12 | *Nothing beside* | nothing else |
 | 12 | *decay* | decayed remains |
-| 13 | *colossal* | gigantic (a *colossus* is a huge statue) |
+| 13 | *colossal* | gigantic |
 
 ---
 
@@ -64,9 +62,9 @@ The lone and level sands stretch far away.”
 **Picture it:** sketch the scene. Which parts of the monument are left, and where is each one?
 
 <details>
-<summary>Check your answer</summary>
+<summary>Check your sketch</summary>
 
-Two legs still stand in the desert. Near them lies the face, shattered and half sunk in the sand. The pedestal and its inscription also survive. The legs are “trunkless”: there is no torso.
+Two legs still stand in the desert, with no torso above them. Near them lies the face, shattered and half sunk in the sand. The pedestal and its inscription also survive.
 
 </details>
 
@@ -121,7 +119,7 @@ The grammar here is famously knotted. Take it one step at a time:
 <details>
 <summary>Untie the knot</summary>
 
-The frown, lip and sneer do the telling. Read *survive* as “outlive”, and line 8 supplies what is outlived: the hand and the heart. *Them* in line 8 means the passions. In plainer order:
+The frown, lip and sneer do the telling. Read *survive* as “outlive”, and line 8 supplies what is outlived: the hand and the heart. *Them* means the passions. In plainer order:
 
 > The frown, lip and sneer show that the sculptor understood those passions well. The passions, stamped on lifeless stone, have outlived both the hand that mocked them and the heart that fed them.
 
@@ -144,7 +142,14 @@ The king means that rivals should despair of ever equalling his works. Among the
 
 ### The last three lines
 
-The grandest claim in the poem is followed at once by its barest statement: “Nothing beside remains.” Neither the speaker nor the traveller states a moral. The eye simply moves outward to sand that seems to have no end.
+The grandest claim in the poem is followed at once by its barest statement: “Nothing beside remains.” Read to the end of the poem. Where do you stop, and where are you carried on?
+
+<details>
+<summary>One way to answer</summary>
+
+The full stop in the middle of line 12 is a **caesura** (a pause within a line). It cuts the statement off, as if there were nothing more to show. The next sentence then runs across line endings (**enjambment**) to the close, and the eye travels with it over sand that seems to have no end. Repeated opening sounds (**alliteration**) in “boundless and bare” and “lone and level” help to draw out the expanse. Neither the traveller nor the speaker states a moral.
+
+</details>
 
 **Compare:** “Works” (line 11) and “Wreck” (line 13) both have capital letters. What happens if you set the two words side by side?
 
@@ -155,15 +160,26 @@ The king points proudly to his “Works”; what the traveller finds is a “Wre
 
 </details>
 
-### A restless sonnet
+### Rhythm and sound
 
-A **sonnet** is a fourteen-line poem. This one is mainly in **iambic pentameter**: five beats to a line, each usually made of an unstressed syllable followed by a stressed one. Tap the beats of the last line:
+The poem is mainly in **iambic pentameter**: five beats to a line, each usually made of an unstressed syllable followed by a stressed one. Tap out the last line:
 
 > the **LONE** | and **LEV** | el **SANDS** | stretch **FAR** | a**WAY**
 
-After the disruptions earlier in the poem, this steady line sounds calm and unhurried, as flat and even as the sands it describes.
+This steady line sounds calm and unhurried, as flat and even as the sands it describes. Now compare the openings of lines 3, 11 and 12. What changes?
 
-Now work out the **rhyme scheme** (the pattern of line endings, with a new letter for each new rhyme). Which rhymes are only approximate?
+<details>
+<summary>Check your answer</summary>
+
+“**Stand** in the desert”, “**Look** on my Works” and “**Noth**ing beside remains” each begin on a stress. This disturbs the expected beat and demands attention.
+
+Listen, too, for the hard *c* sounds of “cold command” (line 5), which give the king’s expression a cutting edge.
+
+</details>
+
+### A restless sonnet
+
+A **sonnet** is a fourteen-line poem. Work out this one’s **rhyme scheme** (the pattern of line endings, with a new letter for each new rhyme). Which rhymes are only approximate?
 
 <details>
 <summary>Check your answer</summary>
@@ -190,19 +206,9 @@ This interlocking pattern follows neither of the two best-known sonnet forms, bu
 
 The rhyme *things* / *Kings* crosses from octave to sestet, binding the two together and pairing royalty with lifeless objects.
 
-### Sound and rhythm
-
-| Feature | Example | Effect to consider |
-|---|---|---|
-| **Stressed openings** | “**Stand** in the desert” (line 3), “**Look** on my Works” (line 11), “**Noth**ing beside remains” (line 12) | Each disturbs the expected beat and demands attention. |
-| **Harsh consonants** | the hard *c* sounds of “cold command” (line 5) | They give the king’s expression a cutting edge. |
-| **Caesura** (a pause within a line) | the full stop after “Nothing beside remains” (line 12) | The sudden stop punctures the boast. |
-| **Enjambment** (a sentence running across line endings) | lines 12–14 | The final sentence flows on, like the view. |
-| **Alliteration** (repeated opening sounds) | “boundless and bare”, “lone and level” (lines 13–14) | The repetition helps to draw out an unbroken expanse. |
-
 ### Themes
 
-Each reading has something to be said against it. Test both against the text.
+Test each reading, and the objection to it, against the text.
 
 | Theme | In the poem | One reading | But consider |
 |---|---|---|---|
@@ -284,28 +290,26 @@ Smith carries the lesson forward to his readers’ own city. Shelley leaves us i
 
 1. What do the details of the face (lines 4–8) suggest about the sculptor’s attitude to his ruler? Which words support your view?
 2. How does hearing the story secondhand affect your sense of the king?
-3. Read lines 12–14 aloud. Where do you pause, and where do you keep going? What effect does this have?
 
 **Testing the structure**
 
-4. Why might Shelley place the inscription after the description of the broken statue? How would the effect change if it came first?
-5. The statue has broken, yet we are still reading the king’s words. Does the poem suggest that words last longer than stone?
+3. Why might Shelley place the inscription after the description of the broken statue? How would the effect change if it came first?
+4. The statue has broken, yet we are still reading the king’s words. Does the poem suggest that words last longer than stone?
 
 **Making a judgement**
 
-6. Who or what holds the most power by the end of the poem: the ruler, the sculptor, the poet or time? Use a quotation to defend your choice.
-7. Which warning do you find more effective, Smith’s direct one or Shelley’s implied one? Why?
+5. Who or what holds the most power by the end of the poem: the ruler, the sculptor, the poet or time? Use a quotation to defend your choice.
+6. Which warning do you find more effective, Smith’s direct one or Shelley’s implied one? Why?
 
 <details>
 <summary>Stuck? Try these hints</summary>
 
 1. Weigh “well those passions read” against “mocked”. Is the sculptor admiring, critical or simply accurate?
 2. Consider whether distance makes the king seem mysterious, small or both.
-3. Compare the short statement in line 12 with the sentence that follows it.
-4. Think about what you already know by the time you hear the king’s boast.
-5. Compare what the words were meant to do with what they do now. Has their survival helped the king?
-6. Consider which of your candidates still has an effect on a reader today.
-7. Decide whether you prefer to be told a connection or to discover it.
+3. Think about what you already know by the time you hear the king’s boast.
+4. Compare what the words were meant to do with what they do now. Has their survival helped the king?
+5. Consider which of your candidates still has an effect on a reader today.
+6. Decide whether you prefer to be told a connection or to discover it.
 
 </details>
 
