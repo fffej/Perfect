@@ -8,10 +8,10 @@
  *     y0 = float_from_bits(i)
  *     y1 = y0 * (1.5 - 0.5 * x * y0 * y0)
  *
- * The worst-case relative error over all positive normal floats is about
- * 0.175%. main() checks special-case behavior, prints a few sample values,
- * then exhaustively tests every positive normal float (about 2.1 billion
- * values; tens of seconds on a typical machine).
+ * With the original constant 0x5f3759df, the worst-case relative error over
+ * all positive normal floats is about 0.175%. main() checks special-case
+ * behavior, prints sample values, then exhaustively tests every positive
+ * normal float (about 2.1 billion values; tens of seconds on a typical machine).
  *
  * Requires C11 and IEEE 754 binary32 floats (checked at compile time).
  *
@@ -92,10 +92,16 @@ static float Q_rsqrt(float x)
     return y * (1.5F - half * y * y);
 }
 
-/* Signed relative error of approx against the exact value, computed in double. */
+/* Exact 1/sqrt(x), computed in double precision. */
+static double exact_rsqrt(double x)
+{
+    return 1.0 / sqrt(x);
+}
+
+/* Signed relative error of approx against the exact value. */
 static double rel_error(float x, float approx)
 {
-    const double exact = 1.0 / sqrt((double)x);
+    const double exact = exact_rsqrt((double)x);
     return ((double)approx - exact) / exact;
 }
 
@@ -132,7 +138,7 @@ static void print_samples(void)
            "x", "Q_rsqrt(x)", "1/sqrt(x)", "rel. error");
     for (size_t k = 0; k < n; k++) {
         const float  x      = samples[k];
-        const double exact  = 1.0 / sqrt((double)x);
+        const double exact  = exact_rsqrt((double)x);
         const float  approx = Q_rsqrt(x);
 
         printf("%12.6g %14.8f %14.8f %+12.4e\n",
@@ -141,36 +147,35 @@ static void print_samples(void)
 }
 
 typedef struct {
-    double   max_rel;
-    uint32_t worst_bits;
+    double   max_abs_rel;  /* largest |relative error| seen              */
+    double   signed_rel;   /* signed relative error at that point        */
+    uint32_t worst_bits;   /* bit pattern of the input at that point     */
 } SweepResult;
 
 /*
  * Exhaustive sweep over all positive normal floats. Their bit patterns are
  * contiguous from FIRST_NORMAL_BITS to LAST_NORMAL_BITS, so each is visited
- * exactly once. The loop tests for the last pattern before incrementing,
- * so the counter never overflows.
+ * exactly once. The loop compares before incrementing, so the counter never
+ * wraps around.
  */
 static SweepResult sweep(void)
 {
-    SweepResult r = { 0.0, FIRST_NORMAL_BITS };
+    SweepResult r = { 0.0, 0.0, FIRST_NORMAL_BITS };
     uint32_t    b = FIRST_NORMAL_BITS;
 
-    fprintf(stderr, "sweeping");
-    for (;;) {
+    fputs("sweeping", stderr);
+    do {
         const float  x   = bits_to_float(b);
-        const double rel = fabs(rel_error(x, Q_rsqrt(x)));
+        const double rel = rel_error(x, Q_rsqrt(x));
 
-        if (rel > r.max_rel) {
-            r.max_rel    = rel;
-            r.worst_bits = b;
+        if (fabs(rel) > r.max_abs_rel) {
+            r.max_abs_rel = fabs(rel);
+            r.signed_rel  = rel;
+            r.worst_bits  = b;
         }
         if ((b & ((UINT32_C(1) << PROGRESS_SHIFT) - 1)) == 0)
             fputc('.', stderr);
-        if (b == LAST_NORMAL_BITS)
-            break;
-        b++;
-    }
+    } while (b++ != LAST_NORMAL_BITS);
     fputc('\n', stderr);
 
     return r;
@@ -197,13 +202,14 @@ int main(void)
     const float worst_approx = Q_rsqrt(worst_x);
 
     printf("\ntested %" PRIu64 " positive normal floats\n", NORMAL_COUNT);
-    printf("max relative error: %.4e (%.4f%%)\n", r.max_rel, r.max_rel * 100.0);
+    printf("max relative error: %.4e (%.4f%%), signed at worst point: %+.4e\n",
+           r.max_abs_rel, r.max_abs_rel * 100.0, r.signed_rel);
     printf("worst case: x = %.9g (bits 0x%08" PRIx32 "), "
            "Q_rsqrt(x) = %.9g, 1/sqrt(x) = %.9g\n",
            (double)worst_x, r.worst_bits,
-           (double)worst_approx, 1.0 / sqrt((double)worst_x));
+           (double)worst_approx, exact_rsqrt((double)worst_x));
 
-    if (r.max_rel > MAX_REL_ERR) {
+    if (r.max_abs_rel > MAX_REL_ERR) {
         fprintf(stderr, "FAIL: maximum error exceeds bound of %.1e\n",
                 MAX_REL_ERR);
         return EXIT_FAILURE;
