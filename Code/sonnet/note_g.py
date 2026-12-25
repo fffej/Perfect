@@ -1,24 +1,25 @@
 #!/usr/bin/env python3
 """Ada Lovelace's Note G (1843): Bernoulli numbers on the Analytical Engine.
 
-Bernoulli numbers are fractions that appear throughout mathematics, for example
-in formulas for sums of powers. The fourth powers of 1 to n can be added one
-at a time, or with a short formula:
+This program prints Bernoulli numbers as exact fractions. Note G includes a
+table showing how Charles Babbage's proposed machine could compute one of
+these numbers from the earlier ones. The program follows the same
+mathematical method, but not the table step by step.
+
+Bernoulli numbers appear throughout mathematics, for example in formulas for
+sums of powers. The fourth powers of 1 to n can be added one at a time, or
+with a short formula:
 
     n**5/5 + n**4/2 + n**3/3 + B3*n
 
-Here B3 is one of the numbers in Lovelace's sequence. For n = 100, both ways
-give the same total:
+Here B3 is -1/30, the second number in Lovelace's sequence. For n = 100, both
+ways give the same total:
 
 >>> n = 100
 >>> _, b3 = note_g(2)
 >>> shortcut = Fraction(n**5, 5) + Fraction(n**4, 2) + Fraction(n**3, 3) + b3*n
 >>> sum(k**4 for k in range(1, n + 1)) == shortcut
 True
-
-Note G includes a table showing how Charles Babbage's proposed machine could
-compute one of these numbers from the earlier ones. This program follows the
-same mathematical method, but not the table step by step.
 
 Lovelace's B1, B3, B5, ... are the numbers now usually called B2, B4, B6, ...
 Use --modern to label them the modern way.
@@ -57,6 +58,9 @@ These are the numbers now usually called B2, B4, B6, ..."""
 
 def note_g(how_many: int) -> list[Fraction]:
     """Return the first `how_many` numbers in Note G's sequence, exactly.
+
+    The list holds Lovelace's B1, B3, B5, ... in that order, so the item at
+    index i is her B(2i+1), or B(2i+2) in modern numbering.
 
     Raise ValueError if `how_many` is negative.
 
