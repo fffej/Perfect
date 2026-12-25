@@ -33,11 +33,14 @@ examples:
   %(prog)s --min-length 4 book.txt
   %(prog)s --all book.txt
   %(prog)s --all --min-count 5 book.txt
+  %(prog)s --percent book.txt
   cat notes.txt | %(prog)s
   cat notes.txt | %(prog)s intro.txt -
 
 output:
   Each line is a word, a space and its count, most frequent first.
+  With --percent, another space and the word's share of all words follow.
+  That share is of every word read, including those left out of the results.
   Words with equal counts are listed in code point order.
   The output is UTF-8 text.
 
@@ -69,14 +72,18 @@ INPUT_ENCODING = "utf-8-sig"
 READ_SIZE = 64 * 1024
 
 # Characters which are never part of a word, so it is safe to split text after
-# any of them: ASCII whitespace and punctuation except the apostrophe, then the
-# no-break space, em dash, ellipsis, ideographic space, comma and full stop, and
-# the full-width exclamation mark, comma, full stop, colon, semicolon and question
-# mark. The non-ASCII ones help with long lines lacking ASCII ones.
+# any of them. They let long lines be processed a piece at a time.
 SEPARATORS = (
+    # ASCII whitespace and punctuation, except the apostrophe.
     string.whitespace
     + string.punctuation.replace("'", "")
-    + "\u00a0\u2014\u2026\u3000\u3001\u3002"
+    # No-break space, guillemets, en and em dashes, quotation marks and ellipsis.
+    + "\u00a0\u00ab\u00bb\u2013\u2014\u2018\u201c\u201d\u2026"
+    # Arabic comma and question mark, and the Devanagari danda.
+    + "\u060c\u061f\u0964"
+    # Ideographic space, comma and full stop.
+    + "\u3000\u3001\u3002"
+    # Full-width exclamation mark, comma, full stop, colon, semicolon and question mark.
     + "\uff01\uff0c\uff0e\uff1a\uff1b\uff1f"
 )
 
@@ -367,8 +374,20 @@ def read_inputs(paths: Iterable[str]) -> Iterator[str]:
 # Output
 
 
-def write_counts(items: Iterable[tuple[str, int]], stream: TextIO | None) -> None:
-    """Write each word and its count to the stream, as UTF-8 where possible."""
+def format_line(word: str, count: int, total: int | None) -> str:
+    """Format one result, adding its share of the total if one is given."""
+    if total is None:
+        return f"{word} {count}\n"
+    return f"{word} {count} {count / total:.1%}\n"
+
+
+def write_counts(
+    items: Iterable[tuple[str, int]],
+    stream: TextIO | None,
+    *,
+    total: int | None = None,
+) -> None:
+    """Write each result to the stream, as UTF-8 where possible."""
     # Python sets sys.stdout to None if it was closed before startup.
     if stream is None:
         raise OSError("standard output is closed")
@@ -378,7 +397,7 @@ def write_counts(items: Iterable[tuple[str, int]], stream: TextIO | None) -> Non
     if isinstance(stream, io.TextIOWrapper):
         stream.reconfigure(encoding="utf-8")
 
-    stream.writelines(f"{word} {count}\n" for word, count in items)
+    stream.writelines(format_line(word, count, total) for word, count in items)
     stream.flush()  # report any failure now, not during interpreter shutdown
 
 
@@ -469,6 +488,12 @@ def build_parser() -> argparse.ArgumentParser:
         default=[],
         metavar="path",
         help='UTF-8 text files to count together; "-" means standard input (the default)',
+    )
+    parser.add_argument(
+        "-p",
+        "--percent",
+        action="store_true",
+        help="also show each word's share of all words read",
     )
 
     selection = parser.add_argument_group("choosing which words to show")
@@ -610,9 +635,10 @@ def run(argv: Sequence[str] | None) -> None:
         min_count=args.min_count,
         ignored=ignored,
     )
+    total = sum(counts.values()) if args.percent else None
 
     with handle_output_errors(parser):
-        write_counts(results, sys.stdout)
+        write_counts(results, sys.stdout, total=total)
 
 
 def main(argv: Sequence[str] | None = None) -> None:
