@@ -1,14 +1,87 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="400" height="280" viewBox="0 0 400 280">
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="560" viewBox="0 0 400 280">
   <title>The Great Wave off Kanagawa, after Hokusai</title>
-  <rect width="400" height="280" fill="#efe3c2"/>
-  <polygon points="215,215 250,180 262,180 297,215" fill="#2b4a6f"/>
-  <polygon points="238,192 250,180 262,180 274,192 262,188 256,195 249,188" fill="#fff"/>
-  <path d="M0,280 L0,120 C30,50 110,10 180,45 C205,58 215,80 210,95 C190,70 150,70 130,95 C105,128 130,190 200,215 C260,235 330,190 400,170 L400,280 Z" fill="#1f4e79"/>
-  <path d="M0,120 C30,50 110,10 180,45 C205,58 215,80 210,95 C190,70 150,70 130,95 C120,60 60,75 0,160 Z" fill="#dfeaf2"/>
-  <g fill="#fff">
-    <circle cx="182" cy="48" r="8"/><circle cx="197" cy="60" r="7"/><circle cx="208" cy="76" r="6"/>
-    <circle cx="211" cy="92" r="5"/><circle cx="165" cy="40" r="7"/>
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#e9d9b4"/>
+      <stop offset="0.45" stop-color="#b9b3a0"/>
+      <stop offset="0.72" stop-color="#d8c9a6"/>
+      <stop offset="1" stop-color="#f1e5c6"/>
+    </linearGradient>
+    <clipPath id="frame"><rect width="400" height="280"/></clipPath>
+    <!-- A claw of foam, hooking to the right and down -->
+    <path id="claw" d="M-9,2 C-6,-7 6,-9 11,-1 C13,3 13,7 11,11 C10,6 8,3 5,3 C7,7 6,10 4,12 C3,6 0,3 -3,4 C-5,5 -7,4 -9,2 Z" fill="#f7f1df" stroke="#173a63" stroke-width="0.8" stroke-linejoin="round"/>
+  </defs>
+  <g clip-path="url(#frame)">
+    <rect width="400" height="280" fill="url(#sky)"/>
+    <path d="M150,130 C175,112 205,128 232,116 C262,102 290,122 325,108 C355,98 380,112 400,104 L400,150 C350,140 300,156 250,146 C210,139 180,150 150,130 Z" fill="#f4ead0" opacity="0.7"/>
+
+    <!-- Mount Fuji -->
+    <path d="M192,220 Q230,205 251,176 L260,176 Q283,205 325,220 Z" fill="#2b4a6f"/>
+    <path d="M240,190 Q247,182 251,176 L260,176 Q265,183 272,191 L266,188 L264,196 L259,187 L255,197 L251,188 L246,194 L246,187 Z" fill="#fbf7ea"/>
+
+    <!-- Far swell -->
+    <path d="M110,226 C160,214 195,232 240,216 C285,200 310,218 345,190 C365,174 385,172 400,178 L400,280 L110,280 Z" fill="#2d638f"/>
+    <path d="M308,214 C332,204 345,180 368,174 C382,170 392,173 400,178 L400,188 C385,180 372,182 362,190 C345,203 330,214 308,214 Z" fill="#f7f1df"/>
+
+    <!-- Great wave -->
+    <path d="M0,280 L0,118 C25,62 80,22 138,22 C185,22 222,48 228,92 C208,68 170,62 145,80 C112,105 118,160 160,195 C200,228 270,232 330,216 C360,208 385,212 400,220 L400,280 Z" fill="#1f4e79"/>
+    <!-- Water stripes following the curl -->
+    <g fill="none" stroke-linecap="round">
+      <g stroke="#123458" stroke-width="6">
+        <path d="M2,190 C15,120 60,62 135,48"/>
+        <path d="M12,240 C25,160 55,100 115,72"/>
+        <path d="M55,250 C55,190 70,140 103,108"/>
+        <path d="M105,245 C92,210 92,170 108,140"/>
+      </g>
+      <g stroke="#8fb4cf" stroke-width="2">
+        <path d="M5,168 C22,105 70,52 140,42"/>
+        <path d="M8,215 C20,140 55,85 125,61"/>
+        <path d="M32,248 C38,180 60,120 108,88"/>
+        <path d="M80,248 C72,200 80,155 105,120"/>
+        <path d="M135,240 C112,215 105,185 110,158"/>
+      </g>
+    </g>
+    <!-- Foam crest -->
+    <path d="M0,118 C25,62 80,22 138,22 C185,22 222,48 228,92 C216,80 208,76 198,73 Q196,62 186,68 Q180,54 168,62 Q158,46 145,57 Q130,42 118,57 Q100,48 91,68 Q72,64 67,85 Q48,86 45,108 Q27,108 25,130 Q10,132 0,150 Z" fill="#f7f1df"/>
+    <use href="#claw" transform="translate(150,25) scale(1.1)"/>
+    <use href="#claw" transform="translate(176,31) rotate(14) scale(1.3)"/>
+    <use href="#claw" transform="translate(200,45) rotate(28) scale(1.4)"/>
+    <use href="#claw" transform="translate(217,66) rotate(46) scale(1.3)"/>
+    <use href="#claw" transform="translate(224,91) rotate(68) scale(1.1)"/>
+    <use href="#claw" transform="translate(196,70) rotate(48) scale(0.8)"/>
+    <use href="#claw" transform="translate(170,62) rotate(34) scale(0.7)"/>
+    <!-- Spray -->
+    <g fill="#fbf7ea">
+      <circle cx="238" cy="62" r="2.5"/><circle cx="247" cy="82" r="1.8"/><circle cx="236" cy="108" r="2.8"/>
+      <circle cx="224" cy="116" r="1.6"/><circle cx="246" cy="101" r="1.3"/><circle cx="222" cy="37" r="1.8"/>
+      <circle cx="233" cy="48" r="1.2"/><circle cx="212" cy="124" r="1.2"/><circle cx="254" cy="120" r="1.5"/>
+      <circle cx="199" cy="103" r="1.7"/><circle cx="208" cy="29" r="1.1"/><circle cx="259" cy="91" r="1"/>
+    </g>
+
+    <!-- Boat with rowers -->
+    <g transform="translate(0,2)">
+      <path d="M232,232 Q300,258 382,218 L370,238 Q308,270 244,246 Z" fill="#c9a26b" stroke="#5a3d22" stroke-width="1.5" stroke-linejoin="round"/>
+      <path d="M240,240 Q305,263 374,229" fill="none" stroke="#5a3d22" stroke-width="1"/>
+      <g fill="#e8c9a0" stroke="#173a63" stroke-width="0.8">
+        <circle cx="266" cy="238" r="3.5"/><circle cx="281" cy="241" r="3.5"/><circle cx="296" cy="242" r="3.5"/>
+        <circle cx="311" cy="240" r="3.5"/><circle cx="326" cy="236" r="3.5"/><circle cx="341" cy="231" r="3.5"/>
+      </g>
+      <g fill="#173a63">
+        <path d="M260,244 q5,-7 12,1 Z"/><path d="M275,247 q5,-7 12,1 Z"/><path d="M290,248 q5,-7 12,0 Z"/>
+        <path d="M305,247 q5,-8 12,-1 Z"/><path d="M320,244 q4,-9 12,-3 Z"/><path d="M335,239 q4,-9 12,-4 Z"/>
+      </g>
+    </g>
+
+    <!-- Foreground waves -->
+    <path d="M0,246 C35,222 70,212 100,220 C122,227 138,248 165,255 C200,264 225,248 260,258 C300,270 350,246 400,240 L400,280 L0,280 Z" fill="#163a5c"/>
+    <path d="M25,231 C48,216 75,212 100,220 C112,224 122,234 130,240 Q119,233 114,240 Q112,227 101,233 Q97,221 86,229 Q78,218 68,227 Q58,219 50,229 Q39,223 25,231 Z" fill="#f7f1df"/>
+    <path d="M0,268 C50,250 90,272 140,265 C190,258 220,278 280,272 C330,267 360,262 400,266" fill="none" stroke="#8fb4cf" stroke-width="2"/>
+
+    <!-- Title cartouche -->
+    <rect x="12" y="10" width="20" height="62" fill="#f4ead0" stroke="#3a2e1f" stroke-width="1"/>
+    <text font-family="serif" font-size="10" fill="#1d1a16" text-anchor="middle">
+      <tspan x="22" y="23">神</tspan><tspan x="22" y="34">奈</tspan><tspan x="22" y="45">川</tspan><tspan x="22" y="56">沖</tspan><tspan x="22" y="67">浪</tspan>
+    </text>
   </g>
-  <path d="M0,250 C80,200 150,270 230,245 C300,222 350,250 400,235 L400,280 L0,280 Z" fill="#163a5c"/>
-  <path d="M250,240 Q300,262 370,232 L362,246 Q305,272 258,250 Z" fill="#c9a26b"/>
+  <rect x="1" y="1" width="398" height="278" fill="none" stroke="#3a2e1f" stroke-width="2"/>
 </svg>
