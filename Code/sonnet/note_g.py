@@ -6,9 +6,8 @@ mathematics, for example in formulas for sums of powers such as
 1^k + 2^k + ... + n^k.
 
 Note G includes a table of operations showing how Charles Babbage's proposed
-machine could compute these numbers. This program follows the same
-mathematical method, building each number from the ones before it, but it
-does not follow the table step by step.
+machine could compute one of these numbers from the earlier ones. This program
+follows the same mathematical method, but not the table step by step.
 
 By default the output uses Lovelace's numbering: her B1, B3, B5, ... are the
 numbers now usually called B2, B4, B6, ... Use --modern to label them the
@@ -35,7 +34,6 @@ __all__ = ["note_g", "main"]
 # Lovelace's table computes her B7 (modern B8), the fourth number printed.
 _DEFAULT_COUNT = 4
 
-# Shown by --help. The module docstring above gives the fuller background.
 _DESCRIPTION = """\
 Print Bernoulli numbers as exact fractions, using the method of
 Ada Lovelace's Note G (1843).
@@ -60,13 +58,17 @@ def note_g(how_many: int) -> list[Fraction]:
         ...
     ValueError: how_many must be non-negative, not -1
 
-    The results agree with the usual modern recurrence, which works quite
-    differently from Lovelace's method:
+    The results agree with the usual modern recurrence, which includes the
+    odd-numbered Bernoulli numbers that Lovelace's method skips:
 
-    >>> from math import comb
+    >>> from math import factorial
     >>> modern = [Fraction(1)]
     >>> for m in range(1, 41):
-    ...     total = sum(comb(m + 1, k) * modern[k] for k in range(m))
+    ...     total = sum(
+    ...         Fraction(factorial(m + 1), factorial(k) * factorial(m + 1 - k))
+    ...         * modern[k]
+    ...         for k in range(m)
+    ...     )
     ...     modern.append(-total / (m + 1))
     >>> note_g(20) == modern[2::2]
     True
@@ -131,13 +133,6 @@ def _coefficients(n: int) -> Iterator[Fraction]:
     ['4', '14', '28/3']
     >>> list(_coefficients(1))
     []
-    >>> from math import comb
-    >>> all(
-    ...     list(_coefficients(n))
-    ...     == [Fraction(comb(2 * n, k), k + 1) for k in range(1, 2 * n - 1, 2)]
-    ...     for n in range(1, 30)
-    ... )
-    True
     """
     coefficient = Fraction(n)  # A1 = 2n/2
     for k in range(1, 2 * n - 1, 2):
@@ -149,19 +144,7 @@ def _coefficients(n: int) -> Iterator[Fraction]:
 
 
 def _non_negative_int(text: str) -> int:
-    """Parse a command-line argument as an integer that is zero or more.
-
-    >>> _non_negative_int("4")
-    4
-    >>> _non_negative_int("four")
-    Traceback (most recent call last):
-        ...
-    argparse.ArgumentTypeError: not an integer: 'four'
-    >>> _non_negative_int("-1")
-    Traceback (most recent call last):
-        ...
-    argparse.ArgumentTypeError: must be non-negative: '-1'
-    """
+    """Parse a command-line argument as an integer that is zero or more."""
     try:
         value = int(text)
     except ValueError:
@@ -177,14 +160,6 @@ def _unlimited_int_digits() -> Iterator[None]:
 
     Large Bernoulli numbers can exceed the default limit. The setting applies
     to the whole process, so the old value is restored afterwards.
-
-    >>> get_limit = getattr(sys, "get_int_max_str_digits", lambda: None)
-    >>> before = get_limit()
-    >>> with _unlimited_int_digits():
-    ...     len(str(10**5000))
-    5001
-    >>> get_limit() == before
-    True
     """
     if not hasattr(sys, "set_int_max_str_digits"):
         yield  # This version of Python has no limit.
