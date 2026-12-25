@@ -34,6 +34,7 @@ Example:
 from __future__ import annotations
 
 import argparse
+import functools
 from collections.abc import Iterable, Sequence
 from fractions import Fraction
 from math import comb, floor
@@ -117,6 +118,19 @@ def _next_bernoulli(m: int, values: Sequence[Fraction]) -> Fraction:
     return -total / (m + 1)
 
 
+@functools.lru_cache(maxsize=32)
+def _modern_table(m_max: int) -> tuple[Fraction, ...]:
+    """Return the modern [B_0, ..., B_m_max] as a cached tuple.
+
+    Fractions are immutable, so caching the tuple is safe. Callers receive
+    copies from bernoulli_up_to.
+    """
+    values: list[Fraction] = [_ONE]  # B_0
+    for m in range(1, m_max + 1):
+        values.append(_next_bernoulli(m, values))
+    return tuple(values)
+
+
 def bernoulli_up_to(m_max: int) -> list[Fraction]:
     """Return the modern [B_0, B_1, ..., B_m_max] as exact Fractions.
 
@@ -155,11 +169,7 @@ def bernoulli_up_to(m_max: int) -> list[Fraction]:
     """
     if m_max < 0:
         raise ValueError("m_max must be non-negative")
-
-    values: list[Fraction] = [_ONE]  # B_0
-    for m in range(1, m_max + 1):
-        values.append(_next_bernoulli(m, values))
-    return values
+    return list(_modern_table(m_max))
 
 
 def note_g(n: int) -> list[Fraction]:
@@ -198,7 +208,7 @@ def note_g(n: int) -> list[Fraction]:
     if n < 0:
         raise ValueError("n must be non-negative")
 
-    table = bernoulli_up_to(_modern_index(n))
+    table = _modern_table(_modern_index(n))
     return [table[_modern_index(k)] for k in range(1, n + 1)]
 
 
@@ -240,7 +250,8 @@ def _format_decimal(value: Fraction, digits: int = DEFAULT_DIGITS) -> str:
         raise ValueError("digits must be at least 1")
 
     scale = 10**digits
-    # Rounding the magnitude half-up is the same as rounding half away from zero.
+    # Adding one half and taking the floor rounds the magnitude half-up,
+    # which is the same as rounding half away from zero.
     scaled = floor(abs(value) * scale + _HALF)
     int_part, frac_part = divmod(scaled, scale)
     sign = "-" if value < 0 and scaled else ""
@@ -295,7 +306,7 @@ def format_rows(
     ]
 
 
-def _bounded_int(text: str, minimum: int) -> int:
+def _parse_bounded_int(text: str, minimum: int) -> int:
     """Parse an integer from text and require it to be at least minimum."""
     try:
         value = int(text)
@@ -325,7 +336,7 @@ def non_negative_int(text: str) -> int:
     ...
     argparse.ArgumentTypeError: not an integer: 'x'
     """
-    return _bounded_int(text, 0)
+    return _parse_bounded_int(text, 0)
 
 
 def positive_int(text: str) -> int:
@@ -338,7 +349,7 @@ def positive_int(text: str) -> int:
     ...
     argparse.ArgumentTypeError: must be at least 1, got 0
     """
-    return _bounded_int(text, 1)
+    return _parse_bounded_int(text, 1)
 
 
 def _build_parser() -> argparse.ArgumentParser:
