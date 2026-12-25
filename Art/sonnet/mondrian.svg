@@ -1,11 +1,16 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400" viewBox="0 0 400 400">
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400" viewBox="0 0 400 400" role="img">
   <title>Composition with Red, Blue and Yellow, after Mondrian</title>
-  <rect width="400" height="400" fill="#f4f1ea"/>
-  <rect x="100" y="0" width="300" height="290" fill="#d62a1e"/>
-  <rect x="0" y="290" width="100" height="110" fill="#1d4e9e"/>
-  <rect x="355" y="345" width="45" height="55" fill="#f2c80f"/>
-  <g stroke="#111" stroke-width="10">
-    <path d="M100,0 V400 M0,290 H400 M355,290 V400"/>
-    <path d="M0,135 H100 M355,345 H400"/>
+  <rect width="400" height="400" fill="#f2f0e9"/>
+  <!-- Colour planes -->
+  <path fill="#dd2a1b" d="M96,0 H400 V304 H96 Z"/>
+  <path fill="#1b4a98" d="M0,304 H96 V400 H0 Z"/>
+  <path fill="#f3cf17" d="M369,353 H400 V400 H369 Z"/>
+  <!-- Grid: bar weights vary, as in the 1930 painting -->
+  <g fill="#141414">
+    <rect x="91" y="0" width="10" height="400"/>
+    <rect x="0" y="126" width="96" height="15"/>
+    <rect x="0" y="297" width="400" height="14"/>
+    <rect x="364" y="304" width="10" height="96"/>
+    <rect x="369" y="346" width="31" height="15"/>
   </g>
 </svg>
