@@ -14,17 +14,17 @@ And bore them, spitting, blistering, back?
 Who bent thy ribs to cage that heat?
 Who strung the hock and hushed the feet?
 And when thy heart began to drum,
-Whose hammer faltered, and fell dumb?
+Whose hammer faltered and fell dumb?
 
 Who honed the hooks, and sheathed them deep
 In paws that knead the moss in sleep?
 Who plunged thee, hissing, in the stream,
 And drew thee forth, all stripe and steam?
 
-When bracken rusted on the hill
-And frost came feeling at the sill,
-Did he, still red from lambs new-born,
-Hear breathing underneath the thorn?
+When bracken, rusted on the hill,
+Lay stiff, and frost was at the sill,
+Did he who made thee, red from lambs,
+Hear thee go coughing past the rams?
 
 And did he rise, and bar the door,
 And count his flock, and count once more,
