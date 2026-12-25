@@ -15,8 +15,8 @@
  *
  * Requires C11 and IEEE 754 binary32 floats (checked at compile time).
  *
- * Build: cc -std=c11 -O2 -Wall -Wextra -Wpedantic -o rsqrt rsqrt.c -lm
- * Compare magic constants: cc ... -DRSQRT_MAGIC=0x5f375a86 ...
+ * Build:   cc -std=c11 -O2 -Wall -Wextra -Wpedantic -o rsqrt rsqrt.c -lm
+ * Compare: cc ... -DRSQRT_MAGIC=0x5f375a86 ...
  */
 #include <assert.h>
 #include <float.h>
@@ -99,12 +99,13 @@ static double rel_error(float x, float approx)
     return ((double)approx - exact) / exact;
 }
 
-#define CHECK(cond, msg)                                \
-    do {                                                \
-        if (!(cond)) {                                  \
-            fprintf(stderr, "FAIL: %s\n", (msg));       \
-            return 0;                                   \
-        }                                               \
+/* Returns 1 on success. On failure, prints a message and returns 0. */
+#define CHECK(cond, msg)                          \
+    do {                                          \
+        if (!(cond)) {                            \
+            fprintf(stderr, "FAIL: %s\n", (msg)); \
+            return 0;                             \
+        }                                         \
     } while (0)
 
 /* Verifies the documented special-case behavior of Q_rsqrt. */
@@ -127,7 +128,8 @@ static void print_samples(void)
     };
     const size_t n = sizeof samples / sizeof samples[0];
 
-    printf("%12s %14s %14s %12s\n", "x", "Q_rsqrt(x)", "1/sqrt(x)", "rel. error");
+    printf("%12s %14s %14s %12s\n",
+           "x", "Q_rsqrt(x)", "1/sqrt(x)", "rel. error");
     for (size_t k = 0; k < n; k++) {
         const float  x      = samples[k];
         const double exact  = 1.0 / sqrt((double)x);
@@ -165,15 +167,14 @@ static void sweep(double *max_rel_out, uint32_t *worst_bits_out)
     }
     fputc('\n', stderr);
 
-    *max_rel_out   = max_rel;
+    *max_rel_out    = max_rel;
     *worst_bits_out = worst_bits;
 }
 
 int main(void)
 {
-    if (!check_special_cases()) {
+    if (!check_special_cases())
         return EXIT_FAILURE;
-    }
 
     /* Confirm the hard-coded bit boundaries match this platform's float format. */
     if (float_to_bits(FLT_MIN) != FIRST_NORMAL_BITS ||
@@ -192,7 +193,8 @@ int main(void)
     const float worst_x      = bits_to_float(worst_bits);
     const float worst_approx = Q_rsqrt(worst_x);
 
-    printf("\ntested %" PRIu64 " positive normal floats\n", (uint64_t)NORMAL_COUNT);
+    printf("\ntested %" PRIu64 " positive normal floats\n",
+           (uint64_t)NORMAL_COUNT);
     printf("max relative error: %.4e (%.4f%%)\n", max_rel, max_rel * 100.0);
     printf("worst case: x = %.9g (bits 0x%08" PRIx32 "), "
            "Q_rsqrt(x) = %.9g, 1/sqrt(x) = %.9g\n",
@@ -200,7 +202,8 @@ int main(void)
            (double)worst_approx, 1.0 / sqrt((double)worst_x));
 
     if (max_rel > MAX_REL_ERR) {
-        fprintf(stderr, "FAIL: maximum error exceeds bound of %.1e\n", MAX_REL_ERR);
+        fprintf(stderr, "FAIL: maximum error exceeds bound of %.1e\n",
+                MAX_REL_ERR);
         return EXIT_FAILURE;
     }
 
