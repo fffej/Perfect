@@ -2,7 +2,7 @@
 
 At eight I filled it to the line
 and waited in my stocking feet.
-It ticked and muttered, found a whine,
+It ticked and muttered, found its whine,
 and rocked its heels against the heat.
 
 Its breath went climbing up the pane
