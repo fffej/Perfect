@@ -1,6 +1,10 @@
 #!/usr/bin/env python3
 """Ada Lovelace's Note G (1843): Bernoulli numbers on the Analytical Engine.
 
+Bernoulli numbers are a sequence of fractions that appear throughout
+mathematics, for example in formulas for sums of powers such as
+1^k + 2^k + ... + n^k.
+
 Note G includes a table of operations showing how Charles Babbage's proposed
 machine could compute these numbers. This program follows the same
 mathematical method, but not the table step by step.
@@ -22,6 +26,8 @@ from collections.abc import Iterator, Sequence
 from contextlib import contextmanager
 from fractions import Fraction
 from itertools import count, islice
+
+__all__ = ["note_g", "main"]
 
 # Lovelace's table computes her B7 (modern B8), the fourth number printed.
 _DEFAULT_COUNT = 4
@@ -176,10 +182,11 @@ def _build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         description=__doc__,
         epilog=(
-            "example: %(prog)s 7  "
-            "(prints B1 through B13, or B2 through B14 with --modern)"
+            "examples:\n"
+            "  %(prog)s 7           print B1 through B13\n"
+            "  %(prog)s --modern 7  print the same values as B2 through B14"
         ),
-        # Keep the line breaks and paragraphs of the module docstring.
+        # Keep the line breaks of the module docstring and the examples.
         formatter_class=argparse.RawDescriptionHelpFormatter,
     )
     parser.add_argument(
