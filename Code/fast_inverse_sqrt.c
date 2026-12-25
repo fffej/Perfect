@@ -27,7 +27,7 @@
  *   failure if it exceeds MAX_REL_ERR.
  */
 
-#include <assert.h>   /* static_assert (C11) */
+#include <assert.h>
 #include <float.h>
 #include <inttypes.h>
 #include <math.h>
