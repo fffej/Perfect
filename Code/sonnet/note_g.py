@@ -5,8 +5,19 @@ This program prints Bernoulli numbers as exact fractions. Note G includes a
 table showing how Charles Babbage's proposed machine could compute one of
 these numbers from the earlier ones. The program follows the same
 mathematical method, but not the table step by step: each number is found
-from an equation involving the numbers before it. Use --working to see those
-equations.
+from an equation involving the numbers before it.
+
+Requires Python 3.8 or later.
+
+    python3 <this file>               # print the first four numbers
+    python3 <this file> 10            # print the first ten
+    python3 <this file> --modern      # label them B2, B4, B6, B8
+    python3 <this file> --working     # show how each one is found
+    python3 <this file> --help        # list the options, with examples
+    python3 -m doctest -v <this file> # run the examples in the docstrings
+
+Lovelace's B1, B3, B5, ... are the numbers now usually called B2, B4, B6, ...
+This program uses her labels unless you ask for --modern ones.
 
 Bernoulli numbers appear throughout mathematics, for example in formulas for
 sums of powers. The fourth powers of the whole numbers from 1 to n can be
@@ -22,18 +33,6 @@ ways give the same total:
 >>> shortcut = Fraction(n**5, 5) + Fraction(n**4, 2) + Fraction(n**3, 3) + b3*n
 >>> sum(k**4 for k in range(1, n + 1)) == shortcut
 True
-
-Lovelace's B1, B3, B5, ... are the numbers now usually called B2, B4, B6, ...
-Use --modern to label them the modern way.
-
-Requires Python 3.8 or later.
-
-    python3 <this file>               # print the first four numbers
-    python3 <this file> 10            # print the first ten
-    python3 <this file> --modern      # label them B2, B4, B6, B8
-    python3 <this file> --working     # show how each one is found
-    python3 <this file> --help        # list the options, with examples
-    python3 -m doctest -v <this file> # run the examples in the docstrings
 """
 
 from __future__ import annotations
@@ -128,8 +127,11 @@ def _bernoulli_numbers() -> Iterator[Fraction]:
     it would turn A0 into -9/14 and spoil the result for B7:
 
     >>> b1, b3, b5 = note_g(3)
-    >>> misprinted_a0 = Fraction(-9, 14)
-    >>> str(-(misprinted_a0 + 4 * b1 + 14 * b3 + Fraction(28, 3) * b5))
+    >>> known_terms = 4 * b1 + 14 * b3 + Fraction(28, 3) * b5
+    >>> correct_a0, misprinted_a0 = Fraction(-7, 18), Fraction(-9, 14)
+    >>> str(-(correct_a0 + known_terms))
+    '-1/30'
+    >>> str(-(misprinted_a0 + known_terms))
     '139/630'
     """
     earlier: list[Fraction] = []  # B1, B3, ..., B(2n-3)
