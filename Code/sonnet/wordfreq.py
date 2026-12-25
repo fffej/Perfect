@@ -432,7 +432,9 @@ def build_parser() -> argparse.ArgumentParser:
         "-n",
         "--top",
         type=positive_int,
-        default=10,
+        # A string default is converted by "type". An integer default would stop
+        # some Python versions from rejecting "-n 10" together with "--all".
+        default="10",
         metavar="N",
         help="number of words to show (default: %(default)s)",
     )
