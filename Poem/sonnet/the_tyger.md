@@ -8,8 +8,8 @@ Could frame thy fearful symmetry?
 
 Under what seas, what starless skies,
 Smouldered first thy furnace eyes?
-Who stooped down where no bird sings,
-Cupped the coal, and scorched his wings?
+Who reached bare-handed through the black,
+Cupped the coal, nor snatched it back?
 
 Who bent the ribs to cage that heat?
 Who strung the hocks and hushed the feet?
@@ -24,7 +24,7 @@ Barred by the tongs and robed in steam?
 When the stars threw down their spears
 And salted all the dark with tears,
 Did he who knelt to fold the fleece
-Watch thee wake, and whisper, *Peace*?
+Watch thee rise, and whisper, *Peace*?
 
 Tyger Tyger, burning bright,
 In the forests of the night:
