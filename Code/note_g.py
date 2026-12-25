@@ -1,3 +1,4 @@
+#!/usr/bin/env python3
 """Bernoulli numbers from Ada Lovelace's Note G (1843), computed exactly.
 
 Note G is one of the notes Lovelace appended to her 1843 translation of Luigi
@@ -79,8 +80,8 @@ def _is_known_zero(m: int) -> bool:
 def _next_bernoulli(m: int, values: Sequence[Fraction]) -> Fraction:
     """Return the modern B_m given the previous values B_0, ..., B_{m-1}.
 
-    Solves sum_{j=0}^{m} C(m+1, j) * B_j = 0 for B_m. Terms whose B_j is
-    known to be zero are skipped, since they contribute nothing.
+    Solves sum_{j=0}^{m} C(m+1, j) * B_j = 0 for B_m. Terms with a known-zero
+    B_j are skipped, since they contribute nothing to the sum.
 
     >>> _next_bernoulli(1, [Fraction(1)])
     Fraction(-1, 2)
@@ -159,9 +160,9 @@ def bernoulli_up_to(m_max: int) -> list[Fraction]:
 def note_g(n: int) -> list[Fraction]:
     """Return the first n Note G values: Ada's B_1, ..., B_n.
 
-    These are the modern B_2, B_4, ..., B_{2n}. Each depends on every
-    lower-indexed value, so the modern table is built through B_{2n}, and
-    its even-indexed entries from B_2 onward are returned. Numerators and
+    These are the modern B_2, B_4, ..., B_{2n}. Each depends on all lower-
+    indexed values, so the modern table is built through B_{2n} and its
+    even-indexed entries from B_2 onward are returned. Numerators and
     denominators grow quickly with n, so this is practical only for modest n.
 
     >>> [str(b) for b in note_g(3)]
@@ -233,8 +234,8 @@ def _format_decimal(value: Fraction, digits: int = DEFAULT_DIGITS) -> str:
     scale = 10**digits
     magnitude = abs(value)
 
-    # Computes floor(|value| * scale + 1/2) exactly. Writing the 1/2 as
-    # denominator / (2 * denominator) keeps everything in integer arithmetic.
+    # floor(|value| * scale + 1/2), computed exactly. The 1/2 is written as
+    # denominator / (2 * denominator) so the whole expression stays integral.
     rounded = (
         2 * magnitude.numerator * scale + magnitude.denominator
     ) // (2 * magnitude.denominator)
@@ -273,7 +274,7 @@ def format_row(k: int, value: Fraction, digits: int = DEFAULT_DIGITS) -> str:
 def format_rows(
     values: Iterable[Fraction], digits: int = DEFAULT_DIGITS
 ) -> list[str]:
-    """Format Note G values, numbering them from k=1.
+    """Format Note G values, numbering them from k = 1.
 
     >>> format_rows([Fraction(1, 6)])
     ['Ada B_1 = modern B_2 = 1/6  (~0.166667)']
