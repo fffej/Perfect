@@ -80,7 +80,16 @@ The poem has fourteen lines, mainly in iambic pentameter: five beats to a line, 
 
 > the **LONE** | and **LEV** | el **SANDS** | stretch **FAR** | a**WAY**
 
-Its interlocking rhyme scheme, *ABABACDCEDEFEF*, follows neither the Italian nor the English pattern but recalls both:
+Its interlocking rhyme scheme follows neither the Italian nor the English pattern but recalls both:
+
+| Rhyme | Lines | Words |
+|---|---|---|
+| A | 1, 3, 5 | *land, sand, command* |
+| B | 2, 4 | *stone, frown* |
+| C | 6, 8 | *read, fed* |
+| D | 7, 10 | *things, Kings* |
+| E | 9, 11, 13 | *appear, despair, bare* |
+| F | 12, 14 | *decay, away* |
 
 - As in many Italian sonnets, there is a turn (or *volta*) around line 9, here from the face to the inscription.
 - The alternating rhymes suggest the English form, though there is no closing couplet.
@@ -155,3 +164,7 @@ Smith carries the lesson forward to his readers’ own city. Shelley leaves us i
 4. What would be lost if the poem ended at line 11, with the inscription?
 5. Who holds the most power by the end of the poem: the ruler, the sculptor, the poet or time?
 6. Which warning do you find more effective, Smith’s direct one or Shelley’s implied one? Why?
+
+## Try it yourself
+
+Describe a ruin of the distant future, as Smith does with London. Choose one surviving object and a few words written on it. Let the contrast between the words and their surroundings make your point, without stating a moral.
