@@ -9,12 +9,13 @@
  * The test runs every length in [0, MAX_LEN] from every source offset in
  * [0, UNROLL) to every destination offset in [0, UNROLL):
  *
- *   - Each destination sits between sentinel words, so any write outside the
- *     destination range is caught.
+ *   - Each destination is a heap buffer with sentinel words on both sides, so
+ *     any write outside the destination range is caught by value checks.
  *   - Source values are all distinct, so a copy from the wrong place fails.
  *   - Each source is a separate heap block of exactly soff + n shorts, so any
  *     read past the copied range is out of bounds. Value checks cannot see
- *     overreads, but AddressSanitizer can.
+ *     overreads, but AddressSanitizer can. Heap buffers also let it catch
+ *     writes that leave the destination buffer entirely.
  *   - After each copy, the whole source block is checked for modification.
  *
  * Build and run:
@@ -186,25 +187,28 @@ static bool check_copy(const copy_case *c)
     /* The heap block ends exactly where the copy's input ends. */
     const size_t src_len = c->soff + c->n;
 
+    /* Index of dst[0] within buf. */
+    const size_t head = GUARD + c->doff;
+
     /* Allocate at least one element, so an empty block is never a NULL
      * pointer. */
     short *src_mem = malloc((src_len ? src_len : 1) * sizeof *src_mem);
-    if (src_mem == NULL) {
+    short *buf = malloc(BUF_LEN * sizeof *buf);
+    if (src_mem == NULL || buf == NULL) {
         report_case(c, "out of memory\n");
+        free(src_mem);
+        free(buf);
         return false;
     }
 
     for (size_t i = 0; i < src_len; i++)
         src_mem[i] = source_value(i);
 
-    const short *src = src_mem + c->soff;
-
-    short buf[BUF_LEN];
-    const size_t head = GUARD + c->doff;   /* index of dst[0] within buf */
-    short *dst = buf + head;
-
     for (size_t i = 0; i < BUF_LEN; i++)
         buf[i] = SENTINEL;
+
+    const short *src = src_mem + c->soff;
+    short *dst = buf + head;
 
     duff_copy(dst, src, c->n);
 
@@ -212,6 +216,7 @@ static bool check_copy(const copy_case *c)
            && source_intact(src_mem, src_len, c);
 
     free(src_mem);
+    free(buf);
     return ok;
 }
 
