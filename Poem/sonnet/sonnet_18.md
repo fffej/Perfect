@@ -8,17 +8,17 @@
 Shall I compare thee to a summer’s day?\
 Thou art more lovely and more temperate:\
 Rough winds do shake the darling buds of May,\
-And summer’s lease hath all too short a date:
+And summer’s lease hath all too short a date:&emsp;<sub>4</sub>
 
 Sometime too hot the eye of heaven shines,\
 And often is his gold complexion dimm’d;\
 And every fair from fair sometime declines,\
-By chance, or nature’s changing course, untrimm’d;
+By chance, or nature’s changing course, untrimm’d;&emsp;<sub>8</sub>
 
 But thy eternal summer shall not fade,\
 Nor lose possession of that fair thou ow’st;\
 Nor shall Death brag thou wander’st in his shade,\
-When in eternal lines to time thou grow’st:
+When in eternal lines to time thou grow’st:&emsp;<sub>12</sub>
 
 &emsp;&emsp;So long as men can breathe, or eyes can see,\
 &emsp;&emsp;So long lives this, and this gives life to thee.
@@ -27,24 +27,24 @@ When in eternal lines to time thou grow’st:
 
 ## In Brief
 
-Should I compare you to a summer’s day? You are lovelier and gentler than that. Summer can be rough, scorching or overcast, and it is soon over. All beauty fades, but yours will not, because this poem will preserve it for as long as there are people to read it.
+Should I compare you to a summer’s day? No: you are lovelier and gentler. Summer can be rough, scorching or overcast, and it is soon over. All beauty fades, but yours will not, because this poem will preserve it for as long as there are people to read it.
 
 ## Glossary
 
 | Line | Word or phrase | Meaning |
 | ---: | :--- | :--- |
-| 1 | *thee* | you (as is *thou*; *thy* means “your”) |
+| 1 | *thee* | you (like *thou*; *thy* means “your”) |
 | 2 | *temperate* | mild; also even-tempered and self-controlled |
 | 3 | *darling* | dearly loved, precious |
-| 3 | *May* | by the calendar then used in England, May ran into what is now June |
+| 3 | *May* | under the calendar then used in England, May ran into what is now June |
 | 4 | *lease* | allotted term |
 | 4 | *date* | duration, especially the fixed term of a lease |
 | 5 | *Sometime* | sometimes |
 | 5 | *eye of heaven* | the sun |
-| 6 | *his* | the sun’s (*his* was also the usual word then for “its”) |
+| 6 | *his* | the sun’s (*his* was also the usual word for “its”) |
 | 6 | *complexion* | face, appearance; also temperament |
 | 7 | *fair from fair* | every beautiful thing (the first *fair*) declines from its beauty (the second) |
-| 8 | *untrimm’d* | stripped of ornament; possibly also a nautical image of untrimmed sails |
+| 8 | *untrimm’d* | stripped of ornament; possibly also suggesting untrimmed sails |
 | 10 | *fair* | beauty |
 | 10 | *ow’st* | own, possess |
 | 11 | *shade* | shadow; the realm of the dead, perhaps echoing the “shadow of death” in Psalm 23 |
@@ -56,18 +56,19 @@ Should I compare you to a summer’s day? You are lovelier and gentler than that
 
 | Lines | Step | What happens |
 | :--- | :--- | :--- |
-| 1–4 | **The comparison fails** | The speaker proposes a likeness and at once finds it inadequate: summer is too rough and too brief. |
-| 5–8 | **Everything fades** | The complaint widens from summer to all beautiful things, undone by accident or by the course of nature. |
+| 1–2 | **The question** | The speaker proposes a comparison and at once judges the beloved superior. |
+| 3–6 | **The case against summer** | Summer is too rough, too brief, too hot or too dim. |
+| 7–8 | **Everything fades** | The complaint widens to all beautiful things, undone by chance or by the course of nature. |
 | 9–12 | **The turn** | “But” makes the beloved an exception, whose beauty will not fade and whom Death cannot claim. |
-| 13–14 | **The promise** | The couplet states the terms of this immortality: the poem will keep the beloved alive as long as it has readers. |
+| 13–14 | **The promise** | The poem will keep the beloved alive as long as it has readers. |
 
 ## Things to Notice
 
-- **A transformed image.** Summer begins as an outside standard of comparison. By line 9 it is something the beloved possesses: “*thy* eternal summer.”
+- **A transformed image.** Summer begins as an outside standard of comparison. By line 9 it belongs to the beloved: “*thy* eternal summer.”
 - **A rule and its exception.** Line 7 says that *every* “fair” declines. Line 10 picks up the same word to insist that this one will not.
-- **The language of property.** “Lease,” “date,” “possession,” and “ow’st” treat beauty as something held for a term. Summer’s lease is short, but the beloved’s has no end.
-- **Excess and balance.** Summer’s lease is “all *too* short,” and the sun is sometimes “*too* hot.” The beloved is “temperate.”
-- **One word, twice.** The “eternal summer” of line 9 depends on the “eternal lines” of line 12. The beauty lasts because the verse does.
+- **The language of property.** “Lease,” “date,” “possession” and “ow’st” treat beauty as something held for a term. Summer’s lease is short, but the beloved’s has no end.
+- **Excess and balance.** Summer’s lease has “all *too* short” a date, and the sun is sometimes “*too* hot.” The beloved is “temperate.”
+- **Eternity twice over.** The “eternal summer” of line 9 depends on the “eternal lines” of line 12. The beauty lasts because the verse does.
 - **Repetition.** “Nor … Nor” builds the defiance of lines 10–11, while “So long … So long” and “this … this” give the couplet its certainty.
 - **Plain words.** Every word in the couplet has just one syllable. The poem’s largest claim is made in its simplest language.
 - **The last word.** A poem that boasts of its own power still ends on “thee.”
@@ -86,7 +87,7 @@ The meter is iambic pentameter: five two-syllable feet per line, each typically 
 
 > shall **I** | com**PARE** | thee **TO** | a **SUM** | mer’s **DAY**?
 
-This is the underlying pattern, though a natural reading would probably put less weight on “to.” Line 3 departs from it in the other direction: “Rough winds” invites two heavy stresses, so the line opens with a buffet.
+This is the underlying pattern, though a natural reading would probably put less weight on “to.” Line 3 strains the pattern in the opposite way: “Rough winds” invites two heavy stresses, so the line opens with a buffet.
 
 ## Questions to Consider
 
