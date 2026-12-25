@@ -14,8 +14,9 @@
  *             arithmetic operations
  * The straightforward 1.0f / sqrtf(x) is included as a baseline for accuracy.
  *
- * Errors are relative and reported with their sign: positive means the result
- * is too large, negative means it is too small. The last digits can vary with
+ * Errors are relative. Signed errors are positive when the result is too large
+ * and negative when it is too small. The summaries also express the worst error
+ * as a number of accurate bits, -log2(worst). The last digits can vary with
  * the compiler and its options, for example if it uses fused multiply-add.
  *
  * For illustration: on modern hardware, 1.0f / sqrtf(x) or a dedicated
@@ -263,16 +264,17 @@ static void print_error_summaries(float first, float last)
 {
     printf("Relative error over every float from %.9g to %.9g:\n",
            first, last);
-    printf("%-8s %12s %14s %12s %12s %12s\n",
-           "variant", "worst", "worst at x", "mean", "lowest", "highest");
+    printf("%-8s %12s %6s %14s %12s %12s %12s\n",
+           "variant", "worst", "bits", "worst at x", "mean", "lowest",
+           "highest");
 
     for (size_t v = 0; v < ARRAY_LEN(variants); v++) {
         const struct error_stats stats =
             measure_errors(variants[v].rsqrt, first, last);
 
-        printf("%-8s %11.4g%% %14.9g %11.4g%% %+11.4g%% %+11.4g%%\n",
-               variants[v].name, 100.0 * stats.worst, stats.worst_x,
-               100.0 * stats.mean,
+        printf("%-8s %11.4g%% %6.1f %14.9g %11.4g%% %+11.4g%% %+11.4g%%\n",
+               variants[v].name, 100.0 * stats.worst, -log2(stats.worst),
+               stats.worst_x, 100.0 * stats.mean,
                100.0 * stats.lowest, 100.0 * stats.highest);
         /* Show each row as soon as it is ready, as a long run is slow. */
         fflush(stdout);
