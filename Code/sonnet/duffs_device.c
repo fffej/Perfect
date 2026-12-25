@@ -23,8 +23,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 
-/* Mark intentional fallthrough. Not every compiler recognizes a comment, so use
- * an attribute where one is available. */
+/* Mark intentional fallthrough, using an attribute where one is available. */
 #if defined(__STDC_VERSION__) && __STDC_VERSION__ >= 202311L
 #  define FALLTHROUGH [[fallthrough]]
 #elif defined(__has_attribute)
@@ -36,37 +35,26 @@
 #  define FALLTHROUGH ((void)0)
 #endif
 
-/* Copies per full pass of duff_copy(). */
-enum { UNROLL = 8 };
-
-/* The case labels in duff_copy() are written out by hand. This C99-compatible
- * check stops the build (with a negative array size) if UNROLL is changed
- * without revisiting them. */
-typedef char unroll_must_match_case_labels[UNROLL == 8 ? 1 : -1];
-
 /* Copy `count` shorts from `from` to `to`. Both regions must hold at least
  * `count` elements and must not overlap. If `count` is zero, neither pointer is
  * used, so both may be null. */
 static void duff_copy(short *restrict to, const short *restrict from,
                       size_t count)
 {
-    /* Without this check, `count - 1` below would wrap around, and the loop
-     * would run far past the ends of both regions. */
+    /* The loop below always copies at least one element. */
     if (count == 0)
         return;
 
     assert(to != NULL && from != NULL);
 
-    /* Round up without the overflow that (count + UNROLL - 1) / UNROLL could
-     * cause. */
-    size_t passes = (count - 1) / UNROLL + 1;
+    /* Divide by 8, rounding up. The usual (count + 7) / 8 could overflow. */
+    size_t passes = (count - 1) / 8 + 1;
 
-    /* The first pass enters partway through the loop body. Later passes jump
-     * back to the top of the `do`, and the case labels have no effect on them.
-     * A remainder of zero means that the first pass is a full one. For example,
-     * a count of 20 enters at case 4 and copies 4 + 8 + 8 elements, while a
-     * count of 16 enters at case 0 and copies 8 + 8. */
-    switch (count % UNROLL) {
+    /* The switch chooses where the first pass begins. Later passes jump back to
+     * the top of the `do`, ignoring the case labels. For example, a count of 20
+     * enters at case 4 and copies 4 + 8 + 8 elements. A count of 16 enters at
+     * case 0 and copies 8 + 8. */
+    switch (count % 8) {
     case 0: do { *to++ = *from++; FALLTHROUGH;
     case 7:      *to++ = *from++; FALLTHROUGH;
     case 6:      *to++ = *from++; FALLTHROUGH;
@@ -80,10 +68,10 @@ static void duff_copy(short *restrict to, const short *restrict from,
 }
 
 enum {
-    MAX_LEN = 5 * UNROLL, /* covers each remainder several times */
-    GUARD = UNROLL,       /* room to detect a whole pass of stray writes */
+    MAX_LEN = 40, /* covers each remainder several times */
+    GUARD = 8,    /* room to detect a whole pass of stray writes */
     BUF_LEN = GUARD + MAX_LEN + GUARD,
-    SENTINEL = -1         /* does not occur in the source data */
+    SENTINEL = -1 /* does not occur in the source data */
 };
 
 /* Copy `len` elements into the middle of a sentinel-filled buffer, then check
@@ -113,13 +101,13 @@ static bool check_length(size_t len)
     for (size_t i = 0; i < len; i++)
         from[i] = expected[GUARD + i] = (short)i;
 
-    duff_copy(actual + GUARD, from, len);
+    /* With nothing to copy, the destination may be null too. */
+    duff_copy(len > 0 ? actual + GUARD : NULL, from, len);
     free(from);
 
     for (size_t i = 0; i < BUF_LEN; i++) {
         if (actual[i] != expected[i]) {
-            /* The offset is relative to the start of the destination, so a
-             * negative one means a write before it. */
+            /* A negative offset means a write before the destination. */
             ptrdiff_t offset = (ptrdiff_t)i - GUARD;
             fprintf(stderr, "FAIL: len=%zu, offset=%td: got %d, want %d\n",
                     len, offset, actual[i], expected[i]);
@@ -132,19 +120,15 @@ static bool check_length(size_t len)
 
 int main(void)
 {
-    /* An empty copy must accept two null pointers. */
-    duff_copy(NULL, NULL, 0);
-
-    /* Test every length from zero to MAX_LEN. Keep going after a failure to
-     * show which lengths are affected. */
-    size_t failures = 0;
+    /* Keep going after a failure to show which lengths are affected. */
+    int failures = 0;
     for (size_t len = 0; len <= MAX_LEN; len++) {
         if (!check_length(len))
             failures++;
     }
 
     if (failures > 0) {
-        fprintf(stderr, "FAIL: %zu of %d lengths failed\n",
+        fprintf(stderr, "FAIL: %d of %d lengths failed\n",
                 failures, MAX_LEN + 1);
         return EXIT_FAILURE;
     }
