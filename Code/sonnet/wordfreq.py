@@ -13,7 +13,7 @@ import sys
 import unicodedata
 from collections import Counter
 from collections.abc import Iterable, Mapping, Sequence
-from typing import NoReturn
+from typing import NoReturn, TextIO
 
 # Zero-width (non-)joiners occur inside words in Persian and several Indic scripts.
 JOINERS = "\u200c\u200d"
@@ -68,12 +68,8 @@ def count_words(lines: Iterable[str]) -> Counter[str]:
     return counts
 
 
-def read_counts(path: str) -> Counter[str]:
-    """Count the words in a UTF-8 file, or in standard input if path is "-"."""
-    if path != "-":
-        with open(path, encoding="utf-8-sig") as f:
-            return count_words(f)
-
+def read_stdin() -> Counter[str]:
+    """Count the words in standard input."""
     # Python sets sys.stdin to None if it was closed before startup.
     if sys.stdin is None or sys.stdin.closed:
         raise OSError("it is closed")
@@ -97,6 +93,14 @@ def read_counts(path: str) -> Counter[str]:
         return count_words(stdin)
     finally:
         stdin.detach()  # leave sys.stdin open
+
+
+def read_counts(path: str) -> Counter[str]:
+    """Count the words in a UTF-8 file, or in standard input if path is "-"."""
+    if path == "-":
+        return read_stdin()
+    with open(path, encoding="utf-8-sig") as f:
+        return count_words(f)
 
 
 def describe_error(error: Exception) -> str:
@@ -124,20 +128,20 @@ def most_common(counts: Mapping[str, int], limit: int) -> list[tuple[str, int]]:
     return heapq.nsmallest(limit, counts.items(), key=lambda item: (-item[1], item[0]))
 
 
-def write_counts(items: Iterable[tuple[str, int]]) -> None:
-    """Print each word and its count to standard output as UTF-8."""
+def write_counts(items: Iterable[tuple[str, int]], stream: TextIO | None) -> None:
+    """Print each word and its count to the stream, as UTF-8 where possible."""
     # Python sets sys.stdout to None if it was closed before startup.
-    if sys.stdout is None:
+    if stream is None:
         raise OSError("standard output is closed")
 
     # Write UTF-8, so that non-English words can't fail to print.
     # A replacement stream, such as io.StringIO, has no encoding to change.
-    if isinstance(sys.stdout, io.TextIOWrapper):
-        sys.stdout.reconfigure(encoding="utf-8")
+    if isinstance(stream, io.TextIOWrapper):
+        stream.reconfigure(encoding="utf-8")
 
     for word, count in items:
-        print(word, count)
-    sys.stdout.flush()  # report any failure now, not during interpreter shutdown
+        print(word, count, file=stream)
+    stream.flush()  # report any failure now, not during interpreter shutdown
 
 
 def discard_output() -> None:
@@ -206,7 +210,7 @@ def run(argv: Sequence[str] | None) -> None:
         fail(parser, str(e))
 
     try:
-        write_counts(most_common(counts, args.top))
+        write_counts(most_common(counts, args.top), sys.stdout)
     except BrokenPipeError:
         # The reader (e.g. "head") stopped early. Discard the rest quietly.
         discard_output()
