@@ -57,10 +57,10 @@ class Moon:
 
 def make_moon(rng: random.Random | None = None) -> Moon:
     """Return a randomly generated Moon."""
-    r = _resolve_rng(rng)
-    name = r.choice(STARTS) + r.choice(ENDS)
-    mood = r.choice(MOODS)
-    size = r.randint(MIN_SIZE, MAX_SIZE)
+    rng = _resolve_rng(rng)
+    name = rng.choice(STARTS) + rng.choice(ENDS)
+    mood = rng.choice(MOODS)
+    size = rng.randint(MIN_SIZE, MAX_SIZE)
     return Moon(name, mood, size)
 
 
@@ -68,8 +68,8 @@ def make_moons(count: int, rng: random.Random | None = None) -> list[Moon]:
     """Return a list of `count` randomly generated Moons."""
     if count < 0:
         raise ValueError(f"count must be non-negative, got {count}")
-    r = _resolve_rng(rng)
-    return [make_moon(r) for _ in range(count)]
+    rng = _resolve_rng(rng)
+    return [make_moon(rng) for _ in range(count)]
 
 
 def format_moons(moons: Sequence[Moon]) -> str:
@@ -109,15 +109,15 @@ def _build_parser() -> argparse.ArgumentParser:
         "--seed",
         type=int,
         default=None,
-        help="seed for reproducible output",
+        help="seed for reproducible output (default: random)",
     )
     return parser
 
 
 def _cli(argv: Sequence[str] | None = None) -> None:
     args = _build_parser().parse_args(argv)
-    rng = random.Random(args.seed) if args.seed is not None else None
-    main(args.count, rng)
+    # random.Random(None) seeds from OS entropy, so no branch is needed.
+    main(args.count, random.Random(args.seed))
 
 
 if __name__ == "__main__":
