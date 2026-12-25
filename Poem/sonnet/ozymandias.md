@@ -167,21 +167,16 @@ The king means that rivals should despair of ever equalling his works, so a read
 
 ### The last three lines
 
-The grandest claim in the poem is followed at once by its barest statement: “Nothing beside remains.” Read from there to the end. Where do you stop, and where are you carried on?
+The grandest claim in the poem is followed at once by its barest statement: “Nothing beside remains.” Read from there to the end. Where do you stop, and where are you carried on? Then set “Works” (line 11) beside “Wreck” (line 13). What do you notice?
 
 <details>
 <summary>One way to answer</summary>
 
-The full stop in the middle of line 12 is a **caesura** (a pause within a line). It cuts the statement off, as if there were nothing more to show. The next sentence then runs across line endings (**enjambment**) to the close, and the eye travels with it over sand that seems to have no end. Repeated opening sounds (**alliteration**) in “boundless and bare” and “lone and level” help to draw out the expanse. Neither the traveller nor the speaker states a moral.
+The full stop in the middle of line 12 is a **caesura** (a pause within a line). It cuts the statement off, as if there were nothing more to show. The next sentence then runs across line endings (**enjambment**) to the close, and the eye travels with it over sand that seems to have no end. Repeated opening sounds (**alliteration**) in “boundless and bare” and “lone and level” help to draw out the expanse.
 
-</details>
+“Wreck” seems to answer “Works”: what the king points to with pride, the traveller finds in pieces. Capital letters vary between editions, so treat the visual link as support for this contrast rather than proof of it.
 
-**Compare:** “Works” (line 11) and “Wreck” (line 13) both have capital letters. What happens if you set the two words side by side?
-
-<details>
-<summary>One way to answer</summary>
-
-The king points proudly to his “Works”; what the traveller finds is a “Wreck”. The second word seems to answer the first. Capitals appear elsewhere in the poem and vary between editions, so treat the visual link as support for this contrast rather than proof of it.
+Neither the traveller nor the speaker states a moral.
 
 </details>
 
