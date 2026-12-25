@@ -249,7 +249,7 @@ The borrowed and mismatched patterns can feel like fragments of older structures
 
 ## Themes
 
-Which of these readings do you find strongest? Test each one, and the objection to it, against the text.
+Which of these readings do you find strongest? Test each one, and the objection to it, against the text. Then choose one and find a piece of evidence that the table leaves out.
 
 | Theme | In the poem | One reading | But consider |
 |---|---|---|---|
