@@ -1,0 +1,1 @@
+The lost property office at the bottom of the sea keeps very good records. Item 4,117: one left shoe, brown, still tied. Item 4,118: a wedding speech, unread. Nobody comes to collect anything, but the clerk, who is an octopus, stamps each ticket eight times anyway. On Tuesdays she closes early.
