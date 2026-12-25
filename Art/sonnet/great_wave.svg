@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="800" height="560" viewBox="0 0 400 280" role="img" aria-labelledby="print-title print-desc">
   <title id="print-title">The Great Wave off Kanagawa, after Hokusai</title>
-  <desc id="print-desc">A towering wave with claws of foam curls over three rowing boats, flinging spray as it breaks into churning surf at its foot, with Mount Fuji small in the distance across a ruffled sea, beneath banks of pale cloud and drifting mist.</desc>
+  <desc id="print-desc">A towering wave with claws of foam curls over three rowing boats, flinging spray as it breaks into churning surf at its foot, with snow-capped Mount Fuji small in the distance against a dark sky touched by dawn, beneath banks of pale cloud and drifting mist.</desc>
   <style>
     /* A slow swell: the great wave gathers and its claws reach, spray bursts from the lip at the height of each surge, the boats pitch and row, the clouds and mist slide */
     @media (prefers-reduced-motion: no-preference) {
@@ -28,6 +28,7 @@
       .glint { animation: glint 6s ease-in-out infinite; }
       .shimmer { animation: splash 4s ease-in-out -2s infinite; }
       .veil { animation: veil 6s ease-in-out -1s infinite; }
+      .dawn { animation: splash 16s ease-in-out infinite; }
     }
     .glint { stroke-dasharray: 26 400; stroke-dashoffset: 26; }
     @keyframes surge { 50% { transform: scale(1.012, 1.018); } }
@@ -70,23 +71,30 @@
     </linearGradient>
     <!-- Bokashi: the graded band of ink along the top of the print -->
     <linearGradient id="bokashi" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#3d4c59" stop-opacity="0.62"/>
+      <stop offset="0" stop-color="#2f4357" stop-opacity="0.7"/>
+      <stop offset="0.45" stop-color="#3d4c59" stop-opacity="0.3"/>
       <stop offset="1" stop-color="#3d4c59" stop-opacity="0"/>
     </linearGradient>
     <!-- Storm darkness gathered behind Fuji, so the snow cap stands out -->
     <radialGradient id="gloom">
-      <stop offset="0" stop-color="#263a49" stop-opacity="0.86"/>
-      <stop offset="0.6" stop-color="#4f5f66" stop-opacity="0.4"/>
+      <stop offset="0" stop-color="#1f3342" stop-opacity="0.9"/>
+      <stop offset="0.6" stop-color="#4f5f66" stop-opacity="0.42"/>
       <stop offset="1" stop-color="#4f5f66" stop-opacity="0"/>
     </radialGradient>
     <!-- A faint warm blush low in the sky -->
     <radialGradient id="blush">
-      <stop offset="0" stop-color="#d98f6a" stop-opacity="0.3"/>
+      <stop offset="0" stop-color="#d98f6a" stop-opacity="0.34"/>
       <stop offset="1" stop-color="#d98f6a" stop-opacity="0"/>
+    </radialGradient>
+    <!-- First light catching the air around the summit -->
+    <radialGradient id="daybreak">
+      <stop offset="0" stop-color="#f6d3a0" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#f6d3a0" stop-opacity="0"/>
     </radialGradient>
     <!-- The billowing cloud bank, fading into the haze below -->
     <linearGradient id="cumulus" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#f8f0da"/>
+      <stop offset="0" stop-color="#fbf3de"/>
+      <stop offset="0.45" stop-color="#efe2c0" stop-opacity="0.82"/>
       <stop offset="1" stop-color="#e6d7b3" stop-opacity="0"/>
     </linearGradient>
     <!-- The open sea running back to the horizon -->
@@ -248,7 +256,7 @@
   <g clip-path="url(#frame)">
     <rect width="400" height="280" fill="url(#sky)"/>
     <rect width="400" height="230" filter="url(#woodgrain)" opacity="0.4"/>
-    <rect width="400" height="64" fill="url(#bokashi)"/>
+    <rect width="400" height="72" fill="url(#bokashi)"/>
     <ellipse cx="330" cy="138" rx="150" ry="34" fill="url(#blush)"/>
     <!-- Thin high cloud, balancing the weight of the wave -->
     <g class="kasumi" fill="url(#band)">
@@ -263,11 +271,12 @@
       <path d="M246,108 C266,105 280,112 300,111 M318,120 C340,116 362,122 392,114 M270,72 C284,68 298,74 308,73" fill="none" stroke="#c9b88f" stroke-width="0.7" stroke-linecap="round" opacity="0.7"/>
     </g>
     <!-- Towering cloud rolling up from the horizon -->
-    <path d="M250,178 C258,166 272,166 278,170 C276,156 292,148 302,156 C300,138 322,130 333,143 C336,124 364,122 369,140 C380,132 396,138 394,152 C402,150 410,153 414,158 L414,200 L250,200 Z" fill="url(#cumulus)" opacity="0.85"/>
+    <path d="M250,178 C258,166 272,166 278,170 C276,156 292,148 302,156 C300,138 322,130 333,143 C336,124 364,122 369,140 C380,132 396,138 394,152 C402,150 410,153 414,158 L414,200 L250,200 Z" fill="url(#cumulus)" opacity="0.9"/>
     <path d="M302,156 q6,1 9,7 M333,143 q7,1 10,8 M369,140 q6,3 7,9 M278,170 q5,0 8,4" fill="none" stroke="#c4b088" stroke-width="0.7" stroke-linecap="round" opacity="0.7"/>
 
     <!-- Mount Fuji, small and distant -->
     <ellipse cx="258" cy="200" rx="128" ry="56" fill="url(#gloom)"/>
+    <ellipse class="dawn" cx="257" cy="180" rx="40" ry="20" fill="url(#daybreak)"/>
     <path d="M178,227 C213,216 236,199 251,176 Q253,173.5 256,175 Q259,173 261,176 C276,199 303,217 344,227 Z" fill="url(#fuji)" stroke="#10243d" stroke-width="0.6"/>
     <path d="M240,191 L251,176 Q253,173.5 256,175 Q259,173 261,176 L273,192 L267,189 L265,197 L260,188 L256,198 L252,189 L247,195 L246,188 Z" fill="#fbf7ea"/>
     <path d="M259,177 L273,192 L267,189 L265,197 L262,187 Z" fill="#cfd8da"/>
@@ -363,9 +372,12 @@
           <g stroke="#b9d0dc" stroke-width="0.55" opacity="0.7">
             <path d="M3,178 C19,112 65,57 137,44"/>
             <path d="M9,231 C18,153 54,95 118,67"/>
+            <path d="M22,247 C25,174 55,113 112,79"/>
             <path d="M46,251 C45,188 64,134 104,102"/>
+            <path d="M66,252 C60,196 73,147 101,115"/>
             <path d="M97,247 C84,208 85,166 105,133"/>
             <path d="M140,210 C185,240 270,239 370,224"/>
+            <path d="M150,233 C200,256 285,252 390,232"/>
           </g>
           <rect x="0" y="150" width="400" height="130" fill="url(#abyss)" stroke="none"/>
           <!-- Forked tongues of foam running down the back -->
@@ -653,6 +665,8 @@
         <use href="#claw-long" transform="translate(393,241) rotate(-20) scale(0.28)"/>
         <path d="M0,270 C50,254 90,274 140,268 C190,262 220,279 280,274 C330,269 360,263 400,266" fill="none" stroke="#8fb4cf" stroke-width="1.8"/>
       </g>
+      <!-- Spray lifting off the small peak -->
+      <path class="spume" d="M70,200 h0.1 M79,194 h0.1 M90,190 h0.1 M101,193 h0.1 M112,200 h0.1 M119,210 h0.1 M62,210 h0.1" fill="none" stroke="#fbf7ea" stroke-width="1.2" stroke-linecap="round"/>
       <!-- Broken reflections of the near hull, and foam running over the water -->
       <path class="shimmer" d="M252,277 h14 M276,275 h22 M308,276 h9 M326,272 h19 M352,266 h12 M370,260 h10" fill="none" stroke="#d1ab72" stroke-width="1.1" stroke-linecap="round" opacity="0.45"/>
       <path class="stream" d="M6,262 C34,254 52,246 70,236 M150,262 C172,268 196,262 214,258 M270,266 C300,274 340,266 376,252" fill="none" stroke="#f7f1df" stroke-width="1.8" stroke-linecap="round" stroke-dasharray="0.1 7"/>
