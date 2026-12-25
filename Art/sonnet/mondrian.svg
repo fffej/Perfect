@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="560" height="720" viewBox="-80 -84 560 720" role="group" aria-labelledby="title" aria-describedby="desc">
   <title id="title">Composition with Red, Blue and Yellow, after Mondrian</title>
-  <desc id="desc">A painting in a pale wooden strip frame, hanging on a deep grey gallery wall under a domed brass picture lamp. As the scene opens, the lamp glows amber and then warms to full light, spreading down over the painting and revealing specks of dust that drift slowly on the air. A pinned museum label hangs below, above a dark skirting board and a polished oak plank floor that softly mirrors the painting's colours. A crimson rope hooked between two brass posts guards the work. A large red square at the upper right, a smaller blue square at the lower left and a small yellow rectangle at the lower right are divided by black bars on off-white, with a small painted monogram near the foot. Pointing at or focusing the painting hushes the room around it and sends a glint of light across the varnish, doing the same to the label brings it closer for reading, and doing so to the lamp switches it off, leaving the gallery in cool evening light.</desc>
+  <desc id="desc">A painting in a pale wooden strip frame, hanging on a deep grey gallery wall under a domed brass picture lamp. As the scene opens, the lamp glows amber and then warms to full light, spreading down over the painting and revealing specks of dust that drift slowly on the air. A pinned museum label hangs below, above a dark skirting board and a polished oak plank floor that softly mirrors the painting's colours. A crimson rope hooked between two brass posts guards the work. A large red square at the upper right, a smaller blue square at the lower left and a small yellow rectangle at the lower right are divided by black bars on off-white, with a small painted monogram near the foot. Pointing at or focusing the painting hushes the room around it and sends a glint of light across the varnish, doing the same to the label brings it closer for reading, and doing so to the lamp switches it off: the filament cools, evening settles over the gallery, and moonlight from an unseen window falls across the wall.</desc>
   <style>
     /* The picture lamp comes up once, like a filament warming: the hood first,
        then the light on the painting, then the dust it catches. Each lit element
@@ -53,10 +53,17 @@
       to { transform: translateX(640px); }
     }
     /* Switching the picture lamp off: its light, shadows and dust go with it,
-       and the room settles into cool evening */
-    .dusk { opacity: 0; transition: opacity 0.7s ease; }
+       the filament cools, the room settles into evening and the moon comes through */
+    .dusk { opacity: 0; transition: opacity 0.9s ease; }
+    .moon { opacity: 0; transition: opacity 0.7s ease; }
     svg:has(#lamp-switch:hover) .lit, svg:has(#lamp-switch:focus) .lit { opacity: 0; }
-    svg:has(#lamp-switch:hover) .dusk, svg:has(#lamp-switch:focus) .dusk { opacity: 0.4; }
+    svg:has(#lamp-switch:hover) .ember, svg:has(#lamp-switch:focus) .ember { animation: cooling 1.8s ease-out; }
+    svg:has(#lamp-switch:hover) .dusk, svg:has(#lamp-switch:focus) .dusk { opacity: 0.5; }
+    svg:has(#lamp-switch:hover) .moon, svg:has(#lamp-switch:focus) .moon { opacity: 1; transition: opacity 2.4s ease 0.5s; }
+    @keyframes cooling {
+      from { opacity: 0.9; }
+      to { opacity: 0; }
+    }
     /* Leaning in to read the label, which also comes out of the shade */
     .card { transform-origin: 200px 483px; transition: transform 0.45s cubic-bezier(0.3, 0, 0.2, 1); }
     .card:hover, .card:focus { transform: scale(1.35); }
@@ -68,7 +75,9 @@
     .card:focus-visible .ring { opacity: 1; }
     @media (prefers-reduced-motion: reduce) {
       .mote, .lit, .ember { animation: none; }
+      svg:has(#lamp-switch:hover) .ember, svg:has(#lamp-switch:focus) .ember { animation: none; }
       .lit, .dusk, .hush, .card, .card-dim { transition: none; }
+      .moon, svg:has(#lamp-switch:hover) .moon, svg:has(#lamp-switch:focus) .moon { transition: none; }
       .glint { display: none; }
     }
   </style>
@@ -210,6 +219,9 @@
     </filter>
     <filter id="beam-soft" filterUnits="userSpaceOnUse" x="-80" y="-84" width="560" height="640">
       <feGaussianBlur stdDeviation="18"/>
+    </filter>
+    <filter id="moon-soft" filterUnits="userSpaceOnUse" x="-80" y="-10" width="220" height="480">
+      <feGaussianBlur stdDeviation="3.5"/>
     </filter>
     <filter id="bounce" filterUnits="userSpaceOnUse" x="-20" y="-20" width="440" height="440">
       <feGaussianBlur stdDeviation="9"/>
@@ -602,7 +614,6 @@
     <!-- Rolled lower lip and the lit slot beneath it -->
     <rect x="132.5" y="-30.5" width="135" height="3" rx="1.5" fill="url(#brass)"/>
     <rect x="142" y="-27.8" width="116" height="1.8" rx="0.9" fill="#8c7a52"/>
-    <rect class="ember" x="142" y="-28" width="116" height="2.4" rx="1.2" fill="#ff8a2a"/>
     <rect class="lit" x="142" y="-27.8" width="116" height="1.8" rx="0.9" fill="#fff7df"/>
     <ellipse class="lit" cx="200" cy="-25" rx="70" ry="5" fill="url(#lamp)"/>
     <!-- Turned finials -->
@@ -695,7 +706,18 @@
     </g>
   </g>
 
-  <!-- Evening light for when the picture lamp is off, and the lamp's unseen switch -->
+  <!-- Evening light for when the picture lamp is off -->
   <rect class="dusk" x="-80" y="-84" width="560" height="720" fill="#0b1020" pointer-events="none"/>
+  <!-- Moonlight through an unseen window, its panes slanting across wall and frame -->
+  <g class="moon" style="mix-blend-mode:screen" pointer-events="none">
+    <g filter="url(#moon-soft)">
+      <path transform="translate(-52 44) skewY(24)" fill="#8ea6dc" opacity="0.15" d="M0,0 H58 V92 H0 Z M67,0 H125 V92 H67 Z M0,101 H58 V193 H0 Z M67,101 H125 V193 H67 Z M0,202 H58 V294 H0 Z M67,202 H125 V294 H67 Z"/>
+    </g>
+  </g>
+
+  <!-- The filament's amber, above the evening shade so it can be seen cooling -->
+  <rect class="ember" x="120.6" y="-33" width="158.8" height="2.8" rx="1.4" fill="#ff8a2a" pointer-events="none"/>
+
+  <!-- The lamp's unseen switch -->
   <rect id="lamp-switch" tabindex="0" role="img" aria-label="Picture lamp: point at or focus it to switch it off" x="118" y="-58" width="164" height="44" rx="8" fill="none" pointer-events="all"/>
 </svg>
