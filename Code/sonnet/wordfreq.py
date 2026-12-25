@@ -228,6 +228,11 @@ def expand_wildcards(path: str) -> list[str]:
     return sorted(glob.glob(path)) or [path]
 
 
+def expand_all(paths: Iterable[str]) -> list[str]:
+    """Expand any wildcards in a list of paths, keeping their order."""
+    return [match for path in paths for match in expand_wildcards(path)]
+
+
 def show_stdin_hint() -> None:
     """Tell someone typing at a terminal what to do, rather than appearing to hang."""
     # If stderr were None, print would write the hint to standard output.
@@ -312,6 +317,11 @@ def describe_source(path: str) -> str:
 
 def describe_error(error: Exception) -> str:
     """Explain an error briefly, without the error number or file name."""
+    # Windows reports an attempt to open a directory as "Permission denied".
+    if isinstance(error, PermissionError) and error.filename is not None:
+        if os.path.isdir(error.filename):
+            return "Is a directory"
+
     if not isinstance(error, UnicodeDecodeError):
         return getattr(error, "strerror", None) or str(error)
 
@@ -550,9 +560,8 @@ def parse_arguments(
     if not paths and STDIN_PATH in args.stop_words:
         parser.error('name a file to count when stop words come from "-"')
 
-    args.paths = [
-        match for path in paths or [STDIN_PATH] for match in expand_wildcards(path)
-    ]
+    args.paths = expand_all(paths or [STDIN_PATH])
+    args.stop_words = expand_all(args.stop_words)
 
     # Standard input can only be read once, so reject any attempt to use it twice.
     if (args.paths + args.stop_words).count(STDIN_PATH) > 1:
