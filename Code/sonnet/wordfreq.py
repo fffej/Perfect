@@ -1,19 +1,19 @@
-import sys
+import argparse
+from collections import Counter
 
-f = open(sys.argv[1])
-text = f.read()
-words = text.split()
-counts = {}
-for w in words:
-    w = w.lower()
-    if w in counts:
-        counts[w] = counts[w] + 1
-    else:
-        counts[w] = 1
-l = []
-for k in counts:
-    l.append((counts[k], k))
-l.sort()
-l.reverse()
-for i in range(10):
-    print(l[i][1], l[i][0])
+
+def main():
+    parser = argparse.ArgumentParser(description="Print the most common words in a file.")
+    parser.add_argument("path", help="text file to read")
+    parser.add_argument("-n", "--top", type=int, default=10, help="number of words to show (default: 10)")
+    args = parser.parse_args()
+
+    with open(args.path, encoding="utf-8") as f:
+        counts = Counter(word.lower() for line in f for word in line.split())
+
+    for word, count in counts.most_common(args.top):
+        print(word, count)
+
+
+if __name__ == "__main__":
+    main()
