@@ -7,7 +7,8 @@ mathematics, for example in formulas for sums of powers such as
 
 Note G includes a table of operations showing how Charles Babbage's proposed
 machine could compute these numbers. This program follows the same
-mathematical method, but not the table step by step.
+mathematical method, building each number from the ones before it, but it
+does not follow the table step by step.
 
 By default the output uses Lovelace's numbering: her B1, B3, B5, ... are the
 numbers now usually called B2, B4, B6, ... Use --modern to label them the
@@ -186,7 +187,10 @@ def _build_parser() -> argparse.ArgumentParser:
             "examples:\n"
             "  %(prog)s             print B1 through B7\n"
             "  %(prog)s 7           print B1 through B13\n"
-            "  %(prog)s --modern 7  print the same values as B2 through B14"
+            "  %(prog)s --modern 7  print the same values as B2 through B14\n"
+            "\n"
+            "Each number takes more work than the one before. Press Ctrl-C\n"
+            "to stop a long run; numbers already printed are complete."
         ),
         # Keep the line breaks of the module docstring and the examples.
         formatter_class=argparse.RawDescriptionHelpFormatter,
