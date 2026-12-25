@@ -8,6 +8,7 @@ import codecs
 import contextlib
 import errno
 import functools
+import glob
 import heapq
 import io
 import itertools
@@ -216,6 +217,15 @@ def most_common(
 
 
 # Input
+
+
+def expand_wildcards(path: str) -> list[str]:
+    """Expand a pattern such as "*.txt" on Windows, where shells leave that to us."""
+    # A file which exists is taken literally, as names may contain brackets.
+    if os.name != "nt" or path == STDIN_PATH or os.path.exists(path):
+        return [path]
+    # Keep a pattern which matches nothing, so that it is reported as unreadable.
+    return sorted(glob.glob(path)) or [path]
 
 
 def show_stdin_hint() -> None:
@@ -540,7 +550,9 @@ def parse_arguments(
     if not paths and STDIN_PATH in args.stop_words:
         parser.error('name a file to count when stop words come from "-"')
 
-    args.paths = paths or [STDIN_PATH]
+    args.paths = [
+        match for path in paths or [STDIN_PATH] for match in expand_wildcards(path)
+    ]
 
     # Standard input can only be read once, so reject any attempt to use it twice.
     if (args.paths + args.stop_words).count(STDIN_PATH) > 1:
