@@ -86,7 +86,7 @@ This is the underlying pattern, not a script for performance: most readers put l
 
 The paired stresses make the line begin with a buffet, like the wind it describes.
 
-Elision helps with the count. “Ow’st,” “wander’st” and “grow’st” each stay a single syllable, while “temperate” is usually squeezed into two (*tem-prate*) to fit the line.
+Spelling and pronunciation help with the count. The apostrophes in “ow’st” and “grow’st” keep each to one syllable, and “wander’st” to two. “Temperate,” often said today as two syllables, gets all three in line 2, so that its last syllable can chime with “date.”
 
 ## Context
 
