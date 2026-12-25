@@ -33,6 +33,8 @@ Nothing beside remains. Round the decay\
 Of that colossal Wreck, boundless and bare\
 The lone and level sands stretch far away.”
 
+<sub>Punctuation and capital letters vary between editions.</sub>
+
 ### Words and phrases
 
 | Line | Word or phrase | Meaning |
@@ -122,7 +124,7 @@ The grammar here is famously knotted. Take it one step at a time:
 <summary>Untie the knot</summary>
 
 1. The frown, lip and sneer do the telling.
-2. The passions outlive the hand and the heart. (*Them* in line 8 means the passions.)
+2. The passions outlive the hand and the heart. (*Them* in line 8 means the passions, and is also understood after *fed*.)
 3. The hand is the sculptor’s. The heart is usually taken to be the king’s, nourishing his own pride and scorn.
 
 In plainer order:
@@ -132,6 +134,17 @@ In plainer order:
 Both men are gone, but the sneer remains.
 
 “Mocked” matters here: in faithfully copying his ruler, the sculptor may also have been ridiculing him. The king may have ordered an image of command and received a portrait of arrogance.
+
+</details>
+
+### Then and now
+
+Underline the verbs. Which describe the past, and which the present? What has stopped, and what is still going on?
+
+<details>
+<summary>One way to answer</summary>
+
+The meeting is in the past (“met”, “said”), and so are the actions of the sculptor and the heart (“read”, “mocked”, “fed”). The ruin is described in the present: the legs “Stand”, the face “lies”, the passions “survive” and the sands “stretch”. The people have finished acting, but the scene they left behind goes on. Even the king’s “My name is” is still in the present tense, although he is not.
 
 </details>
 
