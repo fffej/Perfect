@@ -27,21 +27,22 @@ When in eternal lines to time thou grow’st:
 
 ## In Brief
 
-Should I compare you to a summer’s day? You are lovelier and steadier than that. Summer can be harsh, and it soon ends, as all beauty does. Yours will not, because this poem will preserve it.
+Should I compare you to a summer’s day? You are lovelier and more even-tempered than that. Summer can be rough or scorching or dull, and it soon ends, as all beauty does. Yours will not, because this poem will preserve it.
 
 ## Glossary
 
 | Line | Word or phrase | Meaning |
 | ---: | :--- | :--- |
-| 2 | *temperate* | mild; also self-controlled, even-tempered |
+| 2 | *temperate* | mild; also self-controlled |
 | 3 | *darling* | dearly loved, precious |
+| 3 | *May* | under the calendar then used in England, May ran into what is now early June |
 | 4 | *lease* | allotted term |
 | 4 | *date* | duration, especially the fixed term of a lease |
 | 5 | *Sometime* | sometimes |
 | 5 | *eye of heaven* | the sun |
 | 6 | *complexion* | face, appearance; also temperament |
 | 7 | *every fair from fair* | every beautiful thing from its beauty |
-| 8 | *untrimm’d* | stripped of ornament or beauty |
+| 8 | *untrimm’d* | stripped of ornament; possibly also a nautical image of sails not adjusted to the wind |
 | 10 | *fair* | beauty |
 | 10 | *ow’st* | own, possess |
 | 11 | *shade* | shadow, evoking the realm of the dead |
@@ -51,16 +52,17 @@ Should I compare you to a summer’s day? You are lovelier and steadier than tha
 
 ## Reading the Sonnet
 
-- **Lines 1–4: The comparison falls short.** The speaker proposes a likeness and at once finds it inadequate. Summer has rough winds and ends too soon.
-- **Lines 5–8: Everything fades.** The complaint widens from summer to all beautiful things. The sun can scorch or be clouded over, and beauty declines through accident or the course of nature.
-- **Lines 9–12: The turn.** The *volta* arrives with “But.” Unlike the real season, the beloved’s “eternal summer” will not fade, and Death will never be able to claim them.
-- **Lines 13–14: The promise.** The couplet explains how: the poem will keep the beloved alive as long as there are people to read it.
+- **Lines 1–4: The comparison falls short.** The speaker proposes a likeness and at once finds it inadequate. The beloved is gentler than summer, and summer ends too soon.
+- **Lines 5–8: Everything fades.** The complaint widens from summer to all beautiful things. The sun can be too hot or clouded over, and beauty declines through accident or the course of nature.
+- **Lines 9–12: The turn.** With “But,” the speaker declares the beloved an exception. Their “eternal summer” will not fade, and Death will never be able to boast of claiming them.
+- **Lines 13–14: The promise.** The couplet seals the argument: the poem will keep the beloved alive as long as there are people to read it.
 
 ### Things to notice
 
 - **A transformed image:** Summer begins as something outside the beloved, a standard of comparison. By line 9 it has become a quality the beloved owns (“thy eternal summer”).
+- **A rule and its exception:** Line 7 says that *every* “fair” declines. Line 10 uses the same word to insist that this one will not.
 - **Personification:** The sun has an “eye” and a “complexion,” and Death can “brag.”
-- **Legal and financial language:** “Lease,” “date,” “possession,” and “ow’st” treat beauty as property, perhaps held only for a term. The poem promises to remove that time limit.
+- **Legal and financial language:** “Lease,” “date,” “possession,” and “ow’st” treat beauty as property. Summer holds only a short lease, but the beloved will never lose possession.
 - **Repetition:** “Nor … Nor” builds the defiance of the third quatrain, while “So long … So long” and “this … this” give the couplet its air of certainty.
 
 ## Context
@@ -77,7 +79,7 @@ The meter is iambic pentameter: five two-syllable feet per line, each typically 
 
 > shall **I** | com**PARE** | thee **TO** | a **SUM** | mer’s **DAY**?
 
-This shows the underlying metrical pattern. A reader speaking the line naturally would probably put less weight on “to.”
+This shows the underlying pattern. A reader speaking the line naturally would probably put less weight on “to.” Line 3 departs from the pattern in the other direction: “Rough winds” invites two heavy stresses, so the line opens with a buffet.
 
 ## Questions to Consider
 
