@@ -14,7 +14,7 @@ And bore them, spitting, blistering, back?
 Who bent the ribs to cage that heat?
 Who strung the hocks and hushed the feet?
 And when the heart began to drum,
-Whose hammer stopped above it, dumb?
+Whose hammer hung above it, dumb?
 
 Who honed the hooks, and sheathed them deep
 In paws that knead the moss in sleep?
@@ -26,7 +26,7 @@ And frost came feeling for the sill,
 Did he who knelt where lambs are born
 Hear breathing underneath the thorn?
 
-Then did he rise, and bar the door,
+And did he rise, and bar the door,
 And count his lambs, and count once more,
 And hold the least beneath his chin
 While something mewed to be let in?
