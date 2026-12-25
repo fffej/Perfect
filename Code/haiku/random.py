@@ -6,21 +6,25 @@ MOODS = ["shy", "loud", "sleepy", "suspicious", "hopeful"]
 MAX_SIZE = 9
 
 
-def make_moon():
-    name = random.choice(STARTS) + random.choice(ENDS)
-    mood = random.choice(MOODS)
-    size = random.randint(1, MAX_SIZE)
+def make_moon(rng=random):
+    name = rng.choice(STARTS) + rng.choice(ENDS)
+    mood = rng.choice(MOODS)
+    size = rng.randint(1, MAX_SIZE)
     return name, mood, size
 
 
+def render_moon(name, mood, size):
+    padding = " " * (MAX_SIZE - size)
+    return f"{name} is a {mood} moon\n{padding}({'#' * size})"
+
+
 def print_moon(name, mood, size):
-    print(f"{name} is a {mood} moon")
-    print(" " * (MAX_SIZE - size) + "(" + "#" * size + ")")
+    print(render_moon(name, mood, size))
 
 
-def main(count=5):
+def main(count=5, rng=random):
     for _ in range(count):
-        print_moon(*make_moon())
+        print_moon(*make_moon(rng))
 
 
 if __name__ == "__main__":
