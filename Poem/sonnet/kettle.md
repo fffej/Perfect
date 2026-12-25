@@ -2,7 +2,7 @@
 
 I filled it late, and past the line,
 and waited in my stocking feet.
-It ticked and muttered, found its whine,
+It ticked and muttered toward a whine
 and shuddered on its ring of heat.
 
 Its breath went climbing up the pane
@@ -20,6 +20,6 @@ The kettle, talked out for the night,
 still clicked, with longer, longer stops.
 And yours sat steaming where it would
 if you were here to knock my knee.
-I meant to leave it, let it be,
-but held it, longer than I should,
+You never could leave hot tea be.
+I held it, longer than I should,
 till all its warmth had crossed to me.
