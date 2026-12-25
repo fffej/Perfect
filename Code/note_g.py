@@ -25,6 +25,7 @@ import argparse
 from collections.abc import Sequence
 from fractions import Fraction
 from math import comb
+from typing import Final
 
 __all__ = [
     "bernoulli_up_to",
@@ -34,17 +35,17 @@ __all__ = [
     "main",
 ]
 
-DEFAULT_COUNT = 4
-DEFAULT_DIGITS = 6
+DEFAULT_COUNT: Final = 4
+DEFAULT_DIGITS: Final = 6
 
 
-def _is_odd_zero(m: int) -> bool:
+def _vanishes(m: int) -> bool:
     """Return True if the modern Bernoulli number B_m is zero by definition.
 
-    B_m vanishes for every odd m >= 3. B_1 is not included: it is -1/2 and is
-    produced by the recurrence like any other value.
+    B_m is zero for every odd m >= 3. B_1 is excluded because it is -1/2 and
+    is produced by the recurrence like any other value.
 
-    >>> [m for m in range(8) if _is_odd_zero(m)]
+    >>> [m for m in range(8) if _vanishes(m)]
     [3, 5, 7]
     """
     return m >= 3 and m % 2 == 1
@@ -61,11 +62,11 @@ def bernoulli_up_to(m_max: int) -> list[Fraction]:
 
         B_m = -(sum_{j<m} C(m+1, j) * B_j) / (m + 1).
 
-    This identity fixes B_1 = -1/2 (the m = 1 step), so the convention is
-    determined rather than assumed. Changing B_1 to +1/2 would change the
-    even-indexed values, so this convention is the one Note G uses.
+    The m = 1 step of the identity reads 1 + 2*B_1 = 0, so it forces
+    B_1 = -1/2. The sign convention is a consequence of the identity rather
+    than an extra choice.
 
-    Odd-indexed values B_m with m >= 3 are zero, so they are set directly and
+    Values B_m with m >= 3 and m odd are zero, so they are set directly and
     skipped in the sum.
 
     >>> [str(b) for b in bernoulli_up_to(4)]
@@ -85,11 +86,11 @@ def bernoulli_up_to(m_max: int) -> list[Fraction]:
 
     b: list[Fraction] = [Fraction(1)]  # B_0
     for m in range(1, m_max + 1):
-        if _is_odd_zero(m):
+        if _vanishes(m):
             b.append(Fraction(0))
             continue
         total = sum(
-            (comb(m + 1, j) * b[j] for j in range(m) if not _is_odd_zero(j)),
+            (comb(m + 1, j) * b[j] for j in range(m) if not _vanishes(j)),
             Fraction(0),
         )
         b.append(-total / (m + 1))
@@ -146,8 +147,8 @@ def _format_decimal(value: Fraction, digits: int = DEFAULT_DIGITS) -> str:
         raise ValueError("digits must be at least 1")
 
     scale = 10**digits
-    # Compute floor(|value| * scale + 1/2) exactly as (2*num + den) // (2*den),
-    # which rounds ties away from zero.
+    # floor(|value| * scale + 1/2), computed exactly as an integer division.
+    # Adding 1/2 before flooring is what rounds ties away from zero.
     numerator = abs(value.numerator) * scale
     rounded = (2 * numerator + value.denominator) // (2 * value.denominator)
 
