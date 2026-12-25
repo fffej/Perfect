@@ -19,10 +19,13 @@
  * For illustration: on modern hardware, 1.0f / sqrtf(x) or a dedicated
  * reciprocal square root estimate instruction is usually the better choice.
  *
- * Build: cc -std=c11 -O2 -Wall -Wextra rsqrt.c -lm
+ * Build: cc -std=c11 -O2 -Wall -Wextra rsqrt.c -o rsqrt -lm
+ * Usage: ./rsqrt          compare at sample inputs and summarize the errors
+ *        ./rsqrt X...     compare at the given inputs only
  */
 #include <float.h>
 #include <math.h>
+#include <stdbool.h>
 #include <stddef.h>
 #include <stdint.h>
 #include <stdio.h>
@@ -113,7 +116,29 @@ static double relative_error(float approx, float x)
     return ((double)approx - exact) / exact;
 }
 
-static void print_samples(void)
+static void print_sample_header(void)
+{
+    printf("Signed relative error at sample inputs:\n");
+    printf("%12s %12s", "x", "exact");
+    for (size_t v = 0; v < ARRAY_LEN(variants); v++) {
+        printf(" %8s error", variants[v].name);
+    }
+    putchar('\n');
+}
+
+static void print_sample(float x)
+{
+    printf("%12g %12.6g", x, reference_rsqrt(x));
+    for (size_t v = 0; v < ARRAY_LEN(variants); v++) {
+        const float approx = variants[v].rsqrt(x);
+
+        /* %g keeps very small errors from being shown as zero. */
+        printf(" %+13.4g%%", 100.0 * relative_error(approx, x));
+    }
+    putchar('\n');
+}
+
+static void print_default_samples(void)
 {
     /* Spread over many orders of magnitude, to show that the accuracy does
      * not depend on the size of the input. */
@@ -121,25 +146,25 @@ static void print_samples(void)
         1e-20F, 0.01F, 0.5F, 1.0F, 2.0F, 100.0F, 1e20F
     };
 
-    printf("Signed relative error at sample inputs:\n");
-    printf("%8s %12s", "x", "exact");
-    for (size_t v = 0; v < ARRAY_LEN(variants); v++) {
-        printf(" %8s error", variants[v].name);
-    }
-    putchar('\n');
-
+    print_sample_header();
     for (size_t i = 0; i < ARRAY_LEN(inputs); i++) {
-        const float x = inputs[i];
-
-        printf("%8g %12.6g", x, reference_rsqrt(x));
-        for (size_t v = 0; v < ARRAY_LEN(variants); v++) {
-            const float approx = variants[v].rsqrt(x);
-
-            /* %g keeps very small errors from being shown as zero. */
-            printf(" %+13.4g%%", 100.0 * relative_error(approx, x));
-        }
-        putchar('\n');
+        print_sample(inputs[i]);
     }
+}
+
+/* Converts a whole string to an input that the approximations support.
+ * Returns false, leaving *x unchanged, if that is not possible. */
+static bool parse_input(const char *text, float *x)
+{
+    char *end;
+    const float value = strtof(text, &end);
+
+    if (end == text || *end != '\0' || !isnormal(value) || value < 0.0F) {
+        return false;
+    }
+    *x = value;
+
+    return true;
 }
 
 struct error_stats {
@@ -202,10 +227,30 @@ static void print_error_summaries(void)
     }
 }
 
-int main(void)
+int main(int argc, char **argv)
 {
-    print_samples();
-    print_error_summaries();
+    float x;
+
+    /* Check every argument before printing, to avoid a partial report. */
+    for (int i = 1; i < argc; i++) {
+        if (!parse_input(argv[i], &x)) {
+            fprintf(stderr, "not a positive, normal, finite float: '%s'\n",
+                    argv[i]);
+            return EXIT_FAILURE;
+        }
+    }
+
+    if (argc > 1) {
+        print_sample_header();
+        for (int i = 1; i < argc; i++) {
+            if (parse_input(argv[i], &x)) {
+                print_sample(x);
+            }
+        }
+    } else {
+        print_default_samples();
+        print_error_summaries();
+    }
 
     /* Report a failed write, such as to a full disk, to the caller. */
     if (fflush(stdout) == EOF || ferror(stdout)) {
