@@ -50,24 +50,30 @@ exit status:
 
 STDIN_PATH = "-"
 
+# UTF-8, skipping the byte order mark which some editors add.
+INPUT_ENCODING = "utf-8-sig"
+
 # Matches the words in normalized ASCII text, without the cost of the Unicode pattern.
 ASCII_WORD = re.compile(r"[a-z0-9]+(?:'[a-z0-9]+)*")
 
 # Zero-width (non-)joiners occur inside words in Persian and several Indic scripts.
 JOINERS = "\u200c\u200d"
 
+# Typographic, modifier letter and full-width apostrophes all mean the same thing.
+APOSTROPHE_VARIANTS = "\u2019\u02bc\uff07"
+
+# Invisible characters which never separate words: the soft hyphen, the word joiner,
+# the zero-width no-break space (a byte order mark left over from joining files)
+# and the directional controls often found in text mixing Arabic or Hebrew with
+# Latin, including the embedding, override and isolate characters.
+IGNORABLE = (
+    "\u00ad\u2060\ufeff\u061c\u200e\u200f"
+    "\u202a\u202b\u202c\u202d\u202e\u2066\u2067\u2068\u2069"
+)
+
 # Applied to non-ASCII text before counting.
 TRANSLATION = str.maketrans(
-    # Typographic, modifier letter and full-width apostrophes all mean the same thing.
-    dict.fromkeys("\u2019\u02bc\uff07", "'")
-    # Invisible characters which never separate words: the soft hyphen, the word joiner,
-    # the zero-width no-break space (a byte order mark left over from joining files)
-    # and the directional controls often found in text mixing Arabic or Hebrew with
-    # Latin, including the embedding, override and isolate characters.
-    | dict.fromkeys(
-        "\u00ad\u2060\ufeff\u061c\u200e\u200f"
-        "\u202a\u202b\u202c\u202d\u202e\u2066\u2067\u2068\u2069"
-    )
+    dict.fromkeys(APOSTROPHE_VARIANTS, "'") | dict.fromkeys(IGNORABLE)
 )
 
 
@@ -151,7 +157,7 @@ def show_stdin_hint() -> None:
 def open_input(path: str) -> Iterator[Iterable[str]]:
     """Open a UTF-8 file, or standard input if path is "-", as lines of text."""
     if path != STDIN_PATH:
-        with open(path, encoding="utf-8-sig") as file:
+        with open(path, encoding=INPUT_ENCODING) as file:
             yield file
         return
 
@@ -167,7 +173,7 @@ def open_input(path: str) -> Iterator[Iterable[str]]:
         return
 
     # Decode standard input the same way as files, whatever the locale says.
-    stdin = io.TextIOWrapper(sys.stdin.buffer, encoding="utf-8-sig")
+    stdin = io.TextIOWrapper(sys.stdin.buffer, encoding=INPUT_ENCODING)
     try:
         yield stdin
     finally:
@@ -211,6 +217,12 @@ def read_lines(paths: Iterable[str]) -> Iterator[str]:
             ) from e
 
 
+def rank(item: tuple[str, int]) -> tuple[int, str]:
+    """Order by descending count, then by word in code point order."""
+    word, count = item
+    return -count, word
+
+
 def most_common(
     counts: Mapping[str, int],
     limit: int,
@@ -227,7 +239,7 @@ def most_common(
         if word not in excluded
         and (min_length <= 1 or word_length(word) >= min_length)
     )
-    return heapq.nsmallest(limit, eligible, key=lambda item: (-item[1], item[0]))
+    return heapq.nsmallest(limit, eligible, key=rank)
 
 
 def write_counts(items: Iterable[tuple[str, int]], stream: TextIO | None) -> None:
@@ -364,7 +376,7 @@ def build_parser() -> argparse.ArgumentParser:
 def parse_arguments(
     parser: argparse.ArgumentParser, argv: Sequence[str] | None
 ) -> argparse.Namespace:
-    """Parse the command line, exiting cleanly if the help text can't be written."""
+    """Parse and check the command line, exiting cleanly if help can't be written."""
     arguments = sys.argv[1:] if argv is None else list(argv)
 
     # Everything after "--" is a path. Split those off here, because some Python
@@ -387,6 +399,11 @@ def parse_arguments(
         raise
 
     args.paths = args.paths + literal_paths or [STDIN_PATH]
+
+    # Standard input can only be read once, so it can't serve both purposes.
+    if STDIN_PATH in args.paths and STDIN_PATH in args.stop_words:
+        parser.error("standard input can't supply both the text and the stop words")
+
     return args
 
 
@@ -394,10 +411,6 @@ def run(argv: Sequence[str] | None) -> None:
     """Parse the arguments, count the words and print the results."""
     parser = build_parser()
     args = parse_arguments(parser, argv)
-
-    # Standard input can only be read once, so it can't serve both purposes.
-    if STDIN_PATH in args.paths and STDIN_PATH in args.stop_words:
-        parser.error("standard input can't supply both the text and the stop words")
 
     try:
         # Read the stop words first, to report any problem before the slower counting.
