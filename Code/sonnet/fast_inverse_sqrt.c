@@ -48,6 +48,9 @@
 /* Exit status for invalid arguments, distinct from EXIT_FAILURE. */
 #define EXIT_USAGE 2
 
+/* Large enough for any float written by format_float. */
+#define FLOAT_TEXT_SIZE 32
+
 /* The magic number of the original first guess. */
 #define QUAKE_MAGIC UINT32_C(0x5f3759df)
 
@@ -158,6 +161,20 @@ static double relative_error(float approx, double exact)
     return ((double)approx - exact) / exact;
 }
 
+/* Writes a float with at least 6 significant digits, adding more only if
+ * needed to tell it apart from neighboring floats. Returns text. */
+static const char *format_float(float x, char text[FLOAT_TEXT_SIZE])
+{
+    for (int digits = FLT_DIG; digits <= FLT_DECIMAL_DIG; digits++) {
+        snprintf(text, FLOAT_TEXT_SIZE, "%.*g", digits, x);
+        if (strtof(text, NULL) == x) {
+            break;
+        }
+    }
+
+    return text;
+}
+
 static void print_sample_header(void)
 {
     puts("Signed relative error at sample inputs:");
@@ -168,27 +185,12 @@ static void print_sample_header(void)
     putchar('\n');
 }
 
-/* Prints an input with at least 6 significant digits, adding more only if
- * needed to tell it apart from neighboring floats. */
-static void print_input(float x)
-{
-    char text[32];
-
-    for (int digits = FLT_DIG; digits <= FLT_DECIMAL_DIG; digits++) {
-        snprintf(text, sizeof text, "%.*g", digits, x);
-        if (strtof(text, NULL) == x) {
-            break;
-        }
-    }
-    printf("%14s", text);
-}
-
 static void print_sample(float x)
 {
     const double exact = reference_rsqrt(x);
+    char text[FLOAT_TEXT_SIZE];
 
-    print_input(x);
-    printf(" %12.6g", exact);
+    printf("%14s %12.6g", format_float(x, text), exact);
     for (size_t v = 0; v < ARRAY_LEN(variants); v++) {
         const float approx = variants[v].rsqrt(x);
 
@@ -297,10 +299,13 @@ static void print_error_summaries(float first, float last)
 {
     const uint32_t count = float_bits(last) - float_bits(first) + 1;
     struct error_stats stats[ARRAY_LEN(variants)];
+    char first_text[FLOAT_TEXT_SIZE];
+    char last_text[FLOAT_TEXT_SIZE];
 
-    printf("Relative error over every float from %.9g to %.9g "
+    printf("Relative error over every float from %s to %s "
            "(%" PRIu32 " in total):\n",
-           first, last, count);
+           format_float(first, first_text), format_float(last, last_text),
+           count);
     /* Show the heading before the measurement, which can be slow. If the
      * output cannot be written, skip the measurement; the caller reports the
      * failure. */
@@ -314,9 +319,12 @@ static void print_error_summaries(float first, float last)
            "highest");
 
     for (size_t v = 0; v < ARRAY_LEN(variants); v++) {
-        printf("%-8s %11.4g%% %6.1f %14.9g %11.4g%% %+11.4g%% %+11.4g%%\n",
+        char worst_text[FLOAT_TEXT_SIZE];
+
+        printf("%-8s %11.4g%% %6.1f %14s %11.4g%% %+11.4g%% %+11.4g%%\n",
                variants[v].name, 100.0 * stats[v].worst,
-               -log2(stats[v].worst), stats[v].worst_x,
+               -log2(stats[v].worst),
+               format_float(stats[v].worst_x, worst_text),
                100.0 * stats[v].total / count, 100.0 * stats[v].lowest,
                100.0 * stats[v].highest);
     }
@@ -324,6 +332,9 @@ static void print_error_summaries(float first, float last)
 
 static void print_usage(FILE *stream, const char *program)
 {
+    char min_text[FLOAT_TEXT_SIZE];
+    char max_text[FLOAT_TEXT_SIZE];
+
     fprintf(stream, "Usage: %s [X... | -r A B | -a | -h]\n", program);
     fputs("  (no arguments)   compare at sample inputs and summarize the "
           "errors\n"
@@ -336,9 +347,9 @@ static void print_usage(FILE *stream, const char *program)
           stream);
     fprintf(stream,
             "Each X, A and B must be a positive, normal, finite float "
-            "(%.9g to %.9g),\n"
+            "(%s to %s),\n"
             "and A must not exceed B.\n",
-            FLT_MIN, FLT_MAX);
+            format_float(FLT_MIN, min_text), format_float(FLT_MAX, max_text));
 }
 
 static bool is_option(const char *arg, const char *short_name,
