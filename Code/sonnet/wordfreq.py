@@ -122,21 +122,26 @@ def describe_error(error: Exception) -> str:
     return getattr(error, "strerror", None) or str(error)
 
 
-def count_paths(paths: Iterable[str]) -> Counter[str]:
-    """Count the words in all the inputs together."""
-    counts: Counter[str] = Counter()
+def read_lines(paths: Iterable[str]) -> Iterator[str]:
+    """Yield the lines of each input in turn, raising ReadError if one fails."""
     for path in paths:
         source = "standard input" if path == STDIN_PATH else path
         try:
             with open_input(path) as lines:
-                counts.update(count_words(lines))
+                # Not "yield from", which could close a replacement standard input.
+                for line in lines:
+                    yield line
         except UnicodeError as e:
             # The codec's byte position is relative to an internal buffer, so omit it.
             raise ReadError(f"cannot read {source}: not valid UTF-8 text") from e
         except (OSError, ValueError) as e:
             # ValueError covers paths which open() rejects, such as those with a null.
             raise ReadError(f"cannot read {source}: {describe_error(e)}") from e
-    return counts
+
+
+def count_paths(paths: Iterable[str]) -> Counter[str]:
+    """Count the words in all the inputs together."""
+    return count_words(read_lines(paths))
 
 
 def most_common(counts: Mapping[str, int], limit: int) -> list[tuple[str, int]]:
