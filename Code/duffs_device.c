@@ -10,8 +10,8 @@
  * [0, UNROLL), to every destination offset in [0, UNROLL):
  *
  *   - The destination lives in a heap buffer surrounded by sentinel words, so
- *     any write within GUARD words of the destination is caught by value
- *     checks. Writes farther out leave buf and are caught by AddressSanitizer.
+ *     any write outside the destination range but inside buf is caught by
+ *     value checks. Writes outside buf are caught by AddressSanitizer.
  *   - Source values are all distinct, so a copy from the wrong place fails.
  *   - Each source is its own heap block of exactly soff + n shorts, so any
  *     read past the copied range is out of bounds. Value checks cannot see
@@ -100,9 +100,10 @@ static void PRINTF_LIKE(2, 3) report_case(const copy_case *c, const char *fmt, .
     va_end(ap);
 }
 
-/* Value stored at index i of the source. */
+/* Value stored at index i of the source. i must be below SRC_MAX. */
 static short source_value(size_t i)
 {
+    assert(i < SRC_MAX);
     return (short)(SRC_STEP * (int)i + SRC_OFFSET);
 }
 
@@ -185,8 +186,9 @@ static bool destination_ok(const short *buf, size_t head, const copy_case *c)
     return true;
 }
 
-/* Runs one copy, then checks the destination and the source. Returns false
- * and reports the first problem found. */
+/* Runs one copy, then checks the destination and the source. Both checks
+ * always run, so a single case can report a problem in each. Returns true
+ * only if both pass. */
 static bool check_copy(const copy_case *c)
 {
     /* The heap block ends exactly where the copy's input ends. */
@@ -212,8 +214,9 @@ static bool check_copy(const copy_case *c)
 
         duff_copy(buf + head, src_mem + c->soff, c->n);
 
-        ok = destination_ok(buf, head, c)
-          && source_intact(src_mem, src_len, c);
+        const bool dst_ok = destination_ok(buf, head, c);
+        const bool src_ok = source_intact(src_mem, src_len, c);
+        ok = dst_ok && src_ok;
     }
 
     free(src_mem);
