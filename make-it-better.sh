@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Repeatedly ask Haiku to "make it better", committing every answer.
+# Repeatedly ask a model (MODEL, default haiku) to "make it better", committing every answer.
 # Usage: make-it-better.sh FILE [MAX_ITERATIONS]
 # Needs: the claude CLI (logged in), jq, git. Run from inside the repo that holds FILE.
 # Set COMMIT_TRAILER to append trailer lines to each commit message.
@@ -16,7 +16,7 @@ ask() {
   prompt=$(printf 'make it better\n\n'; cat "$file")
   for attempt in 1 2 3; do
     if reply=$(cd "$empty" && printf '%s' "$prompt" | timeout 900 claude -p \
-          --model haiku --system-prompt "$system" --tools "" --setting-sources "" \
+          --model "${MODEL:-haiku}" --system-prompt "$system" --tools "" --setting-sources "" \
           --strict-mcp-config --disable-slash-commands --no-session-persistence \
           --output-format json) &&
        jq -e '.is_error == false and .stop_reason == "end_turn"' >/dev/null <<<"$reply"; then
@@ -36,7 +36,9 @@ commit() {
   git commit -q --allow-empty -m "$1" ${COMMIT_TRAILER:+-m "$COMMIT_TRAILER"} -- "$file"
 }
 
-for ((i = 1; i <= max; i++)); do
+# Carry on numbering if an earlier run on this file was interrupted.
+done_before=$(git log --oneline --grep="^make it better #[0-9]* (${file##*/})" -- "$file" | wc -l)
+for ((i = done_before + 1; i <= max; i++)); do
   ask >"$empty/next" || { echo "stopped: no usable answer at iteration $i" >&2; exit 1; }
 
   # The CLI can put account details in the model's context; never commit an address.
