@@ -3,9 +3,9 @@
  *
  * Computes 1/sqrt(x) by reinterpreting the bits of a float as an integer to
  * get a rough initial guess, then refining it with one Newton-Raphson step.
- * The worst-case relative error is about 0.175%. main() verifies this by
- * testing every positive normal float (about 2^31 values, so expect tens of
- * seconds at -O2).
+ * The worst-case relative error is about 0.175%. The main() routine checks
+ * this by testing every positive normal float (about 2^31 values, so expect
+ * tens of seconds at -O2).
  *
  * Requires C11 and IEEE 754 binary32 floats (checked at compile time).
  *
@@ -24,7 +24,7 @@ _Static_assert(FLT_RADIX == 2 && FLT_MANT_DIG == 24 && FLT_MAX_EXP == 128,
                "float must be IEEE 754 binary32");
 
 #define RSQRT_MAGIC  UINT32_C(0x5f3759df)
-#define MAX_REL_ERR  2.0e-3   /* documented bound, with headroom over ~1.75e-3 */
+#define MAX_REL_ERR  2.0e-3  /* documented bound, with headroom over ~1.75e-3 */
 
 static uint32_t float_to_bits(float f)
 {
@@ -60,11 +60,11 @@ static float Q_rsqrt(float x)
     if (isinf(x))
         return 0.0F;
 
-    const float half = 0.5F * x;
-    const uint32_t i = RSQRT_MAGIC - (float_to_bits(x) >> 1);  /* magic initial guess */
-    const float y = bits_to_float(i);
+    const float    half = 0.5F * x;
+    const uint32_t i    = RSQRT_MAGIC - (float_to_bits(x) >> 1);  /* magic initial guess */
+    const float    y    = bits_to_float(i);
 
-    return y * (1.5F - half * y * y);                          /* one Newton-Raphson step */
+    return y * (1.5F - half * y * y);                             /* one Newton-Raphson step */
 }
 
 /* Signed relative error of approx against the exact value, computed in double. */
