@@ -60,7 +60,7 @@ _HALF: Final = Fraction(1, 2)
 
 # Modern B_0, B_1, ... computed so far. The list only grows, so each value is
 # computed at most once per process, even when called from several threads.
-# Callers never receive this list itself.
+# Callers never receive this list itself; they get copies.
 _MODERN_VALUES: list[Fraction] = [Fraction(1)]
 _CACHE_LOCK: Final = threading.Lock()
 
@@ -285,6 +285,10 @@ def format_row(k: int, value: Fraction, digits: int = DEFAULT_DIGITS) -> str:
     Traceback (most recent call last):
     ...
     ValueError: k must be at least 1
+    >>> format_row(1, Fraction(1), 0)
+    Traceback (most recent call last):
+    ...
+    ValueError: digits must be at least 1
     """
     if k < 1:
         raise ValueError("k must be at least 1")
