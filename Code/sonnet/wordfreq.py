@@ -81,7 +81,11 @@ def read_counts(path: str) -> Counter[str]:
     # Say what is happening, rather than appearing to hang.
     # (If stderr were None, print would write the notice to standard output.)
     if sys.stdin.isatty() and sys.stderr is not None:
-        print("Reading from standard input; finish with end-of-file.", file=sys.stderr)
+        end_keys = "Ctrl-Z then Enter" if os.name == "nt" else "Ctrl-D"
+        print(
+            f"Reading from standard input; finish with {end_keys} on a new line.",
+            file=sys.stderr,
+        )
 
     # A replacement stream, such as io.StringIO, is already decoded.
     if not hasattr(sys.stdin, "buffer"):
@@ -154,7 +158,7 @@ def positive_int(value: str) -> int:
     except ValueError:
         raise argparse.ArgumentTypeError(f"not a whole number: {value!r}") from None
     if number < 1:
-        raise argparse.ArgumentTypeError("must be at least 1")
+        raise argparse.ArgumentTypeError(f"must be at least 1, not {number}")
     return number
 
 
@@ -164,7 +168,8 @@ def build_parser() -> argparse.ArgumentParser:
         description=__doc__,
         epilog=(
             "Words are runs of letters and digits, which may contain apostrophes. "
-            "Case is ignored. Words with equal counts are listed in code point order."
+            "Hyphens and underscores separate words. Case is ignored. "
+            "Words with equal counts are listed in code point order."
         ),
     )
     parser.add_argument(
