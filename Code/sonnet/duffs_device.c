@@ -121,6 +121,21 @@ static bool check_length(size_t len)
     return true;
 }
 
+/* An empty copy must also write nothing when the pointers are valid. */
+static bool check_empty_with_valid_pointers(void)
+{
+    const short from = 0;
+    short to = SENTINEL;
+
+    duff_copy(&to, &from, 0);
+
+    if (to != SENTINEL) {
+        fprintf(stderr, "FAIL: empty copy wrote to the destination\n");
+        return false;
+    }
+    return true;
+}
+
 int main(void)
 {
     /* Keep going after a failure to show which lengths are affected. */
@@ -129,10 +144,12 @@ int main(void)
         if (!check_length(len))
             failures++;
     }
+    if (!check_empty_with_valid_pointers())
+        failures++;
 
     if (failures > 0) {
-        fprintf(stderr, "FAIL: %d of %d lengths failed\n",
-                failures, MAX_LEN + 1);
+        fprintf(stderr, "FAIL: %d of %d checks failed\n",
+                failures, MAX_LEN + 2);
         return EXIT_FAILURE;
     }
 
