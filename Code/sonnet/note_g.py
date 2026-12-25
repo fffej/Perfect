@@ -34,6 +34,14 @@ __all__ = ["note_g", "main"]
 # Lovelace's table computes her B7 (modern B8), the fourth number printed.
 _DEFAULT_COUNT = 4
 
+# Shown by --help. The module docstring above gives the fuller background.
+_DESCRIPTION = """\
+Print Bernoulli numbers as exact fractions, using the method of
+Ada Lovelace's Note G (1843).
+
+They are labelled B1, B3, B5, ... as Lovelace numbered them. These are
+the numbers now usually called B2, B4, B6, ..."""
+
 
 def note_g(how_many: int) -> list[Fraction]:
     """Return the first `how_many` Bernoulli numbers in Note G's sequence.
@@ -54,15 +62,11 @@ def note_g(how_many: int) -> list[Fraction]:
     The results agree with the usual modern recurrence, which works quite
     differently from Lovelace's method:
 
-    >>> from math import factorial
+    >>> from math import comb
     >>> modern = [Fraction(1)]
     >>> for m in range(1, 41):
-    ...     total = sum(
-    ...         Fraction(factorial(m), factorial(k) * factorial(m + 1 - k))
-    ...         * modern[k]
-    ...         for k in range(m)
-    ...     )
-    ...     modern.append(-total)
+    ...     total = sum(comb(m + 1, k) * modern[k] for k in range(m))
+    ...     modern.append(-total / (m + 1))
     >>> note_g(20) == modern[2::2]
     True
     """
@@ -190,7 +194,7 @@ def _unlimited_int_digits() -> Iterator[None]:
 def _build_parser() -> argparse.ArgumentParser:
     """Describe the command-line interface."""
     parser = argparse.ArgumentParser(
-        description=__doc__,
+        description=_DESCRIPTION,
         epilog=(
             "examples:\n"
             "  %(prog)s             print B1 through B7\n"
@@ -198,9 +202,9 @@ def _build_parser() -> argparse.ArgumentParser:
             "  %(prog)s --modern 7  print the same values as B2 through B14\n"
             "\n"
             "Each number takes more work than the one before. Press Ctrl-C\n"
-            "to stop a long run; numbers already printed are complete."
+            "to stop a long run."
         ),
-        # Keep the line breaks of the module docstring and the examples.
+        # Keep the line breaks of the description and the examples.
         formatter_class=argparse.RawDescriptionHelpFormatter,
     )
     parser.add_argument(
