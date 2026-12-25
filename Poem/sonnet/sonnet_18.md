@@ -36,7 +36,7 @@ A summer’s day sounds like high praise. For this speaker, it isn’t nearly hi
 | 9–12 | *EFEF* | **The turn** | But *your* summer will not fade, and Death will never boast of having you, because you will live in poetry. |
 | 13–14 | *GG* | **The promise** | As long as there are people to read this poem, you will live in it. |
 
-This is an English, or Shakespearean, sonnet: three quatrains (four-line units) and a closing couplet. Its main turn, or *volta*, arrives with “But” at line 9, where the Italian (Petrarchan) sonnet usually turns. Shakespeare gets a decisive reversal there and still has a couplet in reserve to clinch the case.
+This is an English, or Shakespearean, sonnet: three quatrains (four-line units) and a closing couplet. Its main turn, or *volta*, arrives with “But” at line 9, where an Italian (Petrarchan) sonnet usually turns. Shakespeare gets a decisive reversal there and still has a couplet in reserve to clinch the case.
 
 ## Words to Know
 
@@ -86,13 +86,13 @@ The meter is iambic pentameter: five feet per line, each typically an unstressed
 
 > Shall **I** | com**pare** | thee **to** | a **sum**- | mer’s **day**?
 
-This is the underlying pattern, not a script for performance: most readers put little weight on “to.” Line 3 breaks the pattern by opening with two strong stresses, a foot called a *spondee*:
+This is the underlying pattern, not a script for performance: most readers put little weight on “to.” Line 3 can be heard as breaking the pattern by opening with two strong stresses, a foot called a *spondee*:
 
 > **Rough winds** | do **shake** | the **dar**- | ling **buds** | of **May**
 
 The paired stresses make the line begin with a buffet, like the wind it describes.
 
-The apostrophes help with the count, keeping “ow’st” and “grow’st” to one syllable and “wander’st” to two. “Temperate,” often said today with two syllables, can be given all three in line 2 to fill out the meter.
+The apostrophes help with the count, keeping “ow’st” and “grow’st” to one syllable and “wander’st” to two. “Temperate,” often said today with two syllables, needs all three in line 2 to fill out the meter.
 
 **Try it aloud.** Read the poem once stressing the meter heavily, then again as if speaking to someone across a table. Where do the two readings disagree, and what do those places emphasize?
 
