@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="400" height="300" viewBox="0 0 400 300" role="img" aria-labelledby="title desc">
   <title id="title">Cottage from golden hour to twilight</title>
-  <desc id="desc">A cozy ivy-clad cottage with flickering windows, a fanlit door, twinkling string lights, a rooster weathervane and a smoking chimney, beside a lantern-lit path and nodding sunflowers. The sun slowly sets, the clouds blush pink, the snowy peaks catch a rosy alpenglow, the sky flushes rose and violet, and the scene deepens into a starry, lamp-lit twilight with a rising moon, the Milky Way, fireworks over the mountains, village windows, glowing balloon burners, rising sky lanterns, chimney sparks, a neighbour waving from the window, fireflies, bats, a shooting star and moonlight on the roof and pond before a misty dawn. A moth circles the porch lamp. A robin sings on the fence, near a cat on a red cushion that opens its eyes after dark, a listening rabbit, a turning hedgehog, a blinking owl above a child on a tree swing, and a duck with her duckling on a rippling pond where a frog sits, a dragonfly darts and a fish leaps. Sheep graze by a little village church, a lamb hops and a windmill turns on hedged hills before snow-capped mountains, while geese fly in formation and hot air balloons drift by.</desc>
+  <desc id="desc">A cozy ivy-clad cottage with flickering windows, a fanlit door, twinkling string lights, a rooster weathervane and a smoking chimney, beside a lantern-lit path and nodding sunflowers. The sun slowly sets, the clouds blush pink, the snowy peaks catch a rosy alpenglow, the sky flushes rose and violet, and the scene deepens into a starry, lamp-lit twilight with a rising moon, the Milky Way, fireworks that tint the sky, snow and pond with their colours and end in a small finale, village windows, glowing balloon burners, rising sky lanterns, chimney sparks, a neighbour waving from the window, fireflies, bats, a shooting star and moonlight on the roof and pond before a misty dawn. A moth circles the porch lamp. A robin sings on the fence, near a cat on a red cushion that opens its eyes after dark, a listening rabbit, a turning hedgehog, a blinking owl above a child on a tree swing, and a duck with her duckling on a rippling pond where a frog sits, a dragonfly darts and a fish leaps. Sheep graze by a little village church, a lamb hops and a windmill turns on hedged hills before snow-capped mountains, while geese fly in formation and hot air balloons drift by.</desc>
   <defs>
     <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0" stop-color="#1f3774"/>
@@ -77,6 +77,18 @@
     <radialGradient id="glow">
       <stop offset="0.2" stop-color="#fff3a8" stop-opacity="0.9"/>
       <stop offset="1" stop-color="#ffd98a" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="flash-pink">
+      <stop offset="0" stop-color="#ff8fb1" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#ff8fb1" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="flash-teal">
+      <stop offset="0" stop-color="#8ff0e0" stop-opacity="0.5"/>
+      <stop offset="1" stop-color="#8ff0e0" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="flash-gold">
+      <stop offset="0" stop-color="#ffd36b" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#ffd36b" stop-opacity="0"/>
     </radialGradient>
     <radialGradient id="moonhalo">
       <stop offset="0.25" stop-color="#dfe6ff" stop-opacity="0.55"/>
@@ -599,7 +611,9 @@
   </path>
   <path d="M92 237 L92 227 L97 232 H101 L106 227 L106 237 Q105 243 99 243 Q93 243 92 237 Z" fill="#4a4248"/>
   <path d="M97 233 v2 M99 232.5 v2.8 M101 233 v2 M107 245 q-2 1 -3 3 M110 249 q-2 0 -4 2" fill="none" stroke="#746870" stroke-width="1" stroke-linecap="round"/>
-  <path d="M94 236 q2 2 4 0 M100 236 q2 2 4 0" fill="none" stroke="#ffe082" stroke-width="1" stroke-linecap="round"/>
+  <path d="M94 236 q2 2 4 0 M100 236 q2 2 4 0" fill="none" stroke="#ffe082" stroke-width="1" stroke-linecap="round">
+    <animate attributeName="opacity" values="1;1;0;0;1;1" keyTimes="0;0.57;0.59;0.8;0.83;1" dur="48s" repeatCount="indefinite"/>
+  </path>
   <path d="M98 239 h2 l-1 1.5 Z" fill="#ff8a9a"/>
   <path d="M93 239 l-5 -1 M93 241 l-5 1 M105 239 l5 -1 M105 241 l5 1" stroke="#fff" stroke-width="0.5" opacity="0.7"/>
   <g>
@@ -903,40 +917,98 @@
     <path d="M222 26h0 M316 62h0 M82 30h0 M254 58h0 M354 96h0" stroke="#cfe0ff" stroke-width="1.2" stroke-linecap="round">
       <animate attributeName="opacity" values="1;0.2;1" dur="2.6s" repeatCount="indefinite"/>
     </path>
-    <!-- Fireworks over the mountains, once night has fully fallen -->
-    <g fill="#fff3c0">
-      <circle cx="160" cy="130" r="1.4" opacity="0">
-        <animate attributeName="cy" values="130;130;72;72" keyTimes="0;0.61;0.64;1" dur="48s" repeatCount="indefinite"/>
-        <animate attributeName="opacity" values="0;0;1;0;0" keyTimes="0;0.61;0.615;0.642;1" dur="48s" repeatCount="indefinite"/>
-      </circle>
-      <circle cx="278" cy="136" r="1.4" opacity="0">
-        <animate attributeName="cy" values="136;136;84;84" keyTimes="0;0.645;0.675;1" dur="48s" repeatCount="indefinite"/>
-        <animate attributeName="opacity" values="0;0;1;0;0" keyTimes="0;0.645;0.65;0.677;1" dur="48s" repeatCount="indefinite"/>
-      </circle>
-      <circle cx="207" cy="108" r="1.4" opacity="0">
-        <animate attributeName="cy" values="108;108;52;52" keyTimes="0;0.68;0.71;1" dur="48s" repeatCount="indefinite"/>
-        <animate attributeName="opacity" values="0;0;1;0;0" keyTimes="0;0.68;0.685;0.712;1" dur="48s" repeatCount="indefinite"/>
-      </circle>
+    <!-- Each firework tints the sky around it -->
+    <circle cx="66" cy="80" r="62" fill="url(#flash-pink)" opacity="0">
+      <animate attributeName="opacity" values="0;0;1;0;0" keyTimes="0;0.64;0.645;0.695;1" dur="48s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="240" cy="90" r="52" fill="url(#flash-teal)" opacity="0">
+      <animate attributeName="opacity" values="0;0;1;0;0" keyTimes="0;0.675;0.68;0.73;1" dur="48s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="207" cy="50" r="72" fill="url(#flash-gold)" opacity="0">
+      <animate attributeName="opacity" values="0;0;1;0;0" keyTimes="0;0.71;0.715;0.77;1" dur="48s" repeatCount="indefinite"/>
+    </circle>
+    <!-- Pink light on the near snow cap -->
+    <path d="M40 139 L55 122 L71 139 L63 136 L57 143 L52 135 L47 139 Z" fill="#ff8fb1" opacity="0">
+      <animate attributeName="opacity" values="0;0;0.8;0;0" keyTimes="0;0.64;0.645;0.695;1" dur="48s" repeatCount="indefinite"/>
+    </path>
+    <!-- Firework colours mirrored in the pond -->
+    <g clip-path="url(#pond)" stroke-width="1.8" stroke-linecap="round">
+      <path d="M279 257 h10 M275 261 h15 M281 266 h8" stroke="#ff8fb1" opacity="0">
+        <animate attributeName="opacity" values="0;0;1;0;0" keyTimes="0;0.64;0.647;0.695;1" dur="48s" repeatCount="indefinite"/>
+      </path>
+      <path d="M306 254 h12 M302 258 h19 M309 272 h9" stroke="#8ff0e0" opacity="0">
+        <animate attributeName="opacity" values="0;0;1;0;0" keyTimes="0;0.675;0.682;0.73;1" dur="48s" repeatCount="indefinite"/>
+      </path>
+      <path d="M318 259 h11 M312 263 h20 M321 269 h9 M294 255 h8" stroke="#ffd36b" opacity="0">
+        <animate attributeName="opacity" values="0;0;1;0;0" keyTimes="0;0.71;0.717;0.77;1" dur="48s" repeatCount="indefinite"/>
+      </path>
     </g>
-    <g transform="translate(160 72)" color="#ff8fb1">
+    <!-- Rockets climbing, each with a short tail -->
+    <g stroke="#fff3c0" stroke-linecap="round">
+      <g opacity="0">
+        <path d="M0 0 h0" stroke-width="2.8"/>
+        <path d="M0 3 V11" stroke-width="0.8" opacity="0.6"/>
+        <animateTransform attributeName="transform" type="translate" values="66 140;66 140;66 80;66 80" keyTimes="0;0.61;0.64;1" dur="48s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values="0;0;1;0;0" keyTimes="0;0.61;0.615;0.642;1" dur="48s" repeatCount="indefinite"/>
+      </g>
+      <g opacity="0">
+        <path d="M0 0 h0" stroke-width="2.8"/>
+        <path d="M0 3 V11" stroke-width="0.8" opacity="0.6"/>
+        <animateTransform attributeName="transform" type="translate" values="240 142;240 142;240 90;240 90" keyTimes="0;0.645;0.675;1" dur="48s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values="0;0;1;0;0" keyTimes="0;0.645;0.65;0.677;1" dur="48s" repeatCount="indefinite"/>
+      </g>
+      <g opacity="0">
+        <path d="M0 0 h0" stroke-width="2.8"/>
+        <path d="M0 3 V11" stroke-width="0.8" opacity="0.6"/>
+        <animateTransform attributeName="transform" type="translate" values="207 108;207 108;207 50;207 50" keyTimes="0;0.68;0.71;1" dur="48s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values="0;0;1;0;0" keyTimes="0;0.68;0.685;0.712;1" dur="48s" repeatCount="indefinite"/>
+      </g>
+    </g>
+    <!-- Bursts that open and then sag as they fade -->
+    <g transform="translate(66 80)" color="#ff8fb1">
       <g opacity="0">
         <use href="#burst"/>
-        <animateTransform attributeName="transform" type="scale" values="0.15;0.15;0.9;1.1;1.1" keyTimes="0;0.64;0.66;0.695;1" dur="48s" repeatCount="indefinite"/>
+        <animateTransform attributeName="transform" type="translate" values="0 0;0 0;0 7;0 7" keyTimes="0;0.66;0.695;1" dur="48s" repeatCount="indefinite"/>
+        <animateTransform attributeName="transform" type="scale" values="0.15;0.15;0.9;1.1;1.1" keyTimes="0;0.64;0.66;0.695;1" additive="sum" dur="48s" repeatCount="indefinite"/>
         <animate attributeName="opacity" values="0;0;1;0.85;0;0" keyTimes="0;0.64;0.643;0.665;0.695;1" dur="48s" repeatCount="indefinite"/>
       </g>
     </g>
-    <g transform="translate(278 84) scale(0.8)" color="#8ff0e0">
+    <g transform="translate(240 90) scale(0.8)" color="#8ff0e0">
       <g opacity="0">
         <use href="#burst"/>
-        <animateTransform attributeName="transform" type="scale" values="0.15;0.15;0.9;1.1;1.1" keyTimes="0;0.675;0.695;0.73;1" dur="48s" repeatCount="indefinite"/>
+        <animateTransform attributeName="transform" type="translate" values="0 0;0 0;0 8;0 8" keyTimes="0;0.695;0.73;1" dur="48s" repeatCount="indefinite"/>
+        <animateTransform attributeName="transform" type="scale" values="0.15;0.15;0.9;1.1;1.1" keyTimes="0;0.675;0.695;0.73;1" additive="sum" dur="48s" repeatCount="indefinite"/>
         <animate attributeName="opacity" values="0;0;1;0.85;0;0" keyTimes="0;0.675;0.678;0.7;0.73;1" dur="48s" repeatCount="indefinite"/>
       </g>
     </g>
-    <g transform="translate(207 52) scale(1.15)" color="#ffd36b">
+    <g transform="translate(207 50) scale(1.15)" color="#ffd36b">
       <g opacity="0">
         <use href="#burst"/>
-        <animateTransform attributeName="transform" type="scale" values="0.15;0.15;0.9;1.1;1.1" keyTimes="0;0.71;0.73;0.77;1" dur="48s" repeatCount="indefinite"/>
+        <animateTransform attributeName="transform" type="translate" values="0 0;0 0;0 7;0 7" keyTimes="0;0.73;0.77;1" dur="48s" repeatCount="indefinite"/>
+        <animateTransform attributeName="transform" type="scale" values="0.15;0.15;0.9;1.1;1.1" keyTimes="0;0.71;0.73;0.77;1" additive="sum" dur="48s" repeatCount="indefinite"/>
         <animate attributeName="opacity" values="0;0;1;0.85;0;0" keyTimes="0;0.71;0.713;0.737;0.77;1" dur="48s" repeatCount="indefinite"/>
+      </g>
+    </g>
+    <!-- A little finale -->
+    <g transform="translate(96 56) scale(0.6)" color="#ffd36b">
+      <g opacity="0">
+        <use href="#burst"/>
+        <animateTransform attributeName="transform" type="scale" values="0.15;0.15;0.9;1.1;1.1" keyTimes="0;0.745;0.76;0.79;1" dur="48s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values="0;0;1;0.85;0;0" keyTimes="0;0.745;0.748;0.765;0.79;1" dur="48s" repeatCount="indefinite"/>
+      </g>
+    </g>
+    <g transform="translate(258 46) scale(0.65)" color="#ff8fb1">
+      <g opacity="0">
+        <use href="#burst"/>
+        <animateTransform attributeName="transform" type="scale" values="0.15;0.15;0.9;1.1;1.1" keyTimes="0;0.757;0.772;0.802;1" dur="48s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values="0;0;1;0.85;0;0" keyTimes="0;0.757;0.76;0.777;0.802;1" dur="48s" repeatCount="indefinite"/>
+      </g>
+    </g>
+    <g transform="translate(58 92) scale(0.5)" color="#8ff0e0">
+      <g opacity="0">
+        <use href="#burst"/>
+        <animateTransform attributeName="transform" type="scale" values="0.15;0.15;0.9;1.1;1.1" keyTimes="0;0.77;0.785;0.815;1" dur="48s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values="0;0;1;0.85;0;0" keyTimes="0;0.77;0.773;0.79;0.815;1" dur="48s" repeatCount="indefinite"/>
       </g>
     </g>
     <!-- Shooting star -->
