@@ -235,20 +235,32 @@ struct error_stats {
     double lowest;  /* most negative signed error */
     double highest; /* most positive signed error */
     double worst;   /* largest error magnitude */
-    double mean;    /* mean error magnitude */
+    double total;   /* sum of error magnitudes */
     float worst_x;  /* first input with the largest magnitude */
 };
+
+/* Includes the signed error found at x in the statistics. */
+static inline void add_error(struct error_stats *stats, float x, double error)
+{
+    const double magnitude = fabs(error);
+
+    stats->total += magnitude;
+    if (magnitude > stats->worst) {
+        stats->worst = magnitude;
+        stats->worst_x = x;
+    }
+    stats->lowest = fmin(stats->lowest, error);
+    stats->highest = fmax(stats->highest, error);
+}
 
 /* Measures the errors of every variant over every float from first to last,
  * inclusive, filling one element of stats per variant. Both ends must be
  * positive and finite, with first <= last. Consecutive positive floats have
  * consecutive bit patterns, so counting through the bits visits each one.
  * All variants share one pass, so each reference value is computed only once.
- *
- * The mean gives each float equal weight. Floats are twice as dense in [1, 2)
- * as in [2, 4), for example, so this differs from a mean over evenly spaced
- * values of x. */
-static void measure_errors(float first, float last, struct error_stats *stats)
+ * Returns the number of floats visited. */
+static uint32_t measure_errors(float first, float last,
+                               struct error_stats *stats)
 {
     const uint32_t begin = float_bits(first);
     const uint32_t end = float_bits(last) + 1;
@@ -266,26 +278,17 @@ static void measure_errors(float first, float last, struct error_stats *stats)
         const double exact = reference_rsqrt(x);
 
         for (size_t v = 0; v < ARRAY_LEN(variants); v++) {
-            const double error = relative_error(variants[v].rsqrt(x), exact);
-            const double magnitude = fabs(error);
-
-            /* Holds the total until the pass is complete. */
-            stats[v].mean += magnitude;
-
-            if (magnitude > stats[v].worst) {
-                stats[v].worst = magnitude;
-                stats[v].worst_x = x;
-            }
-            stats[v].lowest = fmin(stats[v].lowest, error);
-            stats[v].highest = fmax(stats[v].highest, error);
+            add_error(&stats[v], x,
+                      relative_error(variants[v].rsqrt(x), exact));
         }
     }
 
-    for (size_t v = 0; v < ARRAY_LEN(variants); v++) {
-        stats[v].mean /= (double)(end - begin);
-    }
+    return end - begin;
 }
 
+/* The mean error gives each float equal weight. Floats are twice as dense in
+ * [1, 2) as in [2, 4), for example, so this differs from a mean over evenly
+ * spaced values of x. */
 static void print_error_summaries(float first, float last)
 {
     struct error_stats stats[ARRAY_LEN(variants)];
@@ -294,7 +297,7 @@ static void print_error_summaries(float first, float last)
            first, last);
     /* Show the heading before the measurement, which can be slow. */
     fflush(stdout);
-    measure_errors(first, last, stats);
+    const uint32_t count = measure_errors(first, last, stats);
 
     printf("%-8s %12s %6s %14s %12s %12s %12s\n",
            "variant", "worst", "bits", "worst at x", "mean", "lowest",
@@ -304,7 +307,7 @@ static void print_error_summaries(float first, float last)
         printf("%-8s %11.4g%% %6.1f %14.9g %11.4g%% %+11.4g%% %+11.4g%%\n",
                variants[v].name, 100.0 * stats[v].worst,
                -log2(stats[v].worst), stats[v].worst_x,
-               100.0 * stats[v].mean, 100.0 * stats[v].lowest,
+               100.0 * stats[v].total / count, 100.0 * stats[v].lowest,
                100.0 * stats[v].highest);
     }
 }
@@ -334,11 +337,12 @@ static bool is_option(const char *arg, const char *short_name,
  * describing all the bad arguments, if any of them is unsupported. */
 static bool print_given_samples(int count, char **texts)
 {
-    float x = 0.0F;
     bool all_valid = true;
 
     for (int i = 0; i < count; i++) {
-        if (!parse_input(texts[i], &x)) {
+        float unused;
+
+        if (!parse_input(texts[i], &unused)) {
             report_bad_input(texts[i]);
             all_valid = false;
         }
@@ -349,9 +353,8 @@ static bool print_given_samples(int count, char **texts)
 
     print_sample_header();
     for (int i = 0; i < count; i++) {
-        /* Cannot fail: every input was checked above. */
-        (void)parse_input(texts[i], &x);
-        print_sample(x);
+        /* Safe to convert directly: every input was checked above. */
+        print_sample(strtof(texts[i], NULL));
     }
 
     return true;
