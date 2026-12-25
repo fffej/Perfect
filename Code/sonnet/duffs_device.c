@@ -5,9 +5,10 @@
  * including the body of a loop.
  *
  * Duff wrote every value to one memory-mapped output register, so his `to` was
- * never incremented. This version copies memory to memory. It demonstrates the
- * technique; in real code, use memcpy(), which is clearer and which compilers
- * and C libraries can optimize for the target machine.
+ * never incremented, and his version required a positive count. This one copies
+ * memory to memory and accepts a count of zero. It demonstrates the technique;
+ * in real code, use memcpy(), which is clearer and which compilers and C
+ * libraries can optimize for the target machine.
  *
  * Requires C99 or later. The program tests itself and exits with a nonzero
  * status on failure. To also check for invalid memory accesses and undefined
@@ -102,7 +103,8 @@ static bool check_length(size_t len)
     for (size_t i = 0; i < len; i++)
         from[i] = expected[GUARD + i] = (short)i;
 
-    duff_copy(actual + GUARD, from, len);
+    /* For an empty copy, pass a null destination too. */
+    duff_copy(len > 0 ? actual + GUARD : NULL, from, len);
     free(from);
 
     for (size_t i = 0; i < BUF_LEN; i++) {
@@ -121,9 +123,6 @@ static bool check_length(size_t len)
 
 int main(void)
 {
-    /* An empty copy must accept null pointers. */
-    duff_copy(NULL, NULL, 0);
-
     /* Keep going after a failure to show which lengths are affected. */
     int failures = 0;
     for (size_t len = 0; len <= MAX_LEN; len++) {
