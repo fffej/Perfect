@@ -6,8 +6,8 @@ It ticked and muttered, learned to whine,
 and rocked its heels against the heat.
 
 Its breath went climbing up the pane
-and hushed the yard, the needling rain.
+and rubbed away the yard, the rain.
 I drowned the teabag, watched it bloom
 from amber into saddle brown,
-then, cupping all that warmed the room,
-blew once, and drank the morning down.
+then, palms around that little room
+of warmth, I drank the morning down.
