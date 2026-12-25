@@ -20,6 +20,10 @@
       <stop offset="0" stop-color="#1b4469"/>
       <stop offset="1" stop-color="#0f2b47"/>
     </linearGradient>
+    <linearGradient id="foam" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#dce9f2"/>
+    </linearGradient>
     <pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse">
       <path d="M0,3 H6" stroke="#ffffff" stroke-width="0.7" opacity="0.14"/>
     </pattern>
@@ -44,7 +48,7 @@
   <path d="M0,140 C40,85 100,30 170,38 C200,42 220,70 214,104 C205,88 195,66 170,58 C120,46 60,85 0,160 Z" fill="#e4eef5" opacity="0.9"/>
 
   <!-- Clawed foam fingers at the curl -->
-  <g fill="#ffffff">
+  <g fill="url(#foam)">
     <path d="M196,64 Q214,78 207,98 Q199,84 188,78 Z"/>
     <path d="M206,90 Q224,98 221,120 Q212,106 201,103 Z"/>
     <path d="M186,106 Q199,118 192,132 Q183,120 175,118 Z"/>
