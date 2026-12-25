@@ -57,6 +57,9 @@ INPUT_ENCODING = "utf-8-sig"
 # Matches the words in normalized ASCII text, without the cost of the Unicode pattern.
 ASCII_WORD = re.compile(r"[a-z0-9]+(?:'[a-z0-9]+)*")
 
+# Matches the help option, including after "-a" (as in "-ah") or abbreviated ("--he").
+HELP_OPTION = re.compile(r"-a*h|--h")
+
 # Zero-width (non-)joiners occur inside words in Persian and several Indic scripts.
 JOINERS = "\u200c\u200d"
 
@@ -405,8 +408,8 @@ def parse_arguments(
 
     # Intermixed parsing allows options between paths, as in "a.txt -n 5 b.txt".
     # Some Python versions leave the paths out of the help text that way, so parse
-    # normally for help. Matching prefixes also catches abbreviations such as "--he".
-    wants_help = any(argument.startswith(("-h", "--h")) for argument in before)
+    # normally for help.
+    wants_help = any(HELP_OPTION.match(argument) for argument in before)
     parse = parser.parse_args if wants_help else parser.parse_intermixed_args
     try:
         args = parse(before)
