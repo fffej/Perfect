@@ -2,9 +2,9 @@
 
 *Percy Bysshe Shelley (1792–1822)*
 
-**In this guide:** [The poem](#the-poem) · [Understanding it](#understanding-the-poem) · [Looking closer](#looking-closer) · [Comparing](#a-companion-poem) · [Responding](#your-response)
+**In this guide:** [The poem](#the-poem) · [Understanding it](#understanding-the-poem) · [Looking closer](#looking-closer) · [Background](#background) · [Comparing](#a-companion-poem) · [Responding](#your-response)
 
-**Before you read:** picture a statue built to make people afraid. What would its face look like? What might be written underneath?
+**Before you read:** picture a statue built to make people afraid. What would its face look like? What might be written underneath? Jot down your answers so you can return to them.
 
 ---
 
@@ -27,6 +27,8 @@ Nothing beside remains. Round the decay\
 Of that colossal Wreck, boundless and bare\
 The lone and level sands stretch far away.”
 
+**Pause:** which single image stays with you? How does this statue compare with the one you imagined?
+
 **Second reading:** mark each place where one voice hands over to another. How many voices can you find?
 
 <details>
@@ -39,10 +41,6 @@ There are three speaking voices: the **speaker** (the “I” of line 1, who nee
 ---
 
 ## Understanding the poem
-
-### In brief
-
-A traveller describes a broken statue in an empty desert. Its inscription tells the mighty to look on the king’s works and despair, but there are no works to be seen. A monument built to display power now displays the loss of it.
 
 ### Words and phrases
 
@@ -65,6 +63,10 @@ A traveller describes a broken statue in an empty desert. Its inscription tells 
 | 12 | *Nothing beside* | nothing else |
 | 12 | *decay* | the decayed remains |
 | 13 | *colossal* | gigantic (a *colossus* is a huge statue) |
+
+### In brief
+
+A traveller describes a broken statue in an empty desert. Its inscription tells the mighty to look on the king’s works and despair, but there are no works to be seen. A monument built to display power now displays the loss of it.
 
 ### How the poem moves
 
@@ -177,6 +179,8 @@ Smith’s sonnet appeared in *The Examiner* on 1 February 1818, also under the t
 
 ### Two answers to one subject
 
+Before reading the table, note two similarities and two differences of your own.
+
 | | Shelley | Smith |
 |---|---|---|
 | **Who describes the ruin** | A traveller, quoted by the speaker | The speaker directly |
@@ -267,3 +271,5 @@ Write up to fourteen lines about a ruin in the distant future, as Smith does wit
 4. Let the contrast make your point, without stating a moral.
 
 **Then check:** read your lines aloud. If any line explains what the reader should think, try cutting it or replacing it with something the reader can see.
+
+**One last look:** return to the statue you imagined before reading. Would you now change its face, its inscription or its surroundings? Why?
