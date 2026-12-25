@@ -1,40 +1,21 @@
-/* The fast inverse square root trick made famous by Quake III Arena.
- * Approximates 1/sqrt(x) for positive, normal, finite floats. The
- * approximations do not support zero, negative, subnormal, infinite or NaN
- * inputs. Assumes float is an IEEE 754 binary32 value with the same byte order
- * as uint32_t.
+/* The fast inverse square root trick made famous by Quake III Arena, which
+ * approximates 1/sqrt(x) without a division or a square root.
  *
- * Four variants of the trick are compared:
- *   guess     the Quake III first guess alone, to show what refinement adds
- *   classic   the Quake III constants with one refinement step
- *   classic2  the same with a second step, trading speed for accuracy
- *   tuned     retuned constants (due to Jan Kadlec) with a worst error about
- *             2.7 times smaller than classic for the same number of
- *             arithmetic operations
- * The straightforward 1.0f / sqrtf(x) is included as a baseline for accuracy.
+ * This program measures how accurate the trick is. It compares the original
+ * with a few variants, using 1.0f / sqrtf(x) as a baseline. The approximations
+ * support only positive, normal, finite floats, not zero, negative, subnormal,
+ * infinite or NaN inputs. float must be an IEEE 754 binary32 value with the
+ * same byte order as uint32_t.
  *
- * Errors are relative to 1/sqrt(x) computed in double precision. Signed errors
- * are positive when the result is too large and negative when it is too small.
- * The summaries also express the worst error as a number of accurate bits,
- * -log2(worst), shown as inf if no error was measured. The last digits can
- * vary with the compiler and its options, for example if it uses fused
- * multiply-add.
+ * Errors are relative to 1/sqrt(x) computed in double precision. The last
+ * digits can vary with the compiler and its options, for example if it uses
+ * fused multiply-add.
  *
  * For illustration only: on modern hardware, 1.0f / sqrtf(x) or a dedicated
  * reciprocal square root estimate instruction is usually the better choice.
  *
  * Build: cc -std=c11 -O2 -Wall -Wextra rsqrt.c -o rsqrt -lm
- * Usage: ./rsqrt          compare at sample inputs and summarize the errors
- *        ./rsqrt X...     compare at the given inputs only
- *        ./rsqrt -r A B   summarize the errors over every float from A to B
- *                         (also --range)
- *        ./rsqrt -a       summarize the errors over every supported input,
- *                         which takes much longer (also --all)
- *        ./rsqrt -h       show the usage and describe the variants
- *                         (also --help)
- * Long measurements report their progress on standard error.
- * Exit status: 0 on success, 1 if the output could not be written, 2 for
- * invalid arguments.
+ * Usage: ./rsqrt --help
  */
 #include <float.h>
 #include <inttypes.h>
@@ -132,8 +113,9 @@ static float classic2_rsqrt(float x)
     return newton_step(x, classic_rsqrt(x));
 }
 
-/* Same structure as the original, but the magic number and the coefficients
- * of the refinement step are tuned together to reduce the worst-case error. */
+/* Same structure and number of arithmetic operations as the original, but the
+ * magic number and the coefficients of the refinement step are tuned together,
+ * which makes the worst error about 2.7 times smaller. */
 static float tuned_rsqrt(float x)
 {
     const float y = initial_guess(x, TUNED_MAGIC);
@@ -356,30 +338,34 @@ static void print_usage(const char *program)
     char max_text[FLOAT_TEXT_SIZE];
 
     printf("Usage: %s [X... | -r A B | -a | -h]\n", program);
-    puts("  (no arguments)   compare at sample inputs and summarize the "
+    puts("Measure the accuracy of the fast inverse square root.\n"
+         "\n"
+         "  (no arguments)   compare at sample inputs and summarize the "
          "errors\n"
          "  X...             compare at the given inputs only\n"
          "  -r, --range A B  summarize the errors over every float from "
          "A to B\n"
          "  -a, --all        summarize the errors over every supported "
          "input (slow)\n"
-         "  -h, --help       show this usage");
+         "  -h, --help       show this usage\n");
     printf("Each X, A and B must be a positive, normal, finite float "
            "(%s to %s),\n"
            "and A must not exceed B.\n",
            format_float(FLT_MIN, min_text), format_float(FLT_MAX, max_text));
-    printf("Examples:\n"
+    printf("\nExamples:\n"
            "  %s 2 10 0x1p-4\n"
            "  %s --range 1 2\n",
            program, program);
-    puts("Variants compared:");
+    puts("\nVariants compared:");
     for (size_t v = 0; v < ARRAY_LEN(variants); v++) {
         printf("  %-8s  %s\n", variants[v].name, variants[v].description);
     }
-    puts("Errors are relative to 1/sqrt(x) computed in double precision. A "
+    puts("\n"
+         "Errors are relative to 1/sqrt(x) computed in double precision. A "
          "positive\n"
          "signed error means the result is too large. The bits column is\n"
-         "-log2 of the worst error.");
+         "-log2 of the worst error, or inf if no error was measured.\n"
+         "Long measurements report their progress on standard error.\n");
     printf("Exit status: %d on success, %d if the output could not be "
            "written,\n"
            "%d for invalid arguments.\n",
