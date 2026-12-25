@@ -11,5 +11,5 @@ I drowned the teabag, watched it bleed
 from amber into saddle brown,
 then laced my fingers round the mug,
 the squat one with the chipped blue lip,
-with nowhere else I'd rather be,
-and drank the morning, sip by sip.
+and since the world had not come back,
+I let it wait, and took a sip.
