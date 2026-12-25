@@ -5,10 +5,13 @@
  * Assumes float is an IEEE 754 binary32 value with the same byte order as
  * uint32_t.
  *
- * Two variants of the trick are compared: the classic Quake III constants, and
- * a retuned set (due to Jan Kadlec) with a worst error about 2.7 times smaller
- * for the same number of arithmetic operations. The straightforward
- * 1.0f / sqrtf(x) is included as a baseline for accuracy.
+ * Three variants of the trick are compared:
+ *   classic   the Quake III constants with one refinement step
+ *   classic2  the same with a second step, trading speed for accuracy
+ *   tuned     retuned constants (due to Jan Kadlec) with a worst error about
+ *             2.7 times smaller than classic for the same number of
+ *             arithmetic operations
+ * The straightforward 1.0f / sqrtf(x) is included as a baseline for accuracy.
  *
  * Errors are relative and reported with their sign: positive means the result
  * is too large, negative means it is too small.
@@ -50,19 +53,29 @@ static inline float initial_guess(float x, uint32_t magic)
     return y;
 }
 
-/* The original: a first guess followed by one Newton-Raphson step on
- * f(y) = 1/(y*y) - x. In exact arithmetic this step never yields more than
- * 1/sqrt(x), whatever positive guess it starts from, so the errors lean to
- * one side. */
-static inline float classic_rsqrt(float x)
+/* One Newton-Raphson step on f(y) = 1/(y*y) - x. In exact arithmetic this
+ * step never yields more than 1/sqrt(x), whatever positive guess it starts
+ * from, so the errors lean to one side. */
+static inline float newton_step(float x, float y)
 {
-    const float y = initial_guess(x, UINT32_C(0x5f3759df));
-
     return y * (1.5F - 0.5F * x * y * y);
 }
 
-/* Same structure, but the magic number and the coefficients of the
- * refinement step are tuned together to reduce the worst-case error. */
+/* The original: a first guess followed by one Newton-Raphson step. */
+static inline float classic_rsqrt(float x)
+{
+    return newton_step(x, initial_guess(x, UINT32_C(0x5f3759df)));
+}
+
+/* A second step roughly squares the relative error, until float rounding
+ * starts to matter. */
+static inline float classic2_rsqrt(float x)
+{
+    return newton_step(x, classic_rsqrt(x));
+}
+
+/* Same structure as the original, but the magic number and the coefficients
+ * of the refinement step are tuned together to reduce the worst-case error. */
 static inline float tuned_rsqrt(float x)
 {
     const float y = initial_guess(x, UINT32_C(0x5f1ffff9));
@@ -82,6 +95,7 @@ static const struct variant {
     rsqrt_fn rsqrt;
 } variants[] = {
     {"classic", classic_rsqrt},
+    {"classic2", classic2_rsqrt},
     {"tuned", tuned_rsqrt},
     {"sqrtf", library_rsqrt},
 };
