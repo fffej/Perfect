@@ -7,14 +7,14 @@ What immortal hand or eye
 Could frame thy fearful symmetry?
 
 In what deeps, what starless skies,
-Smouldered first thy lantern eyes?
+Smouldered first thy furnace eyes?
 Who went down where no bird sings,
 Cupped the coal, and scorched his wings?
 
 Who bent the ribs to cage that heat?
 Who strung the sinew, hinged the feet?
 And when thy heart began to drum,
-Whose hammer faltered, and fell dumb?
+What hammer, hearing it, fell dumb?
 
 Who leaned upon the bellows, slow,
 Until thy skull began to glow?
@@ -24,7 +24,7 @@ Barred black with shadow, wreathed in steam?
 When the stars threw down their spears
 And salted heaven with their tears,
 Did he who curled the lamb's soft fleece
-Hear thee breathe, and pray for peace?
+Watch thee wake, and know no peace?
 
 Tyger Tyger, burning bright,
 In the forests of the night:
