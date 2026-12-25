@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 400 300" role="img" aria-labelledby="title desc">
   <title id="title">The Starry Night, after Van Gogh</title>
-  <desc id="desc">A swirling night sky with slowly turning whirlpools of paint, radiant stars, a haloed crescent moon casting soft beams, the Milky Way and shooting stars, above moonlit snowy peaks and layered blue mountains dotted with far-off farm lights. A waterfall spills into a river that runs under a stone bridge to a lamplit village with a church steeple, while paper lanterns rise, a windmill turns, wind ripples the meadows, carries leaves from the trees and sheep sleep on the hills. A fox, a heron, a rowboat, two villagers with a lantern and a painter at his easel share the night, and an owl blinks from a tall moonlit cypress that flickers like a dark green flame.</desc>
+  <desc id="desc">A swirling night sky with slowly turning whirlpools of paint, radiant stars, a haloed crescent moon casting soft beams, the Milky Way and shooting stars, above moonlit snowy peaks and layered blue mountains dotted with far-off farm lights. A waterfall splashes into a river that runs under a stone bridge to a lamplit village with a church steeple, while paper lanterns rise, a windmill turns, wind ripples the meadows, carries leaves from the trees and sheep sleep on the hills. A fox, a heron, a rowboat, a rooftop cat, two villagers with a lantern and a painter at his easel share the night, and an owl blinks from a tall moonlit cypress that flickers like a dark green flame.</desc>
   <style>
     @media (prefers-reduced-motion: no-preference) {
       .f10 { animation: f10 2.4s linear infinite; }
@@ -47,6 +47,7 @@
       .step { animation: step 0.9s ease-in-out infinite alternate; }
       .blown { animation: blown 14s linear var(--delay, 0s) infinite; }
       .tumble { animation: spin 2.6s linear infinite; }
+      .splash { animation: splash 1.6s ease-out var(--delay, 0s) infinite; }
     }
     @keyframes f8 { to { stroke-dashoffset: -8; } }
     @keyframes f10 { to { stroke-dashoffset: -10; } }
@@ -122,6 +123,10 @@
       55% { transform: translate(70px, 2px); }
       80% { transform: translate(112px, -20px); opacity: 0.8; }
       100% { transform: translate(148px, -8px); opacity: 0; }
+    }
+    @keyframes splash {
+      0% { transform: translate(0, 0); opacity: 0.9; }
+      100% { transform: translate(0, -6px); opacity: 0; }
     }
   </style>
   <defs>
@@ -743,6 +748,13 @@
           <path class="blink" style="--delay:-1.8s" d="M222,250 h3 M189,268 h5"/>
         </g>
       </g>
+      <!-- Spray leaping where the waterfall meets the river -->
+      <g fill="#f0f8f2">
+        <circle class="splash" cx="313" cy="204" r="0.9"/>
+        <circle class="splash" style="--delay:-0.4s" cx="317" cy="207" r="1.1"/>
+        <circle class="splash" style="--delay:-0.8s" cx="321" cy="204" r="0.8"/>
+        <circle class="splash" style="--delay:-1.2s" cx="324" cy="206" r="0.6"/>
+      </g>
     </g>
 
     <g filter="url(#fine)">
@@ -908,19 +920,18 @@
       <!-- Trees behind the village -->
       <use href="#bush" transform="translate(134 262)"/>
       <use href="#bush" transform="translate(166 252) scale(0.9)"/>
-      <use href="#bush" transform="translate(214 248) scale(0.8)"/>
-      <use href="#bush" transform="translate(262 249) scale(1.1)"/>
-      <use href="#bush" transform="translate(296 243) scale(0.7)"/>
+      <use href="#bush" transform="translate(214 251) scale(0.8)"/>
+      <use href="#bush" transform="translate(264 262) scale(1.1)"/>
       <use href="#bush" transform="translate(312 252)"/>
       <use href="#bush" transform="translate(364 248) scale(1.2)"/>
       <use href="#bush" transform="translate(394 254)"/>
 
       <!-- Distant cottages -->
       <g stroke="#0a1430" stroke-width="0.9" stroke-linejoin="round">
-        <path fill="#2a4573" d="M149,252 V245 H161 V252 Z M188,240 V234 H198 V240 Z M272,247 V239 H286 V247 Z M341,237 V231 H351 V237 Z M376,250 V242 H390 V250 Z"/>
-        <path fill="#4a6fa8" d="M147,246 L155,239 L163,246 Z M186,235 L193,229 L200,235 Z M270,240 L279,233 L288,240 Z M339,232 L346,226 L353,232 Z M374,243 L383,236 L392,243 Z"/>
+        <path fill="#2a4573" d="M149,252 V245 H161 V252 Z M188,240 V234 H198 V240 Z M341,237 V231 H351 V237 Z M376,250 V242 H390 V250 Z"/>
+        <path fill="#4a6fa8" d="M147,246 L155,239 L163,246 Z M186,235 L193,229 L200,235 Z M339,232 L346,226 L353,232 Z M374,243 L383,236 L392,243 Z"/>
       </g>
-      <path class="flicker-b" fill="#ffd34d" d="M153,247 h3 v3 h-3 Z M192,236 h2 v3 h-2 Z M277,241 h3 v4 h-3 Z M345,233 h2 v3 h-2 Z M381,244 h3 v3 h-3 Z"/>
+      <path class="flicker-b" fill="#ffd34d" d="M153,247 h3 v3 h-3 Z M192,236 h2 v3 h-2 Z M345,233 h2 v3 h-2 Z M381,244 h3 v3 h-3 Z"/>
 
       <!-- Village glow -->
       <ellipse cx="190" cy="270" rx="38" ry="24" fill="url(#lamp)"/>
@@ -972,10 +983,10 @@
       <!-- Warm moonlight on the slopes that face the moon -->
       <path d="M239,169 L245,219 M150,256 L162,267 M214,254 L226,266 M185,242 L204,258 M240,243 L258,256 M285,247 L310,262 M336,239 L354,256 M373,256 L390,268" fill="none" stroke="#d9dfb0" stroke-width="0.9" stroke-linecap="round" opacity="0.7"/>
 
-      <!-- A cat watching the sky from the rooftop -->
-      <g fill="#080f24">
+      <!-- A cat watching the sky from the rooftop, clear of the chimney smoke -->
+      <g transform="translate(370 0) scale(-1 1)" fill="#080f24">
         <path class="tail" d="M196,251 Q202,253 203,248 Q203,245 205,244" fill="none" stroke="#080f24" stroke-width="1.5" stroke-linecap="round"/>
-        <path d="M190,247 C189,243 191,241 191,239 L190.5,235 L193,237 L195,235 L195.5,239 C195,241 198,244 198,252 Z"/>
+        <path d="M190,247 C189,243 191,241 191,239 L190.5,235 L193,237 L195,235 L195.5,239 C195,241 198,244 198,252 Z" stroke="#8fb3dc" stroke-width="0.5" stroke-linejoin="round"/>
       </g>
 
       <!-- Doors -->
