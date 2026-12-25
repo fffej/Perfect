@@ -14,7 +14,7 @@ And bore them, spitting, blistering, back?
 Who bent thy ribs to cage that heat?
 Who strung thy hocks and hushed thy feet?
 And when thy heart began to drum,
-Whose hammer halted, and hung dumb?
+Whose hammer, lifted, hung there dumb?
 
 Who honed the hooks, and sheathed them deep
 In paws that knead the moss in sleep?
@@ -23,12 +23,12 @@ And drew thee forth, all stripe and steam?
 
 When bracken rusted on the hill,
 And frost grew ferns across the sill,
-Did he who made thee hear the dams,
-And smell upon thy breath their lambs?
+Did he who made thee hear the dams
+Cry to thy breath to give back their lambs?
 
 And did he rise, and bar the door,
 And count his flock, and count once more,
-And hold the least beneath his chin
+And hold the least one to his chin
 While something mewed to be let in?
 
 Tyger Tyger, burning bright,
