@@ -3,7 +3,7 @@
  *
  * Computes 1/sqrt(x) by reinterpreting the bits of a float as an integer to
  * get a rough initial guess, then refining it with one Newton-Raphson step.
- * The worst-case relative error is about 0.175%. main() checks this by
+ * The worst-case relative error is about 0.175%. main() verifies this by
  * testing every positive normal float (about 2^31 values, so expect a few
  * seconds of runtime).
  *
@@ -23,7 +23,7 @@ _Static_assert(FLT_RADIX == 2 && FLT_MANT_DIG == 24 && FLT_MAX_EXP == 128,
                "float must be IEEE 754 binary32");
 
 #define RSQRT_MAGIC 0x5f3759dfU
-#define MAX_REL_ERR 2.0e-3   /* documented bound, with headroom over ~1.75e-3 */
+#define MAX_REL_ERR 2.0e-3  /* documented bound, with headroom over ~1.75e-3 */
 
 static uint32_t float_to_bits(float f)
 {
@@ -40,9 +40,15 @@ static float bits_to_float(uint32_t u)
 }
 
 /*
- * Approximates 1/sqrt(x). Special cases: NaN and negative inputs give NaN,
- * zero (including -0.0) gives +infinity, and +infinity gives 0. Subnormal
- * inputs are accepted, but the error bound is only verified for normal floats.
+ * Approximates 1/sqrt(x).
+ *
+ * Special cases:
+ *   - NaN and negative inputs return NaN.
+ *   - Zero (including -0.0) returns +infinity.
+ *   - +infinity returns 0.
+ *
+ * Subnormal inputs are accepted, but the error bound is only verified for
+ * normal floats.
  */
 static float Q_rsqrt(float x)
 {
@@ -88,13 +94,17 @@ int main(void)
      * are contiguous from FLT_MIN to FLT_MAX, so iterating over the bits
      * visits each one exactly once. Subnormals, infinity, and NaN are
      * excluded.
+     *
+     * The loop bound is inclusive, so it must not be a uint32_t that could
+     * wrap. FLT_MAX's bit pattern is below 0xFFFFFFFF, so b <= last is safe
+     * here, but the loop is kept as-is for clarity.
      */
     const uint32_t first = float_to_bits(FLT_MIN);
     const uint32_t last  = float_to_bits(FLT_MAX);
 
-    double max_rel    = 0.0;
-    float  worst_x    = 0.0F;
-    float  worst_appr = 0.0F;
+    double max_rel = 0.0;
+    float  worst_x = 0.0F;
+    float  worst_approx = 0.0F;
 
     for (uint32_t b = first; b <= last; b++) {
         const float  x      = bits_to_float(b);
@@ -104,14 +114,14 @@ int main(void)
         if (rel > max_rel) {
             max_rel    = rel;
             worst_x    = x;
-            worst_appr = approx;
+            worst_approx = approx;
         }
     }
 
     printf("\nmax relative error over all positive normal floats: %.4e (%.4f%%)\n",
            max_rel, max_rel * 100.0);
     printf("worst case: x = %.9g, Q_rsqrt(x) = %.9g, 1/sqrt(x) = %.9g\n",
-           (double)worst_x, (double)worst_appr, 1.0 / sqrt((double)worst_x));
+           (double)worst_x, (double)worst_approx, 1.0 / sqrt((double)worst_x));
 
     if (max_rel > MAX_REL_ERR) {
         fprintf(stderr, "FAIL: maximum error exceeds bound of %.1e\n", MAX_REL_ERR);
