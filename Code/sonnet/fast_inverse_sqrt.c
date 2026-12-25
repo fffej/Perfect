@@ -174,7 +174,7 @@ static float library_rsqrt(float x)
     return (float)(1.0F / root);
 }
 
-/* Drives all reports and the list of variants in the usage. */
+/* Drives all reports and the list of variants. */
 static const struct variant {
     const char *name;
     rsqrt_fn rsqrt;
@@ -214,6 +214,16 @@ static const char *format_float(float x, char text[FLOAT_TEXT_SIZE])
     }
 
     return text;
+}
+
+/* Explains the short names used in the report headings and rows. */
+static void print_variants(void)
+{
+    puts("Variants compared:");
+    for (size_t v = 0; v < VARIANT_COUNT; v++) {
+        printf("  %-*s  %s\n", NAME_WIDTH, variants[v].name,
+               variants[v].description);
+    }
 }
 
 static void print_sample_header(void)
@@ -443,13 +453,9 @@ static void print_usage(const char *program)
            format_float(FLT_MIN, min_text), format_float(FLT_MAX, max_text));
     printf("\nExamples:\n"
            "  %s 2 10 0x1p-4\n"
-           "  %s --range 1 2\n",
+           "  %s --range 1 2\n\n",
            program, program);
-    puts("\nVariants compared:");
-    for (size_t v = 0; v < VARIANT_COUNT; v++) {
-        printf("  %-*s  %s\n", NAME_WIDTH, variants[v].name,
-               variants[v].description);
-    }
+    print_variants();
     puts("\n"
          "Errors are relative to 1/sqrt(x) computed in double precision. A "
          "positive\n"
@@ -523,6 +529,8 @@ static bool print_given_range(const char *first_text, const char *last_text)
 
 static void print_default_report(void)
 {
+    print_variants();
+    putchar('\n');
     print_default_samples();
     putchar('\n');
     /* The approximations' relative errors repeat each time x is multiplied by
