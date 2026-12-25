@@ -1,91 +1,139 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="400" height="300" viewBox="0 0 400 300">
   <defs>
     <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#4a9fe0"/>
-      <stop offset="1" stop-color="#cdeeff"/>
+      <stop offset="0" stop-color="#3b8bd6"/>
+      <stop offset="0.6" stop-color="#a9dbfa"/>
+      <stop offset="1" stop-color="#fff1d6"/>
     </linearGradient>
     <linearGradient id="grass" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#6cc24a"/>
-      <stop offset="1" stop-color="#2f7d32"/>
+      <stop offset="0" stop-color="#72c64c"/>
+      <stop offset="1" stop-color="#2b7230"/>
+    </linearGradient>
+    <linearGradient id="wall" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#f4b56c"/>
+      <stop offset="1" stop-color="#da8f4c"/>
+    </linearGradient>
+    <linearGradient id="roof" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#cf4a3d"/>
+      <stop offset="1" stop-color="#9e2f29"/>
+    </linearGradient>
+    <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fff6c2"/>
+      <stop offset="1" stop-color="#ffc85a"/>
     </linearGradient>
     <radialGradient id="glow">
-      <stop offset="0.4" stop-color="#fff59d" stop-opacity="0.9"/>
+      <stop offset="0.35" stop-color="#fff59d" stop-opacity="0.9"/>
       <stop offset="1" stop-color="#fff59d" stop-opacity="0"/>
     </radialGradient>
   </defs>
 
   <!-- Sky and sun -->
   <rect width="400" height="300" fill="url(#sky)"/>
-  <circle cx="330" cy="60" r="55" fill="url(#glow)"/>
-  <circle cx="330" cy="60" r="28" fill="#ffe234"/>
+  <circle cx="330" cy="58" r="62" fill="url(#glow)"/>
+  <circle cx="330" cy="58" r="26" fill="#ffe234"/>
 
   <!-- Clouds -->
   <g fill="#fff" opacity="0.95">
     <path d="M40 70 a18 18 0 0 1 24 -17 a24 24 0 0 1 44 3 a16 16 0 0 1 8 30 H48 a9 9 0 0 1 -8 -16 Z"/>
-    <path d="M212 52 a12 12 0 0 1 17 -11 a17 17 0 0 1 31 2 a11 11 0 0 1 4 21 H217 a7 7 0 0 1 -5 -12 Z"/>
+    <path d="M222 52 a12 12 0 0 1 17 -11 a17 17 0 0 1 31 2 a11 11 0 0 1 4 21 H227 a7 7 0 0 1 -5 -12 Z"/>
   </g>
 
-  <!-- Hills and ground -->
-  <path d="M0 205 Q90 150 200 200 Q300 155 400 190 V300 H0 Z" fill="#8fd16a"/>
-  <path d="M0 210 Q110 190 220 212 T400 208 V300 H0 Z" fill="url(#grass)"/>
+  <!-- Birds -->
+  <path d="M236 98 q6 -6 12 0 q6 -6 12 0 M258 114 q4 -4 8 0 q4 -4 8 0" fill="none" stroke="#37546b" stroke-width="1.8" stroke-linecap="round"/>
+
+  <!-- Distant mountains, hills and ground -->
+  <path d="M0 190 L55 125 L105 175 L190 115 L262 185 L335 132 L400 180 V240 H0 Z" fill="#7fa8c9" opacity="0.6"/>
+  <path d="M0 205 Q90 150 200 200 Q300 155 400 190 V300 H0 Z" fill="#94d36e"/>
+  <path d="M0 214 Q110 194 220 216 T400 210 V300 H0 Z" fill="url(#grass)"/>
 
   <!-- Path -->
-  <path d="M126 230 H154 C160 255 215 270 205 300 H125 C155 270 120 250 126 230 Z" fill="#d7bf8f"/>
+  <path d="M129 230 H151 C157 252 222 268 214 300 H118 C158 270 121 252 129 230 Z" fill="#dcc596"/>
+  <g fill="#c2a878">
+    <ellipse cx="143" cy="245" rx="5" ry="2"/>
+    <ellipse cx="164" cy="264" rx="7" ry="2.5"/>
+    <ellipse cx="160" cy="286" rx="10" ry="3.5"/>
+  </g>
 
   <!-- House shadow -->
-  <ellipse cx="142" cy="231" rx="78" ry="7" fill="#000" opacity="0.18"/>
+  <ellipse cx="142" cy="231" rx="80" ry="7" fill="#000" opacity="0.2"/>
 
-  <!-- Chimney -->
+  <!-- Chimney and smoke -->
   <rect x="170" y="87" width="18" height="40" fill="#8d4a32"/>
-  <rect x="167" y="83" width="24" height="7" fill="#5d4037"/>
-  <g fill="#fff" opacity="0.7">
-    <circle cx="180" cy="72" r="6"/>
-    <circle cx="188" cy="58" r="8"/>
-    <circle cx="199" cy="42" r="10"/>
+  <rect x="167" y="83" width="24" height="7" rx="1" fill="#5d4037"/>
+  <g fill="#fff">
+    <circle cx="180" cy="73" r="6" opacity="0.85"/>
+    <circle cx="188" cy="59" r="8" opacity="0.65"/>
+    <circle cx="199" cy="43" r="10" opacity="0.45"/>
   </g>
 
   <!-- House -->
-  <rect x="80" y="140" width="120" height="90" fill="#e8a25c"/>
+  <rect x="80" y="140" width="120" height="90" fill="url(#wall)"/>
   <rect x="80" y="140" width="120" height="8" fill="#000" opacity="0.15"/>
-  <polygon points="66,142 140,78 214,142" fill="#b83b32" stroke="#8e2a24" stroke-width="4" stroke-linejoin="round"/>
-  <circle cx="140" cy="118" r="11" fill="#bfe6ff" stroke="#fff" stroke-width="3"/>
+  <rect x="78" y="224" width="124" height="7" fill="#8d6e63"/>
+  <polygon points="66,142 140,78 214,142" fill="url(#roof)" stroke="#86261f" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M112 109 H129 M151 109 H168 M95 124 H185 M80 136 H200" stroke="#86261f" stroke-width="1.5" opacity="0.5"/>
+  <circle cx="140" cy="118" r="11" fill="url(#glass)" stroke="#fff" stroke-width="3"/>
+  <path d="M140 107 V129 M129 118 H151" stroke="#fff" stroke-width="1.5"/>
 
-  <!-- Door -->
-  <path d="M125 230 V188 Q125 176 140 176 Q155 176 155 188 V230 Z" fill="#6d4c41"/>
-  <circle cx="149" cy="206" r="2.5" fill="#ffd54f"/>
+  <!-- Door and step -->
+  <path d="M125 230 V190 Q125 175 140 175 Q155 175 155 190 V230 Z" fill="#6d4c41" stroke="#fff3e0" stroke-width="3"/>
+  <path d="M135 180 V229 M145 180 V229" stroke="#5a3d33" stroke-width="1.5"/>
+  <circle cx="149" cy="207" r="2.5" fill="#ffd54f"/>
+  <rect x="121" y="229" width="38" height="5" rx="1" fill="#a1887f"/>
 
-  <!-- Windows -->
-  <g fill="#bfe6ff" stroke="#fff" stroke-width="3">
+  <!-- Windows, shutters and flower boxes -->
+  <g fill="#4e7d6a">
+    <path d="M84 162 h7 v26 h-7 Z M115 162 h7 v26 h-7 Z M158 162 h7 v26 h-7 Z M189 162 h7 v26 h-7 Z"/>
+  </g>
+  <g fill="url(#glass)" stroke="#fff" stroke-width="3">
     <rect x="91" y="163" width="24" height="24"/>
     <rect x="165" y="163" width="24" height="24"/>
   </g>
   <path d="M103 163 V187 M91 175 H115 M177 163 V187 M165 175 H189" stroke="#fff" stroke-width="2"/>
+  <path d="M89 190 h28 l-2 7 h-24 Z M163 190 h28 l-2 7 h-24 Z" fill="#795548"/>
+  <path d="M93 189h0 M103 188h0 M113 189h0 M167 189h0 M177 188h0 M187 189h0" stroke="#ff5c8a" stroke-width="6" stroke-linecap="round"/>
+
+  <!-- Fence -->
+  <g stroke="#fff8ec" stroke-linecap="round" fill="none">
+    <path d="M10 231 H72 M10 241 H72" stroke-width="3"/>
+    <path d="M14 248 V225 M28 248 V225 M42 248 V225 M56 248 V225 M70 248 V225" stroke-width="5"/>
+  </g>
 
   <!-- Tree -->
-  <ellipse cx="292" cy="232" rx="40" ry="6" fill="#000" opacity="0.18"/>
-  <path d="M280 232 Q286 205 282 165 H298 Q294 205 302 232 Z" fill="#795548"/>
+  <ellipse cx="292" cy="232" rx="42" ry="6" fill="#000" opacity="0.2"/>
+  <path d="M278 232 Q287 222 284 165 H297 Q294 222 305 232 Z" fill="#795548"/>
   <g fill="#2e7d32">
     <circle cx="265" cy="162" r="28"/>
     <circle cx="315" cy="162" r="28"/>
     <circle cx="290" cy="137" r="36"/>
     <circle cx="290" cy="168" r="30"/>
   </g>
-  <g fill="#4a9d45">
-    <circle cx="278" cy="130" r="18"/>
-    <circle cx="258" cy="154" r="13"/>
-    <circle cx="302" cy="148" r="14"/>
+  <g fill="#43953f">
+    <circle cx="285" cy="132" r="25"/>
+    <circle cx="262" cy="156" r="18"/>
+    <circle cx="308" cy="153" r="18"/>
+  </g>
+  <g fill="#62b04e">
+    <circle cx="281" cy="122" r="12"/>
+    <circle cx="256" cy="150" r="8"/>
+    <circle cx="308" cy="145" r="8"/>
   </g>
   <g fill="#e53935">
-    <circle cx="268" cy="172" r="4"/>
-    <circle cx="295" cy="125" r="4"/>
-    <circle cx="315" cy="160" r="4"/>
-    <circle cx="290" cy="180" r="4"/>
+    <circle cx="268" cy="172" r="4.5"/>
+    <circle cx="298" cy="124" r="4.5"/>
+    <circle cx="320" cy="166" r="4.5"/>
+    <circle cx="292" cy="181" r="4.5"/>
+    <circle cx="283" cy="150" r="4.5"/>
   </g>
 
   <!-- Flowers -->
-  <g stroke-width="7" stroke-linecap="round" fill="none">
-    <path d="M35 252h0 M68 275h0 M350 248h0" stroke="#fff"/>
-    <path d="M52 262h0 M330 275h0 M250 265h0" stroke="#ff80ab"/>
-    <path d="M90 258h0 M372 268h0 M272 283h0" stroke="#ffeb3b"/>
+  <g stroke-linecap="round" fill="none">
+    <g stroke-width="8">
+      <path d="M35 262h0 M68 280h0 M356 248h0" stroke="#fff"/>
+      <path d="M52 270h0 M330 278h0 M250 260h0" stroke="#ff80ab"/>
+      <path d="M92 262h0 M376 270h0 M274 285h0" stroke="#ffeb3b"/>
+    </g>
+    <path d="M35 262h0 M68 280h0 M356 248h0 M52 270h0 M330 278h0 M250 260h0" stroke="#ffc107" stroke-width="3"/>
+    <path d="M92 262h0 M376 270h0 M274 285h0" stroke="#ef6c00" stroke-width="3"/>
   </g>
 </svg>
