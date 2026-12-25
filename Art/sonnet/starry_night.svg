@@ -2,10 +2,10 @@
   <title>The Starry Night, after Van Gogh</title>
   <defs>
     <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#0a1038"/>
-      <stop offset="0.4" stop-color="#1b347e"/>
-      <stop offset="0.66" stop-color="#3766ad"/>
-      <stop offset="0.8" stop-color="#8fb8cf"/>
+      <stop offset="0" stop-color="#080d30"/>
+      <stop offset="0.35" stop-color="#172c72"/>
+      <stop offset="0.64" stop-color="#3462aa"/>
+      <stop offset="0.8" stop-color="#9cc3d2"/>
     </linearGradient>
     <radialGradient id="glow">
       <stop offset="0" stop-color="#fffbd0"/>
@@ -32,13 +32,14 @@
     <path id="upper" d="M-10,14 C40,-4 100,30 160,12 S260,-6 300,14 S370,12 410,2"/>
     <path id="middle" d="M-10,72 C25,48 55,92 95,68 S150,26 205,46 S255,66 282,46 S340,8 410,30"/>
     <path id="low" d="M-10,142 C35,116 60,166 120,154 S175,200 250,188 S345,135 410,148"/>
-    <path id="swirl" d="M48,108 C80,75 140,48 195,64 C238,78 252,132 222,160 C196,184 148,174 143,138 C140,106 172,90 198,101 C222,113 218,148 193,149 C174,149 169,127 184,121 C193,118 200,126 194,132"/>
-    <path id="eddy" d="M70,132 C130,118 160,196 230,188 C285,181 302,152 292,128 C282,104 246,108 243,131 C242,150 268,154 273,139 C275,130 266,126 261,132"/>
+    <!-- Two interlocking curls of the central nebula -->
+    <path id="swirl" d="M42,104 C78,70 138,52 190,62 C238,72 258,128 228,160 C200,188 150,178 142,142 C136,108 166,88 196,94 C224,101 232,138 210,153 C190,166 165,153 167,132 C169,116 188,109 200,118 C210,127 204,142 192,140 C184,138 182,130 188,127"/>
+    <path id="eddy" d="M70,132 C130,118 160,196 230,188 C285,181 306,152 296,126 C286,100 248,102 240,124 C233,146 256,162 273,150 C286,140 280,122 266,123 C255,125 254,139 264,140"/>
     <path id="tail" d="M222,92 C250,72 300,84 322,108 S375,136 410,108"/>
 
-    <filter id="brush" x="-10%" y="-10%" width="120%" height="120%">
-      <feTurbulence type="fractalNoise" baseFrequency="0.08" numOctaves="2" seed="7" result="noise"/>
-      <feDisplacementMap in="SourceGraphic" in2="noise" scale="4" xChannelSelector="R" yChannelSelector="G"/>
+    <filter id="brush" x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency="0.09" numOctaves="2" seed="7" result="noise"/>
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="4.5" xChannelSelector="R" yChannelSelector="G"/>
     </filter>
     <!-- Raised, lit canvas texture -->
     <filter id="impasto" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
@@ -47,10 +48,14 @@
         <feDistantLight azimuth="225" elevation="55"/>
       </feDiffuseLighting>
     </filter>
+    <radialGradient id="vignette" cx="0.5" cy="0.45" r="0.72">
+      <stop offset="0.65" stop-color="#030618" stop-opacity="0"/>
+      <stop offset="1" stop-color="#030618" stop-opacity="0.5"/>
+    </radialGradient>
     <clipPath id="frame">
       <rect width="400" height="300"/>
     </clipPath>
-    <path id="cypress-shape" d="M16,310 C8,272 45,258 34,230 C22,208 54,196 44,170 C36,146 62,132 54,107 C50,82 70,56 74,14 C80,52 94,72 86,106 C80,130 102,144 91,170 C84,192 112,208 98,235 C91,255 124,272 112,310 Z"/>
+    <path id="cypress-shape" d="M10,310 C6,280 34,268 26,244 C14,228 42,216 34,196 C24,178 52,166 45,144 C40,126 62,120 56,100 C50,82 66,68 66,50 C68,34 74,24 75,6 C80,26 84,40 82,56 C96,74 82,86 90,102 C104,118 86,132 96,148 C102,162 88,168 94,180 C98,166 98,148 106,128 C108,150 118,164 110,186 C104,202 122,214 108,234 C102,250 130,268 118,310 Z"/>
     <clipPath id="cypress-clip">
       <use href="#cypress-shape"/>
     </clipPath>
@@ -65,16 +70,20 @@
         <g stroke="#2c4c9c" stroke-width="4" stroke-dasharray="14 5">
           <use href="#upper"/>
           <use href="#upper" y="18"/>
+          <use href="#upper" y="46"/>
           <use href="#middle" y="-12"/>
           <use href="#middle" y="14"/>
           <use href="#middle" y="42"/>
+          <use href="#middle" y="68"/>
           <use href="#low" y="-24"/>
         </g>
         <g stroke="#5c86c6" stroke-width="2.4" stroke-dasharray="9 6">
           <use href="#upper" y="7"/>
           <use href="#upper" y="31"/>
+          <use href="#upper" y="57"/>
           <use href="#middle"/>
           <use href="#middle" y="27"/>
+          <use href="#middle" y="55"/>
           <use href="#low" y="-11"/>
         </g>
         <g stroke="#8fbbd8" stroke-width="3" stroke-dasharray="10 5">
@@ -85,6 +94,7 @@
         <g stroke="#cfe2df" stroke-width="1.4" stroke-dasharray="6 11" opacity="0.75">
           <use href="#upper" y="23"/>
           <use href="#middle" y="6"/>
+          <use href="#middle" y="35"/>
           <use href="#low" y="6"/>
           <use href="#low" y="20"/>
         </g>
@@ -92,47 +102,49 @@
 
       <!-- The great swirl -->
       <g fill="none" stroke-linecap="round">
-        <g stroke="#3f6cb8" stroke-width="17">
+        <g stroke="#3f6cb8" stroke-width="15">
           <use href="#swirl"/>
           <use href="#eddy"/>
           <use href="#tail"/>
         </g>
-        <g stroke="#7ba7d6" stroke-width="3.5" stroke-dasharray="15 4">
-          <use href="#swirl" y="-6"/>
+        <g stroke="#7ba7d6" stroke-width="2.8" stroke-dasharray="15 4">
+          <use href="#swirl" y="-5"/>
           <use href="#swirl" y="5"/>
-          <use href="#eddy" y="-6"/>
+          <use href="#eddy" y="-5"/>
           <use href="#eddy" y="5"/>
           <use href="#tail" y="-6"/>
           <use href="#tail" y="5"/>
         </g>
-        <g stroke="#dcebe4" stroke-width="2.8" stroke-dasharray="11 7">
+        <g stroke="#e4f0e6" stroke-width="2.6" stroke-dasharray="11 6">
           <use href="#swirl"/>
           <use href="#eddy"/>
           <use href="#tail"/>
         </g>
-        <g stroke="#e8e6a0" stroke-width="1.6" stroke-dasharray="5 12">
-          <use href="#swirl" x="3" y="-3"/>
-          <use href="#eddy" x="-3" y="2"/>
+        <g stroke="#eeeb9c" stroke-width="1.4" stroke-dasharray="5 12">
+          <use href="#swirl" x="2" y="-2"/>
+          <use href="#eddy" x="-2" y="2"/>
           <use href="#tail" y="-2"/>
         </g>
-        <g stroke="#1d3a86" stroke-width="2" stroke-dasharray="13 9">
-          <use href="#swirl" y="10"/>
-          <use href="#eddy" y="11"/>
+        <g stroke="#1d3a86" stroke-width="1.8" stroke-dasharray="13 9">
+          <use href="#swirl" y="9"/>
+          <use href="#eddy" y="9"/>
           <use href="#tail" y="11"/>
         </g>
       </g>
 
       <!-- Stars -->
-      <use href="#star" transform="translate(32 36)"/>
-      <use href="#star" transform="translate(98 26) scale(0.7)"/>
-      <use href="#star" transform="translate(148 30) scale(1.05)"/>
-      <use href="#star" transform="translate(228 28) scale(0.8)"/>
-      <use href="#star" transform="translate(276 66) scale(1.2)"/>
+      <use href="#star" transform="translate(30 34)"/>
+      <use href="#star" transform="translate(101 22) scale(0.65)"/>
+      <use href="#star" transform="translate(146 31) scale(1.05)"/>
+      <use href="#star" transform="translate(228 26) scale(0.8)"/>
+      <use href="#star" transform="translate(277 66) scale(1.2)"/>
       <use href="#star" transform="translate(24 106) scale(0.85)"/>
-      <use href="#star" transform="translate(116 174) scale(1.3)"/>
+      <!-- Venus, the brightest, beside the cypress -->
+      <use href="#star" transform="translate(126 172) scale(1.45)"/>
+      <circle cx="126" cy="172" r="7" fill="#fffbe2"/>
 
       <!-- Crescent moon -->
-      <circle cx="350" cy="50" r="58" fill="url(#glow)"/>
+      <circle cx="350" cy="50" r="60" fill="url(#glow)"/>
       <g fill="none" stroke-linecap="round">
         <circle cx="350" cy="50" r="47" stroke="#7fabd0" stroke-width="2.2" stroke-dasharray="9 6" opacity="0.7"/>
         <circle cx="350" cy="50" r="41" stroke="#c4d79a" stroke-width="2.6" stroke-dasharray="8 5"/>
@@ -192,15 +204,16 @@
       </g>
 
       <!-- Cypress -->
-      <use href="#cypress-shape" fill="#0a180f"/>
+      <use href="#cypress-shape" fill="#09160e"/>
       <g clip-path="url(#cypress-clip)" fill="none" stroke-linecap="round">
-        <path stroke="#2f5a3a" stroke-width="3.5" stroke-dasharray="18 4" d="M55,305 C36,262 74,245 58,215 C46,195 76,180 63,155 C56,135 80,120 68,95 C63,75 74,55 74,25 M82,305 C102,265 66,250 85,225 C99,205 64,190 78,168 C89,150 64,135 77,112 C86,96 74,80 78,60 M32,305 C20,275 55,265 42,240 M100,305 C112,280 80,265 96,242"/>
+        <path stroke="#2f5a3a" stroke-width="3.5" stroke-dasharray="18 4" d="M55,305 C36,262 74,245 58,215 C46,195 76,180 63,155 C56,135 80,120 68,95 C63,75 80,55 75,15 M82,305 C102,265 66,250 85,225 C99,205 64,190 78,168 C89,150 64,135 77,112 C86,96 74,80 76,50 M32,305 C20,275 55,265 42,240 C32,222 55,212 45,195 M100,305 C112,280 80,265 96,242 C112,222 90,205 104,185 C114,170 100,155 106,135"/>
         <path stroke="#6a4f27" stroke-width="2" stroke-dasharray="10 6" d="M68,300 C56,262 84,240 68,220 C60,205 76,195 68,180 C60,165 76,150 68,135 M42,295 C34,275 52,268 46,248 M94,292 C100,270 84,262 92,246"/>
-        <path stroke="#1d432a" stroke-width="3" stroke-dasharray="12 3" d="M45,290 C68,260 30,240 56,215 C70,195 42,185 54,165 M98,295 C78,270 112,250 90,232 C74,215 104,200 84,182 C70,170 96,150 80,135 M60,150 C50,130 75,120 62,105 M76,110 C92,90 70,75 75,50"/>
-        <path stroke="#4c7446" stroke-width="1.3" stroke-dasharray="7 8" d="M50,285 C45,265 68,255 55,235 M76,260 C88,240 68,228 80,205 M58,180 C50,160 72,150 64,130 M82,160 C92,140 70,128 80,105 M70,80 C66,65 75,55 73,35"/>
+        <path stroke="#1d432a" stroke-width="3" stroke-dasharray="12 3" d="M45,290 C68,260 30,240 56,215 C70,195 42,185 54,165 M98,295 C78,270 112,250 90,232 C74,215 104,200 84,182 C70,170 96,150 80,135 M60,150 C50,130 75,120 62,105 M76,110 C92,90 70,75 75,40"/>
+        <path stroke="#4c7446" stroke-width="1.3" stroke-dasharray="7 8" d="M50,285 C45,265 68,255 55,235 M76,260 C88,240 68,228 80,205 M58,180 C50,160 72,150 64,130 M82,160 C92,140 70,128 80,105 M70,80 C66,65 75,55 74,30"/>
       </g>
     </g>
 
     <rect width="400" height="300" filter="url(#impasto)" opacity="0.32" style="mix-blend-mode:multiply"/>
+    <rect width="400" height="300" fill="url(#vignette)"/>
   </g>
 </svg>
