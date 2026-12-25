@@ -71,7 +71,7 @@ He addresses the “Mighty” directly, yet others now decide how he is heard. Y
 | 2 | *trunkless* | without a torso |
 | 4 | *visage* | face |
 | 6 | *Tell* | show |
-| 6 | *read* | understood (past tense, pronounced “red”) |
+| 6 | *read* | understood (past tense, said “red” and rhyming with *fed*) |
 | 7 | *yet* | still |
 | 7 | *stamped* | pressed or imprinted |
 | 8 | *mocked* | imitated or copied; also ridiculed |
@@ -165,11 +165,13 @@ Its interlocking rhyme scheme (*ABABACDCEDEFEF*) follows neither the Italian (Pe
 
 ### Themes
 
-| Theme | In the poem | An idea to test |
-|---|---|---|
-| **Power and pride** | “sneer of cold command”; “King of Kings” | The ruins expose the ruler’s certainty as hollow. |
-| **Art** | “its sculptor well those passions read” | Art can outlast its maker and subject, yet even stone breaks. |
-| **Time and nature** | “Nothing beside remains”; “lone and level sands” | No enemy or act of destruction is named. The king’s works have simply vanished, and the desert remains. |
+Each idea below can be challenged. Test both sides against the text.
+
+| Theme | In the poem | One reading | But consider |
+|---|---|---|---|
+| **Power and pride** | “sneer of cold command”; “King of Kings” | The ruins expose the ruler’s certainty as hollow. | We still know his name and feel the force of his face. |
+| **Art** | “its sculptor well those passions read” | Art can outlast its maker and subject. | Even stone breaks, and the sculptor is left unnamed. |
+| **Time and nature** | “Nothing beside remains”; “lone and level sands” | Time defeats every human achievement. | Some things do remain: legs, face, words and a traveller’s story. |
 
 ---
 
@@ -177,7 +179,7 @@ Its interlocking rhyme scheme (*ABABACDCEDEFEF*) follows neither the Italian (Pe
 
 **The poet and the contest.** Shelley was a political radical and a fierce critic of monarchy and tyranny. He wrote the poem in late 1817 in a friendly competition with the writer Horace Smith, who produced a sonnet on the same subject. Shelley’s poem first appeared in *The Examiner* on 11 January 1818, under the pen name “Glirastes” (“dormouse-lover”, a playful nod to his pet name for Mary Shelley). It was later collected in *Rosalind and Helen* (1819).
 
-**The king.** Ramesses II ruled Egypt for more than sixty years in the thirteenth century BCE and was a great builder of monuments. The inscription in the poem echoes one recorded by the ancient Greek historian Diodorus Siculus: “King of Kings am I, Osymandias. If anyone would know how great I am and where I lie, let him surpass one of my works.” Shelley keeps the royal title and the challenge, but replaces the invitation to surpass the king with a command to despair.
+**The king.** Ramesses II ruled Egypt for more than sixty years in the thirteenth century BCE and was a great builder of monuments. The inscription in the poem echoes one recorded by the ancient Greek historian Diodorus Siculus: “King of Kings am I, Osymandias. If anyone would know how great I am and where I lie, let him surpass one of my works.” Shelley keeps the royal title and the challenge, but replaces the invitation to surpass the king with a command to despair. What difference does that change make to the king’s character?
 
 **The statue.** The British Museum’s expected acquisition of a colossal bust of Ramesses II, known as the “Younger Memnon”, was attracting interest at the time. However, the bust did not reach England until 1818, after the poem was written, and Shelley never visited Egypt. The sonnet is a work of imagination, not an eyewitness description.
 
@@ -285,6 +287,8 @@ Here is the stronger opening developed into a paragraph:
 - **Conclusion:** the last sentence, which links the details back to the claim.
 
 </details>
+
+**Push further:** how might someone disagree with this paragraph? Write one sentence that challenges it, using evidence from the poem.
 
 Then write a paragraph of your own about the sculptor, using no more than two short quotations. If you need a way in, try one of these:
 
