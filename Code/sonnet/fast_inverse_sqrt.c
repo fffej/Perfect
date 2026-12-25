@@ -62,6 +62,10 @@
 /* Width of the variant names in the reports; no name may be longer. */
 #define NAME_WIDTH 8
 
+/* Width of each error in the sample report, before the percent sign. It lines
+ * the errors up under headings made of a name followed by " error". */
+#define SAMPLE_ERROR_WIDTH (NAME_WIDTH + (int)sizeof " error" - 2)
+
 /* Measurements over at least this many floats report their progress. */
 #define PROGRESS_THRESHOLD (UINT32_C(1) << 28)
 
@@ -247,7 +251,8 @@ static void print_sample(float x)
         const float approx = variants[v].rsqrt(x);
 
         /* %g keeps very small errors from being shown as zero. */
-        printf(" %+13.4g%%", 100.0 * relative_error(approx, exact));
+        printf(" %+*.4g%%", SAMPLE_ERROR_WIDTH,
+               100.0 * relative_error(approx, exact));
     }
     putchar('\n');
 }
