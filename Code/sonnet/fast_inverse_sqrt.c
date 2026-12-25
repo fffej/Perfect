@@ -8,6 +8,7 @@
  *
  *     first guess only                   3.4%
  *     original (one step)                0.175%
+ *     one step with Lomont's magic       0.175%
  *     one step with tuned constants      0.065%
  *     two steps                          0.0005%
  *
@@ -478,9 +479,8 @@ static bool print_given_samples(int count, char **texts)
     float x = 0.0F;
 
     for (int i = 0; i < count; i++) {
-        if (!read_input(texts[i], &x)) {
-            all_valid = false;
-        }
+        /* The call comes first, so that it is never short-circuited. */
+        all_valid = read_input(texts[i], &x) && all_valid;
     }
     if (!all_valid) {
         return false;
