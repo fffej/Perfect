@@ -43,7 +43,17 @@ Two legs still stand. The face lies near them, broken and half sunk in the sand.
 <details>
 <summary>Check your answer</summary>
 
-There are three speaking voices: the **speaker** (the “I” of line 1, who need not be Shelley himself), the **traveller** (from line 2 to the end) and the **king**, through his inscription (lines 10–11). The traveller takes over again at line 12. You might also argue that the sculptor “speaks” silently through the face.
+There are three speaking voices:
+
+- the **speaker**, the “I” of line 1, who need not be Shelley himself
+- the **traveller**, who takes over in line 2 and continues to the end
+- the **king**, quoted by the traveller in lines 10–11
+
+So the king’s words reach us along a chain:
+
+**inscription → traveller → speaker → reader**
+
+The once-mighty ruler reaches us only at several removes. He claims to address the “Mighty” directly, yet others now decide how he is heard. You might also argue that the sculptor “speaks” silently through the face.
 
 </details>
 
@@ -74,13 +84,9 @@ There are three speaking voices: the **speaker** (the “I” of line 1, who nee
 | 13 | *colossal* | gigantic (a *colossus* is a huge statue) |
 | 14 | *lone and level* | empty and flat |
 
-### In brief
-
-A traveller describes a broken statue in an empty desert. Its inscription tells the mighty to look on the king’s works and despair, but there are no works to be seen. A monument built to display power now displays the loss of it.
-
 ### How the poem moves
 
-The view closes in from the legs to the face, moves to the inscription, then pulls back to the desert.
+Before looking at the table, try summing up the poem in one sentence. Then trace where your eye is led: the view closes in from the legs to the face, moves to the inscription, and pulls back to the desert.
 
 | Lines | Focus | What happens |
 |---|---|---|
@@ -90,13 +96,7 @@ The view closes in from the legs to the face, moves to the inscription, then pul
 | 9–11 | The boast | The inscription lets the king speak for himself. |
 | 12–14 | The desert | The view opens out to the empty sands. |
 
-### Voices within voices
-
-The king’s words reach us along a chain:
-
-**king’s inscription → traveller → speaker → reader**
-
-Even our picture of the king’s face comes by way of the sculptor. The once-mighty ruler reaches us only at several removes. He claims to speak directly to the “Mighty”, yet others now decide how he is heard.
+**In brief:** a monument built to display power now displays the loss of it.
 
 ---
 
@@ -152,7 +152,7 @@ Its interlocking rhyme scheme (*ABABACDCEDEFEF*) follows neither the Italian (Pe
 | Theme | In the poem | An idea to test |
 |---|---|---|
 | **Power and pride** | “sneer of cold command”; “King of Kings” | The ruins expose the ruler’s certainty as hollow. |
-| **Art** | “its sculptor well those passions read” | Art can outlast its maker and subject, yet even stone breaks. Do words, such as this poem, last longer? |
+| **Art** | “its sculptor well those passions read” | Art can outlast its maker and subject, yet even stone breaks. |
 | **Time and nature** | “Nothing beside remains”; “lone and level sands” | No enemy or act of destruction is named. The king’s works have simply vanished, and the desert remains. |
 
 ---
@@ -227,7 +227,7 @@ Smith carries the lesson forward to his readers’ own city. Shelley leaves us i
 **Testing the structure**
 
 4. Why might Shelley place the inscription after the description of the broken statue? How would the effect change if it came first?
-5. What would be lost if the poem ended at line 11, with the inscription?
+5. The statue has broken, yet we are still reading the king’s words. Does the poem suggest that words last longer than stone?
 
 **Making a judgement**
 
@@ -241,7 +241,7 @@ Smith carries the lesson forward to his readers’ own city. Shelley leaves us i
 2. Consider whether distance makes the king seem mysterious, small or both.
 3. Compare the short statement in line 12 with the sentence that follows it.
 4. Think about what you already know by the time you hear the king’s boast.
-5. Ask whether the irony could work without any view of what surrounds the pedestal.
+5. Compare what the words were meant to do with what they do now. Has their survival helped the king?
 6. Consider which of your candidates still has an effect on a reader today.
 7. Decide whether you prefer to be told a connection or to discover it.
 
