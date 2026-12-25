@@ -18,10 +18,10 @@
     </linearGradient>
     <linearGradient id="curl" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0" stop-color="#2b5f8c" stop-opacity="0"/>
-      <stop offset="1" stop-color="#0c2238" stop-opacity="0.6"/>
+      <stop offset="1" stop-color="#0c2238" stop-opacity="0.65"/>
     </linearGradient>
     <linearGradient id="hollow" x1="1" y1="0" x2="0" y2="0.6">
-      <stop offset="0" stop-color="#0a1d30" stop-opacity="0.55"/>
+      <stop offset="0" stop-color="#0a1d30" stop-opacity="0.6"/>
       <stop offset="1" stop-color="#0a1d30" stop-opacity="0"/>
     </linearGradient>
     <linearGradient id="swell" x1="0" y1="0" x2="0" y2="1">
@@ -48,7 +48,7 @@
     </filter>
     <path id="wave" d="M0,280 L0,120 C30,76 88,28 150,22 C196,18 226,50 228,92 C230,118 216,132 202,128 C188,124 182,110 188,98 C194,86 180,76 168,86 C156,98 160,122 172,138 C184,164 216,180 254,176 C304,170 352,152 400,150 L400,280 Z"/>
     <clipPath id="waveClip">
-      <use href="#wave"/>
+      <path d="M0,280 L0,120 C30,76 88,28 150,22 C196,18 226,50 228,92 C230,118 216,132 202,128 C188,124 182,110 188,98 C194,86 180,76 168,86 C156,98 160,122 172,138 C184,164 216,180 254,176 C304,170 352,152 400,150 L400,280 Z"/>
     </clipPath>
   </defs>
 
@@ -60,16 +60,12 @@
   <rect y="167" width="400" height="1.5" fill="#2d5878" opacity="0.5"/>
   <rect y="172" width="400" height="30" fill="url(#ripples)"/>
 
-  <!-- Mount Fuji with snow cap -->
+  <!-- Mount Fuji with snow cap and shaded flank -->
   <path d="M246,178 Q292,122 320,104 Q332,116 340,122 Q366,140 404,178 Z" fill="url(#fuji)" opacity="0.92"/>
+  <path d="M320,104 Q310,140 302,178 L334,178 Q332,140 340,122 Q332,116 320,104 Z" fill="#4d729a" opacity="0.3"/>
   <path d="M300,136 L312,124 L320,104 L330,118 L340,126 L352,136 Q330,130 316,138 Q306,132 300,136 Z" fill="#ffffff" opacity="0.95"/>
 
-  <!-- Distant boat -->
-  <path d="M166,196 L186,196 L181,201 L171,201 Z" fill="#1b3d5f"/>
-  <path d="M176,196 L177,184 L179,184 L178,196 Z" fill="#1b3d5f"/>
-  <path d="M179,185 L186,192 L179,192 Z" fill="#f6eedb" opacity="0.9"/>
-
-  <!-- Main wave body, textures clipped to the wave silhouette -->
+  <!-- Main wave body, textures clipped to the silhouette -->
   <use href="#wave" fill="url(#sea)"/>
   <g clip-path="url(#waveClip)">
     <rect width="400" height="280" fill="url(#hatch)"/>
@@ -119,7 +115,7 @@
     <circle cx="266" cy="118" r="1.1" opacity="0.7"/>
   </g>
 
-  <!-- Boats in the trough -->
+  <!-- Three boats in the trough -->
   <g>
     <!-- Far small boat -->
     <path d="M148,236 Q158,240 170,234 L166,242 Q158,244 152,241 Z" fill="#1b3d5f"/>
@@ -145,9 +141,9 @@
     <path d="M250,268 C290,260 330,274 372,264"/>
   </g>
 
-  <!-- Oar -->
-  <path d="M248,226 L330,248" fill="none" stroke="#c9a26b" stroke-width="2.5" stroke-linecap="round"/>
-  <path d="M326,242 L340,256 L334,262 L322,250 Z" fill="#c9a26b"/>
+  <!-- Oar resting on boat B -->
+  <path d="M292,224 L346,248" fill="none" stroke="#c9a26b" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M342,242 L354,256 L348,262 L336,250 Z" fill="#c9a26b"/>
 
   <!-- Paper grain overlay -->
   <rect width="400" height="280" filter="url(#grain)" opacity="0.05" style="mix-blend-mode:multiply"/>
