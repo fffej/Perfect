@@ -21,13 +21,13 @@ The lone and level sands stretch far away.”
 
 ## In brief
 
-A king ordered the mighty to look on his works and despair. All that is left to look at is a broken statue in an empty desert.
+A traveller describes a shattered statue in the desert. Its inscription tells the mighty to look on the king’s works and despair, but no works are left to see.
 
 ## How the poem moves
 
 | Lines | Focus | What happens |
 |---|---|---|
-| 1–2 | The frame | The speaker meets a traveller, who begins to talk. |
+| 1–2 | The frame | The speaker introduces a traveller, who begins to talk. |
 | 2–5 | The ruin | We see the legs, then the broken face and its expression. |
 | 6–8 | The artist | The face shows how well the sculptor understood his subject. |
 | 9–11 | The boast | The inscription lets the king speak for himself. |
@@ -53,17 +53,23 @@ A king ordered the mighty to look on his works and despair. All that is left to 
 
 **Untangling lines 6–8.** The grammar is famously knotted. In plain order: *the sculptor read those passions well, and, stamped on lifeless stone, they have outlived both the hand that mocked them and the heart that fed them.* The hand is the sculptor’s and the heart is the king’s. Artist and subject are gone, but the sneer lives on. “Mocked” matters here: in faithfully copying his ruler, the sculptor may also have been exposing him.
 
-**The irony of line 11.** The king meant that rival rulers should despair of ever equalling his works. Amid the ruins, the same words suggest a different reason for despair: the rivals’ own works will fare no better. Not a word of the inscription has changed, but its surroundings have transformed its meaning.
+**The irony of line 11.** The king meant that rival rulers should despair of ever equalling his works. Amid the ruins, the words suggest a different reason for despair: the rivals’ own works will fare no better. The inscription has not changed, but its surroundings have transformed its meaning.
 
 **The last three lines.** “Nothing beside remains” is the barest statement in the poem, and it follows immediately after the grandest. Neither the speaker nor the traveller states a moral. The eye simply moves outward, past the “colossal Wreck”, to sand that seems to have no end.
 
-## Form and style
+## Form and sound
 
-**A restless sonnet.** The poem has fourteen lines, mainly in iambic pentameter (five beats to a line, in an unstressed–stressed pattern), with an unusual interlocking rhyme scheme (*ABABACDCEDEFEF*). Some rhymes are only approximate, such as *stone* / *frown* and *appear* / *despair*. The scheme follows neither the Italian nor the English pattern but recalls both. As in an Italian sonnet, there is a turn at line 9, from the face to the inscription. The alternating rhymes suggest the English form, though there is no closing couplet. Rhyme also carries across the break between the first eight lines and the last six, binding the two together.
+**A restless sonnet.** The poem has fourteen lines, mainly in iambic pentameter (five beats to a line, in an unstressed–stressed pattern). Its interlocking rhyme scheme, *ABABACDCEDEFEF*, follows neither the Italian nor the English pattern but recalls both:
+
+- As in an Italian sonnet, there is a turn at line 9, from the face to the inscription.
+- The alternating rhymes suggest the English form, though there is no closing couplet.
+- Rhyme carries across the break between the first eight lines and the last six, binding the two together.
+
+Some rhymes are only approximate, such as *stone* / *frown* and *appear* / *despair*.
 
 **Voices within voices.** The speaker reports the words of a traveller, who in turn quotes the inscription. Even our picture of the king’s face comes by way of the sculptor. The once-mighty ruler reaches us only at several removes.
 
-**Sound and rhythm.** Several lines break the expected beat by opening on a stressed syllable: “**Stand** in the desert,” “**Look** on my Works,” “**Noth**ing beside remains.” The hard *c* sounds of “cold command” give the king’s expression a harsh edge. The short sentence “Nothing beside remains” punctures his boast, stopping in the middle of line 12. The next sentence then flows across the line endings to the close, where the alliteration of “boundless and bare” and “lone and level” draws out an unbroken expanse.
+**Sound and rhythm.** Several lines break the expected beat by opening on a stressed syllable: “**Stand** in the desert,” “**Look** on my Works,” “**Noth**ing beside remains.” The hard *c* sounds of “cold command” give the king’s expression a harsh edge. The short sentence “Nothing beside remains” punctures his boast and stops in the middle of line 12. The next sentence then flows across the line endings to the close, where the alliteration of “boundless and bare” and “lone and level” draws out an unbroken expanse.
 
 ## Themes
 
@@ -74,7 +80,7 @@ A king ordered the mighty to look on his works and despair. All that is left to 
 
 ## Background
 
-Shelley wrote the poem in late 1817 in a friendly competition with the writer Horace Smith, who produced a sonnet on the same subject. It first appeared in *The Examiner* on 11 January 1818, under the pen name “Glirastes”, and was later collected in *Rosalind and Helen* (1819).
+Shelley wrote the poem in late 1817 in a friendly competition with the writer Horace Smith, who produced a sonnet on the same subject. Shelley’s first appeared in *The Examiner* on 11 January 1818, under the pen name “Glirastes”, and was later collected in *Rosalind and Helen* (1819).
 
 The inscription echoes one recorded by the ancient Greek historian Diodorus Siculus: “King of Kings am I, Osymandias. If anyone would know how great I am and where I lie, let him surpass one of my works.” Shelley keeps the royal title and the challenge, but replaces the invitation to surpass the king with a command to despair.
 
