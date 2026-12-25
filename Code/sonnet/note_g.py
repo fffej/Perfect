@@ -107,14 +107,18 @@ def _bernoulli_numbers() -> Iterator[Fraction]:
 
         0 = A0 + A1*B1 + A3*B3 + ... + A(2n-3)*B(2n-3) + B(2n-1)
 
-    For example:
+    For n = 1 to 4, the relation reads:
 
-        n = 1:  0 = -1/6 + B1                              so B1 = 1/6
-        n = 2:  0 = -3/10 + 2*B1 + B3                      so B3 = -1/30
-        n = 3:  0 = -5/14 + 3*B1 + 5*B3 + B5               so B5 = 1/42
-        n = 4:  0 = -7/18 + 4*B1 + 14*B3 + (28/3)*B5 + B7  so B7 = -1/30
+    >>> names = ["B1", "B3", "B5", "B7"]
+    >>> for n in range(1, 5):
+    ...     print(_equation(names[:n]))
+    0 = -1/6 + B1
+    0 = -3/10 + 2*B1 + B3
+    0 = -5/14 + 3*B1 + 5*B3 + B5
+    0 = -7/18 + 4*B1 + 14*B3 + (28/3)*B5 + B7
 
-    The last of these is the calculation set out in Lovelace's table.
+    Solving these in turn gives B1 = 1/6, B3 = -1/30, B5 = 1/42 and
+    B7 = -1/30. The last is the calculation set out in Lovelace's table.
 
     As published, operation 4 of the table divides the wrong way round,
     giving (2n+1)/(2n-1) instead of (2n-1)/(2n+1). This is often called
@@ -196,7 +200,7 @@ def _equation(labels: Sequence[str], known: Sequence[Fraction] = ()) -> str:
     '0 = -5/14 + 3*(1/6) + 5*(-1/30) + B5'
     """
     n = len(labels)
-    operands = [f"({value})" for value in known] or labels[:-1]
+    operands = [f"({value})" for value in known] if known else labels[:-1]
     terms = [str(_constant_term(n))]
     for a, operand in zip(_coefficients(n), operands):
         factor = str(a) if a.denominator == 1 else f"({a})"
