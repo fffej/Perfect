@@ -22,12 +22,16 @@ from math import comb
 
 __all__ = ["bernoulli_up_to", "note_g", "format_row", "main"]
 
+DEFAULT_DIGITS = 6
+DEFAULT_COUNT = 4
+
 
 def bernoulli_up_to(m_max: int) -> list[Fraction]:
     """Return [B_0, B_1, ..., B_m_max] as exact Fractions.
 
     Uses the identity sum_{j=0}^{m} C(m+1, j) * B_j = 0 for m >= 1, with B_0 = 1.
     Since C(m+1, m) = m+1, solving for B_m gives
+
         B_m = -(sum_{j<m} C(m+1, j) * B_j) / (m+1).
 
     This is the convention in which B_1 = -1/2. Every B_n with n >= 2 is the same
@@ -68,14 +72,15 @@ def note_g(n: int) -> list[Fraction]:
     if n < 0:
         raise ValueError("n must be non-negative")
     table = bernoulli_up_to(2 * n)
-    return [table[i] for i in range(2, 2 * n + 1, 2)]
+    # Indices 2, 4, .., 2n: exactly n values.
+    return table[2::2]
 
 
-def _approximate(value: Fraction, digits: int = 6) -> str:
-    """Return value rounded half-up to `digits` decimal places.
+def _approximate(value: Fraction, digits: int = DEFAULT_DIGITS) -> str:
+    """Return value as a decimal string rounded to `digits` places.
 
-    Uses integer arithmetic only, so the result is exact and works for values
-    of any size (Bernoulli numbers grow factorially).
+    Ties round away from zero. Uses integer arithmetic only, so the result is
+    exact and works for values of any size (Bernoulli numbers grow factorially).
 
     >>> _approximate(Fraction(-1, 30))
     '-0.033333'
@@ -85,10 +90,16 @@ def _approximate(value: Fraction, digits: int = 6) -> str:
     '0.000000'
     >>> _approximate(Fraction(10**400, 3))[:12]
     '333333333333'
+    >>> _approximate(Fraction(1, 6), 0)
+    Traceback (most recent call last):
+    ...
+    ValueError: digits must be at least 1
     """
+    if digits < 1:
+        raise ValueError("digits must be at least 1")
     scale = 10**digits
     magnitude = abs(value.numerator) * scale
-    # Round half up: floor(magnitude / denominator + 1/2), in integers.
+    # Nearest integer to magnitude / denominator, ties away from zero.
     rounded = (2 * magnitude + value.denominator) // (2 * value.denominator)
     int_part, frac_part = divmod(rounded, scale)
     sign = "-" if value < 0 and rounded != 0 else ""
@@ -157,7 +168,7 @@ def main(argv: list[str] | None = None) -> None:
         "n",
         nargs="?",
         type=non_negative_int,
-        default=4,
+        default=DEFAULT_COUNT,
         metavar="N",
         help="how many values to print (default: %(default)s)",
     )
