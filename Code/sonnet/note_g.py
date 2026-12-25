@@ -37,6 +37,7 @@ B1 = 1/6
 <BLANKLINE>
     0 = -3/10 + 2*B1 + B3
     0 = -3/10 + 2*(1/6) + B3
+    0 = -3/10 + 1/3 + B3
     0 = 1/30 + B3
 B3 = -1/30
 
@@ -219,25 +220,38 @@ def _coefficients(n: int) -> Iterator[Fraction]:
         )
 
 
-def _equation(labels: Sequence[str], known: Sequence[Fraction] = ()) -> str:
+def _equation(
+    labels: Sequence[str],
+    known: Sequence[Fraction] = (),
+    *,
+    multiplied: bool = False,
+) -> str:
     """Write out the relation that determines the last number in `labels`.
 
     `labels` must name every number up to and including that one. If the
     values of all the earlier numbers are given in `known`, write them in
-    place of their names.
+    place of their names. If `multiplied` is also true, write each product
+    of a coefficient and a value as a single fraction.
 
     >>> _equation(["B1", "B3", "B5", "B7"])
     '0 = -7/18 + 4*B1 + 14*B3 + (28/3)*B5 + B7'
     >>> _equation(["B1", "B3", "B5"], note_g(2))
     '0 = -5/14 + 3*(1/6) + 5*(-1/30) + B5'
+    >>> _equation(["B1", "B3", "B5"], note_g(2), multiplied=True)
+    '0 = -5/14 + 1/2 + (-1/6) + B5'
     """
     n = len(labels)
     assert not known or len(known) == n - 1, "need every earlier value or none"
-    operands = [f"({value})" for value in known] if known else labels[:-1]
     terms = [str(_constant_term(n))]
-    for a, operand in zip(_coefficients(n), operands):
+    for i, a in enumerate(_coefficients(n)):
         factor = str(a) if a.denominator == 1 else f"({a})"
-        terms.append(f"{factor}*{operand}")
+        if not known:
+            terms.append(f"{factor}*{labels[i]}")
+        elif multiplied:
+            product = a * known[i]
+            terms.append(f"({product})" if product < 0 else str(product))
+        else:
+            terms.append(f"{factor}*({known[i]})")
     terms.append(labels[-1])
     return "0 = " + " + ".join(terms)
 
@@ -248,20 +262,22 @@ def _print_working(labels: Sequence[str], values: Sequence[Fraction]) -> None:
     `values` holds the value of every number named in `labels`.
 
     The first step is the equation written with names. If there are earlier
-    numbers, two more steps follow: their values are filled in, and then the
-    known terms are added up.
+    numbers, three more steps follow: their values are filled in, each
+    product is worked out, and then the known terms are added up.
 
     >>> _print_working(["B1"], note_g(1))
         0 = -1/6 + B1
     >>> _print_working(["B1", "B3", "B5"], note_g(3))
         0 = -5/14 + 3*B1 + 5*B3 + B5
         0 = -5/14 + 3*(1/6) + 5*(-1/30) + B5
+        0 = -5/14 + 1/2 + (-1/6) + B5
         0 = -1/42 + B5
     """
     *earlier, value = values
     print(f"    {_equation(labels)}")
     if earlier:
         print(f"    {_equation(labels, earlier)}")
+        print(f"    {_equation(labels, earlier, multiplied=True)}")
         # The known terms and the new number add up to zero.
         print(f"    0 = {-value} + {labels[-1]}")
 
@@ -352,7 +368,7 @@ def _build_parser() -> argparse.ArgumentParser:
         action="store_true",
         help=(
             "before each result, show its equation: first with names, then "
-            "with any earlier values filled in and added up"
+            "with any earlier values filled in, multiplied out and added up"
         ),
     )
     return parser
@@ -372,6 +388,7 @@ def main(argv: Sequence[str] | None = None) -> None:
     <BLANKLINE>
         0 = -3/10 + 2*B2 + B4
         0 = -3/10 + 2*(1/6) + B4
+        0 = -3/10 + 1/3 + B4
         0 = 1/30 + B4
     B4 = -1/30
 
