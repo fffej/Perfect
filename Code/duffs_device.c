@@ -1,5 +1,5 @@
 /*
- * Duff's device (Tom Duff, 1983) and an exhaustive test for it.
+ * Duff's device (Tom Duff, 1983) and an exhaustive test of it.
  *
  * duff_copy() copies `count` shorts from `from` to `to`, unrolled UNROLL ways.
  * A switch on count % UNROLL jumps into the middle of a do-while loop. The
@@ -15,9 +15,9 @@
  *     Writes outside the destination range but inside the buffer are caught by
  *     value checks. Writes outside the buffer are caught by AddressSanitizer.
  *   - Source values are all distinct, so a copy from the wrong place fails.
- *   - Each source is its own heap block of exactly soff + n shorts, so any
- *     read past the copied range is out of bounds. Value checks cannot see
- *     overreads, but AddressSanitizer can.
+ *   - Each source is its own heap block of exactly soff + n shorts, so any read
+ *     past the copied range is out of bounds. Value checks cannot see overreads,
+ *     but AddressSanitizer can.
  *   - After each copy, the whole source block is checked for modification.
  *
  * Build and run:
@@ -129,8 +129,8 @@ static void duff_copy(short *restrict to, const short *restrict from, size_t cou
     const size_t rem = count % UNROLL;
 
     /* Number of passes through the loop, counting a partial pass as one.
-     * Written this way rather than (count + UNROLL - 1) / UNROLL so that it
-     * cannot overflow. */
+     * Computed this way rather than as (count + UNROLL - 1) / UNROLL so that
+     * it cannot overflow. */
     size_t passes = count / UNROLL + (rem != 0);
 
     switch (rem) {
