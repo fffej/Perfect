@@ -19,9 +19,9 @@ What hammer, hearing it, fell dumb?
 Who honed the hooks, and sheathed them deep
 In paws as innocent as sleep?
 Who plunged thee, roaring, in the stream,
-And drew thee out, in stripes of steam?
+And drew thee, striped with smoke and steam?
 
-When all the stars stood sentry-still
+When every star stood sentry-still
 And frost came feeling down the hill,
 Did he who knelt where lambs are born
 Hear breathing underneath the thorn?
