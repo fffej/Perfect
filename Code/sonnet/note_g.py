@@ -1,15 +1,16 @@
 #!/usr/bin/env python3
 """Ada Lovelace's Note G (1843): Bernoulli numbers on the Analytical Engine.
 
-This program prints Bernoulli numbers as exact fractions. Note G includes a
-table showing how Charles Babbage's proposed machine could compute one of
-them from the earlier ones: the number Lovelace called B7, which is the fourth
-one printed here. The program uses the same mathematical method without
-following the table step by step. It finds each number from an equation
-involving the numbers before it.
+Charles Babbage designed the Analytical Engine but never finished building it.
+In Note G, Lovelace set out a table showing how the machine could compute a
+Bernoulli number from the earlier ones. This program uses the same
+mathematical method, without following her table step by step, and prints the
+results as exact fractions. Each number comes from an equation involving the
+numbers before it.
 
 Lovelace's B1, B3, B5, ... are the numbers now usually called B2, B4, B6, ...
-This program uses her labels unless you ask for --modern ones.
+This program uses her labels unless you ask for --modern ones. Her table
+computes B7, the fourth number printed here.
 
 Requires Python 3.8 or later, and nothing outside the standard library.
 
