@@ -7,19 +7,19 @@ What immortal hand or eye
 Could frame thy fearful symmetry?
 
 In what distant deeps or skies
-Burnt the fire of thine eyes?
-On what wings dare he aspire?
-What the hand dare seize the fire?
+Burnt the fire within thine eyes?
+On what wings dared he aspire?
+What hand dared seize the fire?
 
 And what shoulder, and what art,
 Could twist the sinews of thy heart?
 And when thy heart began to beat,
-What dread hand? and what dread feet?
+What dread hand? And what dread feet?
 
-What the hammer? what the chain?
+What the hammer? What the chain?
 In what furnace was thy brain?
-What the anvil? what dread grasp
-Dare its deadly terrors clasp?
+What the anvil? What dread grasp
+Dared its deadly terrors clasp?
 
 When the stars threw down their spears
 And watered heaven with their tears,
