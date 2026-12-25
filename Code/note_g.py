@@ -162,14 +162,14 @@ def bernoulli_up_to(m_max: int) -> list[Fraction]:
     True
     >>> [str(b) for b in bernoulli_up_to(7)][3::2]
     ['0', '0', '0']
-    >>> b = bernoulli_up_to(8)
+    >>> table = bernoulli_up_to(8)
     >>> all(
-    ...     sum(comb(m + 1, j) * b[j] for j in range(m + 1)) == 0
+    ...     sum(comb(m + 1, j) * table[j] for j in range(m + 1)) == 0
     ...     for m in range(1, 9)
     ... )
     True
-    >>> table = bernoulli_up_to(4)
-    >>> table[0] = Fraction(9)
+    >>> copy = bernoulli_up_to(4)
+    >>> copy[0] = Fraction(9)
     >>> bernoulli_up_to(4)[0]
     Fraction(1, 1)
     >>> bernoulli_up_to(-1)
@@ -264,8 +264,8 @@ def _format_decimal(value: Fraction, digits: int = DEFAULT_DIGITS) -> str:
     # which is the same as rounding half away from zero.
     scaled = floor(abs(value) * scale + _HALF)
     int_part, frac_part = divmod(scaled, scale)
-    # Check the rounded magnitude, not the sign of value, so that a value
-    # rounding to zero is never printed as "-0.000000".
+    # The sign depends on the rounded magnitude, not on value, so a value
+    # that rounds to zero is never printed as "-0.000000".
     sign = "-" if value < 0 and scaled else ""
     return f"{sign}{int_part}.{frac_part:0{digits}d}"
 
