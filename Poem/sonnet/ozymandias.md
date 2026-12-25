@@ -21,7 +21,7 @@ The lone and level sands stretch far away.”
 
 ## In brief
 
-A traveller describes a broken statue in an empty desert. Its inscription tells the mighty to look on the king’s works and despair, but there are no works left to see. A monument built to display power now displays its loss.
+A traveller describes a broken statue in an empty desert. Its inscription tells the mighty to look on the king’s works and despair, but there are no works left to see. A monument built to display power now displays the loss of it.
 
 ## Words and phrases
 
@@ -151,6 +151,8 @@ Smith’s sonnet appeared in *The Examiner* on 1 February 1818:
 | **Who describes the ruin** | A traveller, quoted by the speaker | The speaker directly |
 | **What survives** | Legs, a shattered face and a pedestal | A single leg |
 | **Attention to the sculptor** | Central to lines 6–8 | None |
+| **Rhyme scheme** | *ABABACDCEDEFEF* | *ABBABABACCDCDD* |
+| **Where the turn falls** | Gradual, with no single clean break | Sharp, at line 9, from past to future |
 | **Where it ends** | In the desert | In a future wilderness where London stood |
 | **The warning to readers** | Implied | Made explicit through London’s imagined fall |
 
@@ -167,4 +169,4 @@ Smith carries the lesson forward to his readers’ own city. Shelley leaves us i
 
 ## Try it yourself
 
-Describe a ruin of the distant future, as Smith does with London. Choose one surviving object and a few words written on it. Let the contrast between the words and their surroundings make your point, without stating a moral.
+Describe a ruin in the distant future, as Smith does with London. Choose one surviving object and a few words written on it. Let the contrast between the words and their surroundings make your point, without stating a moral.
