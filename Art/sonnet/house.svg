@@ -1,26 +1,31 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="400" height="300" viewBox="0 0 400 300" role="img" aria-labelledby="title desc">
   <title id="title">Cottage at golden hour</title>
-  <desc id="desc">A cozy cottage with glowing windows, twinkling string lights, a rooster weathervane and a smoking chimney, a sleeping cat, a listening rabbit, a tree swing and a duck with her duckling on a pond where a fish leaps, set before snow-capped mountains while a hot air balloon drifts by and a shooting star crosses the sky.</desc>
+  <desc id="desc">A cozy cottage with glowing windows, twinkling string lights, a rooster weathervane and a smoking chimney, a sleeping cat, a listening rabbit, a blinking owl above a tree swing, and a duck with her duckling on a pond where a frog sits and a fish leaps. Sheep graze and a windmill turns on the hills before snow-capped mountains, while hot air balloons drift by and a shooting star crosses the sky.</desc>
   <defs>
     <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#27488c"/>
-      <stop offset="0.28" stop-color="#6c9bd6"/>
-      <stop offset="0.45" stop-color="#e9d3dc"/>
-      <stop offset="0.56" stop-color="#ffd9a8"/>
-      <stop offset="0.75" stop-color="#ffac84"/>
+      <stop offset="0" stop-color="#1f3774"/>
+      <stop offset="0.16" stop-color="#3a5da6"/>
+      <stop offset="0.3" stop-color="#749fd6"/>
+      <stop offset="0.45" stop-color="#ecd0da"/>
+      <stop offset="0.56" stop-color="#ffd6a0"/>
+      <stop offset="0.75" stop-color="#ff9f7c"/>
     </linearGradient>
     <linearGradient id="far" x1="0" y1="105" x2="0" y2="215" gradientUnits="userSpaceOnUse">
-      <stop offset="0" stop-color="#667db0"/>
-      <stop offset="1" stop-color="#c3b9cf"/>
+      <stop offset="0" stop-color="#5f74aa"/>
+      <stop offset="1" stop-color="#c9bacd"/>
     </linearGradient>
     <linearGradient id="mist" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0" stop-color="#fff2e6" stop-opacity="0"/>
       <stop offset="0.6" stop-color="#fff2e6" stop-opacity="0.65"/>
       <stop offset="1" stop-color="#fff2e6" stop-opacity="0"/>
     </linearGradient>
+    <linearGradient id="hill" x1="0" y1="160" x2="0" y2="220" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#bcd97e"/>
+      <stop offset="1" stop-color="#78b872"/>
+    </linearGradient>
     <linearGradient id="grass" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0" stop-color="#9bd256"/>
-      <stop offset="1" stop-color="#215630"/>
+      <stop offset="1" stop-color="#1d4c31"/>
     </linearGradient>
     <linearGradient id="wall" x1="0" y1="0" x2="1" y2="0">
       <stop offset="0" stop-color="#ffcd86"/>
@@ -76,6 +81,11 @@
       <path d="M-15 6 Q-18 -3 -8 -3 Q-6 -12 3 -8 Q12 -11 12 -2 Q19 -1 15 6 Z" fill="#3d8a3c"/>
       <path d="M-7 0 h0 M2 -4 h0 M9 2 h0" stroke="#fff0f5" stroke-width="3" stroke-linecap="round"/>
     </g>
+    <g id="sheep">
+      <path d="M-4 3 V8 M3 3 V8" stroke="#3e2b36" stroke-width="1.3"/>
+      <path d="M-7 2 Q-10 -3 -4 -4 Q-2 -8 2 -5 Q8 -6 7 0 Q9 5 2 5 Q-3 7 -7 2 Z" fill="#fff6ea"/>
+      <ellipse cx="8" cy="-1" rx="3" ry="3.4" fill="#3e2b36"/>
+    </g>
   </defs>
 
   <!-- Sky and sun -->
@@ -94,6 +104,12 @@
     <circle cx="58" cy="36" r="0.7"/>
     <circle cx="178" cy="44" r="0.6"/>
     <circle cx="388" cy="16" r="0.9"/>
+    <circle cx="44" cy="8" r="0.6"/>
+    <circle cx="164" cy="9" r="0.7"/>
+    <circle cx="246" cy="36" r="0.6"/>
+    <path d="M70 18 l1 3 l3 1 l-3 1 l-1 3 l-1 -3 l-3 -1 l3 -1 Z">
+      <animate attributeName="opacity" values="1;0.3;1" dur="5s" repeatCount="indefinite"/>
+    </path>
     <path d="M123 12 A11 11 0 1 0 130 31 A9 9 0 0 1 123 12 Z" fill="#fff6dc" opacity="0.9"/>
   </g>
   <!-- Shooting star -->
@@ -113,6 +129,9 @@
   <circle cx="338" cy="58" r="23" fill="#ffe45c"/>
   <circle cx="338" cy="58" r="18" fill="#fff08a"/>
 
+  <!-- High wispy clouds -->
+  <path d="M0 108 Q35 102 72 108 Q42 111 0 114 Z M118 74 Q152 68 188 73 Q158 76 126 78 Z M262 116 Q310 108 368 115 Q318 118 276 121 Z" fill="#ffe3d6" opacity="0.55"/>
+
   <!-- Drifting clouds, lit from below -->
   <g>
     <path d="M32 66 a15 15 0 0 1 22 -15 a22 22 0 0 1 40 2 a14 14 0 0 1 8 27 H39 a8 8 0 0 1 -7 -14 Z" fill="#fff"/>
@@ -131,7 +150,7 @@
     <animateTransform attributeName="transform" type="translate" values="0 0;-10 -5;0 0" dur="11s" repeatCount="indefinite"/>
   </g>
 
-  <!-- Hot air balloon -->
+  <!-- Hot air balloons -->
   <g>
     <path d="M36 85 C16 85 19 106 32 116 H40 C53 106 56 85 36 85 Z" fill="#e8604c"/>
     <path d="M36 85 C26 87 27 104 33 116 H39 C45 104 46 87 36 85 Z" fill="#ffd36b"/>
@@ -139,6 +158,13 @@
     <path d="M32 116 L33 121 M40 116 L39 121" stroke="#5d4037" stroke-width="0.7"/>
     <rect x="32.5" y="121" width="7" height="5" rx="1" fill="#8b5a32"/>
     <animateTransform attributeName="transform" type="translate" values="0 0;8 -7;0 0" dur="16s" calcMode="spline" keySplines="0.4 0 0.6 1;0.4 0 0.6 1" repeatCount="indefinite"/>
+  </g>
+  <g opacity="0.8">
+    <path d="M235 64 C225 64 226 74 233 80 H237 C244 74 245 64 235 64 Z" fill="#8d6fb0"/>
+    <path d="M235 64 C231 68 231 74 234 80 H236 C239 74 239 68 235 64 Z" fill="#ffd9a0"/>
+    <path d="M233 80 L234 84 M237 80 L236 84" stroke="#5d4037" stroke-width="0.5"/>
+    <rect x="233" y="83" width="4" height="3" fill="#6d4a32"/>
+    <animateTransform attributeName="transform" type="translate" values="0 0;-6 5;0 0" dur="19s" repeatCount="indefinite"/>
   </g>
 
   <!-- Mountains -->
@@ -152,7 +178,21 @@
   <path d="M0 184 l8 -7 l6 5 l9 -9 l8 8 l10 -5 l9 8 l12 -4 l14 9 l18 2 l20 8 H0 Z M400 172 l-9 -5 l-7 7 l-9 -8 l-8 9 l-11 -4 l-8 9 l-14 -2 l-16 10 l-20 8 H400 Z" fill="#7896a0" opacity="0.8"/>
 
   <!-- Hills and pines -->
-  <path d="M0 198 Q80 150 190 196 Q300 148 400 184 V300 H0 Z" fill="#9fcf7c"/>
+  <path d="M0 198 Q80 150 190 196 Q300 148 400 184 V300 H0 Z" fill="url(#hill)"/>
+  <path d="M0 198 Q80 150 190 196 Q300 148 400 184" fill="none" stroke="#ffe6a0" stroke-width="1.5" opacity="0.7"/>
+
+  <!-- Windmill -->
+  <path d="M55 179 L58.5 151 H65.5 L69 179 Z" fill="#f4dfc4"/>
+  <path d="M62 151 H65.5 L69 179 H62 Z" fill="#c9a98f"/>
+  <path d="M57 152 Q62 142 67 152 Z" fill="#9c3b35"/>
+  <path d="M59.5 179 V173 Q62 169 64.5 173 V179 Z" fill="#5d4037"/>
+  <circle cx="62" cy="163" r="1.8" fill="#ffd36b"/>
+  <g stroke="#6d5148" stroke-width="1" fill="#fff6e8">
+    <path d="M62 152 L60 137 H65 L62 152 L77 150 V155 L62 152 L64 167 H59 L62 152 L47 154 V149 Z"/>
+    <animateTransform attributeName="transform" type="rotate" from="0 62 152" to="360 62 152" dur="14s" repeatCount="indefinite"/>
+  </g>
+  <circle cx="62" cy="152" r="1.8" fill="#4e342e"/>
+
   <g fill="#4d8c58">
     <use href="#pine" x="18" y="188"/>
     <use href="#pine" transform="translate(36 188) scale(0.75)"/>
@@ -161,7 +201,13 @@
     <use href="#pine" transform="translate(372 183) scale(0.75)"/>
     <use href="#pine" transform="translate(388 185) scale(0.95)"/>
   </g>
+
+  <!-- Grazing sheep -->
+  <use href="#sheep" x="222" y="194"/>
+  <use href="#sheep" transform="translate(377 196) scale(-0.85 0.85)"/>
+
   <path d="M0 214 Q110 194 220 216 T400 210 V300 H0 Z" fill="url(#grass)"/>
+  <path d="M0 214 Q110 194 220 216 T400 210" fill="none" stroke="#e8f08a" stroke-width="1.5" opacity="0.55"/>
   <path d="M0 262 Q90 236 190 270 T400 256 V300 H0 Z" fill="#1f5a2c" opacity="0.18"/>
 
   <!-- Path -->
@@ -229,6 +275,7 @@
   <path d="M66 142 L140 78 L214 142 Z" fill="url(#roof)"/>
   <path d="M66 142 L140 78 L214 142 Z" fill="url(#shingles)"/>
   <path d="M66 142 L140 78 L214 142" fill="none" stroke="#fff3e0" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M143 78 L214 140" fill="none" stroke="#ffd36b" stroke-width="1.5" stroke-linecap="round"/>
   <path d="M68 143 H212" stroke="#86261f" stroke-width="3"/>
   <circle cx="140" cy="118" r="11" fill="url(#glass)" stroke="#fff3e0" stroke-width="3"/>
   <path d="M140 107 V129 M129 118 H151" stroke="#fff3e0" stroke-width="1.5"/>
@@ -325,6 +372,7 @@
   <path d="M92 237 L92 227 L97 232 H101 L106 227 L106 237 Q105 243 99 243 Q93 243 92 237 Z" fill="#4a4248"/>
   <path d="M94 236 q2 2 4 0 M100 236 q2 2 4 0" fill="none" stroke="#ffe082" stroke-width="1" stroke-linecap="round"/>
   <path d="M98 239 h2 l-1 1.5 Z" fill="#ff8a9a"/>
+  <path d="M93 239 l-5 -1 M93 241 l-5 1 M105 239 l5 -1 M105 241 l5 1" stroke="#fff" stroke-width="0.5" opacity="0.7"/>
   <g fill="none" stroke="#fff" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round">
     <path d="M108 224 h4 l-4 4 h4 M115 215 h6 l-6 6 h6"/>
     <animate attributeName="opacity" values="0;1;0" dur="4s" repeatCount="indefinite"/>
@@ -364,6 +412,18 @@
       <circle cx="317" cy="143" r="4.5"/>
     </g>
     <path d="M263 168h0 M303 118h0 M327 165h0 M299 175h0 M278 142h0 M318 141h0" stroke="#ffb0a6" stroke-width="2" stroke-linecap="round"/>
+    <!-- Owl in the leaves -->
+    <ellipse cx="307" cy="161" rx="9" ry="10" fill="#1d4a25"/>
+    <path d="M301 157 L301 151 L304 154 H310 L313 151 V157 Q315 168 307 169 Q299 168 301 157 Z" fill="#a9754f"/>
+    <ellipse cx="307" cy="164" rx="4" ry="4" fill="#e8c9a0"/>
+    <g fill="#fff3c0">
+      <circle cx="304" cy="157" r="2.8"/>
+      <circle cx="310" cy="157" r="2.8"/>
+    </g>
+    <path d="M304 157h0 M310 157h0" stroke="#2b1b14" stroke-width="2.4" stroke-linecap="round">
+      <animate attributeName="stroke-width" values="2.4;2.4;0;2.4;2.4" keyTimes="0;0.9;0.93;0.96;1" dur="6s" repeatCount="indefinite"/>
+    </path>
+    <path d="M305.8 159 h2.4 l-1.2 2.5 Z" fill="#ff9800"/>
     <animateTransform attributeName="transform" type="rotate" values="-0.8 291 190;0.8 291 190;-0.8 291 190" dur="6s" repeatCount="indefinite"/>
   </g>
   <!-- Falling leaves -->
@@ -389,7 +449,15 @@
   </g>
   <path d="M282 263 h16 M318 273 h16 M300 274 h9" stroke="#fff" stroke-width="1.2" stroke-linecap="round" opacity="0.6"/>
   <path d="M338 266 a8 3 0 1 0 5 -2 l-4 2 Z" fill="#4c9a45"/>
-  <circle cx="343" cy="265" r="2" fill="#ff9ec0"/>
+  <!-- Frog on the lily pad -->
+  <path d="M334 266 Q334 260 339 260 Q344 260 344 266 Q339 268 334 266 Z" fill="#8bc34a"/>
+  <g fill="#8bc34a">
+    <circle cx="336.5" cy="260.5" r="1.8"/>
+    <circle cx="341.5" cy="260.5" r="1.8"/>
+  </g>
+  <path d="M336.5 260.3h0 M341.5 260.3h0" stroke="#1b2e12" stroke-width="1.4" stroke-linecap="round"/>
+  <path d="M337 264 q2 1.3 4 0" fill="none" stroke="#33691e" stroke-width="0.7"/>
+  <circle cx="347" cy="267" r="2" fill="#ff9ec0"/>
   <!-- Duck and duckling, turning round at each end -->
   <g>
     <g>
@@ -438,22 +506,36 @@
     <use href="#tuft" x="385" y="240"/>
   </g>
 
+  <!-- Pumpkins by the path -->
+  <g stroke="#b9521a" stroke-width="0.8" fill="#f58a2e">
+    <ellipse cx="103" cy="282" rx="0" ry="0"/>
+    <ellipse cx="118" cy="240" rx="7" ry="5.5"/>
+    <ellipse cx="118" cy="240" rx="3" ry="5.5" fill="none"/>
+    <ellipse cx="109" cy="243" rx="4.5" ry="3.5"/>
+  </g>
+  <path d="M118 235 q0 -3 3 -4 M109 240 v-2" fill="none" stroke="#3d6b2c" stroke-width="1.5" stroke-linecap="round"/>
+
   <!-- Flowers -->
   <g stroke="#fff">
     <use href="#daisy" x="35" y="262"/>
     <use href="#daisy" x="68" y="279"/>
     <use href="#daisy" x="376" y="247"/>
     <use href="#daisy" x="248" y="284"/>
+    <use href="#daisy" x="17" y="267"/>
   </g>
   <g stroke="#ff80ab">
     <use href="#daisy" x="52" y="271"/>
     <use href="#daisy" x="362" y="281"/>
     <use href="#daisy" x="246" y="253"/>
+    <use href="#daisy" x="80" y="286"/>
   </g>
   <g stroke="#ffeb3b">
     <use href="#daisy" x="94" y="272"/>
     <use href="#daisy" x="382" y="267"/>
     <use href="#daisy" x="236" y="270"/>
+  </g>
+  <g stroke="#b388ff" stroke-width="3" stroke-linecap="round">
+    <path d="M8 281h0 M10 277h0 M9 273h0 M43 288h0 M45 284h0 M44 280h0 M391 284h0 M389 280h0 M390 276h0"/>
   </g>
 
   <!-- Fluttering butterfly -->
