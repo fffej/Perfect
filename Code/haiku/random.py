@@ -35,7 +35,7 @@ _MOOD_SET: Final[frozenset[str]] = frozenset(MOODS)
 _SHARED_RNG: Final[random.Random] = random.Random()
 
 
-def _check_int(
+def _require_int(
     value: object, field: str, low: int | None = None, high: int | None = None
 ) -> int:
     """Return `value` if it is an int (not a bool) within the optional bounds."""
@@ -48,8 +48,8 @@ def _check_int(
     return value
 
 
-def _check_name(value: object) -> str:
-    """Return `value` if it is a non-empty str, otherwise raise an error."""
+def _require_name(value: object) -> str:
+    """Return `value` if it is a non-empty str."""
     if not isinstance(value, str):
         raise TypeError(f"name must be a str, got {type(value).__name__}")
     if not value:
@@ -57,8 +57,8 @@ def _check_name(value: object) -> str:
     return value
 
 
-def _check_mood(value: object) -> Mood:
-    """Return `value` if it is one of MOODS, otherwise raise an error."""
+def _require_mood(value: object) -> Mood:
+    """Return `value` if it is one of MOODS."""
     if not isinstance(value, str):
         raise TypeError(f"mood must be a str, got {type(value).__name__}")
     if value not in _MOOD_SET:
@@ -84,9 +84,9 @@ class Moon:
     size: int
 
     def __post_init__(self) -> None:
-        _check_name(self.name)
-        _check_mood(self.mood)
-        _check_int(self.size, "size", MIN_SIZE, MAX_SIZE)
+        _require_name(self.name)
+        _require_mood(self.mood)
+        _require_int(self.size, "size", MIN_SIZE, MAX_SIZE)
 
     @property
     def title(self) -> str:
@@ -107,19 +107,21 @@ def _make_name(rng: random.Random) -> str:
 
 
 def make_moon(rng: random.Random | None = None) -> Moon:
-    """Return a randomly generated Moon."""
+    """Return a randomly generated Moon.
+
+    Draws happen in a fixed order (name, mood, size) so that a given seed
+    always produces the same moon.
+    """
     rng = _resolve_rng(rng)
-    # Draw order is fixed so that a given seed always yields the same moons.
-    return Moon(
-        name=_make_name(rng),
-        mood=rng.choice(MOODS),
-        size=rng.randint(MIN_SIZE, MAX_SIZE),
-    )
+    name = _make_name(rng)
+    mood = rng.choice(MOODS)
+    size = rng.randint(MIN_SIZE, MAX_SIZE)
+    return Moon(name=name, mood=mood, size=size)
 
 
 def make_moons(count: int, rng: random.Random | None = None) -> list[Moon]:
     """Return a list of `count` randomly generated Moons."""
-    number = _check_int(count, "count", low=0)
+    number = _require_int(count, "count", low=0)
     rng = _resolve_rng(rng)
     return [make_moon(rng) for _ in range(number)]
 
