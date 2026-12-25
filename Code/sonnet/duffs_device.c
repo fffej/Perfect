@@ -13,8 +13,9 @@
  * status on failure. To also check for invalid memory accesses and undefined
  * behavior, build and run it with GCC or Clang like this:
  *
- *   cc -std=c99 -Wall -Wextra -Wpedantic -g -fsanitize=address,undefined \
- *      -fno-sanitize-recover=all duff.c -o duff && ./duff
+ *   cc -std=c99 -Wall -Wextra -Wpedantic -Werror -g \
+ *      -fsanitize=address,undefined -fno-sanitize-recover=all \
+ *      duff.c -o duff && ./duff
  */
 #include <assert.h>
 #include <stdbool.h>
@@ -46,9 +47,10 @@ static void duff_copy(short *restrict to, const short *restrict from,
     /* Round up without the overflow that (count + 7) / 8 could cause. */
     size_t passes = (count - 1) / 8 + 1;
 
-    /* The first pass enters partway through the loop body; later passes start
-     * at the `do` and ignore the case labels. For example, a count of 20 enters
-     * at case 4 and copies 4 + 8 + 8 elements. */
+    /* The first pass enters partway through the loop body. Later passes jump
+     * back to the top of the `do`, and the case labels have no effect on them.
+     * For example, a count of 20 enters at case 4 and copies 4 + 8 + 8
+     * elements. */
     switch (count % 8) {
     case 0: do { *to++ = *from++; FALLTHROUGH;
     case 7:      *to++ = *from++; FALLTHROUGH;
@@ -99,12 +101,13 @@ static bool check_length(size_t len)
     duff_copy(actual + GUARD, from, len);
     free(from);
 
-    for (int i = 0; i < BUF_LEN; i++) {
+    for (size_t i = 0; i < BUF_LEN; i++) {
         if (actual[i] != expected[i]) {
             /* The offset is relative to the start of the destination, so a
              * negative one means a write before it. */
-            fprintf(stderr, "FAIL: len=%zu, offset=%d: got %d, want %d\n",
-                    len, i - GUARD, actual[i], expected[i]);
+            ptrdiff_t offset = (ptrdiff_t)i - GUARD;
+            fprintf(stderr, "FAIL: len=%zu, offset=%td: got %d, want %d\n",
+                    len, offset, actual[i], expected[i]);
             return false; /* one report per length is enough */
         }
     }
