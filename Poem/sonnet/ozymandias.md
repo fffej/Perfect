@@ -12,7 +12,7 @@
 
 ## The poem
 
-**First reading:** read it aloud, following the punctuation instead of pausing at the end of every line. Notice where your voice changes.
+**First reading:** read it aloud, following the punctuation instead of pausing at the end of every line. Notice where your voice changes. (*Ozymandias* is usually said *oz-ee-MAN-dee-us*.)
 
 I met a traveller from an antique land,\
 Who said—“Two vast and trunkless legs of stone\
@@ -55,7 +55,7 @@ So the king’s words reach us along a chain:
 
 **inscription → traveller → speaker → reader**
 
-He claims to address the “Mighty” directly, yet others now decide how he is heard. You might also argue that the sculptor “speaks” silently through the face.
+He addresses the “Mighty” directly, yet others now decide how he is heard. You might also argue that the sculptor “speaks” silently through the face.
 
 </details>
 
@@ -70,7 +70,7 @@ He claims to address the “Mighty” directly, yet others now decide how he is 
 | 1 | *antique* | ancient |
 | 2 | *trunkless* | without a torso |
 | 4 | *visage* | face |
-| 6 | *Tell* | show (the subject is “frown,” “lip” and “sneer”) |
+| 6 | *Tell* | show |
 | 6 | *read* | understood (past tense, pronounced “red”) |
 | 7 | *yet* | still |
 | 7 | *stamped* | pressed or imprinted |
@@ -109,12 +109,12 @@ Before opening the table, sum up the poem in one sentence. Then trace where your
 
 ### Untangling lines 6–8
 
-The grammar here is famously knotted. Before opening the answer, try to work out two things: *what* survives, and *whose* are the “hand” and the “heart”?
+The grammar here is famously knotted. Before opening the answer, try to work out three things: what is doing the telling, *what* survives, and *whose* are the “hand” and the “heart”?
 
 <details>
 <summary>Untie the knot</summary>
 
-The key is that *survive* takes an object. It means “outlive”: the passions outlive the hand and the heart. *Them* in line 8 means the passions too. In plainer order:
+The subject of “Tell” is the frown, lip and sneer. The key to the rest is that *survive* takes an object. It means “outlive”: the passions outlive the hand and the heart. *Them* in line 8 means the passions too. In plainer order:
 
 > The frown, lip and sneer show that the sculptor understood those passions well. The passions, stamped on lifeless stone, still outlive both the hand that mocked them and the heart that fed them.
 
@@ -187,7 +187,7 @@ Its interlocking rhyme scheme (*ABABACDCEDEFEF*) follows neither the Italian (Pe
 
 Smith’s sonnet appeared in *The Examiner* on 1 February 1818, also under the title “Ozymandias”. As you read, look for the moment where it leaves Shelley’s path.
 
-**Helpful words:** *saith* means “says”; *naught*, “nothing”; *chace* is an old spelling of “chase”; *annihilated* means “completely destroyed”. *Babylon*, a great city of the ancient world, here stands for a vanished centre of power.
+**Helpful words:** *saith* means “says”; *naught*, “nothing”; *chace* is an old spelling of “chase”; *dwelt* means “lived”; *annihilated*, “completely destroyed”. *Babylon*, a great city of the ancient world, here stands for a vanished centre of power.
 
 > In Egypt’s sandy silence, all alone,\
 > Stands a gigantic Leg, which far off throws\
