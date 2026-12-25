@@ -225,10 +225,20 @@ The scheme is *ABABACDCEDEFEF*:
 
 This interlocking pattern follows neither of the two best-known sonnet forms, but recalls both:
 
-- An **Italian (Petrarchan)** sonnet is built from an **octave** (eight lines) and a **sestet** (six), often with a ***volta*** (a turn or shift in direction) between them. Here the poem moves from the face to the inscription at line 9. The turn is gentle, since one sentence carries on across it.
+- An **Italian (Petrarchan)** sonnet is built from an **octave** (eight lines) and a **sestet** (six), often with a ***volta*** (a turn or shift in direction) between them. Here the poem moves from the face to the inscription at line 9.
 - The alternating rhymes suggest the **English (Shakespearean)** form, though there is no closing couplet.
 
 The rhyme *things* / *Kings* crosses from octave to sestet, binding the two together and pairing royalty with lifeless objects.
+
+**Find the turn:** where do you think the poem changes direction most sharply?
+
+<details>
+<summary>Two possible answers</summary>
+
+- **Line 9:** this is where an Italian sonnet leads us to expect it, as we move from the face to the words below. The turn is gentle, since one sentence carries on across it.
+- **Line 12:** “Nothing beside remains” overturns the king’s boast. It comes later than expected, but you may feel it as the real jolt.
+
+</details>
 
 **Think about it:** why might a poem about a broken monument not fit neatly into either form?
 
@@ -312,7 +322,7 @@ Find two similarities and two differences, then compare them with the notes belo
 | **What survives** | Legs, a shattered face and a pedestal | A single leg |
 | **Attention to the sculptor** | Central to lines 6–8 | None |
 | **Rhyme scheme** | *ABABACDCEDEFEF* | *ABBABABACCDCDD* |
-| **Where the turn falls** | Gently, around line 9 | Sharply, at line 9, from the ruin to the onlookers and the future |
+| **Where the poem turns** | At line 9 or line 12, staying with the ruin | Sharply, at line 9, from the ruin to the onlookers and the future |
 | **Where it ends** | In the desert | In a future wilderness where London stood |
 | **The warning to readers** | Implied | Made explicit through London’s imagined fall |
 
@@ -421,6 +431,8 @@ For example, you might begin:
 ---
 
 ## One last look
+
+Read the poem aloud once more. Does any line sound different from the first time?
 
 Return to the statue you imagined before reading. How does it compare with Shelley’s? Would you now change its expression, its inscription or its surroundings? Why?
 
