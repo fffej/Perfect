@@ -27,7 +27,7 @@ When in eternal lines to time thou grow’st:
 
 ## The Poem in Brief
 
-Should I compare you to a summer’s day? No, you are lovelier and gentler. Summer is windy, sometimes scorching, sometimes overcast, and soon over. Everything beautiful fades. But *your* summer won’t, because this poem will keep you alive for as long as there are people to read it.
+Should I compare you to a summer’s day? No, you are lovelier and gentler. Summer is windy, sometimes scorching, often clouded, and soon over. Everything beautiful fades. But *your* summer won’t, because this poem will keep you alive for as long as there are people to read it.
 
 ## How the Argument Moves
 
@@ -64,14 +64,14 @@ Should I compare you to a summer’s day? No, you are lovelier and gentler. Summ
 - **A question already answered.** Line 2 decides that summer falls short, yet the poem goes on making the comparison.
 - **Nature gets a face.** The sun has an “eye” and a “complexion.” Summer is made human just as a human is being measured against it.
 - **Summer changes owners.** It begins as an outside standard. By line 9 it belongs to the beloved: “*thy* eternal summer.”
-- **The language of property.** “Lease,” “date,” “possession” and “ow’st” treat beauty as something held for a term. Summer’s lease is short, but the beloved’s has no end.
+- **The language of property.** “Lease,” “date,” “possession” and “ow’st” treat beauty as something held for a term. Summer’s lease runs out; the beloved’s never does.
 - **Piling up, then pushing back.** “And” opens lines 4, 6 and 7, heaping one loss on another. “But” halts the slide, and two uses of “Nor” hold it off.
 - **“Eternal” twice.** The beloved’s summer is eternal (line 9) because the poet’s lines are eternal (line 12).
 - **A locking couplet.** “So long” is repeated, “this” meets “this,” and “lives” turns into “life.” Every word has just one syllable, so the largest claim is made in the simplest language. Even while boasting of its own power, the poem ends on “thee.”
 
 ## Form and Sound
 
-This is an English (Shakespearean) sonnet: three quatrains and a closing couplet, rhymed *ABAB CDCD EFEF GG*. The turn (or *volta*) comes at line 9, where an Italian (Petrarchan) sonnet typically pivots. The couplet then moves from the claim *that* the beloved will endure to an explanation of *how*.
+This is an English (Shakespearean) sonnet: three quatrains and a closing couplet, rhymed *ABAB CDCD EFEF GG*. The turn (or *volta*) comes at line 9, where an Italian (Petrarchan) sonnet typically pivots. The couplet then seals the argument by explaining *how* the beloved will endure.
 
 The meter is iambic pentameter: five two-syllable feet per line, each typically stressed on the second syllable (shown in bold).
 
