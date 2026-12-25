@@ -1,6 +1,13 @@
 #!/usr/bin/env python3
 """Ada Lovelace's Note G (1843): Bernoulli numbers on the Analytical Engine.
 
+Bernoulli numbers are a sequence of fractions that appears throughout
+mathematics, for example in formulas for sums of powers. In Note G, Lovelace
+set out a table showing how Charles Babbage's Analytical Engine, which was
+designed but never finished, could compute one of them from the earlier ones.
+This program uses the same mathematical method, without following her table
+step by step, and prints the results as exact fractions.
+
 Usage (requires Python 3.8 or later, and only the standard library):
 
     python3 <this file>               # print the first four numbers
@@ -9,13 +16,6 @@ Usage (requires Python 3.8 or later, and only the standard library):
     python3 <this file> --working     # show how each one is found
     python3 <this file> --help        # list the options, with examples
     python3 -m doctest -v <this file> # check the examples in the docstrings
-
-Bernoulli numbers are a sequence of fractions that appears throughout
-mathematics, for example in formulas for sums of powers. In Note G, Lovelace
-set out a table showing how Charles Babbage's Analytical Engine, which was
-designed but never finished, could compute one of them from the earlier ones.
-This program uses the same mathematical method, without following her table
-step by step, and prints the results as exact fractions.
 
 Lovelace's B1, B3, B5, ... are the numbers now usually called B2, B4, B6, ...
 This program uses her labels unless you ask for --modern ones. Her table
@@ -244,10 +244,10 @@ def _print_working(labels: Sequence[str], values: Sequence[Fraction]) -> None:
 
     >>> _print_working(["B1"], note_g(1))
         0 = -1/6 + B1
-    >>> _print_working(["B1", "B3"], note_g(2))
-        0 = -3/10 + 2*B1 + B3
-        0 = -3/10 + 2*(1/6) + B3
-        0 = 1/30 + B3
+    >>> _print_working(["B1", "B3", "B5"], note_g(3))
+        0 = -5/14 + 3*B1 + 5*B3 + B5
+        0 = -5/14 + 3*(1/6) + 5*(-1/30) + B5
+        0 = -1/42 + B5
     """
     *earlier, value = values
     steps = [_equation(labels)]
