@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="400" height="300" viewBox="0 0 400 300" role="img" aria-labelledby="title desc">
   <title id="title">Cottage from golden hour to twilight</title>
-  <desc id="desc">A cozy ivy-clad cottage with flickering windows, a fanlit door, twinkling string lights, a rooster weathervane and a smoking chimney, beside a lantern-lit path and nodding sunflowers. The sun slowly sets and the scene deepens into a starry, lamp-lit twilight before brightening again. A moth circles the porch lamp. A robin sings on the fence, near a cat asleep on a red cushion, a listening rabbit, a turning hedgehog, a blinking owl above a child on a tree swing, and a duck with her duckling on a rippling pond where a frog sits, a dragonfly darts and a fish leaps. Sheep graze by a little village church, a lamb hops and a windmill turns on hedged hills before snow-capped mountains, while geese fly in formation, hot air balloons drift by and a shooting star passes.</desc>
+  <desc id="desc">A cozy ivy-clad cottage with flickering windows, a fanlit door, twinkling string lights, a rooster weathervane and a smoking chimney, beside a lantern-lit path and nodding sunflowers. The sun slowly sets, the sky flushes rose and violet, and the scene deepens into a starry, lamp-lit twilight with fireflies, bats, a shooting star and moonlight on the pond before dawning again. A moth circles the porch lamp. A robin sings on the fence, near a cat asleep on a red cushion, a listening rabbit, a turning hedgehog, a blinking owl above a child on a tree swing, and a duck with her duckling on a rippling pond where a frog sits, a dragonfly darts and a fish leaps. Sheep graze by a little village church, a lamb hops and a windmill turns on hedged hills before snow-capped mountains, while geese fly in formation and hot air balloons drift by.</desc>
   <defs>
     <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0" stop-color="#1f3774"/>
@@ -9,6 +9,19 @@
       <stop offset="0.45" stop-color="#ecd0da"/>
       <stop offset="0.56" stop-color="#ffd6a0"/>
       <stop offset="0.75" stop-color="#ff9f7c"/>
+    </linearGradient>
+    <linearGradient id="afterglow" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2b2a6e"/>
+      <stop offset="0.22" stop-color="#6a4c9c"/>
+      <stop offset="0.38" stop-color="#e06f9a"/>
+      <stop offset="0.52" stop-color="#ff8a5c"/>
+      <stop offset="0.68" stop-color="#ffc15e"/>
+    </linearGradient>
+    <linearGradient id="nightsky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#090d2e"/>
+      <stop offset="0.3" stop-color="#1d2861"/>
+      <stop offset="0.55" stop-color="#58568f"/>
+      <stop offset="0.7" stop-color="#a7779c"/>
     </linearGradient>
     <linearGradient id="far" x1="0" y1="105" x2="0" y2="215" gradientUnits="userSpaceOnUse">
       <stop offset="0" stop-color="#5f74aa"/>
@@ -91,6 +104,7 @@
     </g>
     <path id="tuft" d="M-6 0 Q-5 -5 -7 -9 Q-2 -6 -1 -2 Q0 -9 3 -12 Q2 -6 2 -2 Q4 -6 8 -8 Q5 -4 6 0 Z"/>
     <path id="pine" d="M0 -24 L6 -13 H3 L9 -3 H5 L11 8 H-11 L-5 -3 H-9 L-3 -13 H-6 Z"/>
+    <path id="bat" d="M0 0 Q-3 -4 -9 -2 Q-6 -1 -6 2 Q-4 0 -2 2 L0 4 L2 2 Q4 0 6 2 Q6 -1 9 -2 Q3 -4 0 0 Z"/>
     <g id="bush">
       <path d="M-15 6 Q-18 -3 -8 -3 Q-6 -12 3 -8 Q12 -11 12 -2 Q19 -1 15 6 Z" fill="#3d8a3c"/>
       <path d="M-7 0 h0 M2 -4 h0 M9 2 h0" stroke="#fff0f5" stroke-width="3" stroke-linecap="round"/>
@@ -119,8 +133,15 @@
     </g>
   </defs>
 
-  <!-- Sky and sun -->
+  <!-- Sky: golden hour, then a rose afterglow, then night -->
   <rect width="400" height="300" fill="url(#sky)"/>
+  <rect width="400" height="300" fill="url(#afterglow)" opacity="0">
+    <animate attributeName="opacity" values="0;0;1;0.4;0;0;0.7;0" keyTimes="0;0.28;0.44;0.58;0.66;0.8;0.91;1" dur="48s" repeatCount="indefinite"/>
+  </rect>
+  <rect width="400" height="300" fill="url(#nightsky)" opacity="0">
+    <animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;0.42;0.6;0.8;1" dur="48s" repeatCount="indefinite"/>
+  </rect>
+
   <!-- Early stars and crescent moon -->
   <g fill="#fff">
     <circle cx="24" cy="20" r="1.2"/>
@@ -143,17 +164,14 @@
     </path>
     <path id="moon" d="M123 12 A11 11 0 1 0 130 31 A9 9 0 0 1 123 12 Z" fill="#fff6dc" opacity="0.9"/>
   </g>
-  <!-- Shooting star -->
-  <g opacity="0">
-    <path d="M0 0 L22 -9" stroke="url(#streak)" stroke-width="1.5" stroke-linecap="round"/>
-    <circle r="1.3" fill="#fff"/>
-    <animateTransform attributeName="transform" type="translate" values="232 12;232 12;166 39;166 39" keyTimes="0;0.8;0.9;1" dur="11s" repeatCount="indefinite"/>
-    <animate attributeName="opacity" values="0;0;1;0;0" keyTimes="0;0.8;0.83;0.9;1" dur="11s" repeatCount="indefinite"/>
+
+  <!-- Sunbeams, fading as the sun goes down -->
+  <g>
+    <path d="M338 58 L86 42 L88 80 Z M338 58 L104 142 L126 178 Z M338 58 L200 230 L236 244 Z M338 58 L312 260 L350 260 Z M338 58 L400 210 L400 170 Z" fill="url(#beam)">
+      <animate attributeName="opacity" values="0.45;0.8;0.45" dur="9s" repeatCount="indefinite"/>
+    </path>
+    <animate attributeName="opacity" values="1;1;0;0;1" keyTimes="0;0.3;0.48;0.82;1" dur="48s" repeatCount="indefinite"/>
   </g>
-  <!-- Sunbeams -->
-  <path d="M338 58 L86 42 L88 80 Z M338 58 L104 142 L126 178 Z M338 58 L200 230 L236 244 Z M338 58 L312 260 L350 260 Z M338 58 L400 210 L400 170 Z" fill="url(#beam)">
-    <animate attributeName="opacity" values="0.45;0.8;0.45" dur="9s" repeatCount="indefinite"/>
-  </path>
   <!-- Setting sun -->
   <g>
     <circle cx="338" cy="58" r="82" fill="url(#glow)">
@@ -163,8 +181,12 @@
       <path d="M338 28 V18 M338 88 V98 M308 58 H298 M368 58 H378 M317 37 L310 30 M359 79 L366 86 M317 79 L310 86 M359 37 L366 30"/>
       <animateTransform attributeName="transform" type="rotate" from="0 338 58" to="360 338 58" dur="60s" repeatCount="indefinite"/>
     </g>
-    <circle cx="338" cy="58" r="23" fill="#ffe45c"/>
-    <circle cx="338" cy="58" r="18" fill="#fff08a"/>
+    <circle cx="338" cy="58" r="23" fill="#ffe45c">
+      <animate attributeName="fill" values="#ffe45c;#ffe45c;#ff7a45;#ff7a45;#ffe45c" keyTimes="0;0.3;0.52;0.82;1" dur="48s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="338" cy="58" r="18" fill="#fff08a">
+      <animate attributeName="fill" values="#fff08a;#fff08a;#ffa552;#ffa552;#fff08a" keyTimes="0;0.3;0.52;0.82;1" dur="48s" repeatCount="indefinite"/>
+    </circle>
     <animateTransform attributeName="transform" type="translate" values="0 0;0 0;0 96;0 96;0 0" keyTimes="0;0.3;0.55;0.8;1" dur="48s" repeatCount="indefinite"/>
   </g>
 
@@ -416,14 +438,6 @@
     <path d="M106 172 l5 -6 M183 172 l4 -6" stroke="#fff" stroke-width="1.2" stroke-linecap="round" opacity="0.8"/>
     <path d="M94 189h0 M103 187h0 M112 189h0 M173 189h0 M181 187h0 M189 189h0" stroke="#ff5c8a" stroke-width="7" stroke-linecap="round"/>
     <path d="M98 190h0 M108 190h0 M177 190h0 M185 190h0" stroke="#4c9a45" stroke-width="5" stroke-linecap="round"/>
-  </g>
-
-  <!-- Moth circling the lamp -->
-  <g>
-    <path d="M0 0 L-3 -2 L-2 1 Z M0 0 L3 -2 L2 1 Z" fill="#fff8ec">
-      <animateTransform attributeName="transform" type="scale" values="1 1;0.3 1;1 1" dur="0.25s" repeatCount="indefinite"/>
-    </path>
-    <animateMotion path="M154 182 C154 172 172 176 170 186 C168 196 158 188 164 179 C170 170 154 192 154 182 Z" dur="4s" repeatCount="indefinite"/>
   </g>
 
   <!-- Foundation bushes -->
@@ -742,26 +756,29 @@
     <path d="M8 281h0 M10 277h0 M9 273h0 M43 288h0 M45 284h0 M44 280h0 M391 284h0 M389 280h0 M390 276h0"/>
   </g>
 
-  <!-- Busy bee -->
+  <!-- Daytime visitors, off to bed at dusk -->
   <g>
-    <ellipse cx="-1" cy="-3" rx="2" ry="2.8" fill="#fff" opacity="0.8">
-      <animate attributeName="ry" values="2.8;1;2.8" dur="0.18s" repeatCount="indefinite"/>
-    </ellipse>
-    <ellipse rx="4" ry="2.8" fill="#ffca28"/>
-    <path d="M-1 -2.5 V2.5 M1.5 -2.3 V2.3" stroke="#3e2723" stroke-width="1"/>
-    <circle cx="4" r="1.6" fill="#3e2723"/>
-    <animateMotion path="M35 254 C52 244 62 270 52 265 C40 258 20 278 18 262 C16 250 28 258 35 254 Z" dur="10s" repeatCount="indefinite"/>
-  </g>
-
-  <!-- Fluttering butterfly -->
-  <g>
-    <g transform="translate(66 260) rotate(-15)">
-      <path d="M0 0 C-9 -11 -13 0 -1 2 C-10 6 -3 10 0 3 C3 10 10 6 1 2 C13 0 9 -11 0 0 Z" fill="#ffa726" stroke="#6d3b12" stroke-width="0.8">
-        <animateTransform attributeName="transform" type="scale" values="1 1;0.3 1;1 1" dur="0.45s" repeatCount="indefinite"/>
-      </path>
-      <path d="M0 -1 V6 M0 -1 L-3 -6 M0 -1 L3 -6" stroke="#3e2723" stroke-width="1" fill="none"/>
+    <animate attributeName="opacity" values="1;1;0;0;1" keyTimes="0;0.36;0.5;0.86;1" dur="48s" repeatCount="indefinite"/>
+    <!-- Busy bee -->
+    <g>
+      <ellipse cx="-1" cy="-3" rx="2" ry="2.8" fill="#fff" opacity="0.8">
+        <animate attributeName="ry" values="2.8;1;2.8" dur="0.18s" repeatCount="indefinite"/>
+      </ellipse>
+      <ellipse rx="4" ry="2.8" fill="#ffca28"/>
+      <path d="M-1 -2.5 V2.5 M1.5 -2.3 V2.3" stroke="#3e2723" stroke-width="1"/>
+      <circle cx="4" r="1.6" fill="#3e2723"/>
+      <animateMotion path="M35 254 C52 244 62 270 52 265 C40 258 20 278 18 262 C16 250 28 258 35 254 Z" dur="10s" repeatCount="indefinite"/>
     </g>
-    <animateTransform attributeName="transform" type="translate" values="0 0;12 -10;-8 -5;0 0" dur="7s" repeatCount="indefinite"/>
+    <!-- Fluttering butterfly -->
+    <g>
+      <g transform="translate(66 260) rotate(-15)">
+        <path d="M0 0 C-9 -11 -13 0 -1 2 C-10 6 -3 10 0 3 C3 10 10 6 1 2 C13 0 9 -11 0 0 Z" fill="#ffa726" stroke="#6d3b12" stroke-width="0.8">
+          <animateTransform attributeName="transform" type="scale" values="1 1;0.3 1;1 1" dur="0.45s" repeatCount="indefinite"/>
+        </path>
+        <path d="M0 -1 V6 M0 -1 L-3 -6 M0 -1 L3 -6" stroke="#3e2723" stroke-width="1" fill="none"/>
+      </g>
+      <animateTransform attributeName="transform" type="translate" values="0 0;12 -10;-8 -5;0 0" dur="7s" repeatCount="indefinite"/>
+    </g>
   </g>
 
   <!-- Drifting dandelion seeds -->
@@ -798,6 +815,38 @@
     <path d="M222 26h0 M316 62h0 M82 30h0 M254 58h0 M354 96h0" stroke="#cfe0ff" stroke-width="1.2" stroke-linecap="round">
       <animate attributeName="opacity" values="1;0.2;1" dur="2.6s" repeatCount="indefinite"/>
     </path>
+    <!-- Shooting star -->
+    <g opacity="0">
+      <path d="M0 0 L22 -9" stroke="url(#streak)" stroke-width="1.5" stroke-linecap="round"/>
+      <circle r="1.3" fill="#fff"/>
+      <animateTransform attributeName="transform" type="translate" values="232 12;232 12;166 39;166 39" keyTimes="0;0.8;0.9;1" dur="8s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0;0;1;0;0" keyTimes="0;0.8;0.83;0.9;1" dur="8s" repeatCount="indefinite"/>
+    </g>
+    <!-- Moonlight shimmering on the pond -->
+    <g clip-path="url(#pond)" stroke="#fff6dc" stroke-linecap="round">
+      <path d="M284 270 h14 M287 273.5 h9 M289 252 h6" stroke-width="1.3">
+        <animate attributeName="opacity" values="0.9;0.35;0.9" dur="3s" repeatCount="indefinite"/>
+      </path>
+    </g>
+    <!-- Bats out for the evening -->
+    <g fill="#10112b">
+      <g>
+        <g>
+          <use href="#bat"/>
+          <animateTransform attributeName="transform" type="scale" values="1 1;0.45 0.8;1 1" dur="0.3s" repeatCount="indefinite"/>
+        </g>
+        <animateMotion path="M70 100 C110 60 160 110 200 80 S260 40 220 70 S110 140 70 100 Z" dur="13s" repeatCount="indefinite"/>
+      </g>
+      <g>
+        <g transform="scale(0.7)">
+          <g>
+            <use href="#bat"/>
+            <animateTransform attributeName="transform" type="scale" values="1 1;0.45 0.8;1 1" dur="0.26s" repeatCount="indefinite"/>
+          </g>
+        </g>
+        <animateMotion path="M290 90 C320 60 390 80 360 105 S270 130 250 100 S270 110 290 90 Z" dur="10s" begin="-4s" repeatCount="indefinite"/>
+      </g>
+    </g>
     <use href="#chapel-lights"/>
     <circle cx="62" cy="163" r="1.8" fill="#ffd36b"/>
     <g fill="url(#glow)" opacity="0.55">
@@ -812,10 +861,20 @@
     <use href="#porchlamp"/>
     <use href="#stringlights"/>
     <use href="#lanterns"/>
+    <use href="#owl-eyes"/>
   </g>
 
-  <!-- Fireflies -->
+  <!-- Moth circling the lamp, in front of its glow -->
+  <g>
+    <path d="M0 0 L-3 -2 L-2 1 Z M0 0 L3 -2 L2 1 Z" fill="#fff8ec">
+      <animateTransform attributeName="transform" type="scale" values="1 1;0.3 1;1 1" dur="0.25s" repeatCount="indefinite"/>
+    </path>
+    <animateMotion path="M154 182 C154 172 172 176 170 186 C168 196 158 188 164 179 C170 170 154 192 154 182 Z" dur="4s" repeatCount="indefinite"/>
+  </g>
+
+  <!-- Fireflies, brightest after dark -->
   <g fill="#fff59d">
+    <animate attributeName="opacity" values="0.15;0.15;1;1;0.15" keyTimes="0;0.32;0.55;0.8;1" dur="48s" repeatCount="indefinite"/>
     <g>
       <circle cx="28" cy="212" r="5" fill="url(#glow)"/>
       <circle cx="28" cy="212" r="1.8"/>
