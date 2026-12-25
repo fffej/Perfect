@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="480" height="480" viewBox="-40 -40 480 480" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" width="544" height="560" viewBox="-72 -56 544 560" role="img" aria-labelledby="title desc">
   <title id="title">Composition with Red, Blue and Yellow, after Mondrian</title>
-  <desc id="desc">A painting in a pale wooden strip frame, hanging on a softly lit gallery wall. A large red square at the upper right, a smaller blue square at the lower left and a narrow yellow rectangle at the lower right are divided by black bars on off-white.</desc>
+  <desc id="desc">A painting in a pale wooden strip frame, hanging under a warm lamp on a gallery wall, with a small label card below. A large red square at the upper right, a smaller blue square at the lower left and a narrow yellow rectangle at the lower right are divided by black bars on off-white.</desc>
   <defs>
     <clipPath id="canvas">
       <rect width="400" height="400"/>
@@ -98,26 +98,35 @@
       <feDisplacementMap in="SourceGraphic" in2="waver" scale="1.2" xChannelSelector="R" yChannelSelector="G"/>
     </filter>
     <!-- Soft shadows: the frame on the wall, and the canvas on the frame -->
+    <filter id="ambient" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="22"/>
+    </filter>
     <filter id="cast" x="-20%" y="-20%" width="140%" height="140%">
-      <feGaussianBlur stdDeviation="10"/>
+      <feGaussianBlur stdDeviation="8"/>
     </filter>
     <filter id="shadow" x="-15%" y="-15%" width="130%" height="130%">
       <feGaussianBlur stdDeviation="5"/>
     </filter>
-    <filter id="contact" x="-5%" y="-5%" width="110%" height="110%">
+    <filter id="contact" x="-5%" y="-10%" width="110%" height="120%">
       <feGaussianBlur stdDeviation="1.2"/>
     </filter>
-    <!-- Very gentle light from the upper left -->
-    <linearGradient id="light" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#fff" stop-opacity="0.09"/>
-      <stop offset="0.5" stop-color="#fff" stop-opacity="0"/>
-      <stop offset="1" stop-color="#000" stop-opacity="0.07"/>
+    <!-- Very gentle light from above and a little to the left -->
+    <linearGradient id="light" x1="0" y1="0" x2="0.6" y2="1">
+      <stop offset="0" stop-color="#fff6e0" stop-opacity="0.11"/>
+      <stop offset="0.5" stop-color="#fff6e0" stop-opacity="0"/>
+      <stop offset="1" stop-color="#000" stop-opacity="0.08"/>
     </linearGradient>
-    <!-- Gallery wall, brightest where the lamp falls above the picture -->
-    <radialGradient id="wall" cx="0.4" cy="0.25" r="0.85">
-      <stop offset="0" stop-color="#dddbd5"/>
-      <stop offset="0.55" stop-color="#c9c7c1"/>
-      <stop offset="1" stop-color="#adaba6"/>
+    <!-- Gallery wall, falling into shade away from the picture -->
+    <radialGradient id="wall" gradientUnits="userSpaceOnUse" cx="200" cy="120" r="440">
+      <stop offset="0" stop-color="#d8d5cd"/>
+      <stop offset="0.55" stop-color="#bfbcb5"/>
+      <stop offset="1" stop-color="#8f8d87"/>
+    </radialGradient>
+    <!-- Warm pool thrown by the picture lamp -->
+    <radialGradient id="lamp">
+      <stop offset="0" stop-color="#fff4da" stop-opacity="0.6"/>
+      <stop offset="0.5" stop-color="#fff4da" stop-opacity="0.28"/>
+      <stop offset="1" stop-color="#fff4da" stop-opacity="0"/>
     </radialGradient>
     <!-- Old varnish, a little warmer toward the edges -->
     <radialGradient id="varnish" cx="0.5" cy="0.5" r="0.72">
@@ -126,13 +135,16 @@
     </radialGradient>
   </defs>
 
-  <!-- Wall, with a fine plaster texture, and the shadows of the hung frame -->
+  <!-- Wall, with the lamp's pool of light and a fine plaster texture -->
   <g style="isolation:isolate">
-    <rect x="-40" y="-40" width="480" height="480" fill="url(#wall)"/>
-    <rect x="-40" y="-40" width="480" height="480" filter="url(#grain)" opacity="0.14" style="mix-blend-mode:soft-light"/>
+    <rect x="-72" y="-56" width="544" height="560" fill="url(#wall)"/>
+    <ellipse cx="200" cy="80" rx="290" ry="270" fill="url(#lamp)"/>
+    <rect x="-72" y="-56" width="544" height="560" filter="url(#grain)" opacity="0.16" style="mix-blend-mode:soft-light"/>
   </g>
-  <rect x="7" y="13" width="398" height="398" fill="#24211b" opacity="0.3" filter="url(#cast)"/>
-  <rect x="2" y="3" width="399" height="399" fill="#24211b" opacity="0.34" filter="url(#contact)"/>
+  <!-- Shadows of the hung frame: broad, directional and contact -->
+  <rect x="14" y="36" width="372" height="388" fill="#24211b" opacity="0.24" filter="url(#ambient)"/>
+  <rect x="5" y="16" width="394" height="398" fill="#24211b" opacity="0.3" filter="url(#cast)"/>
+  <rect x="2" y="3" width="398" height="399" fill="#24211b" opacity="0.34" filter="url(#contact)"/>
 
   <!-- Strip frame, set back behind the canvas as Mondrian often mounted his work -->
   <g style="isolation:isolate">
@@ -159,8 +171,8 @@
     <path fill="none" stroke="#6f6859" stroke-opacity="0.3" stroke-width="0.7" d="M0,0 L28,28 M400,0 L372,28 M0,400 L28,372 M400,400 L372,372"/>
     <rect width="400" height="400" fill="url(#light)"/>
   </g>
-  <rect x="35" y="38" width="343" height="343" fill="#2b271e" opacity="0.3" filter="url(#shadow)"/>
-  <rect x="30" y="31" width="345" height="345" fill="#2b271e" opacity="0.32" filter="url(#contact)"/>
+  <rect x="32" y="40" width="343" height="343" fill="#2b271e" opacity="0.32" filter="url(#shadow)"/>
+  <rect x="29" y="31" width="345" height="345" fill="#2b271e" opacity="0.32" filter="url(#contact)"/>
 
   <!-- Sides of the stretcher, with the paint carried round the edges -->
   <path fill="#bcb8aa" d="M372,28 L375,31 V375 L372,372 Z"/>
@@ -227,5 +239,13 @@
     <!-- Edges of the stretched canvas catching the light -->
     <path fill="none" stroke="#fff" stroke-opacity="0.55" stroke-width="1.2" d="M0.6,399.4 V0.6 H399.4"/>
     <path fill="none" stroke="#000" stroke-opacity="0.28" stroke-width="1.2" d="M399.4,0.6 V399.4 H0.6"/>
+  </g>
+
+  <!-- Gallery label -->
+  <rect x="118" y="443" width="166" height="34" fill="#24211b" opacity="0.28" filter="url(#contact)"/>
+  <rect x="117" y="440" width="166" height="34" rx="0.8" fill="#f1efe8"/>
+  <g font-family="Helvetica Neue, Helvetica, Arial, sans-serif" text-anchor="middle">
+    <text x="200" y="454" font-size="7.2" font-weight="bold" fill="#24221e" textLength="146" lengthAdjust="spacingAndGlyphs">Composition with Red, Blue and Yellow</text>
+    <text x="200" y="465.5" font-size="6.4" fill="#5d5a53">after Piet Mondrian, 1930</text>
   </g>
 </svg>
