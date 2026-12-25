@@ -10,8 +10,8 @@
  * The test runs every count in [0, MAX_LEN] from every source offset in
  * [0, UNROLL) to every destination offset in [0, UNROLL): TOTAL_CASES cases.
  *
- *   - The destination is a heap buffer surrounded by sentinel shorts, so a
- *     stray write anywhere in the buffer is caught by value checks.
+ *   - The destination is a heap buffer surrounded by sentinel shorts. A stray
+ *     write anywhere in the buffer is caught by value checks.
  *   - Source values are all distinct, so copying from the wrong place fails.
  *   - Each source is a separate heap block of exactly soff + n shorts, so an
  *     overread of a non-empty source is out of bounds. Value checks cannot see
@@ -19,10 +19,10 @@
  *     because malloc(0) may return NULL, so overreads of an empty source are
  *     not detectable.
  *   - The source is checked for modification after each copy.
- *   - Before the real run, deliberately broken copies must each be rejected in
- *     exactly the cases where they are wrong, and accepted everywhere else.
- *     This shows that the harness can fail, and that it fails in the right
- *     places.
+ *   - Before the real run, deliberately broken copies (mutants) must each be
+ *     rejected in exactly the cases where they are wrong, and accepted
+ *     everywhere else. This shows that the harness can fail, and that it fails
+ *     in the right places.
  *
  * Build and run:
  *   cc -std=c11 -Wall -Wextra -Werror -g -fsanitize=address,undefined duff_test.c -o duff_test
@@ -60,6 +60,10 @@ static_assert(UNROLL == 8, "duff_copy's case labels are written for UNROLL == 8"
 /* Lengths of at least two full passes must be tested, so the loop body runs
  * more than once for some remainders. */
 static_assert(MAX_LEN >= 2 * UNROLL, "MAX_LEN must cover several passes");
+
+/* The broken copies write one short before and one short after the copy, so
+ * the guards must be at least one short wide. */
+static_assert(GUARD >= 1, "GUARD must hold the out-of-bounds writes of the mutants");
 
 /* Source values must be distinct, so the step must be positive. */
 static_assert(SRC_STEP > 0, "source values must be distinct");
