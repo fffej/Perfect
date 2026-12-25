@@ -69,10 +69,11 @@ static void duff_copy(short *restrict to, const short *restrict from,
 }
 
 enum {
-    MAX_LEN = 40,
-    GUARD = 8, /* room to detect up to one unrolled pass of stray writes */
+    UNROLL = 8,           /* copies per full pass of duff_copy() */
+    MAX_LEN = 5 * UNROLL, /* covers each remainder several times */
+    GUARD = UNROLL,       /* room to detect a whole pass of stray writes */
     BUF_LEN = GUARD + MAX_LEN + GUARD,
-    SENTINEL = -1 /* does not occur in the source data */
+    SENTINEL = -1         /* does not occur in the source data */
 };
 
 /* Copy `len` elements into the middle of a sentinel-filled buffer, then check
@@ -124,8 +125,8 @@ int main(void)
     /* An empty copy must accept two null pointers. */
     duff_copy(NULL, NULL, 0);
 
-    /* Test every length from zero to MAX_LEN, covering each remainder several
-     * times. Keep going after a failure to show which lengths are affected. */
+    /* Test every length from zero to MAX_LEN. Keep going after a failure to
+     * show which lengths are affected. */
     size_t failures = 0;
     for (size_t len = 0; len <= MAX_LEN; len++) {
         if (!check_length(len))
