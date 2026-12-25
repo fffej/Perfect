@@ -17,6 +17,7 @@ Doctests:
 from __future__ import annotations
 
 import argparse
+from decimal import Decimal, localcontext
 from fractions import Fraction
 from math import comb
 
@@ -70,6 +71,23 @@ def note_g(n: int) -> list[Fraction]:
     return [table[2 * k] for k in range(1, n + 1)]
 
 
+def _approximate(value: Fraction, digits: int = 6) -> str:
+    """Return a fixed-point decimal approximation of value.
+
+    Uses Decimal rather than float, so values too large for a float
+    (which grow factorially) still format instead of raising OverflowError.
+
+    >>> _approximate(Fraction(-1, 30))
+    '-0.033333'
+    >>> _approximate(Fraction(10**400, 3))[:12]
+    '333333333333'
+    """
+    with localcontext() as ctx:
+        ctx.prec = 30
+        quotient = Decimal(value.numerator) / Decimal(value.denominator)
+    return f"{quotient:.{digits}f}"
+
+
 def format_row(k: int, value: Fraction) -> str:
     """Format the k-th Note G value with both Ada's and the modern subscript.
 
@@ -84,7 +102,7 @@ def format_row(k: int, value: Fraction) -> str:
     std_index = 2 * k
     return (
         f"Ada B_{ada_index} = standard B_{std_index} = {value}"
-        f"  (~{float(value):.6f})"
+        f"  (~{_approximate(value)})"
     )
 
 
