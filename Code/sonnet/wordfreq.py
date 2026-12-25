@@ -34,6 +34,7 @@ examples:
   %(prog)s --all book.txt
   %(prog)s --all --min-count 5 book.txt
   cat notes.txt | %(prog)s
+  cat notes.txt | %(prog)s intro.txt -
 
 output:
   Each line is a word, a space and its count, most frequent first.
@@ -55,6 +56,8 @@ exit status:
   2    invalid arguments
   130  interrupted
 """
+
+DEFAULT_TOP = 10
 
 STDIN_PATH = "-"
 
@@ -282,6 +285,7 @@ def open_input(path: str) -> Iterator[TextIO]:
 
 def split_point(chunk: str) -> int:
     """Find where a chunk can be cut without splitting a word, or 0 if nowhere."""
+    # A shortcut for the usual case of a complete line.
     if chunk.endswith("\n"):
         return len(chunk)
     return max(map(chunk.rfind, SEPARATORS)) + 1
@@ -475,7 +479,7 @@ def build_parser() -> argparse.ArgumentParser:
         type=positive_int,
         # A string default is converted by "type". An integer default would stop
         # some Python versions from rejecting "-n 10" together with "--all".
-        default="10",
+        default=str(DEFAULT_TOP),
         metavar="N",
         help="number of words to show (default: %(default)s)",
     )
@@ -580,6 +584,13 @@ def parse_arguments(
     return args
 
 
+def collect_ignored(words: Iterable[str], paths: Iterable[str]) -> set[str]:
+    """Combine individually ignored words with those found in stop word files."""
+    ignored = set(words)
+    ignored.update(iter_words(read_inputs(paths)))
+    return ignored
+
+
 def run(argv: Sequence[str] | None) -> None:
     """Parse the arguments, count the words and print the results."""
     parser = build_parser()
@@ -587,8 +598,7 @@ def run(argv: Sequence[str] | None) -> None:
 
     try:
         # Read the stop words first, to report any problem before the slower counting.
-        ignored = set(args.ignore)
-        ignored.update(iter_words(read_inputs(args.stop_words)))
+        ignored = collect_ignored(args.ignore, args.stop_words)
         counts = count_words(read_inputs(args.paths))
     except ReadError as error:
         fail(parser, str(error))
