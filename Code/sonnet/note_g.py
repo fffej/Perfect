@@ -13,10 +13,11 @@ does not follow the table step by step.
 By default the output uses Lovelace's numbering: her B1, B3, B5, ... are the
 numbers now usually called B2, B4, B6, ... Use --modern to label them the
 modern way. Results are exact fractions.
-"""
 
-# Requires Python 3.8 or later.
-# To run the examples in the docstrings: python3 -m doctest -v <this file>
+Requires Python 3.8 or later. To run the examples in the docstrings:
+
+    python3 -m doctest -v <this file>
+"""
 
 from __future__ import annotations
 
