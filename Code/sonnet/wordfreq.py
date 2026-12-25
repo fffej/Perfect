@@ -13,6 +13,7 @@ import io
 import itertools
 import os
 import re
+import string
 import sys
 import unicodedata
 from collections import Counter
@@ -58,6 +59,10 @@ INPUT_ENCODING = "utf-8-sig"
 # The most characters to request in each read, so that a very long line isn't
 # read all at once.
 READ_SIZE = 64 * 1024
+
+# ASCII characters which are never part of a word, so it is safe to split text
+# after any of them.
+SEPARATORS = string.whitespace + string.punctuation.replace("'", "")
 
 # Byte order marks of encodings which are not supported. UTF-32 comes first,
 # because its little-endian mark begins with the UTF-16 one.
@@ -212,12 +217,12 @@ def read_pieces(stream: TextIO) -> Iterator[str]:
                 "it contains null characters, so it may be a binary or UTF-16 file"
             )
 
-        # A long line arrives in several chunks. Split it only after whitespace,
+        # A long line arrives in several chunks. Split it only after a separator,
         # and hold back the rest, which may be the start of a word.
         if chunk.endswith("\n"):
             end = len(chunk)
         else:
-            end = max(chunk.rfind(" "), chunk.rfind("\t")) + 1
+            end = max(map(chunk.rfind, SEPARATORS)) + 1
 
         if end:
             pending.append(chunk[:end])
