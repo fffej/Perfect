@@ -1,9 +1,9 @@
 # The Kettle
 
 At eight I filled it to the line
-and waited while the minutes crawled.
-It ticked and muttered, caught a whine,
-and rocked its heels against the wall.
+and stood there in my stocking feet.
+It ticked and muttered, found a whine,
+and rocked its heels against the heat.
 
 The steam unspooled across the pane
 that held the dark, still grained with rain.
