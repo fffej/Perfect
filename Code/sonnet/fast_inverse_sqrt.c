@@ -83,6 +83,9 @@ _Static_assert(DBL_MANT_DIG >= 53,
 
 typedef float (*rsqrt_fn)(float);
 
+/* The name that usage and error messages refer to the program by. */
+static const char *program_name = "rsqrt";
+
 /* memcpy reinterprets the bits without breaking strict aliasing. */
 static inline uint32_t float_bits(float x)
 {
@@ -303,7 +306,7 @@ static bool read_input(const char *text, float *x)
     const char *problem = parse_input(text, x);
 
     if (problem != NULL) {
-        fprintf(stderr, "%s: '%s'\n", problem, text);
+        fprintf(stderr, "%s: %s: '%s'\n", program_name, problem, text);
     }
 
     return problem == NULL;
@@ -425,7 +428,7 @@ static void print_error_summaries(float first, float last)
     }
 }
 
-static void print_usage(const char *program)
+static void print_usage(void)
 {
     char min_text[FLOAT_TEXT_SIZE];
     char max_text[FLOAT_TEXT_SIZE];
@@ -434,7 +437,7 @@ static void print_usage(const char *program)
            "       %s -r|--range A B\n"
            "       %s -a|--all\n"
            "       %s -h|--help\n",
-           program, program, program, program);
+           program_name, program_name, program_name, program_name);
     puts("Measure the accuracy of the fast inverse square root.\n"
          "\n"
          "  (no arguments)   compare at sample inputs and summarize the "
@@ -454,7 +457,7 @@ static void print_usage(const char *program)
     printf("\nExamples:\n"
            "  %s 2 10 0x1p-4\n"
            "  %s --range 1 2\n\n",
-           program, program);
+           program_name, program_name);
     print_variants();
     puts("\n"
          "Errors are relative to 1/sqrt(x) computed in double precision. A "
@@ -517,8 +520,8 @@ static bool print_given_range(const char *first_text, const char *last_text)
         return false;
     }
     if (first > last) {
-        fprintf(stderr, "empty range: '%s' exceeds '%s'\n",
-                first_text, last_text);
+        fprintf(stderr, "%s: empty range: '%s' exceeds '%s'\n",
+                program_name, first_text, last_text);
         return false;
     }
 
@@ -541,7 +544,7 @@ static void print_default_report(void)
 
 /* Carries out the request made by the arguments. Returns false, after
  * describing the problem, if they are invalid. */
-static bool run(int argc, char **argv, const char *program)
+static bool run(int argc, char **argv)
 {
     if (argc <= 1) {
         print_default_report();
@@ -550,7 +553,7 @@ static bool run(int argc, char **argv, const char *program)
 
     /* As is customary, a request for help ignores any later arguments. */
     if (is_option(argv[1], "-h", "--help")) {
-        print_usage(program);
+        print_usage();
         return true;
     }
 
@@ -566,8 +569,9 @@ static bool run(int argc, char **argv, const char *program)
     const int given = argc - 2;
 
     if (given != expected) {
-        fprintf(stderr, "wrong number of arguments for '%s': "
-                "expected %d, got %d\n", argv[1], expected, given);
+        fprintf(stderr, "%s: wrong number of arguments for '%s': "
+                "expected %d, got %d\n",
+                program_name, argv[1], expected, given);
         return false;
     }
 
@@ -588,7 +592,8 @@ static int finish_output(void)
 
     if (write_failed || close_failed) {
         /* An earlier write may have failed, so errno cannot be trusted. */
-        fputs("error writing to standard output\n", stderr);
+        fprintf(stderr, "%s: error writing to standard output\n",
+                program_name);
         return EXIT_FAILURE;
     }
 
@@ -597,16 +602,20 @@ static int finish_output(void)
 
 int main(int argc, char **argv)
 {
-    const char *program = argc > 0 ? argv[0] : "rsqrt";
+    if (argc > 0 && argv[0][0] != '\0') {
+        program_name = argv[0];
+    }
 
     if (!float_layout_is_supported()) {
-        fputs("unsupported float representation\n", stderr);
+        fprintf(stderr, "%s: unsupported float representation\n",
+                program_name);
         return EXIT_FAILURE;
     }
 
-    if (!run(argc, argv, program)) {
+    if (!run(argc, argv)) {
         /* A short hint keeps the error messages from scrolling away. */
-        fprintf(stderr, "Try '%s --help' for more information.\n", program);
+        fprintf(stderr, "Try '%s --help' for more information.\n",
+                program_name);
         return EXIT_USAGE;
     }
 
