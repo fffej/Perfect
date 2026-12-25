@@ -27,7 +27,7 @@ When in eternal lines to time thou grow’st:
 
 ## In Brief
 
-Should I compare you to a summer’s day? You are lovelier and gentler than that. Summer is rough and soon over, and everything beautiful fades. Your summer will not. Death will never claim you, because you will live in this poem for as long as there are people to read it.
+Should I compare you to a summer’s day? You are lovelier and gentler than that. Summer is rough and brief, and everything beautiful fades. But your summer will not. Death will never claim you, because you will live in this poem for as long as there are people to read it.
 
 ## How the Argument Moves
 
@@ -64,14 +64,12 @@ Should I compare you to a summer’s day? You are lovelier and gentler than that
 
 ## Things to Notice
 
-- **The question answers itself.** Line 1 asks permission to compare; line 2 has already decided that summer is not good enough. The poem then makes the comparison anyway.
+- **The question answers itself.** Line 1 wonders whether to make a comparison; line 2 has already decided that summer is not good enough. The poem then makes the comparison anyway.
 - **Summer changes owners.** It begins as an outside standard. By line 9 it belongs to the beloved: “*thy* eternal summer.”
-- **A rule and its exception.** Line 7 says that *every* “fair” declines. Line 10 picks up the same word to insist that this one will not.
 - **The language of property.** “Lease,” “date,” “possession” and “ow’st” treat beauty as something held for a term. Summer’s lease is short, but the beloved’s has no end.
-- **Piling up, then pushing back.** “And” opens lines 4, 6 and 7, heaping one loss on another. “But” halts the slide, and “Nor . . . Nor” follows with a run of denials.
+- **Piling up, then pushing back.** “And” opens lines 4, 6 and 7, heaping one loss on another until line 7 declares that *every* “fair” declines. “But” halts the slide, and line 10 takes up “fair” again to insist that this one will not.
 - **Eternity twice over.** The “eternal summer” of line 9 depends on the “eternal lines” of line 12. The beauty lasts because the verse does.
-- **A locking couplet.** “So long” is repeated, “this” meets “this,” and “lives” turns into “life.” Every word has just one syllable: the largest claim is made in the simplest language.
-- **The last word.** A poem that boasts of its own power still ends on “thee.”
+- **A locking couplet.** “So long” is repeated, “this” meets “this,” and “lives” turns into “life.” Every word has just one syllable: the largest claim is made in the simplest language. And a poem that boasts of its own power still ends on “thee.”
 
 ## Form and Sound
 
