@@ -2,7 +2,7 @@
 
 *Percy Bysshe Shelley (1792–1822)*
 
-**In this guide:** [The poem](#the-poem) · [Understanding it](#understanding-the-poem) · [Looking closer](#looking-closer) · [Background](#background) · [Comparing](#a-companion-poem) · [Responding](#your-response)
+**In this guide:** [The poem](#the-poem) · [Understanding the poem](#understanding-the-poem) · [Looking closer](#looking-closer) · [Background](#background) · [A companion poem](#a-companion-poem) · [Your response](#your-response)
 
 **The big question:** what lasts, and who decides how we are remembered?
 
@@ -36,7 +36,7 @@ The lone and level sands stretch far away.”
 <details>
 <summary>Check your answer</summary>
 
-Two legs still stand. The face lies near them, broken and half sunk in the sand. The pedestal, with its inscription, also survives. No body (“trunk”) is mentioned.
+Two legs still stand. The face lies near them, broken and half sunk in the sand. The pedestal, with its inscription, also survives. No torso (the “trunk”) is mentioned.
 
 </details>
 
@@ -88,7 +88,10 @@ The once-mighty ruler reaches us only at several removes. He claims to address t
 
 ### How the poem moves
 
-Before looking at the table, try summing up the poem in one sentence. Then trace where your eye is led: the view closes in from the legs to the face, moves to the inscription, and pulls back to the desert.
+Before opening the table, try summing up the poem in one sentence. Then trace where your eye is led.
+
+<details>
+<summary>Follow the movement</summary>
 
 | Lines | Focus | What happens |
 |---|---|---|
@@ -99,6 +102,8 @@ Before looking at the table, try summing up the poem in one sentence. Then trace
 | 12–14 | The desert | The view opens out to the empty sands. |
 
 **In brief:** a monument built to display power now displays the loss of it.
+
+</details>
 
 ---
 
@@ -163,11 +168,11 @@ Its interlocking rhyme scheme (*ABABACDCEDEFEF*) follows neither the Italian (Pe
 
 ## Background
 
-Shelley wrote the poem in late 1817 in a friendly competition with the writer Horace Smith, who produced a sonnet on the same subject. Shelley’s poem first appeared in *The Examiner* on 11 January 1818, under the pen name “Glirastes” (“dormouse-lover”, a playful nod to his pet name for Mary Shelley). It was later collected in *Rosalind and Helen* (1819).
+Shelley was a political radical and a fierce critic of monarchy and tyranny. He wrote the poem in late 1817 in a friendly competition with the writer Horace Smith, who produced a sonnet on the same subject. Shelley’s poem first appeared in *The Examiner* on 11 January 1818, under the pen name “Glirastes” (“dormouse-lover”, a playful nod to his pet name for Mary Shelley). It was later collected in *Rosalind and Helen* (1819).
 
-The inscription echoes one recorded by the ancient Greek historian Diodorus Siculus: “King of Kings am I, Osymandias. If anyone would know how great I am and where I lie, let him surpass one of my works.” Shelley keeps the royal title and the challenge, but replaces the invitation to surpass the king with a command to despair.
+The king behind the name, Ramesses II, ruled Egypt for more than sixty years in the thirteenth century BCE and was a great builder of monuments. The inscription in the poem echoes one recorded by the ancient Greek historian Diodorus Siculus: “King of Kings am I, Osymandias. If anyone would know how great I am and where I lie, let him surpass one of my works.” Shelley keeps the royal title and the challenge, but replaces the invitation to surpass the king with a command to despair.
 
-The British Museum’s expected acquisition of a colossal bust of Ramesses II, known as the “Younger Memnon”, was also attracting interest at the time. The bust did not reach England until 1818, after the poem was written, so the sonnet is not an eyewitness description of it.
+The British Museum’s expected acquisition of a colossal bust of Ramesses II, known as the “Younger Memnon”, was also attracting interest at the time. The bust did not reach England until 1818, after the poem was written, and Shelley never visited Egypt. The sonnet is a work of imagination, not an eyewitness description.
 
 ---
 
