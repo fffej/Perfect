@@ -220,64 +220,73 @@ struct error_stats {
     float worst_x;  /* first input with the largest magnitude */
 };
 
-/* Measures the errors over every float from first to last, inclusive. Both
- * must be positive and finite, with first <= last. Consecutive positive floats
- * have consecutive bit patterns, so counting through the bits visits each one.
+/* Measures the errors of every variant over every float from first to last,
+ * inclusive, filling one element of stats per variant. Both ends must be
+ * positive and finite, with first <= last. Consecutive positive floats have
+ * consecutive bit patterns, so counting through the bits visits each one.
+ * All variants share one pass, so each reference value is computed only once.
  *
  * The mean gives each float equal weight. Floats are twice as dense in [1, 2)
  * as in [2, 4), for example, so this differs from a mean over evenly spaced
  * values of x. */
-static struct error_stats measure_errors(rsqrt_fn rsqrt, float first,
-                                         float last)
+static void measure_errors(float first, float last, struct error_stats *stats)
 {
     const uint32_t begin = float_bits(first);
     const uint32_t end = float_bits(last) + 1;
-    struct error_stats stats = {
-        .lowest = INFINITY,
-        .highest = -INFINITY,
-        .worst = 0.0,
-        .mean = 0.0,
-        .worst_x = first,
-    };
-    double total = 0.0;
+
+    for (size_t v = 0; v < ARRAY_LEN(variants); v++) {
+        stats[v] = (struct error_stats){
+            .lowest = INFINITY,
+            .highest = -INFINITY,
+            .worst_x = first,
+        };
+    }
 
     for (uint32_t bits = begin; bits < end; bits++) {
         const float x = float_from_bits(bits);
-        const double error = relative_error(rsqrt(x), reference_rsqrt(x));
-        const double magnitude = fabs(error);
+        const double exact = reference_rsqrt(x);
 
-        total += magnitude;
+        for (size_t v = 0; v < ARRAY_LEN(variants); v++) {
+            const double error = relative_error(variants[v].rsqrt(x), exact);
+            const double magnitude = fabs(error);
 
-        if (magnitude > stats.worst) {
-            stats.worst = magnitude;
-            stats.worst_x = x;
+            /* Holds the total until the pass is complete. */
+            stats[v].mean += magnitude;
+
+            if (magnitude > stats[v].worst) {
+                stats[v].worst = magnitude;
+                stats[v].worst_x = x;
+            }
+            stats[v].lowest = fmin(stats[v].lowest, error);
+            stats[v].highest = fmax(stats[v].highest, error);
         }
-        stats.lowest = fmin(stats.lowest, error);
-        stats.highest = fmax(stats.highest, error);
     }
-    stats.mean = total / (double)(end - begin);
 
-    return stats;
+    for (size_t v = 0; v < ARRAY_LEN(variants); v++) {
+        stats[v].mean /= (double)(end - begin);
+    }
 }
 
 static void print_error_summaries(float first, float last)
 {
+    struct error_stats stats[ARRAY_LEN(variants)];
+
     printf("Relative error over every float from %.9g to %.9g:\n",
            first, last);
+    /* Show the heading before the measurement, which can be slow. */
+    fflush(stdout);
+    measure_errors(first, last, stats);
+
     printf("%-8s %12s %6s %14s %12s %12s %12s\n",
            "variant", "worst", "bits", "worst at x", "mean", "lowest",
            "highest");
 
     for (size_t v = 0; v < ARRAY_LEN(variants); v++) {
-        const struct error_stats stats =
-            measure_errors(variants[v].rsqrt, first, last);
-
         printf("%-8s %11.4g%% %6.1f %14.9g %11.4g%% %+11.4g%% %+11.4g%%\n",
-               variants[v].name, 100.0 * stats.worst, -log2(stats.worst),
-               stats.worst_x, 100.0 * stats.mean,
-               100.0 * stats.lowest, 100.0 * stats.highest);
-        /* Show each row as soon as it is ready, as a long run is slow. */
-        fflush(stdout);
+               variants[v].name, 100.0 * stats[v].worst,
+               -log2(stats[v].worst), stats[v].worst_x,
+               100.0 * stats[v].mean, 100.0 * stats[v].lowest,
+               100.0 * stats[v].highest);
     }
 }
 
