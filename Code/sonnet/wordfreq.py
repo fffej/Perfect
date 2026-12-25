@@ -84,12 +84,8 @@ def unicode_word_pattern() -> re.Pattern[str]:
     """Build the regular expression matching any word, on first use only."""
     # Combining marks are part of a word, but \w leaves them out.
     # Scan the basic and supplementary multilingual planes, plus the variation selectors.
-    marks = "".join(
-        c
-        for block in (range(0x20000), range(0xE0100, 0xE01F0))
-        for c in map(chr, block)
-        if is_mark(c)
-    )
+    code_points = itertools.chain(range(0x20000), range(0xE0100, 0xE01F0))
+    marks = "".join(filter(is_mark, map(chr, code_points)))
 
     # A letter or digit, then any more letters, digits and marks. Underscores are separators.
     # Matching whole runs avoids trying each alternative for every character.
@@ -188,6 +184,9 @@ def describe_source(path: str) -> str:
 
 def describe_error(error: Exception) -> str:
     """Explain an error briefly, without the error number or file name."""
+    # The codec's byte position is relative to an internal buffer, so omit it.
+    if isinstance(error, UnicodeDecodeError):
+        return "not valid UTF-8 text"
     return getattr(error, "strerror", None) or str(error)
 
 
@@ -199,13 +198,9 @@ def read_lines(paths: Iterable[str]) -> Iterator[str]:
                 # Not "yield from", which could close a replacement standard input.
                 for line in lines:
                     yield line
-        except UnicodeError as e:
-            # The codec's byte position is relative to an internal buffer, so omit it.
-            raise ReadError(
-                f"cannot read {describe_source(path)}: not valid UTF-8 text"
-            ) from e
         except (OSError, ValueError) as e:
-            # ValueError covers paths which open() rejects, such as those with a null.
+            # ValueError covers decoding failures, and paths which open() rejects,
+            # such as those with a null.
             raise ReadError(
                 f"cannot read {describe_source(path)}: {describe_error(e)}"
             ) from e
