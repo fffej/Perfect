@@ -99,8 +99,9 @@ UNSUPPORTED_MARKS = (
 # Matches the words in normalized ASCII text, without the cost of the Unicode pattern.
 ASCII_WORD = re.compile(r"[a-z0-9]+(?:'[a-z0-9]+)*")
 
-# Matches the help option, including after "-a" (as in "-ah") or abbreviated ("--he").
-HELP_OPTION = re.compile(r"-a*h|--h")
+# Matches the help option, including after other flags (as in "-ah" or "-ph") or
+# abbreviated ("--he").
+HELP_OPTION = re.compile(r"-[ap]*h|--h")
 
 # Zero-width (non-)joiners occur inside words in Persian and several Indic scripts.
 JOINERS = "\u200c\u200d"
