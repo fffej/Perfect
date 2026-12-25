@@ -25,6 +25,8 @@
  * Build: cc -std=c11 -O2 -Wall -Wextra rsqrt.c -o rsqrt -lm
  * Usage: ./rsqrt          compare at sample inputs and summarize the errors
  *        ./rsqrt X...     compare at the given inputs only
+ *        ./rsqrt -r A B   summarize the errors over every float from A to B
+ *                         (also --range)
  *        ./rsqrt -a       summarize the errors over every supported input,
  *                         which takes much longer (also --all)
  *        ./rsqrt -h       show the usage (also --help)
@@ -225,7 +227,7 @@ static bool looks_like_option(const char *text)
 static void report_bad_input(const char *text)
 {
     const char *problem = looks_like_option(text)
-        ? "unknown option, or option not used alone"
+        ? "unknown or misused option"
         : "not a positive, normal, finite float";
 
     fprintf(stderr, "%s: '%s'\n", problem, text);
@@ -318,12 +320,15 @@ static void print_usage(FILE *stream, const char *program)
             "Usage: %s          compare at sample inputs and summarize "
             "the errors\n"
             "       %s X...     compare at the given inputs only\n"
+            "       %s -r A B   summarize the errors over every float from "
+            "A to B (also --range)\n"
             "       %s -a       summarize the errors over every supported "
             "input (slow; also --all)\n"
             "       %s -h       show this usage (also --help)\n"
-            "Each X must be a positive, normal, finite float "
-            "(%.9g to %.9g).\n",
-            program, program, program, program, FLT_MIN, FLT_MAX);
+            "Each X, A and B must be a positive, normal, finite float "
+            "(%.9g to %.9g),\n"
+            "and A must not exceed B.\n",
+            program, program, program, program, program, FLT_MIN, FLT_MAX);
 }
 
 static bool is_option(const char *arg, const char *short_name,
@@ -360,6 +365,35 @@ static bool print_given_samples(int count, char **texts)
     return true;
 }
 
+/* Summarizes the errors between two bounds given as text. Returns false, after
+ * describing the problem, if the bounds do not form a supported range. */
+static bool print_given_range(const char *first_text, const char *last_text)
+{
+    float first = 0.0F;
+    float last = 0.0F;
+    const bool first_valid = parse_input(first_text, &first);
+    const bool last_valid = parse_input(last_text, &last);
+
+    if (!first_valid) {
+        report_bad_input(first_text);
+    }
+    if (!last_valid) {
+        report_bad_input(last_text);
+    }
+    if (!first_valid || !last_valid) {
+        return false;
+    }
+    if (first > last) {
+        fprintf(stderr, "empty range: '%s' exceeds '%s'\n",
+                first_text, last_text);
+        return false;
+    }
+
+    print_error_summaries(first, last);
+
+    return true;
+}
+
 /* Reports a failed write, such as to a full disk, to the caller. */
 static int finish_output(void)
 {
@@ -379,6 +413,11 @@ int main(int argc, char **argv)
         print_usage(stdout, program);
     } else if (argc == 2 && is_option(argv[1], "-a", "--all")) {
         print_error_summaries(FLT_MIN, FLT_MAX);
+    } else if (argc == 4 && is_option(argv[1], "-r", "--range")) {
+        if (!print_given_range(argv[2], argv[3])) {
+            print_usage(stderr, program);
+            return EXIT_FAILURE;
+        }
     } else if (argc > 1) {
         if (!print_given_samples(argc - 1, argv + 1)) {
             print_usage(stderr, program);
