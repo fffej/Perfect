@@ -138,8 +138,9 @@ def bernoulli_up_to(m_max: int) -> list[Fraction]:
 
 
 def note_g(n: int) -> list[Fraction]:
-    """Return the first n Note G values: modern B_2, B_4, ..., B_{2n}.
+    """Return the first n Note G values: Ada's B_1, ..., B_n.
 
+    Ada's B_k is the modern B_{2k}, so this returns modern B_2, B_4, ..., B_{2n}.
     Each value depends on all lower indices, so this computes B_0 through
     B_{2n} and keeps the even-indexed values from B_2 onward. Numerators and
     denominators grow quickly with n, so this is practical only for modest n.
@@ -222,13 +223,12 @@ def _format_decimal(value: Fraction, digits: int = DEFAULT_DIGITS) -> str:
 def format_row(k: int, value: Fraction) -> str:
     """Format the k-th Note G value with both Ada's and the modern subscript.
 
-    k is 1-based. Ada's B_{2k-1} is the modern B_{2k}, so k=1 gives
-    Ada's B_1, which is the standard B_2.
+    k is 1-based and is also Ada's subscript: Ada's B_k is the modern B_{2k}.
 
     >>> print(format_row(1, Fraction(1, 6)))
     Ada B_1 = standard B_2 = 1/6  (~0.166667)
     >>> print(format_row(2, Fraction(-1, 30)))
-    Ada B_3 = standard B_4 = -1/30  (~-0.033333)
+    Ada B_2 = standard B_4 = -1/30  (~-0.033333)
     >>> format_row(0, Fraction(1))
     Traceback (most recent call last):
     ...
@@ -237,10 +237,8 @@ def format_row(k: int, value: Fraction) -> str:
     if k < 1:
         raise ValueError("k must be at least 1")
 
-    ada_index = 2 * k - 1
-    standard_index = 2 * k
     return (
-        f"Ada B_{ada_index} = standard B_{standard_index} = {value}"
+        f"Ada B_{k} = standard B_{2 * k} = {value}"
         f"  (~{_format_decimal(value)})"
     )
 
@@ -253,7 +251,7 @@ def format_rows(values: Iterable[Fraction]) -> list[str]:
     >>> for line in format_rows([Fraction(1, 6), Fraction(-1, 30)]):
     ...     print(line)
     Ada B_1 = standard B_2 = 1/6  (~0.166667)
-    Ada B_3 = standard B_4 = -1/30  (~-0.033333)
+    Ada B_2 = standard B_4 = -1/30  (~-0.033333)
     >>> format_rows([])
     []
     """
@@ -314,13 +312,13 @@ def main(argv: Sequence[str] | None = None) -> None:
 
     >>> main(["3"])
     Ada B_1 = standard B_2 = 1/6  (~0.166667)
-    Ada B_3 = standard B_4 = -1/30  (~-0.033333)
-    Ada B_5 = standard B_6 = 1/42  (~0.023810)
+    Ada B_2 = standard B_4 = -1/30  (~-0.033333)
+    Ada B_3 = standard B_6 = 1/42  (~0.023810)
     >>> main([])
     Ada B_1 = standard B_2 = 1/6  (~0.166667)
-    Ada B_3 = standard B_4 = -1/30  (~-0.033333)
-    Ada B_5 = standard B_6 = 1/42  (~0.023810)
-    Ada B_7 = standard B_8 = -1/30  (~-0.033333)
+    Ada B_2 = standard B_4 = -1/30  (~-0.033333)
+    Ada B_3 = standard B_6 = 1/42  (~0.023810)
+    Ada B_4 = standard B_8 = -1/30  (~-0.033333)
     >>> main(["0"])  # prints nothing
     """
     args = _build_parser().parse_args(argv)
