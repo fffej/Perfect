@@ -3,9 +3,13 @@
 
 This program prints Bernoulli numbers as exact fractions. Note G includes a
 table showing how Charles Babbage's proposed machine could compute one of
-these numbers from the earlier ones: the fourth that this program prints.
-The program follows the same mathematical method, but not the table step by
-step: each number is found from an equation involving the numbers before it.
+these numbers from the earlier ones: the one Lovelace called B7, which is the
+fourth that this program prints. The program follows the same mathematical
+method, but not the table step by step: each number is found from an equation
+involving the numbers before it.
+
+Lovelace's B1, B3, B5, ... are the numbers now usually called B2, B4, B6, ...
+This program uses her labels unless you ask for --modern ones.
 
 Requires Python 3.8 or later, and nothing outside the standard library.
 
@@ -26,9 +30,6 @@ B1 = 1/6
     0 = -3/10 + 2*(1/6) + B3
     0 = 1/30 + B3
 B3 = -1/30
-
-Lovelace's B1, B3, B5, ... are the numbers now usually called B2, B4, B6, ...
-This program uses her labels unless you ask for --modern ones.
 
 Bernoulli numbers appear throughout mathematics, for example in formulas for
 sums of powers. The fourth powers of the whole numbers from 1 to n can be
