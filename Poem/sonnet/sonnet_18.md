@@ -25,6 +25,19 @@ When in eternal lines to time thou grow’st:
 
 ---
 
+## The Argument at a Glance
+
+A summer’s day sounds like high praise, but for this speaker it is not nearly high enough.
+
+| Lines | Rhyme | Step | In plain English |
+| :--- | :--- | :--- | :--- |
+| 1–4 | *ABAB* | **The comparison** | You are lovelier and gentler than summer, which can be rough and is soon over. |
+| 5–8 | *CDCD* | **The loss** | The sun can scorch or cloud over, and everything beautiful fades sooner or later. |
+| 9–12 | *EFEF* | **The turn** | But *your* summer will not fade, and Death will never claim you, because you will live in poetry. |
+| 13–14 | *GG* | **The promise** | As long as there are people to read this poem, you will live in it. |
+
+This is an English, or Shakespearean, sonnet: three quatrains and a couplet. Yet its main turn, or *volta*, comes where an Italian (Petrarchan) sonnet usually places it, with “But” at line 9. The couplet then clinches the case.
+
 ## Words to Know
 
 | Line | Word or phrase | Meaning |
@@ -42,19 +55,6 @@ When in eternal lines to time thou grow’st:
 | 11 | *shade* | shadow; the realm of the dead, perhaps echoing the “shadow of death” in Psalm 23 |
 | 12 | *lines* | lines of verse; possibly also lines of descent or the threads of life |
 | 12 | *to time thou grow’st* | you are grafted onto time and become inseparable from it |
-
-## The Argument at a Glance
-
-A summer’s day sounds like high praise, but for this speaker it is not nearly high enough.
-
-| Lines | Rhyme | Step | In plain English |
-| :--- | :--- | :--- | :--- |
-| 1–4 | *ABAB* | **The comparison** | You are lovelier and gentler than summer, which can be rough and is soon over. |
-| 5–8 | *CDCD* | **The loss** | The sun can scorch or cloud over, and everything beautiful fades sooner or later. |
-| 9–12 | *EFEF* | **The turn** | But *your* summer will not fade, and Death will never claim you, because you will live in poetry. |
-| 13–14 | *GG* | **The promise** | As long as there are people to read this poem, you will live in it. |
-
-This is an English, or Shakespearean, sonnet: three quatrains and a couplet. Yet its main turn, or *volta*, comes where an Italian (Petrarchan) sonnet usually places it, with “But” at line 9. The couplet then clinches the case.
 
 ## Things to Notice
 
