@@ -22,7 +22,7 @@ Who quenched thee, hissing, in the stream,
 And drew thee, striped with smoke and steam?
 
 When the stars threw down their spears
-And salted all the earth with tears,
+And brined the meadows with their tears,
 Did he who knelt where lambs are born
 Hear thee breathing in the corn?
 
@@ -33,6 +33,5 @@ While something purred to be let in?
 
 Tyger Tyger, burning bright,
 In the forests of the night:
-What immortal hand or eye,
-Having loosed thee, dares to lie
-Down in the dark, and close an eye?
+Does he who loosed thee on the night
+Lie down to sleep without a light?
