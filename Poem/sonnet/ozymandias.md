@@ -77,9 +77,11 @@ He addresses the “Mighty” directly, yet others now decide how he is heard. Y
 | 8 | *mocked* | imitated or copied; also ridiculed |
 | 9 | *pedestal* | the base on which a statue stands |
 | 10 | *Ozymandias* | a Greek name for the pharaoh Ramesses II, derived from part of his throne name |
+| 10 | *King of Kings* | the supreme ruler, above all other kings |
 | 11 | *Works* | great achievements, such as buildings and monuments |
 | 11 | *ye Mighty* | you powerful people, especially rulers |
 | 12 | *Nothing beside* | nothing else |
+| 12 | *Round* | around |
 | 12 | *decay* | the decayed remains |
 | 13 | *colossal* | gigantic (a *colossus* is a huge statue) |
 | 14 | *lone and level* | empty and flat |
@@ -274,7 +276,7 @@ A strong paragraph makes a claim, quotes briefly and explains how particular wor
 
 Here is the stronger opening developed into a paragraph:
 
-> Shelley lets the setting defeat the king without any need for comment. The inscription’s capitalised “Works” promises something magnificent, but it is answered by the blunt statement that “Nothing beside remains.” The word “Nothing” cancels the promise at once, and its stressed first syllable makes the denial hard to miss. The full stop after “remains” then leaves a pause in the middle of line 12, as though there were simply nothing more to show. No one has to tell us that the king was wrong, because the empty space has already done so.
+> Shelley lets the setting defeat the king without any need for comment. The inscription’s capitalised “Works” promises something magnificent, but it is answered by the blunt statement that “Nothing beside remains.” The word “Nothing” cancels that promise, and its stressed first syllable makes the denial hard to miss. The full stop after “remains” then leaves a pause in the middle of line 12, as though there were simply nothing more to show. No one has to tell us that the king was wrong, because the empty space has already done so.
 
 **Your turn:** find the claim, the evidence, the explanation and the conclusion in this example.
 
@@ -293,7 +295,7 @@ Here is the stronger opening developed into a paragraph:
 <details>
 <summary>Compare with one possible challenge</summary>
 
-“The setting does not wholly defeat the king, since his ‘sneer of cold command’ and his boast ‘survive’ to be imagined by readers long after his city has gone.”
+“The setting does not wholly defeat the king, since the passions behind his ‘sneer of cold command’ still ‘survive’ for others to see, long after his other works have vanished.”
 
 How would you answer this objection?
 
