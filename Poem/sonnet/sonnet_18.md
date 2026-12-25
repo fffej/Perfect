@@ -33,16 +33,16 @@ Should I compare you to a summer’s day? You are lovelier and gentler than that
 
 | Line | Word or phrase | Meaning |
 | ---: | :--- | :--- |
-| 1 | *thee* | you (also *thou*, “you,” and *thy*, “your”) |
+| 1 | *thee* | you (as are *thou*; *thy* means “your”) |
 | 2 | *temperate* | mild; also even-tempered and self-controlled |
 | 3 | *darling* | dearly loved, precious |
-| 3 | *May* | in the calendar then used in England, May ran into what is now June |
+| 3 | *May* | under the calendar then used in England, May ran into what is now June |
 | 4 | *lease* | allotted term |
 | 4 | *date* | duration, especially the fixed term of a lease |
 | 5 | *Sometime* | sometimes |
 | 5 | *eye of heaven* | the sun |
 | 6 | *complexion* | face, appearance; also temperament |
-| 7 | *fair from fair* | the first *fair* is a beautiful thing, the second is beauty |
+| 7 | *fair from fair* | every beautiful thing (*fair*) declines from its beauty (*fair*) |
 | 8 | *untrimm’d* | stripped of ornament; possibly also a nautical image of untrimmed sails |
 | 10 | *fair* | beauty |
 | 10 | *ow’st* | own, possess |
@@ -58,7 +58,7 @@ Should I compare you to a summer’s day? You are lovelier and gentler than that
 | 1–4 | **The comparison fails** | The speaker proposes a likeness and at once finds it inadequate: summer is too rough and too brief. |
 | 5–8 | **Everything fades** | The complaint widens from summer to all beautiful things, undone by accident or by the course of nature. |
 | 9–12 | **The turn** | “But” makes the beloved an exception, whose beauty will not fade and whom Death cannot claim. |
-| 13–14 | **The promise** | The couplet confirms how: the poem will keep the beloved alive. |
+| 13–14 | **The promise** | The couplet explains how: the poem will keep the beloved alive. |
 
 ## Things to Notice
 
@@ -68,12 +68,13 @@ Should I compare you to a summer’s day? You are lovelier and gentler than that
 - **Excess and balance.** Summer is “*too* short” and sometimes “*too* hot.” The beloved is “temperate.”
 - **Repetition.** “Nor … Nor” builds the defiance of lines 10–11, while “So long … So long” and “this … this” give the couplet its certainty.
 - **Plain words.** Every word in the couplet has just one syllable. The poem’s largest claim is made in its simplest language.
+- **The last word.** A poem that boasts of its own power still ends on “thee.”
 
 ## Context
 
 Sonnet 18 belongs to the group usually called the “Fair Youth” sonnets (1–126), generally read as addressed to a young man, although this poem never specifies the beloved’s sex. The first seventeen chiefly urge him to have children so that his beauty will survive. Sonnets 15–17 begin to suggest that verse might preserve him too, but in Sonnet 18 poetry takes on the task alone.
 
-The boast that poetry can outlast death was already old, found in classical poets such as Horace and Ovid. It makes this poem as much about the power of verse as about the beloved. We learn almost nothing about what this person looks like, and the sonnet never names them. Its promise has therefore come true in an odd way: the verse has survived for centuries, while the identity of its subject remains uncertain.
+The boast that poetry can outlast death was already old, found in classical poets such as Horace and Ovid. It makes this poem as much about the power of verse as about the beloved, whom it never names and scarcely describes. Its promise has therefore come true in an odd way: the verse has survived for centuries, while the identity of its subject remains uncertain.
 
 ## Form
 
@@ -88,7 +89,7 @@ This is the underlying pattern, though a natural reading would probably put less
 ## Questions to Consider
 
 1. Is the poem more a tribute to the beloved or to the poet’s own skill?
-2. What kind of life can a poem give someone it never names or describes in detail?
+2. What kind of life can a poem give someone it never names?
 3. The speaker opens with a modest question and ends with a promise of immortality. At what point does the confidence take over?
 4. The promise holds only “So long as men can breathe, or eyes can see.” How eternal is that?
 5. Read the poem aloud. Where does your voice want to break from the regular meter, and what do those moments emphasize?
