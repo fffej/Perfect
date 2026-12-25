@@ -2,11 +2,11 @@
 
 *Percy Bysshe Shelley (1792–1822)*
 
-**In this guide:** [The poem](#the-poem) · [Understanding the poem](#understanding-the-poem) · [Looking closer](#looking-closer) · [Background](#background) · [A companion poem](#a-companion-poem) · [Your response](#your-response)
+**In this guide:** [The poem](#the-poem) · [First responses](#first-responses) · [Looking closer](#looking-closer) · [Background](#background) · [A companion poem](#a-companion-poem) · [Your response](#your-response)
 
 **The big question:** what lasts, and who decides how we are remembered?
 
-**How to use this guide:** try each question before opening the answer beneath it. The answers to interpretive questions are suggestions, so disagree with them if the text lets you.
+**How to use this guide:** try each question before opening the answer beneath it. Answers to interpretive questions are suggestions, so disagree with them if the text lets you.
 
 **Before you read:** picture a statue built to make people afraid. What expression is on its face? What is written underneath? Jot down your answers. You will return to them at the end.
 
@@ -14,7 +14,7 @@
 
 ## The poem
 
-**First reading:** read it aloud, following the punctuation instead of pausing at the end of every line. Notice where your voice changes. (*Ozymandias* is often said *oz-ee-MAN-dee-us*, though in line 10 the last two syllables slide together to fit the rhythm.) If a word puzzles you, see [Words and phrases](#words-and-phrases).
+Read it aloud, following the punctuation instead of pausing at the end of every line. Notice where your voice changes. (*Ozymandias* is often said *oz-ee-MAN-dee-us*, though in line 10 the last two syllables slide together to fit the rhythm.)
 
 I met a traveller from an antique land,\
 Who said—“Two vast and trunkless legs of stone\
@@ -31,9 +31,33 @@ Nothing beside remains. Round the decay\
 Of that colossal Wreck, boundless and bare\
 The lone and level sands stretch far away.”
 
-**Pause:** which single image stays with you, and why?
+### Words and phrases
 
-**Quick check:** which parts of the monument are left, and where is each one?
+| Line | Word or phrase | Meaning |
+|---|---|---|
+| 1 | *antique* | ancient |
+| 2 | *trunkless* | without a torso |
+| 4 | *visage* | face |
+| 6 | *Tell* | show, make clear |
+| 6 | *read* | understood (past tense, said “red”) |
+| 7 | *yet* | still |
+| 7 | *survive* | continue to exist; also *outlive* |
+| 8 | *mocked* | imitated or copied; also ridiculed |
+| 8 | *fed* | nourished |
+| 9 | *pedestal* | the base on which a statue stands |
+| 10 | *Ozymandias* | a Greek name for the pharaoh Ramesses II, taken from part of his throne name |
+| 11 | *ye Mighty* | you powerful people, especially rulers |
+| 12 | *Nothing beside* | nothing else |
+| 12 | *decay* | decayed remains |
+| 13 | *colossal* | gigantic (a *colossus* is a huge statue) |
+
+---
+
+## First responses
+
+**Start with yourself:** which single image stays with you, and why?
+
+**Picture it:** sketch the scene. Which parts of the monument are left, and where is each one?
 
 <details>
 <summary>Check your answer</summary>
@@ -42,7 +66,7 @@ Two legs still stand in the desert. Near them lies the face, shattered and half 
 
 </details>
 
-**Second reading:** mark each place where one voice hands over to another. How many voices can you find?
+**Listen again:** mark each place where one voice hands over to another. How many voices can you find?
 
 <details>
 <summary>Check your answer</summary>
@@ -53,7 +77,7 @@ There are three speaking voices:
 - the **traveller**, who takes over in line 2 and continues to the end
 - the **king**, quoted by the traveller in lines 10–11
 
-The punctuation shows the layers: double quotation marks for the traveller, and single marks inside them for the king. His words reach us along a chain:
+Double quotation marks show the traveller’s words, and single marks inside them show the king’s. His boast reaches us along a chain:
 
 **inscription → traveller → speaker → reader**
 
@@ -61,42 +85,10 @@ The king addresses the “Mighty” directly, yet others now decide how he is he
 
 </details>
 
----
-
-## Understanding the poem
-
-### Words and phrases
-
-| Line | Word or phrase | Meaning |
-|---|---|---|
-| 1 | *antique* | ancient |
-| 2 | *trunkless* | without a torso |
-| 4 | *visage* | face |
-| 6 | *Tell* | show, make clear |
-| 6 | *read* | understood (past tense, said “red”, rhyming with *fed*) |
-| 7 | *yet* | still |
-| 7 | *survive* | continue to exist; also *outlive* |
-| 7 | *stamped* | pressed or imprinted |
-| 8 | *mocked* | imitated or copied; also ridiculed |
-| 8 | *fed* | nourished |
-| 9 | *pedestal* | the base on which a statue stands |
-| 10 | *Ozymandias* | a Greek name for the pharaoh Ramesses II, taken from part of his throne name |
-| 10 | *King of Kings* | the supreme ruler, above all other kings |
-| 11 | *Works* | great achievements, such as buildings and monuments |
-| 11 | *ye Mighty* | you powerful people, especially rulers |
-| 12 | *Nothing beside* | nothing else |
-| 12 | *Round* | around |
-| 12 | *decay* | decayed remains |
-| 13 | *colossal* | gigantic (a *colossus* is a huge statue) |
-| 13 | *boundless* | without limit |
-| 14 | *lone and level* | empty and flat |
-
-### How the poem moves
-
-Sum up the poem in one sentence. Then trace where your eye is led, and compare your route with the one below.
+**Follow your eye:** where does the poem direct your attention, and in what order?
 
 <details>
-<summary>Follow the movement</summary>
+<summary>Compare your route</summary>
 
 | Lines | Focus | What happens |
 |---|---|---|
@@ -116,12 +108,16 @@ Sum up the poem in one sentence. Then trace where your eye is led, and compare y
 
 ### Untangling lines 6–8
 
-The grammar here is famously knotted. Work out three things: what is doing the telling, what *survives* what, and *whose* are the “hand” and the “heart”? If you get stuck, try reading *survive* as “outlive”.
+The grammar here is famously knotted. Take it one step at a time:
+
+1. What is doing the telling?
+2. What *survives* what? (Try reading *survive* as “outlive”.)
+3. Whose are the “hand” and the “heart”?
 
 <details>
 <summary>Untie the knot</summary>
 
-The frown, lip and sneer do the telling. The key to the rest is that *survive* takes an object: the passions outlive the hand and the heart. *Them* in line 8 means the passions too. In plainer order:
+The frown, lip and sneer do the telling. *Survive* takes an object: the passions outlive the hand and the heart. *Them* in line 8 means the passions too. In plainer order:
 
 > The frown, lip and sneer show that the sculptor understood those passions well. The passions, stamped on lifeless stone, have outlived both the hand that mocked them and the heart that fed them.
 
@@ -133,15 +129,20 @@ The hand is the sculptor’s. The heart is usually taken to be the king’s, nou
 
 ### The irony of line 11
 
-**Irony** arises when words or events turn out to mean something different from what was intended. The king meant that rivals should despair of ever equalling his works. Among the ruins, the words suggest a different reason for despair: the rivals’ own works will fare no better. The inscription has not changed, but its surroundings have reversed its force.
+**Irony** arises when words or events turn out to mean something different from what was intended. Read line 11 aloud twice, first as the king intends it and then as it sounds among the ruins. Which words do you stress each time? Why should the “Mighty” despair in each reading?
 
-**Try it:** read line 11 aloud twice, first as the king intends it and then as it sounds among the ruins. Which words do you stress each time?
+<details>
+<summary>One way to answer</summary>
+
+The king means that rivals should despair of ever equalling his works. Among the ruins, the words suggest that the rivals’ own works will fare no better. The inscription has not changed, but its surroundings have reversed its force.
+
+</details>
 
 ### The last three lines
 
-The grandest claim in the poem is followed at once by its barest statement: “Nothing beside remains.” Neither the speaker nor the traveller states a moral. The eye simply moves outward, past the “colossal Wreck”, to sand that seems to have no end.
+The grandest claim in the poem is followed at once by its barest statement: “Nothing beside remains.” Neither the speaker nor the traveller states a moral. The eye simply moves outward to sand that seems to have no end.
 
-**Notice:** “Wreck” has a capital letter, like “Works” in line 11. What happens if you set the two words side by side?
+**Compare:** “Works” (line 11) and “Wreck” (line 13) both have capital letters. What happens if you set the two words side by side?
 
 <details>
 <summary>One way to answer</summary>
@@ -152,13 +153,18 @@ The king points proudly to his “Works”; what the traveller finds is a “Wre
 
 ### A restless sonnet
 
-A **sonnet** is a fourteen-line poem. This one is mainly in **iambic pentameter**: five beats to a line, each usually made of an unstressed syllable followed by a stressed one. The last line is a clear example. Tap the beats as you read it:
+A **sonnet** is a fourteen-line poem. This one is mainly in **iambic pentameter**: five beats to a line, each usually made of an unstressed syllable followed by a stressed one. Tap the beats of the last line:
 
 > the **LONE** | and **LEV** | el **SANDS** | stretch **FAR** | a**WAY**
 
 After the disruptions earlier in the poem, this steady line sounds calm and unhurried, as flat and even as the sands it describes.
 
-The **rhyme scheme** (the pattern of line endings, with a new letter for each new rhyme) is *ABABACDCEDEFEF*:
+Now work out the **rhyme scheme** (the pattern of line endings, with a new letter for each new rhyme). Which rhymes are only approximate?
+
+<details>
+<summary>Check your answer</summary>
+
+The scheme is *ABABACDCEDEFEF*:
 
 | Rhyme | Lines | Words |
 |---|---|---|
@@ -169,12 +175,16 @@ The **rhyme scheme** (the pattern of line endings, with a new letter for each ne
 | E | 9, 11, 13 | *appear, despair, bare* |
 | F | 12, 14 | *decay, away* |
 
+*Stone* / *frown* and *appear* / *despair* are approximate rhymes.
+
+</details>
+
 This interlocking pattern follows neither of the two best-known sonnet forms, but recalls both:
 
 - An **Italian (Petrarchan)** sonnet has a turn (***volta***, a shift in direction) where its first eight lines (the **octave**) give way to its last six (the **sestet**). Here the poem moves from the face to the inscription at line 9. The turn is gentle, since one sentence carries on across it.
 - The alternating rhymes suggest the **English (Shakespearean)** form, though there is no closing couplet.
 
-The rhyme *things* / *Kings* crosses from octave to sestet, binding the two together and pairing royalty with lifeless objects. Some rhymes are only approximate, such as *stone* / *frown* and *appear* / *despair*.
+The rhyme *things* / *Kings* crosses from octave to sestet, binding the two together and pairing royalty with lifeless objects.
 
 ### Sound and rhythm
 
@@ -188,7 +198,7 @@ The rhyme *things* / *Kings* crosses from octave to sestet, binding the two toge
 
 ### Themes
 
-Each reading below can be challenged. Test both sides against the text.
+Test both sides of each reading against the text.
 
 | Theme | In the poem | One reading | But consider |
 |---|---|---|---|
@@ -202,7 +212,7 @@ Each reading below can be challenged. Test both sides against the text.
 
 **The poet and the contest.** Shelley was a political radical and a fierce critic of monarchy and tyranny. He wrote the poem in late 1817 in a friendly competition with the writer Horace Smith, who produced a sonnet on the same subject. Shelley’s poem first appeared in *The Examiner* on 11 January 1818, under the pen name “Glirastes” (“dormouse-lover”, a playful nod to his pet name for Mary Shelley). It was later collected in *Rosalind and Helen* (1819).
 
-**The king.** Ramesses II ruled Egypt for more than sixty years in the thirteenth century BCE and was a great builder of monuments. The poem’s inscription echoes one recorded by the ancient Greek historian Diodorus Siculus: “King of Kings am I, Osymandias. If anyone would know how great I am and where I lie, let him surpass one of my works.” Shelley keeps the royal title and the challenge, but replaces the invitation to surpass the king with a command to despair. What difference does that change make to the king’s character?
+**The king.** Ramesses II ruled Egypt for more than sixty years in the thirteenth century BCE and was a great builder of monuments. The poem’s inscription echoes one recorded by the ancient Greek historian Diodorus Siculus: “King of Kings am I, Osymandias. If anyone would know how great I am and where I lie, let him surpass one of my works.” Shelley keeps the royal title and the challenge, but replaces the invitation to surpass the king with a command to despair. What difference does that make to the king’s character?
 
 <details>
 <summary>One way to answer</summary>
@@ -239,7 +249,7 @@ Smith’s sonnet appeared in *The Examiner* on 1 February 1818, also under the t
 
 ### Two answers to one subject
 
-Note two similarities and two differences of your own, then compare them with the notes below.
+Find two similarities and two differences, then compare them with the notes below.
 
 <details>
 <summary>Compare your notes</summary>
@@ -306,19 +316,7 @@ Here is the stronger opening developed into a paragraph:
 
 > Shelley lets the setting defeat the king without any need for comment. The inscription’s command to “Look on my Works” promises something magnificent, but it is answered by the blunt statement that “Nothing beside remains.” The word “Nothing” cancels that promise, and its stressed first syllable makes the denial hard to miss. The full stop after “remains” then leaves a pause in the middle of line 12, as though there were simply nothing more to show. No one has to tell us that the king was wrong, because the empty space has already done so.
 
-**Your turn:** find the claim, the evidence, the explanation and the conclusion in this example.
-
-<details>
-<summary>Check your answer</summary>
-
-- **Claim:** the first sentence.
-- **Evidence:** “Look on my Works” and “Nothing beside remains.”
-- **Explanation:** how the word “Nothing”, its stress and the full stop shape the effect.
-- **Conclusion:** the last sentence, which links the details back to the claim.
-
-</details>
-
-**Push further:** write one sentence that challenges this paragraph, using evidence from the poem.
+**Push back:** write one sentence that challenges this paragraph, using evidence from the poem.
 
 <details>
 <summary>Compare with one possible challenge</summary>
@@ -329,7 +327,7 @@ How would you answer this objection?
 
 </details>
 
-Then write a paragraph of your own about the sculptor, using no more than two short quotations. If you need a way in, try one of these:
+**Your turn:** write a paragraph about the sculptor, using no more than two short quotations. If you need a way in, try one of these:
 
 - “Shelley presents the sculptor as more perceptive than his ruler because …”
 - “The word ‘mocked’ suggests that …”
