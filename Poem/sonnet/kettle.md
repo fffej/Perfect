@@ -17,9 +17,9 @@ too soon, too hot, I drank mine down.
 The yard came back in streaks and drops:
 the gate, the bin, next door's one light.
 The kettle, talked out for the night,
-still clicked, with longer, longer stops.
-And yours sat steaming where it stood
-the nights you sat and knocked my knee.
+still clicked, with long and longer stops.
+And yours stood steaming by the chair
+where you would blow, and bump my knee.
 You never could let hot tea be.
-I held it while the heat was good,
+I held it while the heat was there,
 and after, while it cooled on me.
