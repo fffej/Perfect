@@ -368,6 +368,14 @@ static void print_usage(const char *program)
     for (size_t v = 0; v < ARRAY_LEN(variants); v++) {
         printf("  %-8s  %s\n", variants[v].name, variants[v].description);
     }
+    puts("Errors are relative to 1/sqrt(x) computed in double precision. A "
+         "positive\n"
+         "signed error means the result is too large. The bits column is\n"
+         "-log2 of the worst error.");
+    printf("Exit status: %d on success, %d if the output could not be "
+           "written,\n"
+           "%d for invalid arguments.\n",
+           EXIT_SUCCESS, EXIT_FAILURE, EXIT_USAGE);
 }
 
 static bool is_option(const char *arg, const char *short_name,
