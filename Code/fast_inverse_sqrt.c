@@ -9,9 +9,9 @@
  *     y1 = y0 * (1.5 - 0.5 * x * y0 * y0)
  *
  * The worst-case relative error over all positive normal floats is about
- * 0.175%. main() checks the special-case behavior, then exhaustively tests
- * every positive normal float (about 2.1 billion values; this takes tens of
- * seconds on a typical machine).
+ * 0.175%. main() checks special-case behavior, then exhaustively tests every
+ * positive normal float (about 2.1 billion values; tens of seconds on a
+ * typical machine).
  *
  * Requires C11 and IEEE 754 binary32 floats (checked at compile time).
  *
@@ -142,9 +142,9 @@ static void print_samples(void)
 
 /*
  * Exhaustive sweep over all positive normal floats. Their bit patterns are
- * contiguous from FIRST_NORMAL_BITS to LAST_NORMAL_BITS, so the loop visits
- * each one exactly once. The loop variable is tested against the last
- * pattern before incrementing, so it never overflows.
+ * contiguous from FIRST_NORMAL_BITS to LAST_NORMAL_BITS, so each is visited
+ * exactly once. The loop checks for the last pattern before incrementing,
+ * so the counter never overflows.
  */
 static void sweep(double *max_rel_out, uint32_t *worst_bits_out)
 {
