@@ -41,6 +41,9 @@
 /* Large enough for any float written by format_float. */
 #define FLOAT_TEXT_SIZE 32
 
+/* Width of the variant names in the reports; no name may be longer. */
+#define NAME_WIDTH 8
+
 /* Measurements over at least this many floats report their progress. */
 #define PROGRESS_THRESHOLD (UINT32_C(1) << 28)
 
@@ -96,10 +99,14 @@ static inline float initial_guess(float x, uint32_t magic)
  * from, so the errors lean to one side.
  *
  * x * y * y is evaluated before halving. It is close to 1 for a good guess,
- * whereas 0.5F * x would be subnormal for the smallest supported inputs. */
+ * whereas 0.5F * x would be subnormal for the smallest supported inputs.
+ *
+ * C allows intermediate results to carry extra precision, and a return
+ * statement need not discard it. The casts here and in the other variants do,
+ * so that the errors measured are those of float results. */
 static inline float newton_step(float x, float y)
 {
-    return y * (1.5F - 0.5F * (x * y * y));
+    return (float)(y * (1.5F - 0.5F * (x * y * y)));
 }
 
 /* The original first guess, without any refinement. */
@@ -128,13 +135,13 @@ static float tuned_rsqrt(float x)
 {
     const float y = initial_guess(x, TUNED_MAGIC);
 
-    return y * (TUNED_SCALE * (TUNED_OFFSET - x * y * y));
+    return (float)(y * (TUNED_SCALE * (TUNED_OFFSET - x * y * y)));
 }
 
 /* The baseline: a square root and a division in single precision. */
 static float library_rsqrt(float x)
 {
-    return 1.0F / sqrtf(x);
+    return (float)(1.0F / sqrtf(x));
 }
 
 /* The functions to compare. All reports, and the list of variants in the
@@ -183,7 +190,7 @@ static void print_sample_header(void)
     puts("Signed relative error at sample inputs:");
     printf("%14s %12s", "x", "exact");
     for (size_t v = 0; v < ARRAY_LEN(variants); v++) {
-        printf(" %8s error", variants[v].name);
+        printf(" %*s error", NAME_WIDTH, variants[v].name);
     }
     putchar('\n');
 }
@@ -328,16 +335,16 @@ static void print_error_summaries(float first, float last)
     }
     measure_errors(first, count, stats);
 
-    printf("%-8s %12s %6s %14s %12s %12s %12s %12s\n",
-           "variant", "worst", "bits", "worst at x", "mean", "RMS", "lowest",
-           "highest");
+    printf("%-*s %12s %6s %14s %12s %12s %12s %12s\n",
+           NAME_WIDTH, "variant", "worst", "bits", "worst at x", "mean",
+           "RMS", "lowest", "highest");
 
     for (size_t v = 0; v < ARRAY_LEN(variants); v++) {
         char worst_text[FLOAT_TEXT_SIZE];
 
-        printf("%-8s %11.4g%% %6.1f %14s %11.4g%% %11.4g%% "
+        printf("%-*s %11.4g%% %6.1f %14s %11.4g%% %11.4g%% "
                "%+11.4g%% %+11.4g%%\n",
-               variants[v].name, 100.0 * stats[v].worst,
+               NAME_WIDTH, variants[v].name, 100.0 * stats[v].worst,
                -log2(stats[v].worst),
                format_float(stats[v].worst_x, worst_text),
                100.0 * stats[v].total / count,
@@ -372,7 +379,8 @@ static void print_usage(const char *program)
            program, program);
     puts("\nVariants compared:");
     for (size_t v = 0; v < ARRAY_LEN(variants); v++) {
-        printf("  %-8s  %s\n", variants[v].name, variants[v].description);
+        printf("  %-*s  %s\n", NAME_WIDTH, variants[v].name,
+               variants[v].description);
     }
     puts("\n"
          "Errors are relative to 1/sqrt(x) computed in double precision. A "
