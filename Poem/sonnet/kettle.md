@@ -18,8 +18,8 @@ The yard came back in streaks and drops:
 the gate, the bin, next door's one light.
 The kettle, talked out for the night,
 still clicked, with long and longer stops.
-And yours stood steaming by the chair
-where you would blow, and bump my knee.
-You never could let hot tea be.
+And yours stood steaming by the chair.
+*Wait,* you would say, and bump my knee,
+and blow on yours, and let it be.
 I held it while the heat was there,
 and after, while it cooled on me.
