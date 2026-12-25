@@ -16,8 +16,8 @@
  *   - Each source is a separate heap block of exactly soff + n shorts, so an
  *     overread of a non-empty source is out of bounds. Value checks cannot see
  *     overreads; AddressSanitizer can. An empty source gets one spare short,
- *     because malloc(0) may return NULL, so overreads of an empty source are
- *     not detectable.
+ *     because malloc(0) may return NULL. Overreads of an empty source are
+ *     therefore not detectable.
  *   - The source is checked for modification after each copy.
  *   - Before the real run, deliberately broken copies (mutants) must each be
  *     rejected in exactly the cases where they are wrong, and accepted
@@ -57,8 +57,8 @@ enum {
 /* duff_copy()'s case labels are written out for exactly UNROLL == 8. */
 static_assert(UNROLL == 8, "duff_copy's case labels are written for UNROLL == 8");
 
-/* Lengths of at least two full passes must be tested, so the loop body runs
- * more than once for some remainders. */
+/* At least two full passes must be tested, so the loop body runs more than
+ * once for some remainders. */
 static_assert(MAX_LEN >= 2 * UNROLL, "MAX_LEN must cover several passes");
 
 /* The broken copies write one short before and one short after the copy, so
@@ -68,8 +68,8 @@ static_assert(GUARD >= 1, "GUARD must hold the out-of-bounds writes of the mutan
 /* Source values must be distinct, so the step must be positive. */
 static_assert(SRC_STEP > 0, "source values must be distinct");
 
-/* Source values must fit in a short. The smallest is SRC_OFFSET and the
- * largest is SRC_TOP, because the step is positive. */
+/* Source values must fit in a short. Because the step is positive, the
+ * smallest is SRC_OFFSET and the largest is SRC_TOP. */
 static_assert(SRC_OFFSET >= SHRT_MIN && SRC_TOP <= SHRT_MAX,
               "source values must fit in a short");
 
@@ -90,6 +90,8 @@ static_assert(CLOBBER != SENTINEL,
 static_assert((((CLOBBER - SRC_OFFSET) % SRC_STEP) + SRC_STEP) % SRC_STEP != 0,
               "CLOBBER must not equal any source value");
 
+/* If the compiler does not support the attribute, -Wimplicit-fallthrough may
+ * still warn, and -Werror will turn that into a build failure. */
 #if defined(__has_attribute)
 #  if __has_attribute(fallthrough)
 #    define FALL_THROUGH __attribute__((fallthrough))
@@ -219,7 +221,7 @@ static void zero_remainder_drops_one(short *restrict to, const short *restrict f
 
 /* Broken copy: mishandles only counts that need a partial pass after at least
  * one full pass. Wrong exactly when count > UNROLL and count % UNROLL != 0.
- * Single-pass counts are correct, so only the multi-pass cases can catch it. */
+ * Single-pass counts are correct, so only multi-pass cases can catch it. */
 static void partial_after_full_drops_one(short *restrict to, const short *restrict from, size_t count)
 {
     if (count > UNROLL && count % UNROLL != 0)
@@ -334,8 +336,8 @@ static bool run_case(const copy_case *c, copy_fn copy, char *why)
     const size_t src_len = c->soff + c->n;
 
     /* malloc(0) may return NULL, which would look like an allocation failure,
-     * so an empty source gets one spare short. Its overreads are not
-     * detectable. */
+     * so an empty source gets one spare short. Overreads of an empty source
+     * are not detectable. */
     const size_t src_alloc = src_len ? src_len : 1;
 
     short *src_mem = malloc(src_alloc * sizeof *src_mem);
