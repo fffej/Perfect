@@ -24,9 +24,9 @@ And drew thee dripping, striped with steam?
 When all the stars stood sentry-still
 And frost came feeling down the hill,
 Did he who knelt where lambs are born
-Hear breathing in the standing corn?
+Hear breathing underneath the thorn?
 
-Did he rise and bar the door,
+And did he rise and bar the door,
 And count his lambs, and count once more,
 And tuck the least beneath his chin
 While something purred to be let in?
@@ -34,4 +34,4 @@ While something purred to be let in?
 Tyger Tyger, burning bright,
 In the forests of the night:
 What immortal heart could bear
-To bar the door, and leave thee there?
+To turn the key, and leave thee there?
