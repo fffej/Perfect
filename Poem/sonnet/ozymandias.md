@@ -4,6 +4,8 @@
 
 **In this guide:** [The poem](#the-poem) · [Understanding it](#understanding-the-poem) · [Looking closer](#looking-closer) · [Background](#background) · [Comparing](#a-companion-poem) · [Responding](#your-response)
 
+**The big question:** what lasts, and who decides how we are remembered?
+
 **Before you read:** picture a statue built to make people afraid. What would its face look like? What might be written underneath? Jot down your answers so you can return to them.
 
 ---
@@ -71,7 +73,7 @@ The once-mighty ruler reaches us only at several removes. He claims to address t
 | 6 | *Tell* | show (the frown, lip and sneer do the telling) |
 | 6 | *read* | understood (past tense, pronounced “red”) |
 | 7 | *yet* | still |
-| 7 | *survive* | outlive (the passions outlive the hand and heart of line 8) |
+| 7 | *survive* | outlive (see [lines 6–8](#untangling-lines-68) below) |
 | 7 | *stamped* | pressed or imprinted |
 | 8 | *mocked* | imitated, with a suggestion of “ridiculed” |
 | 8 | *fed* | nourished (the passions) |
@@ -104,7 +106,7 @@ Before looking at the table, try summing up the poem in one sentence. Then trace
 
 ### Untangling lines 6–8
 
-The grammar is famously knotted. The key is that *survive* here takes an object: the passions survive (outlive) the hand and the heart. In plainer order:
+The grammar is famously knotted. The key is that *survive* here takes an object: the passions survive (outlive) the hand and the heart. *Them* in line 8 means the passions too. In plainer order:
 
 > The frown, lip and sneer show that the sculptor read those passions well. The passions, stamped on lifeless stone, still outlive both the hand that mocked them and the heart that fed them.
 
@@ -112,7 +114,9 @@ The hand is the sculptor’s. The heart is usually taken to be the king’s, fee
 
 ### The irony of line 11
 
-The king meant that rivals should despair of ever equalling his works. Amid the ruins, the words suggest a different reason for despair: the rivals’ own works will fare no better. The inscription has not changed, but its surroundings have reversed its force.
+**Irony** arises when words or events turn out to mean something different from what was intended. The king meant that rivals should despair of ever equalling his works. Amid the ruins, the words suggest a different reason for despair: the rivals’ own works will fare no better. The inscription has not changed, but its surroundings have reversed its force.
+
+**Try it:** read line 11 aloud twice, first as the king intends it and then as it sounds among the ruins. What changes in your voice?
 
 ### The last three lines
 
@@ -120,7 +124,7 @@ The grandest claim in the poem is followed at once by its barest statement: “N
 
 ### A restless sonnet
 
-A sonnet is a fourteen-line poem. This one is mainly in iambic pentameter: five beats to a line, in an unstressed–stressed pattern. The last line is a clear example:
+A **sonnet** is a fourteen-line poem. This one is mainly in **iambic pentameter**: five beats to a line, in an unstressed–stressed pattern. The last line is a clear example:
 
 > the **LONE** | and **LEV** | el **SANDS** | stretch **FAR** | a**WAY**
 
@@ -135,7 +139,7 @@ Its interlocking rhyme scheme (*ABABACDCEDEFEF*) follows neither the Italian (Pe
 | E | 9, 11, 13 | *appear, despair, bare* |
 | F | 12, 14 | *decay, away* |
 
-- As in an Italian sonnet, there is a turn (or *volta*) around line 9, here from the face to the inscription. It is gentle, since the same sentence carries on across it.
+- As in an Italian sonnet, there is a turn (or ***volta***) around line 9, here from the face to the inscription. It is gentle, since the same sentence carries on across it.
 - The alternating rhymes suggest the English form, though there is no closing couplet.
 - The rhyme *things* / *Kings* crosses the division between the first eight lines and the last six, binding the two together and pairing royalty with lifeless objects.
 - Some rhymes are only approximate, such as *stone* / *frown* and *appear* / *despair*.
@@ -144,8 +148,8 @@ Its interlocking rhyme scheme (*ABABACDCEDEFEF*) follows neither the Italian (Pe
 
 - **Stressed openings:** several lines disturb the expected beat by starting on a stressed syllable: “**Stand** in the desert,” “**Look** on my Works,” “**Noth**ing beside remains.”
 - **Harsh consonants:** the hard *c* sounds of “cold command” give the king’s expression a cutting edge.
-- **A sudden stop:** the full stop after “Nothing beside remains” creates a strong pause within line 12 (a *caesura*), puncturing the boast.
-- **A long release:** the final sentence then flows across the line endings (*enjambment*), while the alliteration of “boundless and bare” and “lone and level” helps to draw out an unbroken expanse.
+- **A sudden stop:** the full stop after “Nothing beside remains” creates a strong pause within line 12 (a ***caesura***), puncturing the boast.
+- **A long release:** the final sentence then flows across the line endings (***enjambment***), while the **alliteration** (repeated opening sounds) of “boundless and bare” and “lone and level” helps to draw out an unbroken expanse.
 
 ### Themes
 
@@ -297,4 +301,4 @@ For example, you might begin:
 
 **Then check:** read your lines aloud. If any line explains what the reader should think, try cutting it or replacing it with something the reader can see.
 
-**One last look:** return to the statue you imagined before reading. Would you now change its face, its inscription or its surroundings? Why?
+**One last look:** return to the statue you imagined before reading. Would you now change its face, its inscription or its surroundings? Why? Then answer the big question in a sentence: what lasts, and who decides how we are remembered?
