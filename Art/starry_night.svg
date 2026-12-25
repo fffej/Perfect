@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="400" height="300" viewBox="0 0 400 300">
-  <title>The Starry Night, after Van Gogh</title>
-  <desc>A night sky of swirling blue brushwork over a sleeping village, with a glowing moon, bright stars and a dark cypress in the foreground.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="300" viewBox="0 0 400 300" role="img" aria-labelledby="title desc">
+  <title id="title">The Starry Night, after Van Gogh</title>
+  <desc id="desc">A night sky of swirling blue brushwork over a sleeping village, with a glowing moon, bright stars and a dark cypress in the foreground.</desc>
   <defs>
     <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0" stop-color="#0a1647"/>
@@ -49,17 +49,18 @@
       <feTurbulence type="fractalNoise" baseFrequency="0.035 0.08" numOctaves="3" seed="7" result="noise"/>
       <feDisplacementMap in="SourceGraphic" in2="noise" scale="9" xChannelSelector="R" yChannelSelector="G"/>
     </filter>
-    <filter id="soft" x="-50%" y="-50%" width="200%" height="200%">
-      <feGaussianBlur stdDeviation="1.2"/>
+    <filter id="cypressPaint" x="-10%" y="-5%" width="120%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.05 0.12" numOctaves="3" seed="11" result="noise"/>
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="6" xChannelSelector="R" yChannelSelector="G"/>
     </filter>
     <filter id="bloom" x="-100%" y="-100%" width="300%" height="300%">
       <feGaussianBlur stdDeviation="4"/>
     </filter>
-    <filter id="canvas" x="0" y="0" width="100%" height="100%">
-      <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="3" result="grain"/>
-      <feColorMatrix in="grain" type="saturate" values="0"/>
+    <filter id="grain" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="3" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
       <feComponentTransfer>
-        <feFuncA type="linear" slope="0.1"/>
+        <feFuncA type="linear" slope="0.12"/>
       </feComponentTransfer>
     </filter>
   </defs>
@@ -75,6 +76,7 @@
     <path d="M-10,190 C30,160 60,176 100,160" stroke="#22457f" stroke-width="16" opacity="0.5"/>
     <path d="M-10,40 C40,20 70,30 110,16" stroke="#224a8c" stroke-width="12" opacity="0.5"/>
     <path d="M30,96 C70,64 110,78 136,56" stroke="#2a5494" stroke-width="10" opacity="0.45"/>
+    <path d="M160,290 C200,262 236,276 272,250 C300,230 340,236 410,214" stroke="#22457f" stroke-width="14" opacity="0.45"/>
 
     <!-- Main swirling river -->
     <path d="M0,162 C50,112 110,152 160,106 C205,66 250,96 236,136 C223,170 186,142 199,119 C211,99 241,111 271,96 C311,76 351,96 410,71" stroke="#4a7cc0" stroke-width="16"/>
@@ -198,17 +200,19 @@
   </g>
 
   <!-- Cypress tree, flame-shaped -->
-  <path d="M36,300 C14,262 30,220 36,176 C40,130 44,96 56,58 C60,46 64,36 66,28 C72,44 78,62 82,84 C90,120 94,170 92,216 C90,252 104,276 96,300 Z" fill="url(#cypress)"/>
-  <!-- Flame-like brushwork in the cypress -->
-  <g fill="none" stroke="#2c6b4a" stroke-linecap="round">
-    <path d="M58,120 C60,160 58,200 62,240" stroke-width="3" opacity="0.7"/>
-    <path d="M70,110 C72,150 74,190 80,230" stroke-width="3" opacity="0.7"/>
-    <path d="M50,140 C52,180 50,220 54,260" stroke-width="2" opacity="0.5"/>
-    <path d="M64,60 C66,90 68,110 66,130" stroke-width="2" opacity="0.6"/>
-    <path d="M40,190 C42,220 44,250 42,280" stroke-width="2" opacity="0.4"/>
-    <path d="M84,200 C84,230 86,260 88,290" stroke-width="2" opacity="0.4"/>
-    <path d="M56,80 C58,100 60,108 60,120" stroke="#3f8a5e" stroke-width="1.5" opacity="0.5"/>
-    <path d="M74,70 C76,88 78,100 78,114" stroke="#3f8a5e" stroke-width="1.5" opacity="0.4"/>
+  <g filter="url(#cypressPaint)">
+    <path d="M36,300 C14,262 30,220 36,176 C40,130 44,96 56,58 C60,46 64,36 66,28 C72,44 78,62 82,84 C90,120 94,170 92,216 C90,252 104,276 96,300 Z" fill="url(#cypress)"/>
+    <!-- Flame-like brushwork in the cypress -->
+    <g fill="none" stroke="#2c6b4a" stroke-linecap="round">
+      <path d="M58,120 C60,160 58,200 62,240" stroke-width="3" opacity="0.7"/>
+      <path d="M70,110 C72,150 74,190 80,230" stroke-width="3" opacity="0.7"/>
+      <path d="M50,140 C52,180 50,220 54,260" stroke-width="2" opacity="0.5"/>
+      <path d="M64,60 C66,90 68,110 66,130" stroke-width="2" opacity="0.6"/>
+      <path d="M40,190 C42,220 44,250 42,280" stroke-width="2" opacity="0.4"/>
+      <path d="M84,200 C84,230 86,260 88,290" stroke-width="2" opacity="0.4"/>
+      <path d="M56,80 C58,100 60,108 60,120" stroke="#3f8a5e" stroke-width="1.5" opacity="0.5"/>
+      <path d="M74,70 C76,88 78,100 78,114" stroke="#3f8a5e" stroke-width="1.5" opacity="0.4"/>
+    </g>
   </g>
   <!-- Moonlit edge on the cypress -->
   <path d="M66,28 C60,46 56,58 44,96 C40,130 36,176 36,200" fill="none" stroke="#5f9f74" stroke-width="1.2" stroke-linecap="round" opacity="0.35"/>
@@ -217,5 +221,5 @@
   <rect width="400" height="300" fill="url(#vignette)"/>
 
   <!-- Canvas grain over everything -->
-  <rect width="400" height="300" fill="#ffffff" filter="url(#canvas)" style="mix-blend-mode:overlay"/>
+  <rect width="400" height="300" fill="#ffffff" filter="url(#grain)" opacity="0.6" pointer-events="none"/>
 </svg>
