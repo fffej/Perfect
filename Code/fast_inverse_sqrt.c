@@ -11,7 +11,6 @@
  *
  * Build: cc -std=c11 -O2 -Wall -Wextra -Wpedantic -o rsqrt rsqrt.c -lm
  */
-#include <assert.h>
 #include <float.h>
 #include <math.h>
 #include <stddef.h>
@@ -24,11 +23,17 @@ static_assert(sizeof(float) == sizeof(uint32_t), "float must be 32 bits");
 static_assert(FLT_RADIX == 2 && FLT_MANT_DIG == 24 && FLT_MAX_EXP == 128,
               "float must be IEEE 754 binary32");
 
-/* Original magic constant. Lomont's 0x5f375a86 gives a lower error. */
+/*
+ * Magic constant for the initial guess. The original Quake value is
+ * 0x5f3759df. Lomont's 0x5f375a86 yields a smaller error after one step.
+ */
 #define RSQRT_MAGIC  UINT32_C(0x5f3759df)
 
 /* Documented bound, with headroom over the measured worst case of ~1.75e-3. */
 #define MAX_REL_ERR  2.0e-3
+
+/* Number of positive normal floats: bit patterns 0x00800000..0x7F7FFFFF. */
+#define NORMAL_COUNT UINT64_C(0x7F000000)
 
 static uint32_t float_to_bits(float f)
 {
@@ -128,6 +133,12 @@ int main(void)
         if (b == last)
             break;
         b++;
+    }
+
+    if (tested != NORMAL_COUNT) {
+        fprintf(stderr, "internal error: tested %llu values, expected %llu\n",
+                (unsigned long long)tested, (unsigned long long)NORMAL_COUNT);
+        return EXIT_FAILURE;
     }
 
     printf("\ntested %llu positive normal floats\n", (unsigned long long)tested);
