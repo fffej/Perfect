@@ -1,6 +1,21 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="560" height="720" viewBox="-80 -84 560 720" role="img" aria-labelledby="title desc">
   <title id="title">Composition with Red, Blue and Yellow, after Mondrian</title>
-  <desc id="desc">A painting in a pale wooden strip frame, hanging on a deep grey gallery wall under a domed brass picture lamp that throws a soft fan of warm light, with a pinned museum label below, above a dark skirting board and a polished oak plank floor. A crimson rope hooked between two brass posts guards the work. A large red square at the upper right, a smaller blue square at the lower left and a small yellow rectangle at the lower right are divided by black bars on off-white.</desc>
+  <desc id="desc">A painting in a pale wooden strip frame, hanging on a deep grey gallery wall under a domed brass picture lamp that throws a soft fan of warm light, where specks of dust drift slowly, with a pinned museum label below, above a dark skirting board and a polished oak plank floor. A crimson rope hooked between two brass posts guards the work. A large red square at the upper right, a smaller blue square at the lower left and a small yellow rectangle at the lower right are divided by black bars on off-white.</desc>
+  <style>
+    .mote { opacity: 0.35; animation: drift 16s ease-in-out infinite alternate; }
+    .mote:nth-of-type(3n) { animation-duration: 21s; animation-delay: -8s; }
+    .mote:nth-of-type(3n+1) { animation-duration: 18s; animation-delay: -13s; }
+    .mote:nth-of-type(4n) { animation-direction: alternate-reverse; animation-delay: -4s; }
+    @keyframes drift {
+      0% { transform: translate(0, 0); opacity: 0.05; }
+      45% { opacity: 0.7; }
+      70% { opacity: 0.25; }
+      100% { transform: translate(9px, 22px); opacity: 0.5; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .mote { animation: none; }
+    }
+  </style>
   <defs>
     <clipPath id="canvas">
       <rect width="400" height="400"/>
@@ -447,6 +462,25 @@
   <rect width="400" height="400" fill="url(#falloff)" style="mix-blend-mode:multiply" pointer-events="none"/>
   <!-- The top edge of the frame, nearest the lamp, catches the most light -->
   <ellipse cx="200" cy="1" rx="153" ry="1.6" fill="url(#lamp)" pointer-events="none"/>
+
+  <!-- Dust turning slowly in the lamplight -->
+  <g fill="#fff4d6" pointer-events="none" style="mix-blend-mode:screen">
+    <circle class="mote" cx="146" cy="-8" r="0.8"/>
+    <circle class="mote" cx="231" cy="-2" r="0.6"/>
+    <circle class="mote" cx="188" cy="17" r="1"/>
+    <circle class="mote" cx="264" cy="31" r="0.7"/>
+    <circle class="mote" cx="112" cy="42" r="0.6"/>
+    <circle class="mote" cx="159" cy="66" r="0.5"/>
+    <circle class="mote" cx="302" cy="73" r="0.9"/>
+    <circle class="mote" cx="221" cy="91" r="0.6"/>
+    <circle class="mote" cx="83" cy="104" r="0.8"/>
+    <circle class="mote" cx="256" cy="132" r="0.5"/>
+    <circle class="mote" cx="133" cy="147" r="0.9"/>
+    <circle class="mote" cx="339" cy="158" r="0.6"/>
+    <circle class="mote" cx="54" cy="181" r="0.6"/>
+    <circle class="mote" cx="197" cy="196" r="0.7"/>
+    <circle class="mote" cx="291" cy="228" r="0.5"/>
+  </g>
 
   <!-- Brass picture lamp, sized to the painting, its curved arms rising from behind the frame -->
   <g transform="translate(200 0) scale(1.18) translate(-200 0)">
