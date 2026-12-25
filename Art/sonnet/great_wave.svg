@@ -133,6 +133,13 @@
       <stop offset="0.62" stop-color="#8a6430" stop-opacity="0"/>
       <stop offset="1" stop-color="#8a6430" stop-opacity="0.28"/>
     </radialGradient>
+    <!-- The faint centre fold of a print once bound into an album -->
+    <linearGradient id="crease" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#6e5130" stop-opacity="0"/>
+      <stop offset="0.45" stop-color="#6e5130" stop-opacity="0.12"/>
+      <stop offset="0.55" stop-color="#fff8e4" stop-opacity="0.16"/>
+      <stop offset="1" stop-color="#fff8e4" stop-opacity="0"/>
+    </linearGradient>
     <!-- Prussian blue -->
     <linearGradient id="deep" x1="0" y1="0" x2="0.3" y2="1">
       <stop offset="0" stop-color="#2f74a8"/>
@@ -145,7 +152,8 @@
       <stop offset="1" stop-color="#1c4670"/>
     </linearGradient>
     <linearGradient id="fore" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#1d4a73"/>
+      <stop offset="0" stop-color="#2a5f8c"/>
+      <stop offset="0.45" stop-color="#1d4a73"/>
       <stop offset="1" stop-color="#091d35"/>
     </linearGradient>
     <!-- Foam, cooling to a pale blue-grey where it turns under -->
@@ -183,6 +191,8 @@
     <clipPath id="wave-clip"><use href="#wave-shape"/></clipPath>
     <path id="far-shape" d="M110,230 C155,222 195,236 240,224 C285,212 312,218 345,190 C365,174 385,170 404,176 L404,284 L110,284 Z"/>
     <clipPath id="far-clip"><use href="#far-shape"/></clipPath>
+    <path id="fore-shape" d="M-4,252 C30,240 55,226 80,210 Q92,200 102,208 C125,232 145,252 175,257 C205,262 230,248 262,259 C300,272 350,250 404,239 L404,286 L-4,286 Z"/>
+    <clipPath id="fore-clip"><use href="#fore-shape"/></clipPath>
     <path id="crest-shape" d="M0,112 C25,58 78,18 140,20 C188,21 224,48 230,94 C218,82 209,76 199,74 Q196,62 186,69 Q180,54 168,63 Q158,47 145,58 Q130,42 118,57 Q100,47 91,68 Q72,63 67,85 Q48,85 45,108 Q27,108 25,130 Q10,132 0,148 Z"/>
     <path id="swell-foam" d="M42,234 C57,227 68,218 80,210 Q92,200 102,208 C113,218 122,229 132,238 Q122,232 118,240 Q116,225 108,232 Q105,216 97,226 Q92,212 85,227 Q79,218 72,233 Q66,226 60,236 Q52,229 42,234 Z"/>
     <!-- Slight unevenness, like lines cut by hand into a woodblock -->
@@ -280,6 +290,8 @@
     <path d="M178,227 C213,216 236,199 251,176 Q253,173.5 256,175 Q259,173 261,176 C276,199 303,217 344,227 Z" fill="url(#fuji)" stroke="#10243d" stroke-width="0.6"/>
     <path d="M240,191 L251,176 Q253,173.5 256,175 Q259,173 261,176 L273,192 L267,189 L265,197 L260,188 L256,198 L252,189 L247,195 L246,188 Z" fill="#fbf7ea"/>
     <path d="M259,177 L273,192 L267,189 L265,197 L262,187 Z" fill="#cfd8da"/>
+    <!-- Rosy first light on the eastern face of the snow -->
+    <path class="dawn" d="M240,191 L251,176 Q253,173.5 256,175 L252,189 L247,195 L246,188 Z" fill="#e9a983" opacity="0.35"/>
     <path d="M247,195 L242,204 M256,198 L255,209 M265,197 L271,206 M240,191 L233,199 M273,192 L280,200" stroke="#e8e4d6" stroke-width="0.7" stroke-linecap="round" opacity="0.7"/>
     <path d="M250,200 C240,209 228,216 214,221 M262,201 C274,212 290,219 310,223" fill="none" stroke="#10243d" stroke-width="0.6" stroke-linecap="round" opacity="0.45"/>
     <!-- Pale light along the windward slope -->
@@ -327,6 +339,7 @@
     <g class="bob bob-far">
       <path d="M296,221 C318,238 354,236 386,213 C360,242 316,244 296,221 Z" fill="#0d2642" opacity="0.5"/>
       <path d="M292,208 C314,224 352,222 388,199 L384,209 C356,233 314,235 298,220 Z" fill="url(#wood-far)" stroke="#4a321c" stroke-width="0.9" stroke-linejoin="round"/>
+      <path d="M292,208 L287,200 Q294,203 300,213 Z" fill="#1d3552" stroke="#10243d" stroke-width="0.5" stroke-linejoin="round"/>
       <use href="#rower" transform="translate(314,217) rotate(8) scale(0.55)"/>
       <use href="#rower-duck" transform="translate(326,218) scale(0.55)"/>
       <use href="#rower" transform="translate(338,217) rotate(-8) scale(0.55)"/>
@@ -634,7 +647,8 @@
     <!-- Foreground wave, peaked to echo Fuji -->
     <g class="heave">
       <g filter="url(#carve)">
-        <path d="M-4,252 C30,240 55,226 80,210 Q92,200 102,208 C125,232 145,252 175,257 C205,262 230,248 262,259 C300,272 350,250 404,239 L404,286 L-4,286 Z" fill="url(#fore)" stroke="#081c33" stroke-width="1.2"/>
+        <use href="#fore-shape" fill="url(#fore)" stroke="#081c33" stroke-width="1.2"/>
+        <rect x="-4" y="198" width="408" height="88" filter="url(#mottle)" clip-path="url(#fore-clip)" opacity="0.45"/>
         <g fill="none" stroke="#2d638f" stroke-width="3" stroke-linecap="round">
           <path d="M30,262 C58,250 78,232 90,218"/>
           <path d="M65,268 C82,252 92,238 96,224"/>
@@ -694,7 +708,8 @@
       <path d="M1.3,44.5 H4.7 M3,44 V48 M1.3,47 H4.7" stroke="#f4ead0" stroke-width="0.6" fill="none"/>
     </g>
 
-    <!-- Aged edges and paper grain over the whole print -->
+    <!-- Centre fold, aged edges and paper grain over the whole print -->
+    <rect x="196" width="8" height="280" fill="url(#crease)"/>
     <rect width="400" height="280" fill="url(#age)"/>
     <rect width="400" height="280" filter="url(#grain)" opacity="0.55"/>
   </g>
