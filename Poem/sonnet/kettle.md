@@ -7,7 +7,7 @@ and shuddered on its ring of heat.
 
 Its breath went climbing up the pane
 and rubbed out gate and bin and lane.
-I drowned the bag and watched it bleed
+I drowned the bags and watched them bleed
 from amber into bitter brown,
 then, with a thumb that didn't need
 my eyes, I turned the chip away,
@@ -18,6 +18,6 @@ The yard came back in streaks and drops,
 the gate, the lane, next door's one light.
 The kettle, talked out for the night,
 still clicked, with longer, longer stops.
-I'd poured the other. There I stood
-and held your mug while it was good,
+And yours sat steaming. There I stood
+and held it while it still was good,
 then cold.
