@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
 """Ada Lovelace's Note G (1843): Bernoulli numbers on the Analytical Engine.
 
-Bernoulli numbers are a sequence of fractions that appears throughout
-mathematics, for example in formulas for sums of powers. In Note G, Lovelace
-set out a table showing how Charles Babbage's Analytical Engine, which was
-designed but never finished, could compute one of them from the earlier ones.
-This program uses the same mathematical method, without following her table
-step by step, and prints the results as exact fractions.
+Bernoulli numbers are fractions that turn up throughout mathematics, for
+example in formulas for sums of powers. In Note G, Lovelace set out a table
+showing how Charles Babbage's Analytical Engine, which was designed but never
+finished, could compute one of them from the earlier ones. This program uses
+the same mathematical method, without following her table step by step, and
+prints the results as exact fractions.
 
 Lovelace's B1, B3, B5, ... are the numbers now usually called B2, B4, B6, ...
 This program uses her labels unless you ask for --modern ones. Her table
@@ -259,14 +259,11 @@ def _print_working(labels: Sequence[str], values: Sequence[Fraction]) -> None:
         0 = -1/42 + B5
     """
     *earlier, value = values
-    steps = [_equation(labels)]
+    print(f"    {_equation(labels)}")
     if earlier:
+        print(f"    {_equation(labels, earlier)}")
         # The known terms and the new number add up to zero.
-        known_total = -value
-        steps.append(_equation(labels, earlier))
-        steps.append(f"0 = {known_total} + {labels[-1]}")
-    for step in steps:
-        print(f"    {step}")
+        print(f"    0 = {-value} + {labels[-1]}")
 
 
 def _non_negative_int(text: str) -> int:
