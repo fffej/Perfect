@@ -27,7 +27,7 @@ When in eternal lines to time thou grow’st:
 
 ## The Poem in Brief
 
-You are lovelier and gentler than a summer’s day. Summer can be rough, scorching or overcast, it is soon over, and everything beautiful eventually fades. *Your* summer will not, because this poem will keep you alive for as long as there are people to read it.
+Should I compare you to a summer’s day? You are lovelier and gentler. Summer can be rough, scorching or overcast, it is soon over, and everything beautiful eventually fades. But *your* summer will not, because this poem will keep you alive for as long as there are people to read it.
 
 ## Words to Know
 
@@ -36,7 +36,7 @@ You are lovelier and gentler than a summer’s day. Summer can be rough, scorchi
 | 1 | *thee* (also *thou*, *thy*) | you, your; the familiar singular forms, which could express intimacy |
 | 2 | *temperate* | mild; also moderate and self-controlled |
 | 3 | *darling* | dearly loved, precious |
-| 3 | *May* | in the calendar England then used, May ran into what is now early June |
+| 3 | *May* | under the calendar England then used, May ran into what is now early June |
 | 4 | *lease*, *date* | a term of tenancy, and how long it lasts |
 | 5 | *Sometime* | sometimes |
 | 5 | *eye of heaven* | the sun |
@@ -62,13 +62,13 @@ You are lovelier and gentler than a summer’s day. Summer can be rough, scorchi
 
 ## Things to Notice
 
-- **A question already answered.** Line 2 has decided that summer falls short, yet the poem goes on making the comparison.
+- **A question already answered.** Line 2 decides that summer falls short, yet the poem goes on making the comparison.
 - **Nature gets a face.** The sun has an “eye” and a “complexion.” Summer is described in human terms just as a human is being measured against it.
 - **Summer changes owners.** It begins as an outside standard. By line 9 it belongs to the beloved: “*thy* eternal summer.”
 - **The language of property.** “Lease,” “date,” “possession” and “ow’st” treat beauty as something held for a term. Summer’s lease is short, but the beloved’s has no end.
 - **Piling up, then pushing back.** “And” opens lines 4, 6 and 7, heaping one loss on another. “But” halts the slide, and “Nor,” used twice, holds it off.
 - **“Eternal” twice.** The beloved’s summer is eternal (line 9) because the poet’s lines are eternal (line 12). The repeated word ties the promise to its source.
-- **A locking couplet.** “So long” is repeated, “this” meets “this,” and “lives” turns into “life.” Every word has just one syllable: the largest claim is made in the simplest language. And a poem that boasts of its own power still ends on “thee.”
+- **A locking couplet.** “So long” is repeated, “this” meets “this,” and “lives” turns into “life.” Every word has just one syllable, so the largest claim is made in the simplest language. And a poem that boasts of its own power still ends on “thee.”
 
 ## Form and Sound
 
