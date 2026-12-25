@@ -15,10 +15,10 @@ and while the glass was blind and grey,
 too soon, too hot, I drank mine down.
 
 The yard came back in streaks and drops,
-the bin, the lane, next door's one light.
+the gate, the bin, next door's one light.
 The kettle, talked out for the night,
 still clicked, with longer, longer stops.
-And yours sat steaming where it stood
+And yours sat steaming, where it would
 on any night. No nudging knee
 found mine. I meant to let it be,
 but held it, longer than I should,
