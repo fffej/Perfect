@@ -9,11 +9,12 @@
  *     y1 = y0 * (1.5 - 0.5 * x * y0 * y0)
  *
  * With the original constant 0x5f3759df, the worst-case relative error over
- * all positive normal floats is about 0.175%. main() checks special-case
+ * all positive normal floats is about 0.175%. The program checks special-case
  * behavior, prints sample values, then exhaustively tests every positive
- * normal float (about 2.1 billion values; tens of seconds on a typical machine).
+ * normal float (about 2.1 billion values, typically tens of seconds).
  *
- * Requires C11 and IEEE 754 binary32 floats (checked at compile time).
+ * Requires C11 and IEEE 754 binary32 floats (checked at compile time and at
+ * run time).
  *
  * Build:   cc -std=c11 -O2 -Wall -Wextra -Wpedantic -o rsqrt rsqrt.c -lm
  * Compare: cc ... -DRSQRT_MAGIC=0x5f375a86 ...
@@ -106,25 +107,23 @@ static double rel_error(float x, float approx)
     return ((double)approx - exact) / exact;
 }
 
-/* Returns 1 on success. On failure, prints a message and returns 0. */
-#define CHECK(cond, msg)                          \
-    do {                                          \
-        if (!(cond)) {                            \
-            fprintf(stderr, "FAIL: %s\n", (msg)); \
-            return 0;                             \
-        }                                         \
-    } while (0)
+/* Reports a failed check on stderr and passes the result through. */
+static int check(int ok, const char *msg)
+{
+    if (!ok)
+        fprintf(stderr, "FAIL: %s\n", msg);
+    return ok;
+}
 
 /* Verifies the documented special-case behavior of Q_rsqrt. */
 static int check_special_cases(void)
 {
-    CHECK(isnan(Q_rsqrt(NAN)),        "Q_rsqrt(NaN) is not NaN");
-    CHECK(isnan(Q_rsqrt(-1.0F)),      "Q_rsqrt(-1) is not NaN");
-    CHECK(isnan(Q_rsqrt(-INFINITY)),  "Q_rsqrt(-inf) is not NaN");
-    CHECK(Q_rsqrt(0.0F) == INFINITY,  "Q_rsqrt(+0) is not +inf");
-    CHECK(Q_rsqrt(-0.0F) == INFINITY, "Q_rsqrt(-0) is not +inf");
-    CHECK(Q_rsqrt(INFINITY) == 0.0F,  "Q_rsqrt(+inf) is not 0");
-    return 1;
+    return check(isnan(Q_rsqrt(NAN)),        "Q_rsqrt(NaN) is not NaN")
+        && check(isnan(Q_rsqrt(-1.0F)),      "Q_rsqrt(-1) is not NaN")
+        && check(isnan(Q_rsqrt(-INFINITY)),  "Q_rsqrt(-inf) is not NaN")
+        && check(Q_rsqrt(0.0F) == INFINITY,  "Q_rsqrt(+0) is not +inf")
+        && check(Q_rsqrt(-0.0F) == INFINITY, "Q_rsqrt(-0) is not +inf")
+        && check(Q_rsqrt(INFINITY) == 0.0F,  "Q_rsqrt(+inf) is not 0");
 }
 
 /* Prints a few hand-picked values so the approximation can be eyeballed. */
@@ -157,7 +156,7 @@ typedef struct {
 /*
  * Exhaustive sweep over all positive normal floats. Their bit patterns are
  * contiguous from FIRST_NORMAL_BITS to LAST_NORMAL_BITS, so each is visited
- * exactly once. The loop exits after LAST_NORMAL_BITS is processed, so the
+ * exactly once. The loop breaks after LAST_NORMAL_BITS is processed, so the
  * counter never wraps around.
  */
 static SweepResult sweep(void)
@@ -186,15 +185,15 @@ static SweepResult sweep(void)
 
 int main(void)
 {
-    if (!check_special_cases())
-        return EXIT_FAILURE;
-
     /* Confirm the hard-coded bit boundaries match this platform's float format. */
     if (float_to_bits(FLT_MIN) != FIRST_NORMAL_BITS ||
         float_to_bits(FLT_MAX) != LAST_NORMAL_BITS) {
         fprintf(stderr, "internal error: unexpected float encoding\n");
         return EXIT_FAILURE;
     }
+
+    if (!check_special_cases())
+        return EXIT_FAILURE;
 
     printf("magic: 0x%08" PRIx32 "\n\n", (uint32_t)RSQRT_MAGIC);
     print_samples();
