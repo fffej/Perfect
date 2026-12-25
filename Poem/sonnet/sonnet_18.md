@@ -27,7 +27,7 @@ When in eternal lines to time thou grow’st:
 
 ## The Poem in Brief
 
-Should I compare you to a summer’s day? No: you are lovelier and gentler. Summer can be rough, scorching or overcast, and it is soon over. Everything beautiful fades. But *your* summer won’t, because you live in this poem, and the poem will live as long as there are people to read it.
+Should I compare you to a summer’s day? You are lovelier and gentler than that. Summer can be rough, scorching or overcast, and it is soon over. Everything beautiful fades. But *your* summer won’t, because you live in this poem, and the poem will live as long as there are people to read it.
 
 ## How the Argument Moves
 
@@ -67,6 +67,7 @@ Should I compare you to a summer’s day? No: you are lovelier and gentler. Summ
 - **The sky gets a face, and so does Death.** The sun has an “eye” and a “complexion,” and Death can “brag.” Imagined as a person, Death becomes a rival who can be beaten.
 - **The language of property.** “Lease,” “date,” “possession” and “ow’st” treat beauty as something held for a term. Summer’s lease runs out; the beloved’s never does.
 - **Piling up, then pushing back.** “And” opens lines 4, 6 and 7, heaping one loss on another. “But” halts the slide, and two uses of “Nor” hold it off.
+- **Eyes above and below.** The fickle “eye of heaven” in line 5 gives way to the human “eyes” of line 13. The beloved’s survival depends not on the sun but on readers.
 - **A locking couplet.** “So long” is repeated, “this” meets “this,” and the *l* sounds run from “long” to “lives” to “life.” Every word has just one syllable, so the largest claim is made in the simplest language. Even while boasting of its own power, the poem ends on “thee.”
 
 ## Form and Sound
@@ -87,7 +88,7 @@ This is the underlying pattern, not a script for performance: most readers put l
 
 Sonnet 18 belongs to the so-called “Fair Youth” sonnets (1–126), generally read as addressed to a young man, although this poem never specifies the beloved’s sex. The first seventeen chiefly urge him to have children so that his beauty will survive. Sonnets 15–17 begin to suggest that verse might preserve him too: Sonnet 15 ends “I engraft you new,” an image of grafting that returns in “thou grow’st.” In Sonnet 18, children drop out of the picture and poetry takes on the task alone.
 
-The boast that poetry can outlast death was already old. Horace claimed to have built “a monument more lasting than bronze” (*Odes* 3.30), and Ovid closed the *Metamorphoses* by predicting that his fame would keep him alive. Both celebrate their own survival; Shakespeare’s sonnet offers the gift to someone else.
+The boast that poetry can outlast death was already old. Horace claimed to have built “a monument more lasting than bronze” (*Odes* 3.30), and Ovid closed the *Metamorphoses* by predicting that his fame would keep him alive. Poets also promised this survival to the people they loved: in Sonnet 75 of the *Amoretti* (1595), Edmund Spenser tells his beloved, “My verse your vertues rare shall eternize.” Shakespeare’s achievement lies less in the idea than in the force and simplicity with which he states it.
 
 The promise has come true in an odd way. The verse has lasted for centuries, but the beloved, never named and scarcely described, has never been identified for certain. The 1609 edition carries a dedication to a mysterious “Mr. W.H.”, signed with the initials of the publisher, Thomas Thorpe. Henry Wriothesley, Earl of Southampton, and William Herbert, Earl of Pembroke, are often proposed as the young man, but neither case is proven. What the poem preserves most vividly may not be a person but the act of praising one.
 
