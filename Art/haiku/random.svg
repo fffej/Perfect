@@ -9,8 +9,8 @@
       <stop offset="1" stop-color="#8f5a10"/>
     </linearGradient>
     <radialGradient id="sun" cx="0.38" cy="0.32" r="0.75">
-      <stop offset="0" stop-color="#ffb07a"/>
-      <stop offset="0.55" stop-color="#d4501a"/>
+      <stop offset="0" stop-color="#ffc39a"/>
+      <stop offset="0.5" stop-color="#e0601f"/>
       <stop offset="1" stop-color="#7a2104"/>
     </radialGradient>
     <radialGradient id="glow" cx="0.5" cy="0.5" r="0.5">
@@ -18,16 +18,12 @@
       <stop offset="0.4" stop-color="#fff3b0" stop-opacity="0.3"/>
       <stop offset="1" stop-color="#fff3b0" stop-opacity="0"/>
     </radialGradient>
-    <radialGradient id="rayFade" cx="0.5" cy="0.5" r="0.5">
-      <stop offset="0.3" stop-color="#fff3b0" stop-opacity="0.35"/>
-      <stop offset="1" stop-color="#fff3b0" stop-opacity="0"/>
-    </radialGradient>
     <radialGradient id="planetHalo" cx="0.5" cy="0.5" r="0.5">
       <stop offset="0" stop-color="#c45a8a" stop-opacity="0.35"/>
       <stop offset="1" stop-color="#c45a8a" stop-opacity="0"/>
     </radialGradient>
     <radialGradient id="planetShade" cx="0.35" cy="0.3" r="0.8">
-      <stop offset="0" stop-color="#b8447a"/>
+      <stop offset="0" stop-color="#c24f85"/>
       <stop offset="1" stop-color="#4a1030"/>
     </radialGradient>
     <linearGradient id="haze" x1="0" y1="0" x2="0" y2="1">
@@ -35,7 +31,7 @@
       <stop offset="1" stop-color="#fff3c4" stop-opacity="0.3"/>
     </linearGradient>
     <linearGradient id="hillFar" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#b98fcc"/>
+      <stop offset="0" stop-color="#c49ad6"/>
       <stop offset="1" stop-color="#7a4f9f"/>
     </linearGradient>
     <linearGradient id="hillMid" x1="0" y1="0" x2="0" y2="1">
@@ -51,8 +47,12 @@
       <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
     </linearGradient>
     <linearGradient id="cloud" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#fff8e0" stop-opacity="0.85"/>
+      <stop offset="0" stop-color="#fff8e0" stop-opacity="0.9"/>
       <stop offset="1" stop-color="#fff8e0" stop-opacity="0.1"/>
+    </linearGradient>
+    <linearGradient id="cloudLit" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#ffe9a8" stop-opacity="0"/>
+      <stop offset="1" stop-color="#ffe9a8" stop-opacity="0.6"/>
     </linearGradient>
     <linearGradient id="ribbonTeal" x1="0" y1="0" x2="1" y2="0">
       <stop offset="0" stop-color="#2f8c83"/>
@@ -96,6 +96,9 @@
     <filter id="cloudSoft" x="-20%" y="-50%" width="140%" height="200%">
       <feGaussianBlur stdDeviation="1.2"/>
     </filter>
+    <filter id="bloom" x="-150%" y="-150%" width="400%" height="400%">
+      <feGaussianBlur stdDeviation="9"/>
+    </filter>
     <clipPath id="frame">
       <rect width="400" height="300" rx="16"/>
     </clipPath>
@@ -118,8 +121,9 @@
       <use href="#spark" transform="translate(246 100) scale(0.2)" opacity="0.4"/>
     </g>
 
-    <!-- Sun glow and rays -->
+    <!-- Sun glow, bloom, and rays -->
     <circle cx="300" cy="200" r="150" fill="url(#glow)"/>
+    <circle cx="300" cy="200" r="34" fill="#fff3b0" opacity="0.6" filter="url(#bloom)"/>
     <g stroke="#fff3b0" stroke-width="2" stroke-linecap="round" fill="none" opacity="0.2">
       <path d="M256.7 192.4L181.8 179.2"/>
       <path d="M261.9 178L196.1 140"/>
@@ -132,21 +136,27 @@
       <path d="M343.3 192.4L418.2 179.2"/>
     </g>
     <circle cx="300" cy="200" r="50" fill="none" stroke="#fff3b0" stroke-width="1" opacity="0.2"/>
-    <circle cx="300" cy="200" r="38" fill="#fff0c0" opacity="0.3"/>
 
     <!-- Sun (partly set behind the far hill) -->
     <circle cx="300" cy="200" r="30" fill="url(#sun)"/>
     <ellipse cx="290" cy="188" rx="8" ry="5" fill="#ffffff" opacity="0.3" transform="rotate(-25 290 188)"/>
 
-    <!-- Clouds (soft, layered, lit from the sun side) -->
-    <g fill="url(#cloud)" filter="url(#cloudSoft)">
-      <ellipse cx="78" cy="80" rx="52" ry="7"/>
-      <ellipse cx="104" cy="70" rx="28" ry="6"/>
-      <ellipse cx="60" cy="86" rx="24" ry="4"/>
-      <ellipse cx="150" cy="112" rx="60" ry="6"/>
-      <ellipse cx="176" cy="104" rx="30" ry="5"/>
-      <ellipse cx="356" cy="150" rx="50" ry="6"/>
-      <ellipse cx="330" cy="142" rx="26" ry="4"/>
+    <!-- Clouds: soft body with sun-lit highlights -->
+    <g filter="url(#cloudSoft)">
+      <g fill="url(#cloud)">
+        <ellipse cx="78" cy="80" rx="52" ry="7"/>
+        <ellipse cx="104" cy="70" rx="28" ry="6"/>
+        <ellipse cx="60" cy="86" rx="24" ry="4"/>
+        <ellipse cx="150" cy="112" rx="60" ry="6"/>
+        <ellipse cx="176" cy="104" rx="30" ry="5"/>
+        <ellipse cx="356" cy="150" rx="50" ry="6"/>
+        <ellipse cx="330" cy="142" rx="26" ry="4"/>
+      </g>
+      <g fill="url(#cloudLit)">
+        <ellipse cx="78" cy="78" rx="44" ry="3"/>
+        <ellipse cx="150" cy="110" rx="50" ry="2.5"/>
+        <ellipse cx="356" cy="148" rx="42" ry="2.5"/>
+      </g>
     </g>
 
     <!-- Distant ringed planet -->
@@ -164,19 +174,19 @@
       <path d="M226 62q1.5-1.5 3 0q1.5-1.5 3 0" stroke-width="1" opacity="0.6"/>
     </g>
 
-    <!-- Hills: far (overlaps the sun) -->
+    <!-- Hills: far (overlaps the sun, rim-lit) -->
     <path d="M0 220Q70 202 140 218T270 212T400 214L400 300L0 300Z" fill="url(#hillFar)"/>
-    <path d="M0 220Q70 202 140 218T270 212T400 214" fill="none" stroke="#ffe2a8" stroke-width="1" opacity="0.4"/>
+    <path d="M0 220Q70 202 140 218T270 212T400 214" fill="none" stroke="#ffe2a8" stroke-width="1.2" opacity="0.5"/>
     <ellipse cx="300" cy="226" rx="64" ry="10" fill="url(#glow)" opacity="0.5"/>
     <rect x="0" y="196" width="400" height="74" fill="url(#haze)"/>
 
     <!-- Hills: mid -->
     <path d="M0 254Q90 232 176 250T320 244T400 246L400 300L0 300Z" fill="url(#hillMid)"/>
-    <path d="M0 254Q90 232 176 250T320 244T400 246" fill="none" stroke="#e8b0f0" stroke-width="0.8" opacity="0.3"/>
+    <path d="M0 254Q90 232 176 250T320 244T400 246" fill="none" stroke="#e8b0f0" stroke-width="0.8" opacity="0.35"/>
 
     <!-- Hills: near -->
     <path d="M0 280Q80 262 160 274T300 268T400 272L400 300L0 300Z" fill="url(#hillNear)"/>
-    <path d="M0 280Q80 262 160 274T300 268T400 272" fill="none" stroke="#ffd978" stroke-width="0.6" opacity="0.2"/>
+    <path d="M0 280Q80 262 160 274T300 268T400 272" fill="none" stroke="#ffd978" stroke-width="0.6" opacity="0.25"/>
 
     <!-- Cypress silhouettes for foreground depth -->
     <g fill="#120a22" opacity="0.85">
