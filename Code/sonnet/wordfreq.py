@@ -1,6 +1,7 @@
 """Print the most common words in a file."""
 
 import argparse
+import contextlib
 import functools
 import heapq
 import io
@@ -67,6 +68,10 @@ def read_counts(path):
         with open(path, encoding="utf-8-sig") as f:
             return count_words(f)
 
+    # Python sets sys.stdin to None if it was closed before startup.
+    if sys.stdin is None:
+        raise OSError("it is closed")
+
     # A replacement stream, such as io.StringIO, is already decoded.
     if not hasattr(sys.stdin, "buffer"):
         return count_words(sys.stdin)
@@ -84,6 +89,30 @@ def most_common(counts, limit):
     return heapq.nsmallest(limit, counts.items(), key=lambda item: (-item[1], item[0]))
 
 
+def write_counts(items):
+    """Print each word and its count to standard output as UTF-8."""
+    # Python sets sys.stdout to None if it was closed before startup.
+    if sys.stdout is None:
+        raise OSError("standard output is closed")
+
+    # Write UTF-8, so that non-English words can't fail to print.
+    # A replacement stream, such as io.StringIO, has no encoding to change.
+    if isinstance(sys.stdout, io.TextIOWrapper):
+        sys.stdout.reconfigure(encoding="utf-8")
+
+    for word, count in items:
+        print(word, count)
+    sys.stdout.flush()  # report any failure now, not during interpreter shutdown
+
+
+def discard_output():
+    """Point standard output at the null device, so that exiting can't fail again."""
+    # A closed or replacement stream may have no file descriptor to redirect.
+    with contextlib.suppress(AttributeError, OSError):
+        devnull = os.open(os.devnull, os.O_WRONLY)
+        os.dup2(devnull, sys.stdout.fileno())
+
+
 def main(argv=None):
     """Run the command line interface, using sys.argv if argv is None."""
     parser = argparse.ArgumentParser(description=__doc__)
@@ -93,7 +122,7 @@ def main(argv=None):
 
     try:
         # Say what is happening, rather than appearing to hang.
-        if args.path == "-" and sys.stdin.isatty():
+        if args.path == "-" and sys.stdin is not None and sys.stdin.isatty():
             print("Reading from standard input; finish with end-of-file.", file=sys.stderr)
 
         try:
@@ -104,17 +133,15 @@ def main(argv=None):
             reason = getattr(e, "strerror", None) or e
             parser.exit(1, f"{parser.prog}: error: cannot read {source}: {reason}\n")
 
-        # Write UTF-8 too, so that non-English words can't fail to print.
-        # A replacement stream, such as io.StringIO, has no encoding to change.
-        if isinstance(sys.stdout, io.TextIOWrapper):
-            sys.stdout.reconfigure(encoding="utf-8")
-
-        for word, count in most_common(counts, args.top):
-            print(word, count)
-        sys.stdout.flush()
-    except BrokenPipeError:
-        # The reader (e.g. "head") stopped early. Discard the rest quietly.
-        os.dup2(os.open(os.devnull, os.O_WRONLY), sys.stdout.fileno())
+        try:
+            write_counts(most_common(counts, args.top))
+        except BrokenPipeError:
+            # The reader (e.g. "head") stopped early. Discard the rest quietly.
+            discard_output()
+        except OSError as e:
+            # For example, the disk is full.
+            discard_output()
+            parser.exit(1, f"{parser.prog}: error: cannot write output: {e.strerror or e}\n")
     except KeyboardInterrupt:
         sys.exit(130)
 
