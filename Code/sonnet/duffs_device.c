@@ -9,10 +9,11 @@
  * It is here to show the technique. In real code, use memcpy().
  *
  * Requires C99 or later. The program tests itself and exits with a nonzero
- * status on failure. To also check for invalid memory accesses and undefined
- * behavior, build with GCC or Clang like this:
+ * status on failure. To also stop on detected invalid memory accesses and
+ * undefined behavior, build and run with GCC or Clang like this:
  *
- *   cc -std=c99 -Wall -Wextra -Wpedantic -g -fsanitize=address,undefined duff.c
+ *   cc -std=c99 -Wall -Wextra -Wpedantic -g -fsanitize=address,undefined \
+ *      -fno-sanitize-recover=all duff.c -o duff && ./duff
  */
 #include <stdbool.h>
 #include <stddef.h>
