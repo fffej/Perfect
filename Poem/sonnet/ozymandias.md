@@ -145,7 +145,9 @@ Its interlocking rhyme scheme (*ABABACDCEDEFEF*) follows neither the Italian (Pe
 | **Art** | “its sculptor well those passions read” | Art can outlast its maker and subject, yet even stone breaks. Do words, such as this poem, last longer? |
 | **Time and nature** | “Nothing beside remains”; “lone and level sands” | No enemy or act of destruction is named. The king’s works have simply vanished, and the desert remains. |
 
-### Background
+---
+
+## Background
 
 Shelley wrote the poem in late 1817 in a friendly competition with the writer Horace Smith, who produced a sonnet on the same subject. Shelley’s poem first appeared in *The Examiner* on 11 January 1818, under the pen name “Glirastes” (“dormouse-lover”, a playful nod to his pet name for Mary Shelley). It was later collected in *Rosalind and Helen* (1819).
 
@@ -179,7 +181,12 @@ Smith’s sonnet appeared in *The Examiner* on 1 February 1818, also under the t
 
 ### Two answers to one subject
 
-Before reading the table, note two similarities and two differences of your own.
+Note two similarities and two differences of your own, then compare them with the notes below.
+
+<details>
+<summary>Compare your notes</summary>
+
+**Shared ground:** both are sonnets, both show a colossal fragment in a desert, both let the king boast through an inscription and both set that boast against what has been lost.
 
 | | Shelley | Smith |
 |---|---|---|
@@ -192,6 +199,8 @@ Before reading the table, note two similarities and two differences of your own.
 | **The warning to readers** | Implied | Made explicit through London’s imagined fall |
 
 Smith carries the lesson forward to his readers’ own city. Shelley leaves us in the sand to draw the connection ourselves.
+
+</details>
 
 ---
 
