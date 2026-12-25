@@ -21,7 +21,7 @@ The lone and level sands stretch far away.”
 
 ## In brief
 
-A traveller describes a ruined statue in the desert: two vast legs of stone, a shattered face half buried nearby, and an inscription in which a king boasts of his works and dares other rulers to match them. But there are no works to see, only wreckage and empty sand.
+In the desert stand two vast stone legs, with a shattered face half buried nearby. An inscription orders other rulers to look on the king’s works and despair. No works remain: only a broken statue and empty sand.
 
 ## How the poem moves
 
@@ -41,7 +41,7 @@ A traveller describes a ruined statue in the desert: two vast legs of stone, a s
 | 2 | *trunkless* | without a torso |
 | 4 | *visage* | face |
 | 6 | *read* | perceived, understood |
-| 7 | *survive* | outlive (their objects are the *hand* and *heart* of line 8) |
+| 7 | *survive* | outlive (what they outlive is the *hand* and *heart* of line 8) |
 | 8 | *mocked* | imitated, with a suggestion of “ridiculed” |
 | 8 | *the heart that fed* | the king’s heart, which nourished those passions |
 | 10 | *Ozymandias* | a Greek name for the pharaoh Ramesses II, derived from part of his throne name |
@@ -51,32 +51,32 @@ A traveller describes a ruined statue in the desert: two vast legs of stone, a s
 
 ## Three close readings
 
-**Untangling lines 6–8.** The grammar here is famously knotted. In plain order: *the sculptor read those passions well, and they still survive, stamped on lifeless stone, having outlived both the hand that mocked them and the heart that fed them.* The hand is the sculptor’s and the heart is the king’s. Artist and patron are both dead, but the sneer lives on. In portraying his ruler so faithfully, the sculptor may also have exposed the man’s arrogance.
+**Untangling lines 6–8.** The grammar is famously knotted. In plain order: *the sculptor read those passions well, and they still survive, stamped on lifeless stone, having outlived both the hand that mocked them and the heart that fed them.* The hand is the sculptor’s and the heart is the king’s. Artist and subject are both dead, but the sneer lives on. “Mocked” matters here: in faithfully copying his ruler, the sculptor may also have been exposing him.
 
-**The irony of line 11.** The king meant that rival rulers should despair of ever equalling his works. Amid the ruins, the same words suggest a different reason for despair: their own works will fare no better. Not a word of the inscription has changed, but its surroundings have transformed its meaning.
+**The irony of line 11.** The king meant that rival rulers should despair of ever equalling his works. Amid the ruins, the same words suggest a different reason for despair: the rivals’ own works will fare no better. Not a word of the inscription has changed, but its surroundings have transformed its meaning.
 
-**The last three lines.** “Nothing beside remains” is the plainest statement in the poem, and it follows immediately after the grandest. Shelley offers no moral and no comment from the speaker or the traveller. The eye simply moves outward, past the “colossal Wreck”, to sand that seems to have no end.
+**The last three lines.** “Nothing beside remains” is the barest statement in the poem, and it follows immediately after the grandest. Neither the speaker nor the traveller states a moral. The eye simply moves outward, past the “colossal Wreck”, to sand that seems to have no end.
 
 ## Form and style
 
-**A restless sonnet.** The poem has fourteen lines, mainly in iambic pentameter, with an unusual interlocking rhyme scheme (*ABABACDCEDEFEF*). Some rhymes are only approximate, such as *stone* / *frown* and *appear* / *despair*. The scheme follows neither the Italian nor the English pattern but recalls both. As in an Italian sonnet, there is a turn at line 9, from the face to the inscription. The alternating rhymes, meanwhile, suggest the English form, though there is no closing couplet. The rhymes also carry across the break between the octave (lines 1–8) and the sestet (lines 9–14), binding the two parts together.
+**A restless sonnet.** The poem has fourteen lines, mainly in iambic pentameter, with an unusual interlocking rhyme scheme (*ABABACDCEDEFEF*). Some rhymes are only approximate, such as *stone* / *frown* and *appear* / *despair*. The scheme follows neither the Italian nor the English pattern but recalls both. As in an Italian sonnet, there is a turn at line 9, from the face to the inscription. The alternating rhymes suggest the English form, though there is no closing couplet. Rhyme also carries across the break between the octave (lines 1–8) and the sestet (lines 9–14), binding the two together.
 
 **Voices within voices.** The speaker reports the words of a traveller, who in turn quotes the inscription. Even our picture of the king’s face comes by way of the sculptor. The once-mighty ruler reaches us only at several removes.
 
-**Sound and pacing.** The hard *c* sounds of “cold command” give the king’s expression a harsh edge. Later, the blunt sentence “Nothing beside remains” punctures his boast. It stops short in the middle of line 12, and the next sentence then flows across the line endings to the close. The alliteration in “boundless and bare” and “lone and level sands” draws out these final lines, evoking an unbroken expanse.
+**Sound and pacing.** The hard *c* sounds of “cold command” give the king’s expression a harsh edge. Later, the blunt sentence “Nothing beside remains” punctures his boast. It stops short in the middle of line 12, and the next sentence then flows across the line endings to the close. The paired alliteration of “boundless and bare” and “lone and level” draws out these final lines, evoking an unbroken expanse.
 
 ## Themes
 
-- **The impermanence of power:** the king’s boast survives, but the works it celebrates have vanished.
+- **The impermanence of power:** the king expected his works to proclaim his greatness, but they now testify to its end.
 - **The endurance and limits of art:** the sculpture has outlasted the king’s power, yet it too lies broken. The poem, made of words rather than stone, is still being read.
-- **Pride:** the “sneer of cold command” and the inscription present a ruler certain of his own supremacy, a certainty the ruins expose as hollow.
-- **Time and nature:** the desert dwarfs all that is left of the king.
+- **Pride:** the “sneer of cold command” and the inscription present a ruler certain of his supremacy, a certainty the ruins expose as hollow.
+- **Time and nature:** the desert dwarfs all that is left of him.
 
 ## Background
 
 Shelley wrote the poem in late 1817 in a friendly competition with the writer Horace Smith, who produced a sonnet on the same subject. The inscription echoes one recorded by the ancient Greek historian Diodorus Siculus: “King of Kings am I, Osymandias. If anyone would know how great I am and where I lie, let him surpass one of my works.” Shelley keeps the royal title and the challenge, but replaces the invitation to surpass the king with a command to despair.
 
-News that the British Museum was to receive a colossal bust of Ramesses II, known as the “Younger Memnon”, was also attracting interest at the time. However, the bust did not reach England until 1818, after the poem was written, so the sonnet should not be read as a description of it.
+News that the British Museum was to receive a colossal bust of Ramesses II, known as the “Younger Memnon”, was also attracting interest at the time. However, the bust did not reach England until 1818, after the poem was written, so the sonnet should not be read as an eyewitness description of it.
 
 ## Publication
 
