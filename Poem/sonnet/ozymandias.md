@@ -36,10 +36,12 @@ The lone and level sands stretch far away.”
 | 6 | *read* | understood (past tense, pronounced “red”) |
 | 7 | *yet* | still |
 | 7 | *survive* | outlive (the passions outlive the hand and heart of line 8) |
+| 7 | *stamped* | pressed or imprinted |
 | 8 | *mocked* | imitated, with a suggestion of “ridiculed” |
 | 8 | *fed* | nourished (the passions) |
 | 9 | *pedestal* | the base on which a statue stands |
 | 10 | *Ozymandias* | a Greek name for the pharaoh Ramesses II, derived from part of his throne name |
+| 11 | *Works* | great achievements, such as buildings and monuments |
 | 11 | *ye Mighty* | you powerful people, especially rulers |
 | 12 | *Nothing beside* | nothing else |
 | 12 | *decay* | the decayed remains |
@@ -83,7 +85,7 @@ The grandest claim in the poem is followed at once by its barest statement: “N
 
 ### A restless sonnet
 
-The poem has fourteen lines, mainly in iambic pentameter: five beats to a line, in an unstressed–stressed pattern. The last line is a clear example:
+A sonnet is a fourteen-line poem. This one is mainly in iambic pentameter: five beats to a line, in an unstressed–stressed pattern. The last line is a clear example:
 
 > the **LONE** | and **LEV** | el **SANDS** | stretch **FAR** | a**WAY**
 
@@ -98,7 +100,7 @@ Its interlocking rhyme scheme (*ABABACDCEDEFEF*) follows neither the Italian (Pe
 | E | 9, 11, 13 | *appear, despair, bare* |
 | F | 12, 14 | *decay, away* |
 
-- As in an Italian sonnet, the poem shifts around line 9, here from the face to the inscription. The shift is gentle, since the same sentence carries on across it.
+- As in an Italian sonnet, there is a turn (or *volta*) around line 9, here from the face to the inscription. It is gentle, since the same sentence carries on across it.
 - The alternating rhymes suggest the English form, though there is no closing couplet.
 - The rhyme *things* / *Kings* crosses the division between the first eight lines and the last six, binding the two together and pairing royalty with lifeless objects.
 - Some rhymes are only approximate, such as *stone* / *frown* and *appear* / *despair*.
@@ -119,7 +121,7 @@ The speaker reports the words of a traveller, who in turn quotes the inscription
 | Theme | In the poem | An idea to test |
 |---|---|---|
 | **Power and pride** | “sneer of cold command”; “King of Kings” | The ruins expose the ruler’s certainty as hollow. |
-| **Art** | “its sculptor well those passions read” | Art can outlast its maker and subject, yet even stone breaks. Will words last longer? |
+| **Art** | “its sculptor well those passions read” | Art can outlast its maker and subject, yet even stone breaks. Do words, such as this poem, last longer? |
 | **Time and nature** | “Nothing beside remains”; “lone and level sands” | No enemy or act of destruction is named. The king’s works have simply vanished, and the desert remains. |
 
 ## Background
@@ -186,7 +188,12 @@ Smith carries the lesson forward to his readers’ own city. Shelley leaves us i
 
 ## Writing about the poem
 
-A strong paragraph makes a claim, quotes briefly and explains how particular words support the claim. For example:
+A strong paragraph makes a claim, quotes briefly and explains how particular words support the claim. Compare these openings:
+
+- **Weaker:** “The poem is about a broken statue.” (This only reports what happens.)
+- **Stronger:** “Shelley lets the setting defeat the king without any need for comment.” (This is an argument that needs support.)
+
+Here is the stronger opening developed into a paragraph:
 
 > Shelley lets the setting defeat the king without any need for comment. The inscription’s capitalised “Works” promises something magnificent, but it is answered by the blunt sentence “Nothing beside remains.” The full stop that follows leaves a pause in the middle of line 12, as though there were simply nothing more to show.
 
