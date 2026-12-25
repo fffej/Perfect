@@ -1,4 +1,4 @@
-"""Print the most common words in a file."""
+"""Print the most common words in text files."""
 
 import argparse
 import contextlib
@@ -109,29 +109,40 @@ def discard_output():
     """Point standard output at the null device, so that exiting can't fail again."""
     # A closed or replacement stream may have no file descriptor to redirect.
     with contextlib.suppress(AttributeError, OSError):
+        target = sys.stdout.fileno()
         devnull = os.open(os.devnull, os.O_WRONLY)
-        os.dup2(devnull, sys.stdout.fileno())
+        if devnull != target:
+            os.dup2(devnull, target)
+            os.close(devnull)
 
 
 def main(argv=None):
     """Run the command line interface, using sys.argv if argv is None."""
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("path", nargs="?", default="-", help="UTF-8 text file to read (default: standard input)")
+    parser.add_argument(
+        "paths",
+        nargs="*",
+        default=["-"],
+        metavar="path",
+        help='UTF-8 text files to count together; "-" means standard input (the default)',
+    )
     parser.add_argument("-n", "--top", type=positive_int, default=10, help="number of words to show (default: %(default)s)")
     args = parser.parse_args(argv)
 
     try:
-        # Say what is happening, rather than appearing to hang.
-        if args.path == "-" and sys.stdin is not None and sys.stdin.isatty():
-            print("Reading from standard input; finish with end-of-file.", file=sys.stderr)
+        counts = Counter()
+        for path in args.paths:
+            # Say what is happening, rather than appearing to hang.
+            if path == "-" and sys.stdin is not None and sys.stdin.isatty():
+                print("Reading from standard input; finish with end-of-file.", file=sys.stderr)
 
-        try:
-            counts = read_counts(args.path)
-        except (OSError, UnicodeError) as e:
-            # The command was valid, so report the failure without the usage text.
-            source = "standard input" if args.path == "-" else args.path
-            reason = getattr(e, "strerror", None) or e
-            parser.exit(1, f"{parser.prog}: error: cannot read {source}: {reason}\n")
+            try:
+                counts.update(read_counts(path))
+            except (OSError, UnicodeError) as e:
+                # The command was valid, so report the failure without the usage text.
+                source = "standard input" if path == "-" else path
+                reason = getattr(e, "strerror", None) or e
+                parser.exit(1, f"{parser.prog}: error: cannot read {source}: {reason}\n")
 
         try:
             write_counts(most_common(counts, args.top))
