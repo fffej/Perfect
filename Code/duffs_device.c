@@ -1,17 +1,23 @@
-/* Duff's device (Tom Duff, 1983).
+/*
+ * Duff's device (Tom Duff, 1983).
  *
- * Copies `count` shorts from `from` to `to`. The loop is unrolled 8x, and a
- * switch jumps into the middle of the do-while to handle the remainder first.
+ * duff_copy() copies `count` shorts from `from` to `to`. The copy loop is
+ * unrolled eight ways. A switch jumps into the middle of the do-while so the
+ * first (count % 8) copies run before the first full pass. The source and
+ * destination ranges must not overlap.
  */
-#include <stdio.h>
+#include <assert.h>
 #include <stddef.h>
+#include <stdio.h>
 
-void send(short *to, const short *from, size_t count)
+static void duff_copy(short *restrict to, const short *restrict from, size_t count)
 {
+    /* The guard is required: with count == 0, the do-while would run and
+     * --passes would wrap around. */
     if (count == 0)
         return;
 
-    size_t n = (count + 7) / 8;   /* number of passes through the unrolled loop */
+    size_t passes = (count + 7) / 8;   /* iterations of the unrolled loop */
 
     switch (count % 8) {
     case 0: do { *to++ = *from++;
@@ -22,7 +28,7 @@ void send(short *to, const short *from, size_t count)
     case 3:      *to++ = *from++;
     case 2:      *to++ = *from++;
     case 1:      *to++ = *from++;
-            } while (--n > 0);
+            } while (--passes > 0);
     }
 }
 
@@ -34,10 +40,12 @@ int main(void)
     for (size_t i = 0; i < N; i++)
         from[i] = (short)i;
 
-    send(to, from, N);
+    duff_copy(to, from, N);
 
-    for (size_t i = 0; i < N; i++)
-        printf("%d ", to[i]);
+    for (size_t i = 0; i < N; i++) {
+        assert(to[i] == from[i]);
+        printf("%hd ", to[i]);
+    }
     printf("\n");
 
     return 0;
