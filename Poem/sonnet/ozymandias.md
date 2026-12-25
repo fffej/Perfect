@@ -38,6 +38,7 @@ The lone and level sands stretch far away.”
 | 7 | *survive* | outlive (the passions outlive the hand and heart of line 8) |
 | 8 | *mocked* | imitated, with a suggestion of “ridiculed” |
 | 8 | *fed* | nourished (the passions) |
+| 9 | *pedestal* | the base on which a statue stands |
 | 10 | *Ozymandias* | a Greek name for the pharaoh Ramesses II, derived from part of his throne name |
 | 11 | *ye Mighty* | you powerful people, especially rulers |
 | 12 | *Nothing beside* | nothing else |
@@ -64,7 +65,7 @@ The view closes in from the legs to the face, moves to the inscription, then pul
 
 ### Untangling lines 6–8
 
-The grammar is famously knotted. In plainer order:
+The grammar is famously knotted. The key is that *survive* here takes an object: the passions survive (outlive) the hand and the heart. In plainer order:
 
 > The frown, lip and sneer show that the sculptor read those passions well. The passions, stamped on lifeless stone, still outlive both the hand that mocked them and the heart that fed them.
 
@@ -137,19 +138,19 @@ Smith’s sonnet appeared in *The Examiner* on 1 February 1818, also under the t
 > Stands a gigantic Leg, which far off throws\
 > The only shadow that the Desert knows:—\
 > “I am great OZYMANDIAS,” saith the stone,\
-> “The King of Kings; this mighty City shows\
+> “The King of Kings; this mighty City shows&emsp;<sup>5</sup>\
 > The wonders of my hand.”— The City’s gone,—\
 > Naught but the Leg remaining to disclose\
 > The site of this forgotten Babylon.
 >
 > We wonder,—and some Hunter may express\
-> Wonder like ours, when thro’ the wilderness\
+> Wonder like ours, when thro’ the wilderness&emsp;<sup>10</sup>\
 > Where London stood, holding the Wolf in chace,\
 > He meets some fragment huge, and stops to guess\
 > What powerful but unrecorded race\
 > Once dwelt in that annihilated place.
 
-*Saith* means “says”, *naught* “nothing”, and *chace* is an old spelling of “chase”.
+*Saith* means “says”, *naught* “nothing”, and *chace* is an old spelling of “chase”. *Babylon*, a great city of the ancient world, here stands for any vanished centre of power.
 
 ### Two answers to one subject
 
@@ -159,7 +160,7 @@ Smith’s sonnet appeared in *The Examiner* on 1 February 1818, also under the t
 | **What survives** | Legs, a shattered face and a pedestal | A single leg |
 | **Attention to the sculptor** | Central to lines 6–8 | None |
 | **Rhyme scheme** | *ABABACDCEDEFEF* | *ABBABABACCDCDD* |
-| **Where the turn falls** | Gently, around line 9 | Sharply, at line 9, from present to future |
+| **Where the turn falls** | Gently, around line 9 | Sharply, at line 9, from the ruin to the onlookers and the future |
 | **Where it ends** | In the desert | In a future wilderness where London stood |
 | **The warning to readers** | Implied | Made explicit through London’s imagined fall |
 
@@ -171,16 +172,17 @@ Smith carries the lesson forward to his readers’ own city. Shelley leaves us i
 
 1. What do the details of the face (lines 4–8) suggest about the sculptor’s attitude to his ruler? Which words support your view?
 2. How does hearing the story secondhand affect your sense of the king?
+3. Read lines 12–14 aloud. Where do you pause, and where do you keep going? What effect does this have?
 
 **Testing the structure**
 
-3. Why might Shelley place the inscription after the description of the broken statue? How would the effect change if it came first?
-4. What would be lost if the poem ended at line 11, with the inscription?
+4. Why might Shelley place the inscription after the description of the broken statue? How would the effect change if it came first?
+5. What would be lost if the poem ended at line 11, with the inscription?
 
 **Making a judgement**
 
-5. Who or what holds the most power by the end of the poem: the ruler, the sculptor, the poet or time? Use a quotation to defend your choice.
-6. Which warning do you find more effective, Smith’s direct one or Shelley’s implied one? Why?
+6. Who or what holds the most power by the end of the poem: the ruler, the sculptor, the poet or time? Use a quotation to defend your choice.
+7. Which warning do you find more effective, Smith’s direct one or Shelley’s implied one? Why?
 
 ## Writing about the poem
 
@@ -189,6 +191,12 @@ A strong paragraph makes a claim, quotes briefly and explains how particular wor
 > Shelley lets the setting defeat the king without any need for comment. The inscription’s capitalised “Works” promises something magnificent, but it is answered by the blunt sentence “Nothing beside remains.” The full stop that follows leaves a pause in the middle of line 12, as though there were simply nothing more to show.
 
 **Your turn:** find the claim, the evidence and the explanation in this example. Then write a paragraph of your own about the sculptor, using no more than two short quotations.
+
+**Check your paragraph:**
+
+- Does the first sentence make a claim that someone could disagree with?
+- Is each quotation exact and worked into your own sentence?
+- Do you explain what particular words do, not just what they mean?
 
 ## Try it yourself
 
