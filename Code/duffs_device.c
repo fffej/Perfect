@@ -9,15 +9,18 @@
  *
  * The test runs every count n in [0, MAX_LEN] from every source offset in
  * [0, UNROLL) to every destination offset in [0, UNROLL): TOTAL_CASES cases.
- * Each case checks two things:
+ * Each case checks three things:
  *
- *   - Destination: the copy lands in a heap buffer surrounded by sentinel
- *     shorts. The copied range must hold the expected values, and every other
- *     slot must still hold SENTINEL, so a stray write anywhere is caught.
- *   - Source: the source is its own heap block of exactly soff + n shorts (at
- *     least one). An overread runs past the block, which AddressSanitizer
- *     reports. Value checks cannot see overreads, so the source is also
- *     re-checked after the copy to catch writes into it.
+ *   - Destination values. The copy lands in a heap buffer surrounded by
+ *     sentinel shorts. The copied range must hold the expected values, and
+ *     every other slot must still hold SENTINEL, so a stray write inside the
+ *     buffer is caught. Writes outside the buffer are reported by
+ *     AddressSanitizer, since the buffer is its own heap block.
+ *   - Source reads. The source is its own heap block of exactly soff + n shorts
+ *     (at least one). An overread runs past the block, which AddressSanitizer
+ *     reports. Value checks cannot see overreads.
+ *   - Source writes. The source is re-checked after the copy, so a write
+ *     anywhere in it is caught.
  *
  * Source values are all distinct, so copying from the wrong place fails.
  *
@@ -25,8 +28,9 @@
  * its block. Any read through that pointer is out of bounds.
  *
  * Before the real run, seven deliberately broken copies must each be rejected
- * in exactly the cases where they are wrong, and accepted everywhere else. This
- * shows that the harness can fail, and that it fails in the right places.
+ * by the harness in exactly the cases where they are wrong, and accepted
+ * everywhere else. This shows that the harness can fail, and that it fails in
+ * the right places.
  *
  * Build and run:
  *   cc -std=c11 -Wall -Wextra -Werror -g -fsanitize=address,undefined duff_test.c -o duff_test
@@ -175,7 +179,8 @@ static size_t head_of(const copy_case *c)
     return GUARD + c->doff;
 }
 
-/* Number of source shorts a case reads, including the ones before soff. */
+/* Length of the source block: the soff shorts before the copy start, plus the
+ * n shorts that are copied. */
 static size_t src_extent_of(const copy_case *c)
 {
     return c->soff + c->n;
@@ -200,7 +205,7 @@ static void duff_copy(short *restrict to, const short *restrict from, size_t cou
 
     /* Number of passes, counting a partial pass as one. Computed this way
      * rather than as (count + UNROLL - 1) / UNROLL, which can overflow. */
-    size_t passes = count / UNROLL + (rem ? 1 : 0);
+    size_t passes = count / UNROLL + (rem != 0);
 
     switch (rem) {
     case 0:
@@ -260,8 +265,8 @@ static void partial_after_full_drops_one(short *restrict to, const short *restri
 }
 
 /* Broken copy: writes CLOBBER at dst[count], just past the end of the copy.
- * Wrong in every case, including count == 0. The slot is inside buf in every
- * case, so ASan does not catch it. The sentinel check does. */
+ * Wrong in every case, including count == 0. The slot lies inside buf, so
+ * ASan does not report it. The sentinel check does. */
 static void write_past_end(short *restrict to, const short *restrict from, size_t count)
 {
     duff_copy(to, from, count);
@@ -269,8 +274,8 @@ static void write_past_end(short *restrict to, const short *restrict from, size_
 }
 
 /* Broken copy: writes CLOBBER at dst[-1], just before the copy. Wrong in every
- * case, including count == 0. The slot is inside buf in every case, since
- * head >= GUARD >= 1. The sentinel check catches it. */
+ * case, including count == 0. The slot lies inside buf, since head >= GUARD >= 1,
+ * so the sentinel check catches it. */
 static void write_before_dst(short *restrict to, const short *restrict from, size_t count)
 {
     duff_copy(to, from, count);
@@ -490,20 +495,32 @@ int main(void)
                         "source overreads will not be detected\n");
 
     /* Self-checks: each broken copy must be rejected in exactly the cases where
-     * it is wrong, and accepted everywhere else. */
+     * it is wrong, and accepted everywhere else. Every mutant runs, so all
+     * failing self-checks are reported together. */
+    size_t failed_mutants = 0;
+
     for (size_t m = 0; m < ARRAY_LEN(mutants); m++) {
         const suite_result self_check =
             run_suite(mutants[m].name, mutants[m].copy, mutants[m].should_reject);
 
         if (self_check.mismatches != 0) {
+            failed_mutants++;
             fprintf(stderr,
-                    "harness self-check failed: %s was accepted or rejected wrongly in %zu cases\n",
+                    "harness self-check failed: %s was wrongly accepted or rejected in %zu cases\n",
                     mutants[m].name, self_check.mismatches);
-            return EXIT_FAILURE;
+        } else {
+            printf("harness self-check: %s rejected in exactly the %zu cases where it is wrong\n",
+                   mutants[m].name, self_check.rejected);
         }
+    }
 
-        printf("harness self-check: %s rejected in exactly the %zu cases where it is wrong\n",
-               mutants[m].name, self_check.rejected);
+    /* A harness that cannot tell broken copies apart says nothing about
+     * duff_copy, so the real run is skipped. */
+    if (failed_mutants != 0) {
+        fprintf(stderr, "harness self-check failed for %zu of %zu mutants; "
+                        "skipping duff_copy\n",
+                failed_mutants, ARRAY_LEN(mutants));
+        return EXIT_FAILURE;
     }
 
     const suite_result real = run_suite("duff_copy", duff_copy, never_rejected);
