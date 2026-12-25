@@ -6,7 +6,8 @@
  *
  * Duff's original wrote every value to a single memory-mapped output register,
  * so `to` was never incremented. This version is a memory-to-memory copy.
- * It is here to show the technique. In real code, use memcpy().
+ * It is here to show the technique. In real code, use memcpy(), which states
+ * the intent directly and lets the compiler and library choose how to copy.
  *
  * Requires C99 or later. The program tests itself and exits with a nonzero
  * status on failure. To also stop on detected invalid memory accesses and
@@ -34,7 +35,8 @@
 #  define FALLTHROUGH ((void)0)
 #endif
 
-/* Copy `count` shorts from `from` to `to`. The arrays must not overlap. */
+/* Copy `count` shorts from `from` to `to`. Both must be valid for `count`
+ * elements, and the two regions must not overlap. */
 static void duff_copy(short *restrict to, const short *restrict from,
                       size_t count)
 {
@@ -90,14 +92,14 @@ static bool check_length(const short *from, size_t len)
              * negative value means an underrun. */
             fprintf(stderr, "FAIL: len=%zu, offset=%d: got %d, want %d\n",
                     len, (int)i - GUARD, buf[i], expected);
-            return false;
+            return false; /* the first mismatch is enough for this length */
         }
     }
     return true;
 }
 
 /* Check every length from 0 to MAX_LEN, which covers each remainder several
- * times. All failing lengths are reported, to help reveal any pattern. */
+ * times. Every failing length is reported, to help reveal any pattern. */
 int main(void)
 {
     short from[MAX_LEN];
