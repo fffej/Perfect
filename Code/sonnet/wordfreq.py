@@ -39,7 +39,8 @@ def word_pattern() -> re.Pattern[str]:
     )
 
     # A letter or digit, then any more letters, digits and marks. Underscores are separators.
-    segment = rf"[^\W_](?:[^\W_]|[{marks}])*"
+    # Matching whole runs avoids trying each alternative for every character.
+    segment = rf"[^\W_]+(?:[{marks}]+[^\W_]*)*"
 
     # Segments may be linked by a single internal apostrophe or joiner (e.g. "don't").
     return re.compile(rf"{segment}(?:['{JOINERS}]{segment})*")
@@ -73,7 +74,7 @@ def read_counts(path: str) -> Counter[str]:
             return count_words(f)
 
     # Python sets sys.stdin to None if it was closed before startup.
-    if sys.stdin is None:
+    if sys.stdin is None or sys.stdin.closed:
         raise OSError("it is closed")
 
     # Say what is happening, rather than appearing to hang.
@@ -155,7 +156,10 @@ def build_parser() -> argparse.ArgumentParser:
     """Describe the command line interface."""
     parser = argparse.ArgumentParser(
         description=__doc__,
-        epilog="Case is ignored. Words with equal counts are listed in code point order.",
+        epilog=(
+            "Words are runs of letters and digits, which may contain apostrophes. "
+            "Case is ignored. Words with equal counts are listed in code point order."
+        ),
     )
     parser.add_argument(
         "paths",
@@ -169,6 +173,7 @@ def build_parser() -> argparse.ArgumentParser:
         "--top",
         type=positive_int,
         default=10,
+        metavar="N",
         help="number of words to show (default: %(default)s)",
     )
     return parser
