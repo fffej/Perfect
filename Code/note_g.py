@@ -52,6 +52,28 @@ def _is_known_zero(m: int) -> bool:
     return m >= 3 and m % 2 == 1
 
 
+def _next_bernoulli(m: int, values: Sequence[Fraction]) -> Fraction:
+    """Return B_m computed from the previous values B_0, ..., B_{m-1}.
+
+    Requires m >= 1 and that B_m is not a known zero. Known-zero terms
+    contribute nothing to the sum, so they are skipped.
+
+    >>> _next_bernoulli(1, [Fraction(1)])
+    Fraction(-1, 2)
+    >>> _next_bernoulli(2, [Fraction(1), Fraction(-1, 2)])
+    Fraction(1, 6)
+    """
+    total = sum(
+        (
+            comb(m + 1, j) * values[j]
+            for j in range(m)
+            if not _is_known_zero(j)
+        ),
+        Fraction(0),
+    )
+    return -total / (m + 1)
+
+
 def bernoulli_up_to(m_max: int) -> list[Fraction]:
     """Return [B_0, B_1, ..., B_m_max] as exact Fractions.
 
@@ -59,13 +81,12 @@ def bernoulli_up_to(m_max: int) -> list[Fraction]:
 
         sum_{j=0}^{m} C(m+1, j) * B_j = 0     (m >= 1, with B_0 = 1)
 
-    Since C(m+1, m) = m + 1, solving for B_m gives
+    Since C(m+1, m) = m + 1, this gives the recurrence
 
         B_m = -(sum_{j<m} C(m+1, j) * B_j) / (m + 1).
 
-    At m = 1 this reads 1 + 2*B_1 = 0, which forces B_1 = -1/2. That is the
-    sign convention used here. Odd indices m >= 3 are exactly zero, so they
-    are set directly and skipped in the sums.
+    At m = 1 the identity reads 1 + 2*B_1 = 0, which forces B_1 = -1/2.
+    That is the sign convention used here.
 
     >>> [str(b) for b in bernoulli_up_to(4)]
     ['1', '-1/2', '1/6', '0', '-1/30']
@@ -93,18 +114,8 @@ def bernoulli_up_to(m_max: int) -> list[Fraction]:
     for m in range(1, m_max + 1):
         if _is_known_zero(m):
             values.append(Fraction(0))
-            continue
-
-        # Terms with known-zero B_j contribute nothing, so they are skipped.
-        total = sum(
-            (
-                comb(m + 1, j) * values[j]
-                for j in range(m)
-                if not _is_known_zero(j)
-            ),
-            Fraction(0),
-        )
-        values.append(-total / (m + 1))
+        else:
+            values.append(_next_bernoulli(m, values))
     return values
 
 
@@ -122,6 +133,8 @@ def note_g(n: int) -> list[Fraction]:
     >>> note_g(2)[1] == Fraction(-1, 30)
     True
     >>> note_g(5)[-1] == Fraction(5, 66)
+    True
+    >>> note_g(6)[-1] == Fraction(-691, 2730)
     True
     >>> len(note_g(10))
     10
@@ -141,7 +154,8 @@ def _format_decimal(value: Fraction, digits: int = DEFAULT_DIGITS) -> str:
     """Return value as a decimal string rounded to `digits` places.
 
     Ties round away from zero. Rounding uses integer arithmetic only, so it
-    introduces no floating-point error.
+    introduces no floating-point error. A result that rounds to zero is
+    never printed with a minus sign.
 
     >>> _format_decimal(Fraction(-1, 30))
     '-0.033333'
@@ -175,8 +189,6 @@ def _format_decimal(value: Fraction, digits: int = DEFAULT_DIGITS) -> str:
     rounded = (2 * scaled + value.denominator) // (2 * value.denominator)
 
     int_part, frac_part = divmod(rounded, scale)
-
-    # Drop the sign when the result rounds to zero, so "-0.000000" never appears.
     sign = "-" if value < 0 and rounded != 0 else ""
     return f"{sign}{int_part}.{frac_part:0{digits}d}"
 
