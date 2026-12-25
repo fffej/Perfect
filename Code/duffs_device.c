@@ -3,7 +3,7 @@
  *
  * duff_copy(to, from, count) copies `count` shorts, unrolled UNROLL ways. A
  * switch on count % UNROLL jumps into the middle of a do-while loop. The first
- * pass copies the remainder, or a full UNROLL when the remainder is zero. Every
+ * pass copies the remainder (or a full UNROLL if the remainder is zero). Every
  * later pass copies a full UNROLL. `to` and `from` must not overlap, as the
  * `restrict` qualifiers promise.
  *
@@ -24,10 +24,10 @@
  *
  * Source values are all distinct, so copying from the wrong place fails. An
  * empty copy reads nothing, so its source pointer is one past the end of its
- * block; any read through it is out of bounds.
+ * block, and any read through it is out of bounds.
  *
- * Before the real run, every mutant (a deliberately broken copy) must be
- * rejected exactly in the cases where it is wrong, and accepted everywhere
+ * Before the real run, each mutant (a deliberately broken copy) must be
+ * rejected in exactly the cases where it is wrong, and accepted everywhere
  * else. This shows that the harness can fail, and that it fails in the right
  * places.
  *
@@ -290,8 +290,9 @@ static void write_before_dst(short *restrict to, const short *restrict from, siz
 /* Mutant: changes its own source after copying. The destination is correct, so
  * only the source re-check can catch it. Wrong exactly when count >= 1, since
  * only then is from[0] a copied source short. The new value is not a source
- * value, so the re-check sees it. The source block is allocated non-const, so
- * writing through the cast pointer is defined. */
+ * value (it is off the source progression mod SRC_STEP), so the re-check sees
+ * it. The source block is allocated non-const, so writing through the cast
+ * pointer is defined. */
 static void write_into_source(short *restrict to, const short *restrict from, size_t count)
 {
     duff_copy(to, from, count);
@@ -340,19 +341,18 @@ static bool rejected_when_partial_after_full(const copy_case *c)
 static bool source_intact(const short *src, size_t alloc, size_t len, char *why)
 {
     for (size_t i = 0; i < alloc; i++) {
-        const bool in_source = i < len;
-        const short expected = in_source ? source_value(i) : SENTINEL;
-
-        if (src[i] == expected)
-            continue;
-
-        if (in_source)
-            snprintf(why, WHY_LEN, "source[%zu] modified: %hd, expected %hd",
-                     i, src[i], expected);
-        else
+        if (i < len) {
+            const short expected = source_value(i);
+            if (src[i] != expected) {
+                snprintf(why, WHY_LEN, "source[%zu] modified: %hd, expected %hd",
+                         i, src[i], expected);
+                return false;
+            }
+        } else if (src[i] != SENTINEL) {
             snprintf(why, WHY_LEN, "spare source slot modified: %hd, expected sentinel %d",
                      src[i], SENTINEL);
-        return false;
+            return false;
+        }
     }
     return true;
 }
@@ -428,12 +428,12 @@ static bool run_case(const copy_case *c, copy_fn copy, char *why)
 
 /* Prints one mismatch: which copy, the case, what the copy did, and what it
  * had to do. */
-static void print_mismatch(const char *name, const copy_case *c, bool passed,
+static void print_mismatch(const char *name, const copy_case *c, bool accepted,
                            bool must_reject, const char *why)
 {
     fprintf(stderr, "%s: src offset %zu, count %zu, dst offset %zu: ",
             name, c->soff, c->n, c->doff);
-    if (passed)
+    if (accepted)
         fprintf(stderr, "accepted");
     else
         fprintf(stderr, "rejected (%s)", why);
@@ -441,7 +441,7 @@ static void print_mismatch(const char *name, const copy_case *c, bool passed,
 }
 
 /* Runs every case through copy. A case is a mismatch when its outcome
- * (rejected or accepted) differs from should_reject(case). The first
+ * (accepted or rejected) differs from should_reject(case). The first
  * MAX_REPORTS mismatches are printed, and the rest are counted. */
 static suite_result run_suite(const char *name, copy_fn copy, reject_pred should_reject)
 {
@@ -456,17 +456,18 @@ static suite_result run_suite(const char *name, copy_fn copy, reject_pred should
                 const copy_case c = { .soff = soff, .n = n, .doff = doff };
                 char why[WHY_LEN] = "";
 
-                const bool passed      = run_case(&c, copy, why);
+                const bool accepted    = run_case(&c, copy, why);
                 const bool must_reject = should_reject(&c);
 
                 result.cases++;
-                if (!passed)
+                if (!accepted)
                     result.rejected++;
 
-                if (passed == must_reject) {
+                /* accepted == must_reject means the outcome is the wrong one. */
+                if (accepted == must_reject) {
                     result.mismatches++;
                     if (result.mismatches <= MAX_REPORTS)
-                        print_mismatch(name, &c, passed, must_reject, why);
+                        print_mismatch(name, &c, accepted, must_reject, why);
                 }
             }
         }
@@ -538,16 +539,16 @@ int main(void)
         return EXIT_FAILURE;
     }
 
-    const suite_result real = run_suite("duff_copy", duff_copy, never_rejected);
+    const suite_result result = run_suite("duff_copy", duff_copy, never_rejected);
 
-    if (real.mismatches == 0) {
+    if (result.mismatches == 0) {
         printf("duff_copy: all %zu cases passed "
                "(source offsets 0..%d, sizes 0..%d, destination offsets 0..%d)\n",
-               real.cases, UNROLL - 1, MAX_LEN, UNROLL - 1);
+               result.cases, UNROLL - 1, MAX_LEN, UNROLL - 1);
         return EXIT_SUCCESS;
     }
 
     fprintf(stderr, "duff_copy: %zu of %zu cases failed\n",
-            real.mismatches, real.cases);
+            result.mismatches, result.cases);
     return EXIT_FAILURE;
 }
