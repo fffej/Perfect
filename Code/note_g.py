@@ -3,12 +3,12 @@
 
 Note G is one of the notes Lovelace appended to her 1843 translation of Luigi
 Menabrea's memoir on Charles Babbage's Analytical Engine. It describes a
-program for computing Bernoulli numbers, using a subscript convention shifted
+program for computing Bernoulli numbers under a subscript convention shifted
 from the modern one: Ada's B_k is the modern B_{2k}. So Ada's B_1 is the modern
 B_2, Ada's B_2 is the modern B_4, and so on.
 
-This module does not simulate the engine. It computes the values Note G's
-program produces with the standard recurrence.
+This module does not simulate the engine. It computes the values that Note G's
+program produces, using the standard recurrence.
 
 Internally the module uses the modern convention, with B_1 = -1/2. Under it,
 every odd-indexed B_m with m >= 3 is zero, so those terms are skipped rather
@@ -166,9 +166,9 @@ def note_g(n: int) -> list[Fraction]:
     """Return the first n Note G values: Ada's B_1, ..., B_n.
 
     These are the modern B_2, B_4, ..., B_{2n}. Each depends on all lower
-    indexed values, so the modern table is built through B_{2n}. The work and
-    the size of the numerators and denominators grow quickly with n, so this
-    is practical only for modest n.
+    indexed values, so the modern table is built through B_{2n}. Work and the
+    size of the numerators and denominators grow quickly with n, so this is
+    practical only for modest n.
 
     >>> [str(b) for b in note_g(3)]
     ['1/6', '-1/30', '1/42']
@@ -352,6 +352,7 @@ def _build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="note_g.py",
         description="Print the Bernoulli numbers from Ada Lovelace's Note G.",
+        epilog="Ada's B_k is the modern B_{2k}.",
         formatter_class=argparse.ArgumentDefaultsHelpFormatter,
     )
     parser.add_argument(
