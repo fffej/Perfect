@@ -41,10 +41,10 @@ DEFAULT_DIGITS: Final = 6
 
 
 def _is_zero_index(m: int) -> bool:
-    """Return True if the modern B_m is known to vanish without computation.
+    """Return True if the modern B_m is zero for every computation here.
 
-    Every odd index m >= 3 has B_m = 0. B_1 is not included: it equals -1/2
-    under the convention used here.
+    Every odd index m >= 3 has B_m = 0. B_1 is excluded because it is -1/2
+    under the sign convention used here.
 
     >>> [_is_zero_index(m) for m in range(6)]
     [False, False, False, True, False, True]
@@ -63,7 +63,7 @@ def bernoulli_up_to(m_max: int) -> list[Fraction]:
 
         B_m = -(sum_{j<m} C(m+1, j) * B_j) / (m + 1).
 
-    At m = 1 this reads 1 + 2*B_1 = 0, so it forces B_1 = -1/2. That is the
+    At m = 1 this reads 1 + 2*B_1 = 0, which forces B_1 = -1/2. That is the
     sign convention used here. Odd indices m >= 3 are exactly zero, so they
     are set directly and skipped in the sums.
 
@@ -92,6 +92,7 @@ def bernoulli_up_to(m_max: int) -> list[Fraction]:
         if _is_zero_index(m):
             b.append(Fraction(0))
             continue
+        # Terms with a zero-valued B_j contribute nothing, so skip them.
         total = sum(
             (comb(m + 1, j) * b[j] for j in range(m) if not _is_zero_index(j)),
             Fraction(0),
@@ -125,7 +126,7 @@ def _format_decimal(value: Fraction, digits: int = DEFAULT_DIGITS) -> str:
     """Return value as a decimal string rounded to `digits` places.
 
     Ties round away from zero. Rounding uses integer arithmetic only, so it
-    adds no floating-point error and works for values of any size.
+    introduces no floating-point error.
 
     >>> _format_decimal(Fraction(-1, 30))
     '-0.033333'
