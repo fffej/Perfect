@@ -34,7 +34,6 @@ Example:
 from __future__ import annotations
 
 import argparse
-import functools
 from collections.abc import Iterable, Sequence
 from fractions import Fraction
 from math import comb, floor
@@ -58,6 +57,10 @@ DEFAULT_DIGITS: Final = 6
 _ZERO: Final = Fraction(0)
 _ONE: Final = Fraction(1)
 _HALF: Final = Fraction(1, 2)
+
+# Modern B_0, B_1, ... computed so far. The list only grows, so each value is
+# computed at most once per process. Callers never receive this list itself.
+_MODERN_VALUES: list[Fraction] = [_ONE]
 
 
 def _modern_index(k: int) -> int:
@@ -87,7 +90,7 @@ def _next_bernoulli(m: int, values: Sequence[Fraction]) -> Fraction:
     """Return the modern B_m from the previous values B_0, ..., B_{m-1}.
 
     Solves sum_{j=0}^{m} C(m+1, j) * B_j = 0 for B_m, using C(m+1, m) = m + 1.
-    Known-zero terms are omitted from the sum.
+    Known-zero terms are skipped; they contribute nothing to the sum.
 
     >>> _next_bernoulli(1, [Fraction(1)])
     Fraction(-1, 2)
@@ -111,24 +114,24 @@ def _next_bernoulli(m: int, values: Sequence[Fraction]) -> Fraction:
     if _is_known_zero(m):
         return _ZERO
 
-    total = sum(
-        (comb(m + 1, j) * values[j] for j in range(m) if not _is_known_zero(j)),
-        _ZERO,
-    )
+    total = _ZERO
+    for j in range(m):
+        if not _is_known_zero(j):
+            total += comb(m + 1, j) * values[j]
     return -total / (m + 1)
 
 
-@functools.lru_cache(maxsize=32)
-def _modern_table(m_max: int) -> tuple[Fraction, ...]:
-    """Return the modern (B_0, ..., B_m_max) as a cached tuple.
+def _modern_table(m_max: int) -> list[Fraction]:
+    """Return a fresh list [B_0, ..., B_m_max] in the modern convention.
 
-    Fractions are immutable, so caching the tuple is safe. bernoulli_up_to
-    returns a fresh list, so callers cannot alter the cache.
+    The shared cache is extended only when m_max exceeds what it already
+    holds. Slicing returns a new list, so callers may modify the result
+    without affecting later calls.
     """
-    values: list[Fraction] = [_ONE]  # B_0
-    for m in range(1, m_max + 1):
-        values.append(_next_bernoulli(m, values))
-    return tuple(values)
+    while len(_MODERN_VALUES) <= m_max:
+        m = len(_MODERN_VALUES)
+        _MODERN_VALUES.append(_next_bernoulli(m, _MODERN_VALUES))
+    return _MODERN_VALUES[: m_max + 1]
 
 
 def bernoulli_up_to(m_max: int) -> list[Fraction]:
@@ -162,6 +165,10 @@ def bernoulli_up_to(m_max: int) -> list[Fraction]:
     ...     for m in range(1, 9)
     ... )
     True
+    >>> b = bernoulli_up_to(4)
+    >>> b[0] = Fraction(9)
+    >>> bernoulli_up_to(4)[0]
+    Fraction(1, 1)
     >>> bernoulli_up_to(-1)
     Traceback (most recent call last):
     ...
@@ -169,7 +176,7 @@ def bernoulli_up_to(m_max: int) -> list[Fraction]:
     """
     if m_max < 0:
         raise ValueError("m_max must be non-negative")
-    return list(_modern_table(m_max))
+    return _modern_table(m_max)
 
 
 def note_g(n: int) -> list[Fraction]:
@@ -177,8 +184,7 @@ def note_g(n: int) -> list[Fraction]:
 
     These are the modern B_2, B_4, ..., B_{2n}. Each modern value depends on
     all lower-indexed values, so the modern table is built through B_{2n}.
-    Cost and the size of the numerators and denominators grow quickly with n,
-    so this is practical only for modest n.
+    Cost and the size of the numerators and denominators grow quickly with n.
 
     >>> [str(b) for b in note_g(3)]
     ['1/6', '-1/30', '1/42']
