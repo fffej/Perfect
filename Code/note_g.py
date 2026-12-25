@@ -90,7 +90,7 @@ def _next_bernoulli(m: int, values: Sequence[Fraction]) -> Fraction:
     """Return the modern B_m from the previous values B_0, ..., B_{m-1}.
 
     Solves sum_{j=0}^{m} C(m+1, j) * B_j = 0 for B_m, using C(m+1, m) = m + 1.
-    Known-zero terms are skipped; they contribute nothing to the sum.
+    Known-zero terms contribute nothing to the sum, so they are skipped.
 
     >>> _next_bernoulli(1, [Fraction(1)])
     Fraction(-1, 2)
@@ -165,8 +165,8 @@ def bernoulli_up_to(m_max: int) -> list[Fraction]:
     ...     for m in range(1, 9)
     ... )
     True
-    >>> b = bernoulli_up_to(4)
-    >>> b[0] = Fraction(9)
+    >>> table = bernoulli_up_to(4)
+    >>> table[0] = Fraction(9)
     >>> bernoulli_up_to(4)[0]
     Fraction(1, 1)
     >>> bernoulli_up_to(-1)
