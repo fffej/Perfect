@@ -8,7 +8,8 @@
  * so `to` was never incremented. This version is a memory-to-memory copy.
  * In real code, use memcpy(). This is here to show the technique.
  *
- * Requires C99 or later.
+ * Requires C99 or later. The program tests itself and exits with a nonzero
+ * status on failure.
  */
 #include <stdbool.h>
 #include <stddef.h>
@@ -17,7 +18,8 @@
 
 /* Tell the compiler that falling through to the next case is intentional.
  * An attribute is used where available, since not every compiler recognizes a
- * "fall through" comment. */
+ * "fall through" comment. Elsewhere this expands to a statement that does
+ * nothing. */
 #if defined(__STDC_VERSION__) && __STDC_VERSION__ >= 202311L
 #  define FALLTHROUGH [[fallthrough]]
 #elif defined(__has_attribute)
@@ -26,7 +28,7 @@
 #  endif
 #endif
 #ifndef FALLTHROUGH
-#  define FALLTHROUGH ((void)0) /* fall through */
+#  define FALLTHROUGH ((void)0)
 #endif
 
 /* Copy `count` shorts from `from` to `to`. The arrays must not overlap. */
@@ -80,9 +82,10 @@ static bool check_length(const short *from, size_t len)
         const short expected = in_copy ? from[i - GUARD] : (short)SENTINEL;
 
         if (buf[i] != expected) {
-            fprintf(stderr,
-                    "FAIL: len=%zu, buffer index=%zu: got %d, want %d\n",
-                    len, i, buf[i], expected);
+            /* Report the position relative to the start of the destination;
+             * a negative offset means an underrun. */
+            fprintf(stderr, "FAIL: len=%zu, offset=%d: got %d, want %d\n",
+                    len, (int)i - GUARD, buf[i], expected);
             return false;
         }
     }
