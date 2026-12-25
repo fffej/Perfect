@@ -166,9 +166,9 @@ def note_g(n: int) -> list[Fraction]:
     """Return the first n Note G values: Ada's B_1, ..., B_n.
 
     These are the modern B_2, B_4, ..., B_{2n}. Each depends on all lower
-    indexed values, so the modern table is built through B_{2n}. The cost and
-    the size of the numerators and denominators grow quickly with n, so this
-    is practical only for modest n.
+    indexed values, so the modern table is built through B_{2n}. Cost and the
+    size of the numerators and denominators grow quickly with n, so this is
+    practical only for modest n.
 
     >>> [str(b) for b in note_g(3)]
     ['1/6', '-1/30', '1/42']
