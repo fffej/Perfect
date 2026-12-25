@@ -1,5 +1,9 @@
 #!/usr/bin/env python3
-"""Ada Lovelace's Note G (1843): Bernoulli numbers on the Analytical Engine."""
+"""Ada Lovelace's Note G (1843): Bernoulli numbers on the Analytical Engine.
+
+The output uses Lovelace's numbering: her B1, B3, B5, ... are the numbers
+now usually called B2, B4, B6, ...
+"""
 
 from __future__ import annotations
 
@@ -15,8 +19,6 @@ from itertools import count, islice
 def note_g(how_many: int) -> list[Fraction]:
     """Return the first `how_many` Bernoulli numbers in Lovelace's numbering.
 
-    Her B1, B3, B5, ... are the modern B2, B4, B6, ...
-
     >>> [str(b) for b in note_g(7)]
     ['1/6', '-1/30', '1/42', '-1/30', '5/66', '-691/2730', '7/6']
     >>> note_g(0)
@@ -25,6 +27,17 @@ def note_g(how_many: int) -> list[Fraction]:
     Traceback (most recent call last):
         ...
     ValueError: how_many must be non-negative
+
+    The results agree with the usual modern recurrence, which works quite
+    differently from Lovelace's method:
+
+    >>> from math import comb
+    >>> modern = [Fraction(1)]
+    >>> for m in range(1, 41):
+    ...     total = sum(comb(m + 1, k) * modern[k] for k in range(m))
+    ...     modern.append(-total / (m + 1))
+    >>> note_g(20) == modern[2::2]
+    True
     """
     if how_many < 0:
         raise ValueError("how_many must be non-negative")
@@ -139,7 +152,11 @@ def main(argv: Sequence[str] | None = None) -> None:
     B3 = -1/30
     >>> main(["0"])
     """
-    parser = argparse.ArgumentParser(description=__doc__)
+    parser = argparse.ArgumentParser(
+        description=__doc__,
+        # Keep the line breaks and paragraphs of the module docstring.
+        formatter_class=argparse.RawDescriptionHelpFormatter,
+    )
     parser.add_argument(
         "how_many",
         metavar="COUNT",
