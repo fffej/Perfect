@@ -18,8 +18,8 @@ What hammer, hearing it, fell dumb?
 
 Who honed the hooks, and sheathed them deep
 In paws as innocent as sleep?
-Who plunged thee, screaming, in the stream,
-And drew thee out, still striped with steam?
+Who plunged thee, roaring, in the stream,
+And drew thee out, in stripes of steam?
 
 When all the stars stood sentry-still
 And frost came feeling down the hill,
