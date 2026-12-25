@@ -7,9 +7,9 @@ What immortal hand or eye
 Could frame thy fearful symmetry?
 
 Beneath what seas, what sunless skies,
-Lay smouldering thy furnace eyes?
+First smouldered those twin furnace eyes?
 Who reached bare-handed through the black,
-And, burning, bore those embers back?
+And, burning, bore their embers back?
 
 Who bent the ribs to cage such heat?
 Who strung the hocks and hushed the feet?
@@ -18,8 +18,8 @@ What hammer, hearing it, fell dumb?
 
 Who honed the claw, then sheathed it deep
 Inside a paw as soft as sleep?
-Who drew thee, hissing, from the stream,
-Tong-striped, and shaking off the steam?
+Who quenched thee, hissing, in the stream,
+And drew thee, tong-striped, through the steam?
 
 When the stars threw down their spears
 And salted all the dark with tears,
