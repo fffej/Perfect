@@ -282,8 +282,10 @@ def parse_arguments(
     """Parse the command line, exiting cleanly if the help text can't be written."""
     arguments = sys.argv[1:] if argv is None else list(argv)
     # Intermixed parsing allows options between paths, as in "a.txt -n 5 b.txt".
-    # Some Python versions mishandle "--" that way, so parse normally if it is present.
-    parse = parser.parse_args if "--" in arguments else parser.parse_intermixed_args
+    # Some Python versions mishandle "--" that way, or leave the paths out of the
+    # help text, so parse normally in those cases.
+    plain = any(argument in ("--", "-h", "--help") for argument in arguments)
+    parse = parser.parse_args if plain else parser.parse_intermixed_args
     try:
         return parse(arguments)
     except SystemExit:
