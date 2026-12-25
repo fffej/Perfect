@@ -19,7 +19,7 @@ the bin, the lane, next door's one light.
 The kettle, talked out for the night,
 still clicked, with longer, longer stops.
 And yours sat steaming where it stood,
-across the table, facing me.
+across from me, where you would be.
 I told myself to let it be,
-and then I held it while I could,
-till it had no more warmth for me.
+then held it, longer than I should,
+till all its warmth had passed to me.
