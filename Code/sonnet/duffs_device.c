@@ -14,7 +14,7 @@
  * status on failure. To also check for invalid memory accesses and undefined
  * behavior, build and run it with GCC or Clang like this:
  *
- *   cc -std=c99 -Wall -Wextra -Wpedantic -Werror -g \
+ *   cc -std=c99 -Wall -Wextra -Wpedantic -Wimplicit-fallthrough -Werror -g \
  *      -fsanitize=address,undefined -fno-sanitize-recover=all \
  *      duff.c -o duff && ./duff
  */
@@ -71,7 +71,7 @@ static void duff_copy(short *restrict to, const short *restrict from,
 
 /* Test dimensions, in elements. */
 enum {
-    MAX_LEN = 40,   /* every remainder, with up to five passes */
+    MAX_LEN = 1024, /* every remainder, over many passes */
     GUARD = 8,      /* room to detect a whole pass of stray writes */
     BUF_LEN = GUARD + MAX_LEN + GUARD,
     SENTINEL = -1   /* does not occur in the source data */
