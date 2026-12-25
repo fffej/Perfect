@@ -71,7 +71,7 @@ import argparse
 import os
 import signal
 import sys
-from collections.abc import Iterator, Sequence
+from collections.abc import Iterable, Iterator, Sequence
 from contextlib import contextmanager
 from fractions import Fraction
 from itertools import count, islice
@@ -146,7 +146,7 @@ def _bernoulli_numbers() -> Iterator[Fraction]:
 
     >>> names = ["B1", "B3", "B5", "B7"]
     >>> for n in range(1, 5):
-    ...     print(_equation(names[:n]))
+    ...     print(_working(names[:n], note_g(n))[0])
     0 = -1/6 + B1
     0 = -3/10 + 2*B1 + B3
     0 = -5/14 + 3*B1 + 5*B3 + B5
@@ -170,24 +170,11 @@ def _bernoulli_numbers() -> Iterator[Fraction]:
     """
     earlier: list[Fraction] = []  # B1, B3, ..., B(2n-3)
     for n in count(1):
+        known_terms = (a * b for a, b in zip(_coefficients(n), earlier))
         # B(2n-1) has a coefficient of 1, so it is what balances the sum.
-        value = -_sum_of_known_terms(n, earlier)
+        value = -sum(known_terms, _constant_term(n))
         earlier.append(value)
         yield value
-
-
-def _sum_of_known_terms(n: int, earlier: Sequence[Fraction]) -> Fraction:
-    """Return A0 + A1*B1 + ... + A(2n-3)*B(2n-3).
-
-    `earlier` must hold exactly B1, B3, ..., B(2n-3).
-
-    >>> str(_sum_of_known_terms(4, note_g(3)))
-    '1/30'
-    """
-    # zip would silently drop terms if the lengths did not match.
-    assert len(earlier) == n - 1, "need every earlier number"
-    terms = (a * b for a, b in zip(_coefficients(n), earlier))
-    return sum(terms, _constant_term(n))
 
 
 def _constant_term(n: int) -> Fraction:
@@ -227,68 +214,40 @@ def _coefficients(n: int) -> Iterator[Fraction]:
         )
 
 
-def _equation(
-    labels: Sequence[str],
-    known: Sequence[Fraction] = (),
-    *,
-    multiplied: bool = False,
-) -> str:
-    """Write out the relation that determines the last number in `labels`.
+def _working(labels: Sequence[str], values: Sequence[Fraction]) -> list[str]:
+    """Return the steps that lead to the last number in `labels`.
 
-    `labels` must name every number up to and including that one. If the
-    values of all the earlier numbers are given in `known`, write them in
-    place of their names. If `multiplied` is also true, write each product
-    of a coefficient and a value as a single fraction.
-
-    >>> _equation(["B1", "B3", "B5", "B7"])
-    '0 = -7/18 + 4*B1 + 14*B3 + (28/3)*B5 + B7'
-    >>> _equation(["B1", "B3", "B5"], note_g(2))
-    '0 = -5/14 + 3*(1/6) + 5*(-1/30) + B5'
-    >>> _equation(["B1", "B3", "B5"], note_g(2), multiplied=True)
-    '0 = -5/14 + 1/2 + (-1/6) + B5'
-    """
-    n = len(labels)
-    assert not known or len(known) == n - 1, "need every earlier value or none"
-    terms = [str(_constant_term(n))]
-    for i, a in enumerate(_coefficients(n)):
-        factor = str(a) if a.denominator == 1 else f"({a})"
-        if not known:
-            terms.append(f"{factor}*{labels[i]}")
-        elif multiplied:
-            product = a * known[i]
-            terms.append(f"({product})" if product < 0 else str(product))
-        else:
-            terms.append(f"{factor}*({known[i]})")
-    terms.append(labels[-1])
-    return "0 = " + " + ".join(terms)
-
-
-def _print_working(labels: Sequence[str], values: Sequence[Fraction]) -> None:
-    """Show the steps that lead to the last number in `labels`.
-
-    `values` holds the value of every number named in `labels`.
+    `labels` names every number up to and including that one, and `values`
+    holds their values in the same order.
 
     The first step is the equation written with names. If there are earlier
     numbers, three more steps follow: their values are filled in, each
     product is worked out, and then the known terms are added up.
 
-    >>> _print_working(["B1"], note_g(1))
-        0 = -1/6 + B1
-    >>> _print_working(["B1", "B3", "B5"], note_g(3))
-        0 = -5/14 + 3*B1 + 5*B3 + B5
-        0 = -5/14 + 3*(1/6) + 5*(-1/30) + B5
-        0 = -5/14 + 1/2 + (-1/6) + B5
-        0 = -1/42 + B5
+    >>> print(*_working(["B1"], note_g(1)), sep="\\n")
+    0 = -1/6 + B1
+    >>> print(*_working(["B1", "B3", "B5"], note_g(3)), sep="\\n")
+    0 = -5/14 + 3*B1 + 5*B3 + B5
+    0 = -5/14 + 3*(1/6) + 5*(-1/30) + B5
+    0 = -5/14 + 1/2 + (-1/6) + B5
+    0 = -1/42 + B5
     """
-    *earlier, value = values
-    steps = [_equation(labels)]
-    if earlier:
-        steps.append(_equation(labels, earlier))
-        steps.append(_equation(labels, earlier, multiplied=True))
+    n = len(labels)
+    coefficients = list(_coefficients(n))
+    factors = [str(a) if a.denominator == 1 else f"({a})" for a in coefficients]
+
+    def equation(terms: Iterable[str]) -> str:
+        return " + ".join([f"0 = {_constant_term(n)}", *terms, labels[-1]])
+
+    # Each zip below stops after the n-1 earlier numbers.
+    steps = [equation(f"{f}*{name}" for f, name in zip(factors, labels))]
+    if n > 1:
+        steps.append(equation(f"{f}*({b})" for f, b in zip(factors, values)))
+        products = (a * b for a, b in zip(coefficients, values))
+        steps.append(equation(f"({p})" if p < 0 else str(p) for p in products))
         # The known terms and the new number add up to zero.
-        steps.append(f"0 = {-value} + {labels[-1]}")
-    for step in steps:
-        print(f"    {step}")
+        steps.append(f"0 = {-values[-1]} + {labels[-1]}")
+    return steps
 
 
 def _non_negative_int(text: str) -> int:
@@ -429,7 +388,8 @@ def main(argv: Sequence[str] | None = None) -> None:
             if args.working:
                 if index > first_index:
                     print()
-                _print_working(labels, values)
+                for step in _working(labels, values):
+                    print(f"    {step}")
             print(f"{label:<{width}} = {value}", flush=True)
 
 
