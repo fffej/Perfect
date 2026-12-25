@@ -103,14 +103,10 @@ def _next_bernoulli(m: int, values: Sequence[Fraction]) -> Fraction:
     if _is_known_zero(m):
         return _ZERO
 
-    total = sum(
-        (
-            comb(m + 1, j) * values[j]
-            for j in range(m)
-            if not _is_known_zero(j)
-        ),
-        _ZERO,
-    )
+    total = _ZERO
+    for j in range(m):
+        if not _is_known_zero(j):
+            total += comb(m + 1, j) * values[j]
     return -total / (m + 1)
 
 
