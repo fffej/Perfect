@@ -2,8 +2,13 @@
  * Approximates 1/sqrt(x) for positive, normal, finite floats.
  * Zero, negative, subnormal, infinite and NaN inputs give meaningless results.
  * Assumes float is a 32-bit IEEE 754 value with the same byte order as uint32_t.
+ *
+ * For illustration: on modern hardware, 1.0f / sqrtf(x) or a dedicated
+ * reciprocal square root instruction is usually the better choice.
  */
 #include <float.h>
+#include <math.h>
+#include <stddef.h>
 #include <stdint.h>
 #include <stdio.h>
 #include <string.h>
@@ -36,9 +41,15 @@ int main(void)
 {
     static const float inputs[] = {0.01F, 0.25F, 1.0F, 2.0F, 4.0F, 100.0F};
 
+    printf("%8s %12s %12s %10s\n", "x", "approx", "exact", "error");
+
     for (size_t i = 0; i < sizeof inputs / sizeof inputs[0]; i++) {
         const float x = inputs[i];
-        printf("Q_rsqrt(%g) = %f\n", x, Q_rsqrt(x));
+        const float approx = Q_rsqrt(x);
+        const float exact = 1.0F / sqrtf(x);
+        const float error = fabsf(approx - exact) / exact;
+
+        printf("%8g %12.6f %12.6f %9.4f%%\n", x, approx, exact, 100.0F * error);
     }
 
     return 0;
