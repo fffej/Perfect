@@ -5,6 +5,13 @@
     <clipPath id="canvas">
       <rect width="400" height="400"/>
     </clipPath>
+    <!-- Mitred halves of the frame, so the wood grain follows each strip -->
+    <clipPath id="rails">
+      <path d="M0,0 H400 L200,200 Z M0,400 H400 L200,200 Z"/>
+    </clipPath>
+    <clipPath id="stiles">
+      <path d="M0,0 L200,200 L0,400 Z M400,0 L200,200 L400,400 Z"/>
+    </clipPath>
     <!-- Canvas grain: centred on mid-grey so soft-light adds texture with little shift in colour -->
     <filter id="grain" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
       <feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="3" seed="7" stitchTiles="stitch"/>
@@ -29,6 +36,11 @@
         <feDistantLight azimuth="200" elevation="45"/>
       </feDiffuseLighting>
     </filter>
+    <!-- Fine age cracks: only the lowest values of the noise are kept, leaving thin lines -->
+    <filter id="cracks" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+      <feTurbulence type="turbulence" baseFrequency="0.035 0.05" numOctaves="2" seed="31"/>
+      <feColorMatrix type="matrix" values="0 0 0 0 0.33  0 0 0 0 0.29  0 0 0 0 0.22  -22 0 0 0 1"/>
+    </filter>
     <!-- Slight waver so the bar edges look painted by hand -->
     <filter id="hand" filterUnits="userSpaceOnUse" x="-10" y="-10" width="420" height="420" color-interpolation-filters="sRGB">
       <feTurbulence type="fractalNoise" baseFrequency="0.09" numOctaves="2" seed="5" result="waver"/>
@@ -47,10 +59,21 @@
   </defs>
 
   <!-- Strip frame, set back behind the canvas as Mondrian often mounted his work -->
-  <rect width="400" height="400" fill="#d9d5c9"/>
-  <path fill="#ece9df" d="M0,0 H400 L392,8 H8 V392 L0,400 Z"/>
-  <path fill="#b9b4a6" d="M400,0 V400 H0 L8,392 H392 V8 Z"/>
-  <rect x="8" y="8" width="384" height="384" fill="#d3cfc3"/>
+  <g style="isolation:isolate">
+    <rect width="400" height="400" fill="#d9d5c9"/>
+    <path fill="#ece9df" d="M0,0 H400 L392,8 H8 V392 L0,400 Z"/>
+    <path fill="#b9b4a6" d="M400,0 V400 H0 L8,392 H392 V8 Z"/>
+    <rect x="8" y="8" width="384" height="384" fill="#d3cfc3"/>
+    <g opacity="0.5" style="mix-blend-mode:soft-light">
+      <g clip-path="url(#rails)">
+        <rect width="400" height="400" filter="url(#brush-across)"/>
+      </g>
+      <g clip-path="url(#stiles)">
+        <rect width="400" height="400" filter="url(#brush-down)"/>
+      </g>
+    </g>
+    <path fill="none" stroke="#6f6859" stroke-opacity="0.3" stroke-width="0.7" d="M0,0 L28,28 M400,0 L372,28 M0,400 L28,372 M400,400 L372,372"/>
+  </g>
   <rect x="33" y="35" width="344" height="344" fill="#2b271e" opacity="0.38" filter="url(#shadow)"/>
 
   <!-- The painting, drawn on a 400-unit square and fitted into the frame -->
@@ -74,13 +97,18 @@
         <rect x="0" y="303" width="93" height="97" filter="url(#brush-down)"/>
         <rect x="373" y="303" width="27" height="97" filter="url(#brush-down)"/>
       </g>
+      <!-- Craquelure, mostly seen in the pale planes -->
+      <g pointer-events="none" opacity="0.2">
+        <rect x="0" y="0" width="93" height="303" filter="url(#cracks)"/>
+        <rect x="93" y="303" width="280" height="97" filter="url(#cracks)"/>
+      </g>
       <!-- Grid: bar weights vary, as in the 1930 painting; ends run past the canvas -->
       <g fill="#161615" filter="url(#hand)">
         <rect x="88" y="-5" width="10" height="410"/>
-        <rect x="-5" y="128" width="98" height="10"/>
+        <rect x="-5" y="126" width="98" height="15"/>
         <rect x="-5" y="296" width="410" height="14"/>
         <rect x="368" y="303" width="10" height="102"/>
-        <rect x="373" y="347" width="32" height="16"/>
+        <rect x="373" y="346" width="32" height="18"/>
       </g>
       <!-- Surface texture over paint and bars alike -->
       <g pointer-events="none">
