@@ -41,12 +41,12 @@ __all__ = [
     "DEFAULT_COUNT",
     "DEFAULT_DIGITS",
     "bernoulli_up_to",
-    "note_g",
     "format_row",
     "format_rows",
-    "non_negative_int",
-    "positive_int",
     "main",
+    "non_negative_int",
+    "note_g",
+    "positive_int",
 ]
 
 DEFAULT_COUNT: Final = 4
@@ -107,14 +107,10 @@ def _next_bernoulli(m: int, values: Sequence[Fraction]) -> Fraction:
     if _is_known_zero(m):
         return _ZERO
 
-    total = sum(
-        (
-            comb(m + 1, j) * values[j]
-            for j in range(m)
-            if not _is_known_zero(j)
-        ),
-        _ZERO,
-    )
+    total = _ZERO
+    for j in range(m):
+        if not _is_known_zero(j):
+            total += comb(m + 1, j) * values[j]
     return -total / (m + 1)
 
 
@@ -167,9 +163,9 @@ def note_g(n: int) -> list[Fraction]:
     """Return the first n Note G values: Ada's B_1, ..., B_n.
 
     These are the modern B_2, B_4, ..., B_{2n}. Each depends on all lower
-    indexed values, so the modern table is built through B_{2n} and its
-    even-indexed entries from B_2 onward are returned. Numerators and
-    denominators grow quickly with n, so this is practical only for modest n.
+    indexed values, so the modern table must be built through B_{2n}. The
+    work and the size of the numerators and denominators grow quickly with n,
+    so this is practical only for modest n.
 
     >>> [str(b) for b in note_g(3)]
     ['1/6', '-1/30', '1/42']
@@ -196,8 +192,9 @@ def note_g(n: int) -> list[Fraction]:
     """
     if n < 0:
         raise ValueError("n must be non-negative")
+
     table = bernoulli_up_to(_modern_index(n))
-    return table[2::2]
+    return [table[_modern_index(k)] for k in range(1, n + 1)]
 
 
 def _format_decimal(value: Fraction, digits: int = DEFAULT_DIGITS) -> str:
@@ -240,8 +237,7 @@ def _format_decimal(value: Fraction, digits: int = DEFAULT_DIGITS) -> str:
     scale = 10**digits
     magnitude = abs(value)
 
-    # floor(|value| * scale + 1/2), computed exactly. Written as
-    # (2 * num * scale + den) / (2 * den) so the whole expression is integral.
+    # floor(|value| * scale + 1/2), computed exactly as an integer quotient.
     rounded = (
         2 * magnitude.numerator * scale + magnitude.denominator
     ) // (2 * magnitude.denominator)
@@ -297,7 +293,7 @@ def format_rows(
     ]
 
 
-def _int_at_least(text: str, minimum: int) -> int:
+def _bounded_int(text: str, minimum: int) -> int:
     """Parse an integer from text and require it to be at least minimum."""
     try:
         value = int(text)
@@ -327,7 +323,7 @@ def non_negative_int(text: str) -> int:
     ...
     argparse.ArgumentTypeError: not an integer: 'x'
     """
-    return _int_at_least(text, 0)
+    return _bounded_int(text, 0)
 
 
 def positive_int(text: str) -> int:
@@ -340,7 +336,7 @@ def positive_int(text: str) -> int:
     ...
     argparse.ArgumentTypeError: must be at least 1, got 0
     """
-    return _int_at_least(text, 1)
+    return _bounded_int(text, 1)
 
 
 def _build_parser() -> argparse.ArgumentParser:
