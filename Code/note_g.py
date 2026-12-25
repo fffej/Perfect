@@ -1,9 +1,6 @@
-"""Ada Lovelace's Note G (1843): Bernoulli numbers for the Analytical Engine.
+"""Bernoulli numbers from Ada Lovelace's Note G (1843), computed exactly.
 
-Note G labels the numbers with odd subscripts: B_1 = 1/6, B_3 = -1/30,
-B_5 = 1/42, and so on. Under the modern convention these are B_2, B_4, B_6,
-and so on. This script computes them with exact rational arithmetic, so the
-results carry no floating-point error.
+Note G, one of the notes appended to Lovelace's translation of Menabrea's memoir on the Analytical Engine, describes a program for computing Bernoulli numbers. Its subscripts are shifted relative to the modern convention: Note G's B_1, B_3, B_5, ... are the modern B_2, B_4, B_6, ... This script uses exact rational arithmetic (fractions.Fraction), so the results carry no floating-point error.
 
 Usage:
     python note_g.py [N]
@@ -13,6 +10,8 @@ Doctests:
     ['1/6', '-1/30', '1/42', '-1/30', '5/66']
 """
 
+from __future__ import annotations
+
 import argparse
 from fractions import Fraction
 from math import comb
@@ -21,32 +20,38 @@ __all__ = ["bernoulli_up_to", "note_g", "main"]
 
 
 def bernoulli_up_to(m_max: int) -> list[Fraction]:
-    """Return [B_0, B_1, ..., B_{m_max}] as exact Fractions.
+    """Return [B_0, B_1, ..., B_m_max] as exact Fractions.
 
     Uses the identity sum_{j=0}^{m} C(m+1, j) * B_j = 0 for m >= 1, with
     B_0 = 1. Solving for B_m gives B_m = -(sum_{j<m} C(m+1, j) * B_j) / (m+1).
 
-    This convention yields B_1 = -1/2. The even-indexed values, which Note G
-    uses, are identical under every convention.
+    This is the convention in which B_1 = -1/2. Every B_n with n >= 2 is the
+    same under either convention, so the values Note G uses are unaffected.
 
     >>> [str(b) for b in bernoulli_up_to(4)]
     ['1', '-1/2', '1/6', '0', '-1/30']
+    >>> bernoulli_up_to(-1)
+    Traceback (most recent call last):
+    ...
+    ValueError: m_max must be non-negative
     """
     if m_max < 0:
         raise ValueError("m_max must be non-negative")
 
-    b = [Fraction(1)]
+    b: list[Fraction] = [Fraction(1)]
     for m in range(1, m_max + 1):
-        partial = sum(comb(m + 1, j) * b[j] for j in range(m))
-        b.append(-partial / (m + 1))
+        total = sum(comb(m + 1, j) * b[j] for j in range(m))
+        b.append(-total / (m + 1))
     return b
 
 
 def note_g(n: int) -> list[Fraction]:
-    """Return the first n Note G values, i.e. B_2, B_4, ..., B_{2n}.
+    """Return the first n Note G values, i.e. modern B_2, B_4, ..., B_{2n}.
 
     >>> [str(b) for b in note_g(3)]
     ['1/6', '-1/30', '1/42']
+    >>> note_g(0)
+    []
     """
     if n < 0:
         raise ValueError("n must be non-negative")
@@ -54,13 +59,21 @@ def note_g(n: int) -> list[Fraction]:
 
 
 def non_negative_int(text: str) -> int:
+    """Parse a non-negative integer for use as an argparse type."""
     value = int(text)
     if value < 0:
-        raise argparse.ArgumentTypeError("must be non-negative")
+        raise argparse.ArgumentTypeError(f"must be non-negative, got {value}")
     return value
 
 
 def main(argv: list[str] | None = None) -> None:
+    """Print Note G values with Ada's subscript and the modern subscript.
+
+    >>> main(["3"])
+    Ada B_1 = standard B_2 = 1/6  (~0.166667)
+    Ada B_3 = standard B_4 = -1/30  (~-0.033333)
+    Ada B_5 = standard B_6 = 1/42  (~0.023810)
+    """
     parser = argparse.ArgumentParser(
         description="Print the Bernoulli numbers from Ada Lovelace's Note G."
     )
@@ -75,8 +88,8 @@ def main(argv: list[str] | None = None) -> None:
     args = parser.parse_args(argv)
 
     for k, value in enumerate(note_g(args.n), start=1):
-        ada_index = 2 * k - 1       # Ada's subscript in Note G
-        std_index = 2 * k           # standard modern subscript
+        ada_index = 2 * k - 1  # Ada's subscript in Note G
+        std_index = 2 * k      # standard modern subscript
         print(
             f"Ada B_{ada_index} = standard B_{std_index} = {value}"
             f"  (~{float(value):.6f})"
