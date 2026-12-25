@@ -1,13 +1,13 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="400" height="300" viewBox="0 0 400 300" role="img" aria-labelledby="title desc">
   <title id="title">Cottage at golden hour</title>
-  <desc id="desc">A cozy cottage with a smoking chimney, a sleeping cat, a tree swing and a duck pond, set before snow-capped mountains.</desc>
+  <desc id="desc">A cozy cottage with glowing windows and a smoking chimney, a sleeping cat, a tree swing and a duck with her duckling on a pond, set before snow-capped mountains while a hot air balloon drifts by.</desc>
   <defs>
     <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#2a549c"/>
-      <stop offset="0.3" stop-color="#6fa6dc"/>
-      <stop offset="0.48" stop-color="#f7dcd0"/>
-      <stop offset="0.58" stop-color="#ffd9a8"/>
-      <stop offset="0.75" stop-color="#ffb58a"/>
+      <stop offset="0" stop-color="#27488c"/>
+      <stop offset="0.28" stop-color="#6c9bd6"/>
+      <stop offset="0.45" stop-color="#e9d3dc"/>
+      <stop offset="0.56" stop-color="#ffd9a8"/>
+      <stop offset="0.75" stop-color="#ffac84"/>
     </linearGradient>
     <linearGradient id="far" x1="0" y1="105" x2="0" y2="215" gradientUnits="userSpaceOnUse">
       <stop offset="0" stop-color="#667db0"/>
@@ -19,8 +19,8 @@
       <stop offset="1" stop-color="#fff2e6" stop-opacity="0"/>
     </linearGradient>
     <linearGradient id="grass" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#94d056"/>
-      <stop offset="1" stop-color="#245f30"/>
+      <stop offset="0" stop-color="#9bd256"/>
+      <stop offset="1" stop-color="#215630"/>
     </linearGradient>
     <linearGradient id="wall" x1="0" y1="0" x2="1" y2="0">
       <stop offset="0" stop-color="#ffcd86"/>
@@ -39,21 +39,28 @@
       <stop offset="0.45" stop-color="#8fbfe0"/>
       <stop offset="1" stop-color="#3f73ad"/>
     </linearGradient>
+    <linearGradient id="spill" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffe59a" stop-opacity="0.75"/>
+      <stop offset="1" stop-color="#ffe59a" stop-opacity="0"/>
+    </linearGradient>
     <radialGradient id="glow">
       <stop offset="0.2" stop-color="#fff3a8" stop-opacity="0.9"/>
       <stop offset="1" stop-color="#ffd98a" stop-opacity="0"/>
     </radialGradient>
     <radialGradient id="leaf" cx="0.65" cy="0.3" r="0.75">
-      <stop offset="0" stop-color="#a6dc5e"/>
+      <stop offset="0" stop-color="#b4e262"/>
       <stop offset="1" stop-color="#2e7a35"/>
     </radialGradient>
     <radialGradient id="vignette" cx="0.5" cy="0.48" r="0.72">
       <stop offset="0.65" stop-color="#1b1f4a" stop-opacity="0"/>
-      <stop offset="1" stop-color="#1b1f4a" stop-opacity="0.32"/>
+      <stop offset="1" stop-color="#1b1f4a" stop-opacity="0.34"/>
     </radialGradient>
     <pattern id="shingles" width="14" height="9" patternUnits="userSpaceOnUse">
       <path d="M0 0 Q0 8 7 8 Q14 8 14 0" fill="none" stroke="#7d201c" stroke-width="1" opacity="0.45"/>
     </pattern>
+    <clipPath id="pond">
+      <ellipse cx="312" cy="263" rx="45" ry="13"/>
+    </clipPath>
     <g id="daisy">
       <path d="M0 0 V11" stroke="#2f7d32" stroke-width="1.5"/>
       <path d="M0 -4 V4 M-4 0 H4 M-3 -3 L3 3 M-3 3 L3 -3" stroke-width="2.5" stroke-linecap="round"/>
@@ -65,12 +72,11 @@
       <path d="M-15 6 Q-18 -3 -8 -3 Q-6 -12 3 -8 Q12 -11 12 -2 Q19 -1 15 6 Z" fill="#3d8a3c"/>
       <path d="M-7 0 h0 M2 -4 h0 M9 2 h0" stroke="#fff0f5" stroke-width="3" stroke-linecap="round"/>
     </g>
-    <circle id="puff" r="4" cx="179" cy="80" opacity="0"/>
   </defs>
 
   <!-- Sky and sun -->
   <rect width="400" height="300" fill="url(#sky)"/>
-  <!-- Early stars -->
+  <!-- Early stars and crescent moon -->
   <g fill="#fff">
     <circle cx="24" cy="20" r="1.2"/>
     <circle cx="96" cy="14" r="0.9">
@@ -82,6 +88,9 @@
     </circle>
     <circle cx="272" cy="22" r="0.8"/>
     <circle cx="58" cy="36" r="0.7"/>
+    <circle cx="178" cy="44" r="0.6"/>
+    <circle cx="388" cy="16" r="0.9"/>
+    <path d="M123 12 A11 11 0 1 0 130 31 A9 9 0 0 1 123 12 Z" fill="#fff6dc" opacity="0.9"/>
   </g>
   <circle cx="338" cy="58" r="82" fill="url(#glow)"/>
   <g stroke="#fff3a8" stroke-width="2.5" stroke-linecap="round" opacity="0.7">
@@ -109,12 +118,25 @@
     <animateTransform attributeName="transform" type="translate" values="0 0;-10 -5;0 0" dur="11s" repeatCount="indefinite"/>
   </g>
 
+  <!-- Hot air balloon -->
+  <g>
+    <path d="M36 85 C16 85 19 106 32 116 H40 C53 106 56 85 36 85 Z" fill="#e8604c"/>
+    <path d="M36 85 C26 87 27 104 33 116 H39 C45 104 46 87 36 85 Z" fill="#ffd36b"/>
+    <path d="M36 85 C32 90 32 105 35 116 H37 C40 105 40 90 36 85 Z" fill="#41796a"/>
+    <path d="M32 116 L33 121 M40 116 L39 121" stroke="#5d4037" stroke-width="0.7"/>
+    <rect x="32.5" y="121" width="7" height="5" rx="1" fill="#8b5a32"/>
+    <animateTransform attributeName="transform" type="translate" values="0 0;8 -7;0 0" dur="16s" calcMode="spline" keySplines="0.4 0 0.6 1;0.4 0 0.6 1" repeatCount="indefinite"/>
+  </g>
+
   <!-- Mountains -->
   <path d="M0 184 L55 122 L105 174 L196 108 L266 182 L338 128 L400 178 V240 H0 Z" fill="url(#far)"/>
   <path d="M55 122 L0 184 V200 L40 176 L48 148 Z M196 108 L105 174 L130 196 L182 154 Z M338 128 L266 182 L290 196 L326 162 Z" fill="#465d91" opacity="0.28"/>
   <path d="M40 139 L55 122 L71 139 L63 136 L57 143 L52 135 L47 139 Z M176 122 L196 108 L215 128 L205 124 L199 133 L193 123 L185 126 L182 120 Z M321 141 L338 128 L355 142 L346 140 L340 147 L334 138 L328 141 Z" fill="#fff6f0"/>
-  <path d="M55 122 L71 139 L63 136 L58 130 Z M196 108 L215 128 L205 124 L200 116 Z M338 128 L355 142 L346 140 L341 134 Z" fill="#ffc9a8"/>
+  <path d="M55 122 L71 139 L63 136 L58 130 Z M196 108 L215 128 L205 124 L200 116 Z M338 128 L355 142 L346 140 L341 134 Z" fill="#ffc0a0"/>
   <rect y="155" width="400" height="45" fill="url(#mist)"/>
+
+  <!-- Distant forest ridge -->
+  <path d="M0 184 l8 -7 l6 5 l9 -9 l8 8 l10 -5 l9 8 l12 -4 l14 9 l18 2 l20 8 H0 Z M400 172 l-9 -5 l-7 7 l-9 -8 l-8 9 l-11 -4 l-8 9 l-14 -2 l-16 10 l-20 8 H400 Z" fill="#7896a0" opacity="0.8"/>
 
   <!-- Hills and pines -->
   <path d="M0 198 Q80 150 190 196 Q300 148 400 184 V300 H0 Z" fill="#9fcf7c"/>
@@ -142,17 +164,16 @@
   <!-- House shadow -->
   <ellipse cx="134" cy="231" rx="86" ry="7" fill="#123d1c" opacity="0.3"/>
 
+  <!-- Light spilling across the lawn -->
+  <path d="M126 233 H154 L172 267 H122 Z M91 232 H115 L112 250 H76 Z M172 232 H190 L212 249 H180 Z" fill="url(#spill)" opacity="0.6"/>
+
   <!-- Chimney -->
   <rect x="170" y="87" width="18" height="40" fill="#9a5136"/>
   <path d="M170 97 H188 M170 106 H188 M179 90 V97 M175 97 V106 M183 106 V115" stroke="#6f3826"/>
   <rect x="167" y="83" width="24" height="7" rx="1" fill="#5d4037"/>
 
   <!-- Rising smoke -->
-  <g fill="#fff">
-    <use href="#puff">
-      <animate attributeName="x" values="0;7;-9;-39" dur="7.5s" repeatCount="indefinite"/>
-      <animate attributeName="y" values="0;-18;-35;-46" dur="7.5s" repeatCount="indefinite"/>
-    </use>
+  <g fill="#fff6f2">
     <circle cx="179" cy="80" r="4" opacity="0">
       <animate attributeName="cx" values="179;186;170;140" dur="7.5s" repeatCount="indefinite"/>
       <animate attributeName="cy" values="80;62;45;34" dur="7.5s" repeatCount="indefinite"/>
@@ -212,14 +233,18 @@
   <rect x="120" y="229" width="40" height="5" rx="1" fill="#b39a8f"/>
 
   <!-- Windows, shutters and flower boxes -->
-  <ellipse cx="103" cy="175" rx="24" ry="22" fill="url(#glow)" opacity="0.6"/>
-  <ellipse cx="181" cy="175" rx="20" ry="22" fill="url(#glow)" opacity="0.6"/>
+  <g fill="url(#glow)">
+    <ellipse cx="103" cy="175" rx="24" ry="22"/>
+    <ellipse cx="181" cy="175" rx="20" ry="22"/>
+    <animate attributeName="opacity" values="0.6;0.75;0.55;0.7;0.6" dur="5s" repeatCount="indefinite"/>
+  </g>
   <path d="M83 162 h8 v26 h-8 Z M115 162 h8 v26 h-8 Z M165 162 h7 v26 h-7 Z M190 162 h7 v26 h-7 Z" fill="#41796a"/>
   <path d="M84 168 h6 M84 175 h6 M84 182 h6 M116 168 h6 M116 175 h6 M116 182 h6 M166 168 h5 M166 175 h5 M166 182 h5 M191 168 h5 M191 175 h5 M191 182 h5" stroke="#2c5a4e"/>
   <g fill="url(#glass)" stroke="#fff3e0" stroke-width="3">
     <rect x="91" y="163" width="24" height="24"/>
     <rect x="172" y="163" width="18" height="24"/>
   </g>
+  <path d="M92 164 H101 Q99 175 92 180 Z M114 164 H105 Q107 175 114 180 Z" fill="#c9503f" opacity="0.75"/>
   <path d="M103 163 V187 M91 175 H115 M181 163 V187 M172 175 H190" stroke="#fff3e0" stroke-width="2"/>
   <path d="M89 190 h28 l-2 7 h-24 Z M168 190 h26 l-2 7 h-22 Z" fill="#795548"/>
   <path d="M94 189h0 M103 187h0 M112 189h0 M173 189h0 M181 187h0 M189 189h0" stroke="#ff5c8a" stroke-width="7" stroke-linecap="round"/>
@@ -259,6 +284,7 @@
   <!-- Tree with swing -->
   <ellipse cx="284" cy="234" rx="52" ry="6" fill="#123d1c" opacity="0.3"/>
   <path d="M274 234 Q287 224 284 165 H298 Q295 224 310 234 Q292 229 274 234 Z" fill="#795548"/>
+  <path d="M294 180 Q292 210 301 228" fill="none" stroke="#a5765c" stroke-width="2" stroke-linecap="round"/>
   <path d="M290 205 L262 182 M293 195 L312 174" stroke="#795548" stroke-width="6" stroke-linecap="round"/>
   <g>
     <path d="M258 180 V215 M272 188 V215" stroke="#5d4037" stroke-width="1.2"/>
@@ -278,6 +304,7 @@
       <circle cx="319" cy="152" r="23"/>
       <circle cx="293" cy="159" r="20"/>
     </g>
+    <path d="M296 102 Q320 108 325 130 M323 134 Q345 144 345 165" fill="none" stroke="#ffe08a" stroke-width="2.5" stroke-linecap="round" opacity="0.6"/>
     <g fill="#e53935">
       <circle cx="262" cy="170" r="4.5"/>
       <circle cx="302" cy="120" r="4.5"/>
@@ -304,16 +331,33 @@
   <!-- Duck pond -->
   <ellipse cx="312" cy="264" rx="49" ry="16" fill="#8a7a58"/>
   <ellipse cx="312" cy="263" rx="45" ry="13" fill="url(#water)"/>
-  <path d="M282 263 h16 M318 270 h20 M300 273 h9 M332 258 h12" stroke="#fff" stroke-width="1.2" stroke-linecap="round" opacity="0.6"/>
+  <g clip-path="url(#pond)">
+    <ellipse cx="290" cy="249" rx="30" ry="7" fill="#2a6b31" opacity="0.3"/>
+    <path d="M335 253 h12 M332 257 h18 M337 261 h9" stroke="#fff3a8" stroke-width="1.5" stroke-linecap="round">
+      <animate attributeName="opacity" values="0.9;0.4;0.9" dur="2.5s" repeatCount="indefinite"/>
+    </path>
+  </g>
+  <path d="M282 263 h16 M318 273 h16 M300 274 h9" stroke="#fff" stroke-width="1.2" stroke-linecap="round" opacity="0.6"/>
   <path d="M338 266 a8 3 0 1 0 5 -2 l-4 2 Z" fill="#4c9a45"/>
   <circle cx="343" cy="265" r="2" fill="#ff9ec0"/>
+  <!-- Duck and duckling, turning round at each end -->
   <g>
-    <ellipse cx="308" cy="264" rx="13" ry="2.5" fill="none" stroke="#fff" opacity="0.6"/>
-    <path d="M297 258 Q298 265 308 265 Q319 265 319 259 Q312 261 309 257 Q303 254 297 258 Z" fill="#fff8ec"/>
-    <circle cx="316" cy="253" r="4.5" fill="#fff8ec"/>
-    <path d="M320 252 l6 2 l-6 2 Z" fill="#ff9800"/>
-    <circle cx="317" cy="252" r="0.9" fill="#222"/>
-    <path d="M301 259 q5 4 10 1" fill="none" stroke="#d8c8a8"/>
+    <g>
+      <ellipse cx="308" cy="264" rx="13" ry="2.5" fill="none" stroke="#fff" opacity="0.6"/>
+      <ellipse cx="309" cy="268" rx="9" ry="2" fill="#fff8ec" opacity="0.35"/>
+      <path d="M297 258 Q298 265 308 265 Q319 265 319 259 Q312 261 309 257 Q303 254 297 258 Z" fill="#fff8ec"/>
+      <circle cx="316" cy="253" r="4.5" fill="#fff8ec"/>
+      <path d="M320 252 l6 2 l-6 2 Z" fill="#ff9800"/>
+      <circle cx="317" cy="252" r="0.9" fill="#222"/>
+      <path d="M301 259 q5 4 10 1" fill="none" stroke="#d8c8a8"/>
+      <ellipse cx="287" cy="265" rx="7" ry="1.5" fill="none" stroke="#fff" opacity="0.5"/>
+      <ellipse cx="286" cy="262" rx="5" ry="3" fill="#ffd94a"/>
+      <circle cx="290" cy="258.5" r="2.8" fill="#ffd94a"/>
+      <path d="M292.5 258 l3.5 1 l-3.5 1.3 Z" fill="#ff9800"/>
+      <circle cx="290.8" cy="258" r="0.6" fill="#222"/>
+      <animateTransform attributeName="transform" type="translate" values="0 0;616 0" calcMode="discrete" dur="14s" repeatCount="indefinite"/>
+      <animateTransform attributeName="transform" type="scale" values="1 1;-1 1" calcMode="discrete" additive="sum" dur="14s" repeatCount="indefinite"/>
+    </g>
     <animateTransform attributeName="transform" type="translate" values="-10 0;9 1;-10 0" dur="14s" repeatCount="indefinite"/>
   </g>
   <!-- Cattails -->
@@ -364,18 +408,26 @@
 
   <!-- Fireflies -->
   <g fill="#fff59d">
-    <circle cx="28" cy="212" r="1.8">
+    <g>
+      <circle cx="28" cy="212" r="5" fill="url(#glow)"/>
+      <circle cx="28" cy="212" r="1.8"/>
       <animate attributeName="opacity" values="0;1;0" dur="2.8s" repeatCount="indefinite"/>
-    </circle>
-    <circle cx="226" cy="222" r="1.5">
+    </g>
+    <g>
+      <circle cx="226" cy="222" r="4" fill="url(#glow)"/>
+      <circle cx="226" cy="222" r="1.5"/>
       <animate attributeName="opacity" values="0;1;0" dur="3.6s" begin="-1s" repeatCount="indefinite"/>
-    </circle>
-    <circle cx="372" cy="218" r="1.8">
+    </g>
+    <g>
+      <circle cx="372" cy="218" r="5" fill="url(#glow)"/>
+      <circle cx="372" cy="218" r="1.8"/>
       <animate attributeName="opacity" values="0;1;0" dur="3.1s" begin="-2s" repeatCount="indefinite"/>
-    </circle>
-    <circle cx="62" cy="202" r="1.3">
+    </g>
+    <g>
+      <circle cx="62" cy="202" r="3.5" fill="url(#glow)"/>
+      <circle cx="62" cy="202" r="1.3"/>
       <animate attributeName="opacity" values="0;1;0" dur="4s" begin="-1.7s" repeatCount="indefinite"/>
-    </circle>
+    </g>
   </g>
 
   <!-- Soft vignette -->
