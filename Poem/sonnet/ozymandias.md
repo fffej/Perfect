@@ -29,6 +29,15 @@ The lone and level sands stretch far away.”
 
 **Pause:** which single image stays with you? How does this statue compare with the one you imagined?
 
+**Quick check:** which parts of the statue are left, and where is each one?
+
+<details>
+<summary>Check your answer</summary>
+
+Two legs still stand. The face lies near them, broken and half sunk in the sand. The pedestal, with its inscription, also survives. No body (“trunk”) is mentioned.
+
+</details>
+
 **Second reading:** mark each place where one voice hands over to another. How many voices can you find?
 
 <details>
@@ -63,6 +72,7 @@ There are three speaking voices: the **speaker** (the “I” of line 1, who nee
 | 12 | *Nothing beside* | nothing else |
 | 12 | *decay* | the decayed remains |
 | 13 | *colossal* | gigantic (a *colossus* is a huge statue) |
+| 14 | *lone and level* | empty and flat |
 
 ### In brief
 
@@ -86,7 +96,7 @@ The king’s words reach us along a chain:
 
 **king’s inscription → traveller → speaker → reader**
 
-Even our picture of the king’s face comes by way of the sculptor. The once-mighty ruler reaches us only at several removes.
+Even our picture of the king’s face comes by way of the sculptor. The once-mighty ruler reaches us only at several removes. He claims to speak directly to the “Mighty”, yet others now decide how he is heard.
 
 ---
 
@@ -98,7 +108,7 @@ The grammar is famously knotted. The key is that *survive* here takes an object:
 
 > The frown, lip and sneer show that the sculptor read those passions well. The passions, stamped on lifeless stone, still outlive both the hand that mocked them and the heart that fed them.
 
-The hand is usually taken to be the sculptor’s and the heart the king’s. Both men are gone, but the sneer remains. “Mocked” matters here: in faithfully copying his ruler, the sculptor may also have been exposing him. The king may have ordered an image of command and received a portrait of arrogance.
+The hand is the sculptor’s. The heart is usually taken to be the king’s, feeding his own pride and scorn. Both men are gone, but the sneer remains. “Mocked” matters here: in faithfully copying his ruler, the sculptor may also have been exposing him. The king may have ordered an image of command and received a portrait of arrogance.
 
 ### The irony of line 11
 
@@ -278,6 +288,12 @@ Write up to fourteen lines about a ruin in the distant future, as Smith does wit
 2. Give it a few words that once sounded confident, such as an advertisement, a slogan or a sign.
 3. Describe what now surrounds it.
 4. Let the contrast make your point, without stating a moral.
+
+For example, you might begin:
+
+> The sign still promises WE NEVER CLOSE.\
+> Its doorway lies beneath a drift of sand,\
+> and where the counter stood, a fox is sleeping.
 
 **Then check:** read your lines aloud. If any line explains what the reader should think, try cutting it or replacing it with something the reader can see.
 
