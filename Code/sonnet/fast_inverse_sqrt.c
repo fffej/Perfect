@@ -183,12 +183,36 @@ static const struct variant {
     rsqrt_fn rsqrt;
     const char *description;
 } variants[] = {
-    {"guess", guess_rsqrt, "Quake III first guess, unrefined"},
-    {"classic", classic_rsqrt, "Quake III, one Newton-Raphson step"},
-    {"lomont", lomont_rsqrt, "Chris Lomont's magic number, one step"},
-    {"classic2", classic2_rsqrt, "Quake III, two Newton-Raphson steps"},
-    {"tuned", tuned_rsqrt, "Jan Kadlec's constants, one tuned step"},
-    {"sqrtf", library_rsqrt, "1.0f / sqrtf(x), the accuracy baseline"},
+    {
+        .name = "guess",
+        .rsqrt = guess_rsqrt,
+        .description = "Quake III first guess, unrefined",
+    },
+    {
+        .name = "classic",
+        .rsqrt = classic_rsqrt,
+        .description = "Quake III, one Newton-Raphson step",
+    },
+    {
+        .name = "lomont",
+        .rsqrt = lomont_rsqrt,
+        .description = "Chris Lomont's magic number, one step",
+    },
+    {
+        .name = "classic2",
+        .rsqrt = classic2_rsqrt,
+        .description = "Quake III, two Newton-Raphson steps",
+    },
+    {
+        .name = "tuned",
+        .rsqrt = tuned_rsqrt,
+        .description = "Jan Kadlec's constants, one tuned step",
+    },
+    {
+        .name = "sqrtf",
+        .rsqrt = library_rsqrt,
+        .description = "1.0f / sqrtf(x), the accuracy baseline",
+    },
 };
 
 #define VARIANT_COUNT ARRAY_LEN(variants)
@@ -482,7 +506,7 @@ static bool is_option(const char *arg, const char *short_name,
 /* Compares the variants at the inputs given as text. Every input is checked
  * first, to report all the bad ones and avoid a partial report. Returns false
  * if any of them is unsupported. */
-static bool print_given_samples(int count, char **texts)
+static bool print_given_samples(int count, char *const *texts)
 {
     bool all_valid = true;
     float x = 0.0F;
@@ -544,7 +568,7 @@ static void print_default_report(void)
 
 /* Carries out the request made by the arguments. Returns false, after
  * describing the problem, if they are invalid. */
-static bool run(int argc, char **argv)
+static bool run(int argc, char *const *argv)
 {
     if (argc <= 1) {
         print_default_report();
