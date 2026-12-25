@@ -16,9 +16,9 @@ Who strung the hocks and hushed the feet?
 And when thy heart began to drum,
 What hammer, hearing it, fell dumb?
 
-Who honed each hook, then sheathed it deep
-Within a paw as soft as sleep?
-Who plunged thee, hissing, in the stream,
+Who honed each hook, then hid it deep
+Inside a paw as soft as sleep?
+Who plunged thee, smoking, in the stream,
 And drew thee out, all stripe and steam?
 
 When the stars threw down their spears
@@ -26,12 +26,12 @@ And salted heaven with their tears,
 Did he who knelt where lambs are born
 Hear thee breathing in the corn?
 
-Did he rise and bar the door,
+Did he run to bar the door,
 And count his lambs, and count once more,
 And tuck the smallest to his chin
 While something purred to be let in?
 
 Tyger Tyger, burning bright,
 In the forests of the night:
-Does he who slipped thee from his sight
+Does he who loosed thee from his sight
 Lie down to sleep without a light?
