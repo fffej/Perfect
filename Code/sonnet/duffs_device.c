@@ -82,10 +82,14 @@ static bool check_length(size_t len)
 {
     assert(len <= MAX_LEN);
 
+    short actual[BUF_LEN];
+    short expected[BUF_LEN];
+    for (size_t i = 0; i < BUF_LEN; i++)
+        actual[i] = expected[i] = SENTINEL;
+
     /* An exact-size allocation lets a sanitizer catch reads on either side of
      * the source. An empty copy uses null for both pointers. */
     short *from = NULL;
-    short actual[BUF_LEN];
     short *to = NULL;
     if (len > 0) {
         from = malloc(len * sizeof *from);
@@ -95,10 +99,6 @@ static bool check_length(size_t len)
         }
         to = actual + GUARD;
     }
-
-    short expected[BUF_LEN];
-    for (size_t i = 0; i < BUF_LEN; i++)
-        actual[i] = expected[i] = SENTINEL;
 
     /* Distinct values expose misplaced or repeated elements. */
     for (size_t i = 0; i < len; i++)
