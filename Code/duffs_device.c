@@ -6,7 +6,7 @@
  * leftover copies run first, then the loop runs full passes of UNROLL copies.
  * The source and destination ranges must not overlap, which `restrict` states.
  *
- * The test copies every length in [0, MAX_LEN] from every source offset in
+ * The test runs every length in [0, MAX_LEN] from every source offset in
  * [0, UNROLL) to every destination offset in [0, UNROLL):
  *
  *   - Each destination sits between sentinel words, so any write outside the
@@ -15,7 +15,7 @@
  *   - Each source is a separate heap block of exactly soff + n shorts, so any
  *     read past the copied range is out of bounds. Value checks cannot see
  *     overreads, but AddressSanitizer can.
- *   - After each copy, the source is checked for modification.
+ *   - After each copy, the whole source block is checked for modification.
  *
  * Build and run:
  *   cc -std=c11 -Wall -Wextra -g -fsanitize=address,undefined duff_test.c -o duff_test
@@ -42,7 +42,7 @@ enum {
     SENTINEL    = 12345
 };
 
-/* The largest source value. Source values run from SRC_OFFSET upward. */
+/* The largest source value. Source value i is SRC_STEP * i + SRC_OFFSET. */
 #define SRC_TOP (SRC_STEP * (SRC_MAX - 1) + SRC_OFFSET)
 
 /* The case labels in duff_copy() are written for exactly UNROLL == 8. */
@@ -55,7 +55,7 @@ static_assert(SRC_STEP > 0, "source values must be distinct");
 static_assert(SRC_OFFSET >= SHRT_MIN && SRC_TOP <= SHRT_MAX,
               "source values must fit in a short");
 
-/* The sentinel must fit in a short and must be above every source value,
+/* The sentinel must fit in a short and lie above every source value,
  * so it can never be mistaken for copied data. */
 static_assert(SENTINEL <= SHRT_MAX && SENTINEL > SRC_TOP,
               "SENTINEL must fit in a short and lie above the source range");
@@ -100,7 +100,6 @@ static void PRINTF_LIKE(2, 3) report_case(const copy_case *c, const char *fmt, .
     va_end(ap);
 }
 
-/* Source value i is SRC_STEP * i + SRC_OFFSET. */
 static short source_value(size_t i)
 {
     return (short)(SRC_STEP * (int)i + SRC_OFFSET);
