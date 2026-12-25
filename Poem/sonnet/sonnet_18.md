@@ -27,16 +27,16 @@ When in eternal lines to time thou grow’st:
 
 ## The Argument at a Glance
 
-A summer’s day seems like high praise, but the speaker finds it not nearly high enough. This is an English (Shakespearean) sonnet, built from three quatrains and a couplet, and each takes the case a step further.
+A summer’s day sounds like high praise, but the speaker finds it not nearly high enough. The poem makes its case in three quatrains and a couplet, the form of the English (Shakespearean) sonnet.
 
 | Lines | Rhyme | Step | In plain English |
 | :--- | :--- | :--- | :--- |
-| 1–4 | *ABAB* | **The comparison** | You are lovelier and gentler than summer, which is rough and soon over. |
+| 1–4 | *ABAB* | **The comparison** | You are lovelier and gentler than summer, which can be rough and is soon over. |
 | 5–8 | *CDCD* | **The loss** | The sun can scorch or cloud over, and everything beautiful fades sooner or later. |
-| 9–12 | *EFEF* | **The turn** | *Your* summer, however, will not fade, and Death will never claim you, because you will live in poetry. |
+| 9–12 | *EFEF* | **The turn** | *Your* summer will not fade, and Death will never claim you, because you will live in poetry. |
 | 13–14 | *GG* | **The promise** | As long as there are people to read this poem, you will live in it. |
 
-The turn (or *volta*) comes with “But” at line 9, where an Italian (Petrarchan) sonnet also typically pivots. The couplet then clinches the case.
+The turn, or *volta*, arrives with “But” at line 9, the point where an Italian (Petrarchan) sonnet also typically pivots. The couplet then clinches the case.
 
 ## Words to Know
 
@@ -60,9 +60,11 @@ The turn (or *volta*) comes with “But” at line 9, where an Italian (Petrarch
 
 ## Things to Notice
 
-- **A question that answers itself.** The speaker asks whether to make a comparison, shows why it falls short, and builds the poem on it anyway.
+- **A question that answers itself.** The speaker asks whether to make a comparison, shows why it falls short, and builds the whole poem on it anyway.
 - **Summer changes owners.** It begins as an outside standard. By line 9 it belongs to the beloved: “*thy* eternal summer.”
 - **The language of property.** “Lease,” “date,” “possession” and “ow’st” treat time and beauty as things held on terms. Summer’s lease runs out, but the beloved’s beauty is never surrendered.
+- **“Fair” lost and kept.** In line 7, every “fair” eventually declines. In line 10, the beloved keeps “that fair” after all.
+- **Eternal, twice.** The beloved’s “eternal summer” (line 9) depends on the poet’s “eternal lines” (line 12).
 - **Piling up, then pushing back.** “And” opens lines 4, 6 and 7, heaping one loss on another. “But” halts the slide, and a repeated “Nor” holds it off.
 - **From one eye to many.** The changeable “eye of heaven” gives way to the human “eyes” of line 13. The beloved’s survival now rests with readers.
 - **A locking couplet.** “So long” and “this” are each repeated, and every word has just one syllable, so the largest claim is made in the simplest language. Even while celebrating its own power, the poem ends on “thee.”
@@ -79,11 +81,13 @@ This is the underlying pattern, not a script for performance: most readers put l
 
 The paired stresses make the line begin with a buffet, like the wind it describes.
 
-The apostrophes help with the count, keeping “ow’st” and “grow’st” to one syllable and “wander’st” to two. “Temperate,” often said today with two syllables, can be given all three in line 2 to fill out the meter, letting its last syllable chime with “date.”
+The apostrophes help with the count, keeping “ow’st” and “grow’st” to one syllable and “wander’st” to two. “Temperate,” often said today with two syllables, needs all three in line 2 to fill out the meter, which also helps its last syllable chime with “date.”
+
+**Try it aloud.** Read the poem once stressing every beat, then again as if speaking to someone across a table. Notice where the two readings disagree.
 
 ## Context
 
-Sonnet 18 belongs to the so-called “Fair Youth” sonnets (1–126), generally read as addressed to a young man, although this poem never specifies the beloved’s sex. The first seventeen chiefly urge him to have children so that his beauty will survive. Toward the end of that group, verse begins to appear as a second way to preserve him. Sonnet 15 ends “I engraft you new,” an image that seems to return in “thou grow’st,” and Sonnet 17 promises that, with a child, “You should live twice, in it and in my rhyme.” In Sonnet 18, the child drops out of the picture and poetry takes on the task alone.
+Sonnet 18 belongs to the so-called “Fair Youth” sonnets (1–126), generally read as addressed to a young man, although this poem never specifies the beloved’s sex. The first seventeen chiefly urge him to have children so that his beauty will survive. Toward the end of that group, verse emerges as a second way to preserve him. Sonnet 15 ends “I engraft you new,” an image that seems to return in “thou grow’st,” and Sonnet 17 promises that, with a child, “You should live twice, in it and in my rhyme.” In Sonnet 18, the child drops out of the picture and poetry takes on the task alone.
 
 The boast that poetry can outlast death was already old. Horace claimed to have built “a monument more lasting than bronze” (*Odes* 3.30), and Ovid closed the *Metamorphoses* by predicting that his fame would keep him alive. Poets also promised this survival to the people they loved: in Sonnet 75 of the *Amoretti* (1595), Edmund Spenser tells his beloved, “My verse your vertues rare shall eternize.” Shakespeare’s achievement lies less in the idea than in the force and simplicity with which he states it.
 
