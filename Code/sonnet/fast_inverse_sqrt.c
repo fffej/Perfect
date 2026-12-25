@@ -353,10 +353,11 @@ static bool is_option(const char *arg, const char *short_name,
 static bool print_given_samples(int count, char **texts)
 {
     bool all_valid = true;
-    float x = 0.0F;
 
     for (int i = 0; i < count; i++) {
-        if (!read_input(texts[i], &x)) {
+        float unused;
+
+        if (!read_input(texts[i], &unused)) {
             all_valid = false;
         }
     }
@@ -366,10 +367,8 @@ static bool print_given_samples(int count, char **texts)
 
     print_sample_header();
     for (int i = 0; i < count; i++) {
-        /* Every input passed the check above, so this always succeeds. */
-        if (read_input(texts[i], &x)) {
-            print_sample(x);
-        }
+        /* Every text passed the check above, so it converts cleanly. */
+        print_sample(strtof(texts[i], NULL));
     }
 
     return true;
