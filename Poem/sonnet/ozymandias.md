@@ -21,14 +21,14 @@ The lone and level sands stretch far away.”
 
 ## In brief
 
-A traveller describes a ruined statue in the desert: two vast legs of stone, a shattered face half buried nearby, and an inscription in which a king boasts of his works. None of those works can be seen. Only the wreckage and the empty sand remain.
+A traveller describes a ruined statue in the desert: two vast legs of stone, a shattered face half buried nearby, and an inscription in which a king boasts of his works and dares other rulers to match them. But there are no works to see, only wreckage and empty sand.
 
 ## How the poem moves
 
 | Lines | Focus | What happens |
 |---|---|---|
 | 1 | The frame | The speaker introduces a traveller. |
-| 2–5 | The ruin | We see the legs, then the broken face. |
+| 2–5 | The ruin | We see the legs, then the broken face and its expression. |
 | 6–8 | The artist | The face shows how well the sculptor understood his subject. |
 | 9–11 | The boast | The inscription lets the king speak for himself. |
 | 12–14 | The desert | The view opens out to the empty sands. |
@@ -40,8 +40,8 @@ A traveller describes a ruined statue in the desert: two vast legs of stone, a s
 | 1 | *antique* | ancient |
 | 2 | *trunkless* | without a torso |
 | 4 | *visage* | face |
-| 6 | *read* | understood |
-| 7 | *survive* | outlive (what they outlive is the *hand* and *heart* of line 8) |
+| 6 | *read* | perceived, understood |
+| 7 | *survive* | outlive (their objects are the *hand* and *heart* of line 8) |
 | 8 | *mocked* | imitated, with a suggestion of “ridiculed” |
 | 8 | *the heart that fed* | the king’s heart, which nourished those passions |
 | 10 | *Ozymandias* | a Greek name for the pharaoh Ramesses II, derived from part of his throne name |
@@ -49,15 +49,17 @@ A traveller describes a ruined statue in the desert: two vast legs of stone, a s
 | 12 | *Nothing beside remains* | nothing else is left |
 | 13 | *colossal* | gigantic |
 
-## Two close readings
+## Three close readings
 
-**Untangling lines 6–8.** In plain order: *the sculptor read those passions well, and they still survive, stamped on lifeless stone, having outlived both the hand that mocked them and the heart that fed them.* The hand is the sculptor’s and the heart is the king’s. In portraying his ruler so faithfully, the artist may also have exposed the man’s arrogance.
+**Untangling lines 6–8.** The grammar here is famously knotted. In plain order: *the sculptor read those passions well, and they still survive, stamped on lifeless stone, having outlived both the hand that mocked them and the heart that fed them.* The hand is the sculptor’s and the heart is the king’s. Artist and patron are both dead, but the sneer lives on. In portraying his ruler so faithfully, the sculptor may also have exposed the man’s arrogance.
 
-**The irony of line 11.** The king meant that rival rulers should despair of ever matching his works. Amid the ruins, the same words warn them that their own works will fare no better. Not a word of the inscription has changed, but its surroundings have reversed its meaning.
+**The irony of line 11.** The king meant that rival rulers should despair of ever equalling his works. Amid the ruins, the same words suggest a different reason for despair: their own works will fare no better. Not a word of the inscription has changed, but its surroundings have transformed its meaning.
+
+**The last three lines.** “Nothing beside remains” is the plainest statement in the poem, and it follows immediately after the grandest. Shelley offers no moral and no comment from the speaker or the traveller. The eye simply moves outward, past the “colossal Wreck”, to sand that seems to have no end.
 
 ## Form and style
 
-**A restless sonnet.** The poem has fourteen lines, mainly in iambic pentameter, with an unusual interlocking rhyme scheme (*ABABACDCEDEFEF*). Some rhymes are only approximate, such as *stone* / *frown* and *appear* / *despair*. The scheme follows neither the Italian nor the English pattern but recalls both. As in an Italian sonnet, there is a shift at line 9, from the face to the inscription. The alternating rhymes, meanwhile, suggest the English form. Those rhymes also carry across the break between the octave (lines 1–8) and the sestet (lines 9–14), binding the two parts together.
+**A restless sonnet.** The poem has fourteen lines, mainly in iambic pentameter, with an unusual interlocking rhyme scheme (*ABABACDCEDEFEF*). Some rhymes are only approximate, such as *stone* / *frown* and *appear* / *despair*. The scheme follows neither the Italian nor the English pattern but recalls both. As in an Italian sonnet, there is a turn at line 9, from the face to the inscription. The alternating rhymes, meanwhile, suggest the English form, though there is no closing couplet. The rhymes also carry across the break between the octave (lines 1–8) and the sestet (lines 9–14), binding the two parts together.
 
 **Voices within voices.** The speaker reports the words of a traveller, who in turn quotes the inscription. Even our picture of the king’s face comes by way of the sculptor. The once-mighty ruler reaches us only at several removes.
 
@@ -72,7 +74,7 @@ A traveller describes a ruined statue in the desert: two vast legs of stone, a s
 
 ## Background
 
-Shelley wrote the poem in late 1817 in a friendly competition with the writer Horace Smith, who produced a sonnet on the same subject. The inscription echoes one recorded by the ancient Greek historian Diodorus Siculus: “King of Kings am I, Osymandias. If anyone would know how great I am and where I lie, let him surpass one of my works.”
+Shelley wrote the poem in late 1817 in a friendly competition with the writer Horace Smith, who produced a sonnet on the same subject. The inscription echoes one recorded by the ancient Greek historian Diodorus Siculus: “King of Kings am I, Osymandias. If anyone would know how great I am and where I lie, let him surpass one of my works.” Shelley keeps the royal title and the challenge, but replaces the invitation to surpass the king with a command to despair.
 
 News that the British Museum was to receive a colossal bust of Ramesses II, known as the “Younger Memnon”, was also attracting interest at the time. However, the bust did not reach England until 1818, after the poem was written, so the sonnet should not be read as a description of it.
 
@@ -83,7 +85,7 @@ The poem first appeared in *The Examiner* on 11 January 1818, under the pen name
 ## Questions for discussion
 
 1. How does hearing the story secondhand affect your sense of the king?
-2. What do the details of the face suggest about the sculptor’s attitude to his ruler?
-3. Why might Shelley place the inscription after the description of the broken statue?
+2. What do the details of the face suggest about the sculptor’s attitude to his ruler? Which words support your view?
+3. Why might Shelley place the inscription after the description of the broken statue? How would the effect change if it came first?
 4. Who holds the most power by the end of the poem: the ruler, the sculptor, the poet or time?
 5. What would be lost if the poem ended at line 11, with the inscription?
