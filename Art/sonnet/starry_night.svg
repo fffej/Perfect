@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 400 300" role="img" aria-labelledby="title desc">
   <title id="title">The Starry Night, after Van Gogh</title>
-  <desc id="desc">A swirling night sky with glints of light riding its currents, a dusting of faint stars, twinkling stars, shooting stars and a glowing crescent moon veiled by drifting wisps of cloud, above layered blue mountains, flitting bats, a turning windmill, pine-crested hills dotted with orchards and sleeping sheep, a winding river shimmering with moonlight, carrying a lantern-lit rowboat beneath a stone bridge, a pale lane leading to a lamplit village with a cat on a rooftop, a painter in a straw hat working at his easel while moths circle his lantern, wind-stirred grasses and wildflowers, drifting fireflies and a tall cypress swaying in the wind, where a small owl blinks from a branch.</desc>
+  <desc id="desc">A swirling night sky crossed by the faint band of the Milky Way, with glints of light riding its currents, a dusting of faint stars, twinkling stars, shooting stars and a glowing crescent moon veiled by drifting wisps of cloud, above layered blue mountains, flitting bats, a turning windmill, pine-crested hills dotted with orchards, haystacks and sleeping sheep, a winding river shimmering with moonlight and starlight, carrying a lantern-lit rowboat beneath a stone bridge, a pale lane leading to a lamplit village with a cat on a rooftop, a painter in a straw hat working at his easel while moths circle his lantern, sunflowers, wind-stirred grasses and wildflowers, drifting fireflies and a tall cypress swaying in the wind, where a small owl blinks from a branch.</desc>
   <style>
     @media (prefers-reduced-motion: no-preference) {
       .f10 { animation: f10 2.4s linear infinite; }
@@ -76,9 +76,11 @@
   </style>
   <defs>
     <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#060a2b"/>
-      <stop offset="0.28" stop-color="#142672"/>
+      <stop offset="0" stop-color="#080726"/>
+      <stop offset="0.14" stop-color="#0d1650"/>
+      <stop offset="0.3" stop-color="#172a78"/>
       <stop offset="0.55" stop-color="#2c5cab"/>
+      <stop offset="0.68" stop-color="#5f93bf"/>
       <stop offset="0.8" stop-color="#a6ccd4"/>
     </linearGradient>
     <linearGradient id="distant-hill" x1="0" y1="110" x2="0" y2="210" gradientUnits="userSpaceOnUse">
@@ -220,6 +222,14 @@
       <path d="M-3,-2 Q0,-5 3,-3" fill="none" stroke="#e4f0e6" stroke-width="0.8" stroke-linecap="round"/>
     </g>
 
+    <!-- A moonlit haystack -->
+    <g id="haystack" stroke-linecap="round" stroke-linejoin="round">
+      <ellipse cx="-3" cy="4" rx="11" ry="2" fill="#081a22" opacity="0.6"/>
+      <path d="M-8,4 C-8,-5 -4,-10 0,-11 C4,-10 8,-5 8,4 Z" fill="#8a7338" stroke="#0a1430" stroke-width="0.9"/>
+      <path d="M-5,2 Q-5,-5 -1,-9 M-1,2 Q-1,-4 1,-8 M3,2 Q3,-3 2,-6" fill="none" stroke="#c6a94e" stroke-width="1"/>
+      <path d="M1,-10 Q6,-6 7,1" fill="none" stroke="#f0e27a" stroke-width="0.9"/>
+    </g>
+
     <!-- A tuft of moonlit grass with wildflowers -->
     <g id="tuft" fill="none" stroke-linecap="round">
       <path d="M0,0 Q-2,-9 -8,-13 M0,0 Q0,-12 2,-18 M0,0 Q3,-8 9,-12" stroke="#4f7a58" stroke-width="1.4"/>
@@ -228,10 +238,30 @@
       <circle cx="-8" cy="-13" r="1.3" fill="#dfe9f2"/>
       <circle cx="9" cy="-12" r="1.1" fill="#f0a23a"/>
     </g>
+
+    <!-- A sunflower, dimmed by the night -->
+    <g id="sunflower" fill="none" stroke-linecap="round">
+      <path d="M0,0 Q-2,-9 0,-18" stroke="#4f7a58" stroke-width="1.5"/>
+      <path d="M-0.8,-7 Q-6,-12 -8,-8 Q-5,-5 -0.8,-7 Z M-0.8,-10 Q4,-15 7,-12 Q4,-8 -0.8,-10 Z" fill="#3f6b4a"/>
+      <circle cx="0" cy="-19" r="4.2" stroke="#e8a92c" stroke-width="3.2" stroke-dasharray="1.2 2.1"/>
+      <circle cx="0" cy="-19" r="3.4" stroke="#f7d046" stroke-width="1.8" stroke-dasharray="1 1.6"/>
+      <circle cx="0" cy="-19" r="2.4" fill="#5a3416"/>
+      <circle cx="-0.6" cy="-19.6" r="0.8" fill="#a9682a"/>
+    </g>
   </defs>
 
   <g clip-path="url(#frame)">
     <rect width="400" height="300" fill="url(#sky)"/>
+
+    <!-- The Milky Way, a faint river of light behind the wind -->
+    <g transform="rotate(-23 140 55)">
+      <ellipse cx="140" cy="55" rx="190" ry="27" fill="url(#mist)" opacity="0.8"/>
+      <ellipse cx="125" cy="51" rx="115" ry="11" fill="url(#mist)"/>
+      <g fill="none" stroke="#e4f0e6" stroke-linecap="round">
+        <path stroke-width="0.7" opacity="0.65" d="M22,52h0 M41,60h0 M57,47h0 M70,55h0 M86,43h0 M99,62h0 M108,50h0 M121,57h0 M134,45h0 M149,61h0 M163,51h0 M178,58h0 M192,47h0 M211,55h0 M230,50h0 M252,59h0"/>
+        <path stroke-width="0.4" opacity="0.7" d="M33,56h0 M48,51h0 M64,63h0 M79,50h0 M92,54h0 M103,45h0 M114,61h0 M128,52h0 M141,56h0 M156,46h0 M170,63h0 M185,53h0 M201,61h0 M220,46h0 M241,54h0 M265,51h0"/>
+      </g>
+    </g>
 
     <g filter="url(#brush)">
       <!-- Short dabs that keep the open sky from looking flat -->
@@ -306,6 +336,12 @@
 
       <!-- The great swirl -->
       <g fill="none" stroke-linecap="round">
+        <!-- Shadow beneath the thick paint -->
+        <g stroke="#0b1750" stroke-width="21" opacity="0.45">
+          <use href="#swirl" x="1.5" y="2.5"/>
+          <use href="#eddy" x="1.5" y="2.5"/>
+          <use href="#tail" x="1.5" y="2.5"/>
+        </g>
         <g stroke="#2b4f9f" stroke-width="19" opacity="0.8">
           <use href="#swirl"/>
           <use href="#eddy"/>
@@ -458,6 +494,12 @@
         <path stroke="#2c5560" d="M-10,260 C80,228 150,260 220,243 S340,219 410,230"/>
       </g>
 
+      <!-- Furrows of ripe wheat -->
+      <g fill="none" stroke-linecap="round" stroke-dasharray="4 3" opacity="0.75">
+        <path stroke="#9a8440" stroke-width="1.8" d="M140,232 Q168,238 205,227 M144,236 Q172,243 210,231 M330,229 Q362,214 400,218 M334,234 Q366,220 402,224"/>
+        <path stroke="#d6c066" stroke-width="0.8" d="M146,234 Q170,240 202,230 M338,231 Q366,217 396,221"/>
+      </g>
+
       <!-- River winding down to the village -->
       <path d="M316,204 C306,210 266,212 268,221 C270,229 286,230 262,237 C232,245 196,245 168,272 L198,278 C210,256 248,252 274,242 C300,233 280,227 279,221 C278,215 310,210 320,204 Z" fill="url(#river)" stroke="#14285a" stroke-width="1.2" stroke-linejoin="round"/>
       <g fill="none" stroke-linecap="round">
@@ -467,6 +509,12 @@
         <path class="flicker" stroke="#ffe36a" stroke-width="1.4" d="M267,236 h7 M258,240 h12 M253,244 h9 M261,238 h4"/>
         <!-- The bridge lantern, mirrored in the water -->
         <path class="flicker-c" stroke="#ffc94a" stroke-width="1" d="M270.5,229 h5 M272,231.5 h3 M270,234 h4"/>
+        <!-- Starlight trembling on the current -->
+        <g stroke="#fffdf0" stroke-width="0.9">
+          <path class="blink" d="M295,211 h3 M234,249 h4"/>
+          <path class="blink" style="--delay:-1.1s" d="M273,218 h3 M204,259 h4"/>
+          <path class="blink" style="--delay:-1.8s" d="M222,250 h3 M189,268 h5"/>
+        </g>
       </g>
     </g>
 
@@ -518,6 +566,11 @@
       <use href="#bush" transform="translate(348 224) scale(0.6)"/>
       <use href="#bush" transform="translate(370 208) scale(0.45)"/>
       <use href="#bush" transform="translate(387 213) scale(0.55)"/>
+
+      <!-- Haystacks left from the harvest -->
+      <use href="#haystack" transform="translate(212 231) scale(0.8)"/>
+      <use href="#haystack" transform="translate(226 235) scale(0.6)"/>
+      <use href="#haystack" transform="translate(377 228) scale(0.75)"/>
 
       <!-- Sheep asleep in the pastures -->
       <use href="#sheep" transform="translate(124 246) scale(0.8)"/>
@@ -643,6 +696,19 @@
         <path stroke="#6d8a5a" stroke-width="1.5" d="M118,279 Q135,274 150,290 M180,295 Q195,285 212,298 M280,296 Q295,284 310,299 M360,297 Q378,283 398,291"/>
         <path stroke="#7fa3a0" stroke-width="1" d="M140,282 Q149,277 156,284 M222,290 Q233,283 244,292 M330,291 Q338,286 345,294 M388,281 Q396,275 403,282"/>
       </g>
+
+      <!-- Lamplight pooling on the ground outside -->
+      <g class="flicker" fill="url(#lamp)" opacity="0.7">
+        <ellipse cx="185" cy="289" rx="13" ry="4"/>
+        <ellipse cx="284.5" cy="291" rx="14" ry="4"/>
+        <ellipse cx="338" cy="290" rx="13" ry="4"/>
+      </g>
+
+      <!-- Sunflowers nodding in the foreground -->
+      <g transform="translate(149 302)"><use class="breeze" style="--delay:-0.9s" href="#sunflower"/></g>
+      <g transform="translate(158 304) scale(0.75)"><use class="breeze" style="--delay:-2.3s" href="#sunflower"/></g>
+      <g transform="translate(368 303) scale(0.95)"><use class="breeze" style="--delay:-1.7s" href="#sunflower"/></g>
+      <g transform="translate(392 301) scale(0.7)"><use class="breeze" style="--delay:-3.1s" href="#sunflower"/></g>
 
       <!-- Grasses and wildflowers in the foreground -->
       <g transform="translate(137 301)"><use class="breeze" href="#tuft"/></g>
