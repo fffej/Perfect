@@ -34,8 +34,8 @@ def bernoulli_up_to(m_max: int) -> list[Fraction]:
 
         B_m = -(sum_{j<m} C(m+1, j) * B_j) / (m + 1).
 
-    This is the convention in which B_1 = -1/2. Every B_n with n >= 2 is the same
-    under either convention, so the values Note G uses are unaffected.
+    This convention gives B_1 = -1/2. Every B_n with n >= 2 is the same under
+    either B_1 convention, so the values Note G uses are unaffected.
 
     >>> [str(b) for b in bernoulli_up_to(4)]
     ['1', '-1/2', '1/6', '0', '-1/30']
@@ -61,7 +61,8 @@ def note_g(n: int) -> list[Fraction]:
     """Return the first n Note G values: modern B_2, B_4, ..., B_{2n}.
 
     The recurrence needs every lower index, so this computes B_0 through B_{2n}
-    and keeps the even-indexed values from B_2 onward.
+    and keeps the even-indexed values from B_2 onward. The odd values B_3, B_5,
+    ... are zero and are discarded.
 
     >>> [str(b) for b in note_g(3)]
     ['1/6', '-1/30', '1/42']
@@ -107,7 +108,7 @@ def _format_decimal(value: Fraction, digits: int = DEFAULT_DIGITS) -> str:
     # Nearest integer to magnitude / denominator, ties away from zero.
     rounded = (2 * magnitude + value.denominator) // (2 * value.denominator)
     int_part, frac_part = divmod(rounded, scale)
-    # Suppress the sign when the rounded result is zero, so -0.000000 never appears.
+    # Drop the sign when the rounded result is zero, so "-0.000000" never appears.
     sign = "-" if value < 0 and rounded != 0 else ""
     return f"{sign}{int_part}.{frac_part:0{digits}d}"
 
