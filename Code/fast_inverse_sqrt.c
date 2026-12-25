@@ -16,15 +16,14 @@
  * Requirements:
  *   - C11 with IEEE 754 binary32 floats and FLT_EVAL_METHOD == 0.
  *   - Do not build with -ffast-math or -ffinite-math-only. Both assume no
- *     NaNs or infinities, which would break the special-case checks. The
- *     build is rejected if the compiler defines the corresponding macros.
+ *     NaNs or infinities, which would break the special-case checks.
  *
  * Build:   cc -std=c11 -O2 -Wall -Wextra -Wpedantic -o rsqrt rsqrt.c -lm
  * Compare: cc ... -DRSQRT_MAGIC=0x5f375a86 ...
- *          The program reports the error for the chosen constant and exits
- *          with failure if the error exceeds MAX_REL_ERR.
+ *          Reports the error for the chosen constant and exits with failure
+ *          if it exceeds MAX_REL_ERR.
  */
-#include <assert.h>   /* provides static_assert in C11 */
+#include <assert.h>   /* static_assert (a macro in C11's <assert.h>) */
 #include <float.h>
 #include <inttypes.h>
 #include <math.h>
@@ -184,13 +183,13 @@ static SweepResult sweep(void)
     fputs("sweeping", stderr);
 
     for (uint64_t i = 0; i < NORMAL_COUNT; i++) {
-        const uint32_t bits = FIRST_NORMAL_BITS + (uint32_t)i;
+        const uint32_t bits = (uint32_t)(FIRST_NORMAL_BITS + i);
         const float    x    = bits_to_float(bits);
         const double   rel  = rel_error(x, Q_rsqrt(x));
 
         /*
-         * A NaN error compares false against everything, so it would be
-         * silently skipped by the maximum test. Count it separately.
+         * A NaN or infinite error compares unpredictably against the maximum,
+         * so count those inputs separately rather than letting them skip it.
          */
         if (!isfinite(rel)) {
             r.nonfinite++;
