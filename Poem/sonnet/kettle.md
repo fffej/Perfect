@@ -1,11 +1,13 @@
 # The Kettle
 
-I put the kettle on at eight,
-I stood and watched, I had to wait.
-The water started getting hot,
-I put a teabag in the pot.
+At eight I filled the kettle high
+and stood there while the minutes crawled.
+It ticked and muttered, gave a sigh,
+then rumbled till it fairly bawled.
 
-The steam went up toward the light,
-The window still was dark as night.
-I poured it out into my cup,
-I blew on it and drank it up.
+The steam rose softly to the light,
+the window held its slab of night.
+I drowned the teabag, watched it bloom
+from amber into darker brown,
+then cupped the one warm thing in the room,
+and blew, and drank the morning down.
