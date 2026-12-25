@@ -2,22 +2,31 @@
   <title id="print-title">The Great Wave off Kanagawa, after Hokusai</title>
   <desc id="print-desc">A towering wave with claws of foam curls over three rowing boats, with Mount Fuji small in the distance.</desc>
   <style>
-    /* A slow swell: the great wave gathers, the boats ride it, the clouds slide and the spray hangs in the air */
+    /* A slow swell: the great wave gathers and its claws reach, the boats ride it, the clouds slide and the spray falls */
     @media (prefers-reduced-motion: no-preference) {
       .surge { animation: surge 6s ease-in-out -1s infinite; transform-origin: 0px 280px; }
+      .grasp { animation: grasp 6s ease-in-out -0.4s infinite; transform-origin: 140px 90px; }
       .bob { animation: bob 6s ease-in-out infinite; }
       .bob-near { animation-delay: -1.5s; }
       .bob-far { animation-delay: -3.5s; }
       .heave { animation: heave 6s ease-in-out -2.5s infinite; }
       .drift { animation: drift 7s ease-in-out infinite; }
       .drift-late { animation-delay: -3.5s; }
+      .fall { animation: fall 9s linear infinite; }
+      .fall-late { animation-delay: -4.5s; }
       .sail { animation: sail 24s ease-in-out infinite; }
       .splash { animation: splash 3s ease-in-out infinite; }
     }
     @keyframes surge { 50% { transform: scale(1.012, 1.018); } }
+    @keyframes grasp { 50% { transform: rotate(0.9deg); } }
     @keyframes bob { 50% { transform: translate(0, 2.2px); } }
     @keyframes heave { 50% { transform: translate(0, 1.6px); } }
     @keyframes drift { 50% { transform: translate(2px, 3px); opacity: 0.65; } }
+    @keyframes fall {
+      0% { transform: translate(-3px, -7px); opacity: 0; }
+      20%, 70% { opacity: 1; }
+      100% { transform: translate(8px, 22px); opacity: 0; }
+    }
     @keyframes sail { 50% { transform: translate(-7px, 0); } }
     @keyframes splash { 50% { opacity: 0.35; } }
   </style>
@@ -45,6 +54,11 @@
     <radialGradient id="blush">
       <stop offset="0" stop-color="#d98f6a" stop-opacity="0.3"/>
       <stop offset="1" stop-color="#d98f6a" stop-opacity="0"/>
+    </radialGradient>
+    <!-- Sea mist lying at the foot of the mountain -->
+    <radialGradient id="mist">
+      <stop offset="0" stop-color="#eee2c2" stop-opacity="0.75"/>
+      <stop offset="1" stop-color="#eee2c2" stop-opacity="0"/>
     </radialGradient>
     <!-- Shadow held in the hollow of the curl -->
     <radialGradient id="hollow">
@@ -149,6 +163,7 @@
     <path d="M259,177 L273,192 L267,189 L265,197 L262,187 Z" fill="#cfd8da"/>
     <path d="M247,195 L242,204 M256,198 L255,209 M265,197 L271,206" stroke="#e8e4d6" stroke-width="0.7" stroke-linecap="round" opacity="0.7"/>
     <path d="M250,200 C240,209 228,216 214,221 M262,201 C274,212 290,219 310,223" fill="none" stroke="#10243d" stroke-width="0.6" stroke-linecap="round" opacity="0.45"/>
+    <ellipse cx="260" cy="224" rx="100" ry="10" fill="url(#mist)"/>
 
     <!-- Far swell -->
     <g filter="url(#carve)">
@@ -231,6 +246,9 @@
           <!-- Light catching the inner face of the curl -->
           <path d="M147,79 C113,105 116,160 158,195 C198,229 270,232 330,218" stroke="#8fb4cf" stroke-width="4.5" opacity="0.75"/>
           <path d="M149,83 C119,108 122,157 161,190 C200,222 268,226 326,213" stroke="#f7f1df" stroke-width="0.8" opacity="0.6"/>
+          <!-- Churned foam where the face of the wave meets the sea -->
+          <path d="M145,187 C190,232 270,236 345,218" stroke="#f7f1df" stroke-width="2.6" stroke-dasharray="0.1 5.5" opacity="0.85"/>
+          <path d="M160,204 C200,237 262,240 315,232" stroke="#f7f1df" stroke-width="1.3" stroke-dasharray="0.1 8" opacity="0.7"/>
         </g>
         <!-- Foam flecks scattered down the back of the wave -->
         <g fill="#f7f1df">
@@ -256,14 +274,6 @@
           <ellipse cx="190" cy="57" rx="3" ry="1.3" transform="rotate(30 190 57)"/>
           <circle cx="61" cy="73" r="0.8"/><circle cx="91" cy="51" r="0.9"/><circle cx="163" cy="50" r="0.8"/>
         </g>
-        <!-- Fingers hanging from the lip into the hollow -->
-        <use href="#claw-long" transform="translate(211,79) rotate(98) scale(0.45)"/>
-        <use href="#claw" transform="translate(189,68) rotate(92) scale(0.4)"/>
-        <use href="#claw-long" transform="translate(166,62) rotate(84) scale(0.35)"/>
-        <use href="#claw" transform="translate(141,58) rotate(78) scale(0.28)"/>
-        <use href="#claw" transform="translate(222,87) rotate(104) scale(0.3)"/>
-        <use href="#claw" transform="translate(178,63) rotate(96) scale(0.22)"/>
-        <use href="#claw-long" transform="translate(154,56) rotate(90) scale(0.2)"/>
         <!-- Small hooks trailing down the back of the crest -->
         <use href="#claw" transform="translate(9,135) rotate(54) scale(0.28)"/>
         <use href="#claw-long" transform="translate(23,122) rotate(48) scale(0.33)"/>
@@ -273,23 +283,34 @@
         <use href="#claw" transform="translate(52,66) rotate(-44) scale(0.3)"/>
         <use href="#claw-long" transform="translate(73,49) rotate(-34) scale(0.42)"/>
         <use href="#claw" transform="translate(97,33) rotate(-22) scale(0.6)"/>
-        <use href="#claw-long" transform="translate(122,24) rotate(-10) scale(0.75)"/>
-        <use href="#claw" transform="translate(148,22) scale(1.1)"/>
-        <use href="#claw-long" transform="translate(176,28) rotate(14) scale(1.2)"/>
-        <use href="#claw" transform="translate(201,43) rotate(28) scale(1.4)"/>
-        <use href="#claw-long" transform="translate(218,65) rotate(46) scale(1.2)"/>
-        <use href="#claw" transform="translate(225,89) rotate(66) scale(1.1)"/>
-        <!-- Claws upon claws: little ones breaking from the big ones -->
-        <use href="#claw" transform="translate(137,19) rotate(-30) scale(0.3)"/>
-        <use href="#claw-long" transform="translate(165,18) rotate(-12) scale(0.36)"/>
-        <use href="#claw" transform="translate(195,28) rotate(2) scale(0.45)"/>
-        <use href="#claw-long" transform="translate(220,46) rotate(20) scale(0.42)"/>
-        <use href="#claw" transform="translate(234,72) rotate(34) scale(0.4)"/>
-        <use href="#claw-long" transform="translate(212,80) rotate(72) scale(0.6)"/>
-        <use href="#claw" transform="translate(196,70) rotate(48) scale(0.8)"/>
-        <use href="#claw-long" transform="translate(170,61) rotate(34) scale(0.65)"/>
-        <use href="#claw" transform="translate(144,55) rotate(24) scale(0.6)"/>
-        <use href="#claw" transform="translate(116,56) rotate(12) scale(0.5)"/>
+        <!-- The reaching lip -->
+        <g class="grasp">
+          <!-- Fingers hanging from the lip into the hollow -->
+          <use href="#claw-long" transform="translate(211,79) rotate(98) scale(0.45)"/>
+          <use href="#claw" transform="translate(189,68) rotate(92) scale(0.4)"/>
+          <use href="#claw-long" transform="translate(166,62) rotate(84) scale(0.35)"/>
+          <use href="#claw" transform="translate(141,58) rotate(78) scale(0.28)"/>
+          <use href="#claw" transform="translate(222,87) rotate(104) scale(0.3)"/>
+          <use href="#claw" transform="translate(178,63) rotate(96) scale(0.22)"/>
+          <use href="#claw-long" transform="translate(154,56) rotate(90) scale(0.2)"/>
+          <use href="#claw-long" transform="translate(122,24) rotate(-10) scale(0.75)"/>
+          <use href="#claw" transform="translate(148,22) scale(1.1)"/>
+          <use href="#claw-long" transform="translate(176,28) rotate(14) scale(1.2)"/>
+          <use href="#claw" transform="translate(201,43) rotate(28) scale(1.4)"/>
+          <use href="#claw-long" transform="translate(218,65) rotate(46) scale(1.2)"/>
+          <use href="#claw" transform="translate(225,89) rotate(66) scale(1.1)"/>
+          <!-- Claws upon claws: little ones breaking from the big ones -->
+          <use href="#claw" transform="translate(137,19) rotate(-30) scale(0.3)"/>
+          <use href="#claw-long" transform="translate(165,18) rotate(-12) scale(0.36)"/>
+          <use href="#claw" transform="translate(195,28) rotate(2) scale(0.45)"/>
+          <use href="#claw-long" transform="translate(220,46) rotate(20) scale(0.42)"/>
+          <use href="#claw" transform="translate(234,72) rotate(34) scale(0.4)"/>
+          <use href="#claw-long" transform="translate(212,80) rotate(72) scale(0.6)"/>
+          <use href="#claw" transform="translate(196,70) rotate(48) scale(0.8)"/>
+          <use href="#claw-long" transform="translate(170,61) rotate(34) scale(0.65)"/>
+          <use href="#claw" transform="translate(144,55) rotate(24) scale(0.6)"/>
+          <use href="#claw" transform="translate(116,56) rotate(12) scale(0.5)"/>
+        </g>
       </g>
     </g>
     <!-- Spray, drifting down toward Fuji like snow -->
@@ -311,7 +332,16 @@
         <circle cx="220" cy="106" r="0.7"/><circle cx="195" cy="88" r="0.7"/><circle cx="282" cy="112" r="0.7"/>
         <circle cx="292" cy="141" r="0.6"/><circle cx="181" cy="112" r="0.6"/><circle cx="244" cy="163" r="0.5"/>
         <circle cx="196" cy="24" r="0.8"/><circle cx="161" cy="10" r="0.7"/><circle cx="186" cy="13" r="1"/>
-        <circle cx="221" cy="19" r="0.6"/><circle cx="244" cy="35" r="0.7"/>
+        <circle cx="221" dy="0" cy="19" r="0.6"/><circle cx="244" cy="35" r="0.7"/>
+      </g>
+      <!-- Loose flecks shaken from the lip -->
+      <g class="fall">
+        <circle cx="236" cy="86" r="1.1"/><circle cx="247" cy="115" r="0.8"/><circle cx="224" cy="134" r="0.9"/>
+        <circle cx="262" cy="106" r="0.6"/><circle cx="203" cy="94" r="0.8"/><circle cx="256" cy="142" r="0.6"/>
+      </g>
+      <g class="fall fall-late">
+        <circle cx="230" cy="102" r="0.9"/><circle cx="253" cy="125" r="0.7"/><circle cx="215" cy="119" r="0.8"/>
+        <circle cx="267" cy="131" r="0.6"/><circle cx="189" cy="108" r="0.7"/><circle cx="241" cy="147" r="0.6"/>
       </g>
     </g>
 
@@ -394,7 +424,7 @@
     <g transform="translate(7.5,1.3) scale(0.82)">
       <rect x="8" y="7" width="31" height="53" fill="#f4ead0" stroke="#3a2e1f" stroke-width="0.9"/>
       <rect x="10" y="9" width="27" height="49" fill="none" stroke="#3a2e1f" stroke-width="0.4"/>
-      <g font-family="serif" fill="#1d1a16" text-anchor="middle">
+      <g font-family="'Yu Mincho', 'Hiragino Mincho ProN', 'Noto Serif CJK JP', 'Noto Serif JP', serif" fill="#1d1a16" text-anchor="middle" lang="ja">
         <g font-size="6.5">
           <text x="32" y="17">冨</text><text x="32" y="24.5">嶽</text><text x="32" y="32">三</text><text x="32" y="39.5">十</text><text x="32" y="47">六</text><text x="32" y="54.5">景</text>
         </g>
