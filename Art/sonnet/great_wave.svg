@@ -1,8 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="800" height="560" viewBox="0 0 400 280" role="img" aria-labelledby="print-title print-desc">
   <title id="print-title">The Great Wave off Kanagawa, after Hokusai</title>
-  <desc id="print-desc">A towering wave with claws of foam curls over three rowing boats and breaks into churning surf at its foot, with Mount Fuji small in the distance beneath banks of pale cloud.</desc>
+  <desc id="print-desc">A towering wave with claws of foam curls over three rowing boats, flinging spray as it breaks into churning surf at its foot, with Mount Fuji small in the distance beneath banks of pale cloud and drifting mist.</desc>
   <style>
-    /* A slow swell: the great wave gathers and its claws reach, its foam streams and churns, the boats pitch and row, the clouds slide and the spray falls */
+    /* A slow swell: the great wave gathers and its claws reach, spray bursts from the lip at the height of each surge, the boats pitch and row, the clouds and mist slide */
     @media (prefers-reduced-motion: no-preference) {
       .surge { animation: surge 6s ease-in-out -1s infinite; transform-origin: 0px 280px; }
       .grasp { animation: grasp 6s ease-in-out -0.4s infinite; transform-origin: 140px 90px; }
@@ -15,7 +15,10 @@
       .drift-late { animation-delay: -3.5s; }
       .fall { animation: fall 9s linear infinite; }
       .fall-late { animation-delay: -4.5s; }
+      .burst { animation: burst 6s ease-out -1s infinite; }
+      .burst-late { animation-delay: -0.65s; }
       .sail { animation: sail 24s ease-in-out infinite; }
+      .kasumi { animation: sail 32s ease-in-out -12s infinite; }
       .splash { animation: splash 3s ease-in-out infinite; }
       .row { animation: row 3s ease-in-out infinite; }
       .lean { animation: lean 3s ease-in-out infinite; }
@@ -40,6 +43,12 @@
       0% { transform: translate(-3px, -7px); opacity: 0; }
       20%, 70% { opacity: 1; }
       100% { transform: translate(8px, 22px); opacity: 0; }
+    }
+    @keyframes burst {
+      0%, 34% { transform: translate(-9px, 1px); opacity: 0; }
+      46% { opacity: 1; }
+      64% { transform: translate(4px, 0); opacity: 0.85; }
+      88%, 100% { transform: translate(10px, 16px); opacity: 0; }
     }
     @keyframes sail { 50% { transform: translate(-7px, 0); } }
     @keyframes splash { 50% { opacity: 0.35; } }
@@ -129,6 +138,13 @@
     <linearGradient id="fuji" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0" stop-color="#162c48"/>
       <stop offset="1" stop-color="#4a7094"/>
+    </linearGradient>
+    <!-- Bands of mist in the woodblock manner, fading at both ends -->
+    <linearGradient id="band" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#f4ead0" stop-opacity="0"/>
+      <stop offset="0.3" stop-color="#f4ead0" stop-opacity="0.7"/>
+      <stop offset="0.75" stop-color="#f4ead0" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#f4ead0" stop-opacity="0"/>
     </linearGradient>
     <!-- Weathered wood, lit along the gunwale and darkening to the keel -->
     <linearGradient id="wood-far" x1="0" y1="0" x2="0" y2="1">
@@ -238,11 +254,19 @@
     <!-- Pale light along the windward slope -->
     <path d="M190,223 C216,213 233,200 242,189" fill="none" stroke="#b9d0dc" stroke-width="0.7" stroke-linecap="round" opacity="0.6"/>
     <ellipse cx="260" cy="224" rx="100" ry="10" fill="url(#mist)"/>
+    <!-- Ribbons of mist crossing the distance -->
+    <g class="kasumi" fill="url(#band)">
+      <rect x="262" y="209" width="150" height="4" rx="2"/>
+      <rect x="296" y="214.5" width="120" height="2.6" rx="1.3"/>
+      <rect x="150" y="217" width="92" height="2.4" rx="1.2" opacity="0.7"/>
+    </g>
 
     <!-- Far swell -->
     <g filter="url(#carve)">
       <use href="#far-shape" fill="url(#swell)" stroke="#10304f" stroke-width="0.9"/>
       <rect x="100" y="160" width="310" height="120" filter="url(#mottle)" clip-path="url(#far-clip)" opacity="0.4"/>
+      <!-- Shadow thrown across the sea by the overhanging wave -->
+      <ellipse cx="212" cy="236" rx="112" ry="20" fill="url(#hollow)" clip-path="url(#far-clip)" opacity="0.6"/>
       <g fill="none" stroke="#173a63" stroke-width="3" stroke-linecap="round">
         <path d="M318,226 C346,214 362,192 396,188"/>
         <path d="M338,234 C360,224 375,206 400,203"/>
@@ -434,6 +458,17 @@
         <!-- Fine spume torn from the tips of the claws -->
         <path class="spume" d="M158,8 h0.1 M172,11 h0.1 M181,7 h0.1 M199,16 h0.1 M213,19 h0.1 M224,28 h0.1 M235,41 h0.1 M241,55 h0.1 M247,70 h0.1 M238,80 h0.1 M245,103 h0.1 M233,117 h0.1" fill="none" stroke="#fbf7ea" stroke-width="1.4" stroke-linecap="round"/>
         <path class="spume" d="M165,6 h0.1 M190,11 h0.1 M207,13 h0.1 M229,34 h0.1 M240,48 h0.1 M251,63 h0.1 M244,75 h0.1 M236,93 h0.1 M252,111 h0.1" fill="none" stroke="#fbf7ea" stroke-width="0.8" stroke-linecap="round"/>
+        <!-- Spray flung clear of the lip as each surge peaks -->
+        <g fill="none" stroke="#fbf7ea" stroke-linecap="round">
+          <g class="burst">
+            <path d="M205,22 h0.1 M222,34 h0.1 M238,50 h0.1 M248,72 h0.1 M251,96 h0.1" stroke-width="2.4"/>
+            <path d="M214,15 h0.1 M233,29 h0.1 M249,45 h0.1 M258,66 h0.1 M261,88 h0.1" stroke-width="1.3"/>
+          </g>
+          <g class="burst burst-late">
+            <path d="M196,17 h0.1 M229,44 h0.1 M244,63 h0.1 M242,89 h0.1" stroke-width="1.7"/>
+            <path d="M220,24 h0.1 M243,39 h0.1 M256,56 h0.1 M254,81 h0.1 M246,109 h0.1" stroke-width="0.9"/>
+          </g>
+        </g>
       </g>
     </g>
     <!-- Spray, drifting down toward Fuji like snow -->
@@ -514,6 +549,11 @@
       <path d="M228,237 C262,260 325,260 387,224" fill="none" stroke="#4a321c" stroke-width="0.9"/>
       <path d="M235,246 C270,265 326,263 378,233" fill="none" stroke="#8a6638" stroke-width="0.6"/>
       <path d="M248,246 l-1,8 M277,254 l-0.5,8 M308,254 l0.5,8 M339,247 l2,8 M366,235 l3,7" stroke="#6b4a26" stroke-width="0.7" fill="none"/>
+      <!-- Spray breaking over the prow -->
+      <g class="splash" fill="none" stroke="#f7f1df" stroke-linecap="round">
+        <path d="M213,231 q4,3 7,10 q4,6 10,8" stroke-width="1.3"/>
+        <path d="M208,226 h0.1 M211,237 h0.1 M215,246 h0.1 M221,252 h0.1 M206,233 h0.1" stroke-width="1.7"/>
+      </g>
       <!-- Oars biting into the sea -->
       <g class="row" fill="none" stroke="#8a6638" stroke-linecap="round">
         <path d="M253,241 L239,268 M271,246 L259,274 M289,247 L279,275 M307,246 L299,274 M325,243 L320,270" stroke-width="1.3"/>
