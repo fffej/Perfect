@@ -2,17 +2,17 @@
 
 I filled it late, and past the line,
 and waited in my stocking feet.
-It ticked, it muttered, found its whine,
+It ticked and muttered toward a whine
 and shuddered on its ring of heat.
 
 Its breath went climbing up the pane
 and rubbed out gate and bin and lane.
 I drowned two bags and watched them bleed
 from amber into harness brown,
-then, with a thumb that had no need
-of eyes, I turned your chip away,
+my thumb, that didn't need to see,
+had found your chip and turned it round,
 and while the glass was blind and grey,
-not waiting, gulped my own mug down.
+I didn't wait. I gulped mine down.
 
 The yard came back in streaks and drops:
 the gate, the bin, next door's one light.
