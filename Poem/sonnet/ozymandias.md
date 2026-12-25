@@ -86,7 +86,7 @@ He addresses the “Mighty” directly, yet others now decide how he is heard. Y
 
 ### How the poem moves
 
-Before opening the table, sum up the poem in one sentence. Then trace where your eye is led.
+Sum up the poem in one sentence. Then trace where your eye is led, and compare your route with the one below.
 
 <details>
 <summary>Follow the movement</summary>
@@ -109,7 +109,7 @@ Before opening the table, sum up the poem in one sentence. Then trace where your
 
 ### Untangling lines 6–8
 
-The grammar here is famously knotted. Before opening the answer, try to work out three things: what is doing the telling, *what* survives, and *whose* are the “hand” and the “heart”?
+The grammar here is famously knotted. Try to work out three things: what is doing the telling, *what* survives, and *whose* are the “hand” and the “heart”?
 
 <details>
 <summary>Untie the knot</summary>
@@ -289,6 +289,15 @@ Here is the stronger opening developed into a paragraph:
 </details>
 
 **Push further:** how might someone disagree with this paragraph? Write one sentence that challenges it, using evidence from the poem.
+
+<details>
+<summary>Compare with one possible challenge</summary>
+
+“The setting does not wholly defeat the king, since his ‘sneer of cold command’ and his boast ‘survive’ to be imagined by readers long after his city has gone.”
+
+How would you answer this objection?
+
+</details>
 
 Then write a paragraph of your own about the sculptor, using no more than two short quotations. If you need a way in, try one of these:
 
