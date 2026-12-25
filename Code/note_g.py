@@ -3,8 +3,8 @@
 Note G, one of the notes appended to Lovelace's translation of Menabrea's memoir
 on the Analytical Engine, describes a program for computing Bernoulli numbers.
 Its subscripts are shifted relative to the modern convention: Note G's B_1, B_3,
-B_5, ... are the modern B_2, B_4, B_6, ... This script uses exact rational
-arithmetic (fractions.Fraction), so the results carry no floating-point error.
+B_5, ... are the modern B_2, B_4, B_6, ... All values are computed with exact
+rational arithmetic (fractions.Fraction), so they carry no floating-point error.
 
 Usage:
     python note_g.py [N]
@@ -22,17 +22,17 @@ from math import comb
 
 __all__ = ["bernoulli_up_to", "note_g", "format_row", "main"]
 
-DEFAULT_DIGITS = 6
 DEFAULT_COUNT = 4
+DEFAULT_DIGITS = 6
 
 
 def bernoulli_up_to(m_max: int) -> list[Fraction]:
     """Return [B_0, B_1, ..., B_m_max] as exact Fractions.
 
     Uses the identity sum_{j=0}^{m} C(m+1, j) * B_j = 0 for m >= 1, with B_0 = 1.
-    Since C(m+1, m) = m+1, solving for B_m gives
+    Since C(m+1, m) = m + 1, solving for B_m gives
 
-        B_m = -(sum_{j<m} C(m+1, j) * B_j) / (m+1).
+        B_m = -(sum_{j<m} C(m+1, j) * B_j) / (m + 1).
 
     This is the convention in which B_1 = -1/2. Every B_n with n >= 2 is the same
     under either convention, so the values Note G uses are unaffected.
@@ -58,7 +58,10 @@ def bernoulli_up_to(m_max: int) -> list[Fraction]:
 
 
 def note_g(n: int) -> list[Fraction]:
-    """Return the first n Note G values, i.e. modern B_2, B_4, ..., B_{2n}.
+    """Return the first n Note G values: modern B_2, B_4, ..., B_{2n}.
+
+    The recurrence needs every lower index, so this computes B_0 through B_{2n}
+    and keeps the even-indexed values from B_2 onward.
 
     >>> [str(b) for b in note_g(3)]
     ['1/6', '-1/30', '1/42']
@@ -71,26 +74,28 @@ def note_g(n: int) -> list[Fraction]:
     """
     if n < 0:
         raise ValueError("n must be non-negative")
-    table = bernoulli_up_to(2 * n)
-    # Indices 2, 4, .., 2n: exactly n values.
-    return table[2::2]
+    return bernoulli_up_to(2 * n)[2::2]
 
 
-def _approximate(value: Fraction, digits: int = DEFAULT_DIGITS) -> str:
+def _format_decimal(value: Fraction, digits: int = DEFAULT_DIGITS) -> str:
     """Return value as a decimal string rounded to `digits` places.
 
     Ties round away from zero. Uses integer arithmetic only, so the result is
     exact and works for values of any size (Bernoulli numbers grow factorially).
 
-    >>> _approximate(Fraction(-1, 30))
+    >>> _format_decimal(Fraction(-1, 30))
     '-0.033333'
-    >>> _approximate(Fraction(1, 6))
+    >>> _format_decimal(Fraction(1, 6))
     '0.166667'
-    >>> _approximate(Fraction(-1, 10**9))
+    >>> _format_decimal(Fraction(1, 4), 1)
+    '0.3'
+    >>> _format_decimal(Fraction(-1, 4), 1)
+    '-0.3'
+    >>> _format_decimal(Fraction(-1, 10**9))
     '0.000000'
-    >>> _approximate(Fraction(10**400, 3))[:12]
+    >>> _format_decimal(Fraction(10**400, 3))[:12]
     '333333333333'
-    >>> _approximate(Fraction(1, 6), 0)
+    >>> _format_decimal(Fraction(1, 6), 0)
     Traceback (most recent call last):
     ...
     ValueError: digits must be at least 1
@@ -102,6 +107,7 @@ def _approximate(value: Fraction, digits: int = DEFAULT_DIGITS) -> str:
     # Nearest integer to magnitude / denominator, ties away from zero.
     rounded = (2 * magnitude + value.denominator) // (2 * value.denominator)
     int_part, frac_part = divmod(rounded, scale)
+    # Suppress the sign when the rounded result is zero, so -0.000000 never appears.
     sign = "-" if value < 0 and rounded != 0 else ""
     return f"{sign}{int_part}.{frac_part:0{digits}d}"
 
@@ -126,7 +132,7 @@ def format_row(k: int, value: Fraction) -> str:
     std_index = 2 * k
     return (
         f"Ada B_{ada_index} = standard B_{std_index} = {value}"
-        f"  (~{_approximate(value)})"
+        f"  (~{_format_decimal(value)})"
     )
 
 
