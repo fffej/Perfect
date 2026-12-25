@@ -6,9 +6,9 @@
  * (count % UNROLL) copies run first, then the loop runs full passes of UNROLL.
  * The two ranges must not overlap; `restrict` tells the compiler so.
  *
- * The test copies every length in [0, MAX_LEN] to every destination
- * misalignment in [0, UNROLL) inside a buffer ringed by guard words. It then
- * checks the copied values and that no word outside the destination changed.
+ * The test copies every length in [0, MAX_LEN] to every destination offset in
+ * [0, UNROLL) inside a buffer ringed by guard words. It then checks the copied
+ * values and that no word outside the destination changed.
  */
 #include <stdbool.h>
 #include <stddef.h>
@@ -19,7 +19,7 @@ enum {
     UNROLL  = 8,
     MAX_LEN = 40,
     GUARD   = 8,                                /* sentinel words on each side */
-    BUF_LEN = GUARD + UNROLL + MAX_LEN + GUARD  /* room for every misalignment */
+    BUF_LEN = GUARD + UNROLL + MAX_LEN + GUARD  /* room for every offset */
 };
 
 /* The case labels in duff_copy() are written for exactly UNROLL == 8. */
@@ -43,28 +43,38 @@ static void duff_copy(short *restrict to, const short *restrict from, size_t cou
     if (count == 0)
         return;
 
-    /* Passes through the unrolled loop, rounded up. Written this way rather
-     * than (count + UNROLL - 1) / UNROLL so it cannot overflow. */
+    /* Full passes through the unrolled loop, rounded up. Written this way
+     * rather than (count + UNROLL - 1) / UNROLL so it cannot overflow. */
     size_t passes = count / UNROLL + (count % UNROLL != 0);
 
-    /* Every case falls through on purpose. */
+    /* Every case falls through on purpose. Entering at case r performs the
+     * r leftover copies; the first pass of the do-while then finishes them. */
     switch (count % UNROLL) {
-    case 0: do { *to++ = *from++;
-              /* fall through */
-    case 7:      *to++ = *from++;
-              /* fall through */
-    case 6:      *to++ = *from++;
-              /* fall through */
-    case 5:      *to++ = *from++;
-              /* fall through */
-    case 4:      *to++ = *from++;
-              /* fall through */
-    case 3:      *to++ = *from++;
-              /* fall through */
-    case 2:      *to++ = *from++;
-              /* fall through */
-    case 1:      *to++ = *from++;
-            } while (--passes > 0);
+    case 0:
+        do {
+            *to++ = *from++;
+            /* fall through */
+    case 7:
+            *to++ = *from++;
+            /* fall through */
+    case 6:
+            *to++ = *from++;
+            /* fall through */
+    case 5:
+            *to++ = *from++;
+            /* fall through */
+    case 4:
+            *to++ = *from++;
+            /* fall through */
+    case 3:
+            *to++ = *from++;
+            /* fall through */
+    case 2:
+            *to++ = *from++;
+            /* fall through */
+    case 1:
+            *to++ = *from++;
+        } while (--passes > 0);
     }
 }
 
@@ -75,7 +85,9 @@ static void fill_source(void)
 }
 
 /* Copies n shorts to dst = buf + GUARD + off, where buf is guarded on both
- * sides. Reports the first problem found and returns false on failure. */
+ * sides. The offset is in shorts relative to buf; the destination's address
+ * modulo any alignment boundary therefore varies with off.
+ * Reports the first problem found and returns false on failure. */
 static bool check_copy(size_t n, size_t off)
 {
     short buf[BUF_LEN];
@@ -88,13 +100,7 @@ static bool check_copy(size_t n, size_t off)
     duff_copy(dst, source, n);
 
     for (size_t i = 0; i < BUF_LEN; i++) {
-        if (i < head) {
-            if (buf[i] != SENTINEL) {
-                fprintf(stderr, "count %zu, offset %zu: wrote before start (buf[%zu])\n",
-                        n, off, i);
-                return false;
-            }
-        } else if (i < head + n) {
+        if (i >= head && i < head + n) {
             size_t k = i - head;
             if (buf[i] != source[k]) {
                 fprintf(stderr, "count %zu, offset %zu: dst[%zu] = %hd, expected %hd\n",
@@ -102,8 +108,10 @@ static bool check_copy(size_t n, size_t off)
                 return false;
             }
         } else if (buf[i] != SENTINEL) {
-            fprintf(stderr, "count %zu, offset %zu: wrote past end (buf[%zu])\n",
-                    n, off, i);
+            fprintf(stderr, "count %zu, offset %zu: %s (buf[%zu])\n",
+                    n, off,
+                    i < head ? "wrote before start" : "wrote past end",
+                    i);
             return false;
         }
     }
@@ -118,8 +126,8 @@ int main(void)
 
     fill_source();
 
-    /* Every length, at every misalignment, so all UNROLL remainders are hit
-     * with several passes each. */
+    /* Every length at every offset, so all UNROLL remainders are hit with
+     * several passes each. */
     for (size_t n = 0; n <= MAX_LEN; n++) {
         for (size_t off = 0; off < UNROLL; off++) {
             total++;
