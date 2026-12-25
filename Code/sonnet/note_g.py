@@ -22,6 +22,7 @@ Use --modern to label them the modern way.
 Requires Python 3.8 or later.
 
     python3 <this file>               # print the first four numbers
+    python3 <this file> --working     # show how each one is found
     python3 <this file> --help        # list the options, with examples
     python3 -m doctest -v <this file> # run the examples in the docstrings
 """
@@ -159,19 +160,24 @@ def _coefficients(n: int) -> Iterator[Fraction]:
         )
 
 
-def _equation(labels: Sequence[str]) -> str:
+def _equation(labels: Sequence[str], known: Sequence[Fraction] = ()) -> str:
     """Write out the relation that determines the last number in `labels`.
 
-    `labels` must name every number up to and including that one.
+    `labels` must name every number up to and including that one. If the
+    values of the earlier numbers are given in `known`, write them in place
+    of their names.
 
     >>> _equation(["B1", "B3", "B5", "B7"])
     '0 = -7/18 + 4*B1 + 14*B3 + (28/3)*B5 + B7'
+    >>> _equation(["B1", "B3", "B5"], note_g(2))
+    '0 = -5/14 + 3*(1/6) + 5*(-1/30) + B5'
     """
     n = len(labels)
+    operands = [f"({value})" for value in known] or labels[:-1]
     terms = [str(_constant_term(n))]
-    for a, label in zip(_coefficients(n), labels):
+    for a, operand in zip(_coefficients(n), operands):
         factor = str(a) if a.denominator == 1 else f"({a})"
-        terms.append(f"{factor}*{label}")
+        terms.append(f"{factor}*{operand}")
     terms.append(labels[-1])
     return "0 = " + " + ".join(terms)
 
@@ -231,7 +237,7 @@ def _build_parser() -> argparse.ArgumentParser:
             f"  %(prog)s             print B1 through B{default_last}\n"
             "  %(prog)s 7           print B1 through B13\n"
             "  %(prog)s --modern 7  print the same values as B2 through B14\n"
-            "  %(prog)s --working   also show the equation behind each one\n"
+            "  %(prog)s --working   also show how each one is found\n"
             "\n"
             "Each number takes more work than the one before. Press Ctrl-C\n"
             "to stop a long run."
@@ -257,7 +263,10 @@ def _build_parser() -> argparse.ArgumentParser:
         "-w",
         "--working",
         action="store_true",
-        help="before each result, show the equation that determines it",
+        help=(
+            "before each result, show the equation that determines it, "
+            "first with names and then with the earlier values filled in"
+        ),
     )
     return parser
 
@@ -276,6 +285,7 @@ def main(argv: Sequence[str] | None = None) -> None:
         0 = -1/6 + B2
     B2 = 1/6
         0 = -3/10 + 2*B2 + B4
+        0 = -3/10 + 2*(1/6) + B4
     B4 = -1/30
     >>> main(["0"])
 
@@ -294,6 +304,7 @@ def main(argv: Sequence[str] | None = None) -> None:
     indices = range(first_index, first_index + 2 * args.how_many, 2)
     width = len(f"B{indices[-1]}") if indices else 0
     labels: list[str] = []
+    earlier: list[Fraction] = []
     with _unlimited_int_digits():
         # The finite range goes first so that zip stops without computing
         # one number too many.
@@ -302,7 +313,10 @@ def main(argv: Sequence[str] | None = None) -> None:
             labels.append(label)
             if args.working:
                 print(f"    {_equation(labels)}")
+                if earlier:
+                    print(f"    {_equation(labels, earlier)}")
             print(f"{label:<{width}} = {value}", flush=True)
+            earlier.append(value)
 
 
 def _run() -> int:
