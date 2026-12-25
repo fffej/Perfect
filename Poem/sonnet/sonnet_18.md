@@ -64,12 +64,12 @@ The turn (or *volta*) falls at line 9, where an Italian (Petrarchan) sonnet typi
 
 ## Things to Notice
 
-- **A question that answers itself.** The speaker asks whether to make a comparison, shows why it falls short, and builds the whole poem on it anyway.
+- **A question that answers itself.** The speaker asks whether to make a comparison, shows why it falls short, and builds the poem on it anyway.
 - **Summer changes owners.** It begins as an outside standard. By line 9 it belongs to the beloved: “*thy* eternal summer.”
 - **The language of property.** “Lease,” “date,” “possession” and “ow’st” treat beauty as something held for a term. Summer’s lease runs out; the beloved’s never does.
-- **Piling up, then pushing back.** “And” opens lines 4, 6 and 7, heaping one loss on another. “But” halts the slide, and “Nor,” used twice, holds it off.
+- **Piling up, then pushing back.** “And” opens lines 4, 6 and 7, heaping one loss on another. “But” halts the slide, and a repeated “Nor” holds it off.
 - **Two kinds of “eternal.”** The beloved’s “eternal summer” (line 9) depends on the poet’s “eternal lines” (line 12).
-- **Eyes above and below.** The changeable “eye of heaven” gives way to the human “eyes” of line 13. The beloved’s survival now rests with readers.
+- **From one eye to many.** The changeable “eye of heaven” gives way to the human “eyes” of line 13. The beloved’s survival now rests with readers.
 - **A locking couplet.** “So long” and “this” are each repeated, and every word has just one syllable, so the largest claim is made in the simplest language. Even while celebrating its own power, the poem ends on “thee.”
 
 ## Hearing the Meter
