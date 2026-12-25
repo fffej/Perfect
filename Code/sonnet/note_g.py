@@ -2,9 +2,13 @@
 """Ada Lovelace's Note G (1843): Bernoulli numbers on the Analytical Engine.
 
 Bernoulli numbers are fractions that appear throughout mathematics, for example
-in formulas for sums of powers. The fourth powers of 1 to 100 can be added one
-at a time, or with a short formula whose last term is n times the number
-Lovelace called B3. Both give the same total:
+in formulas for sums of powers. The fourth powers of 1 to n can be added one
+at a time, or with a short formula:
+
+    n**5/5 + n**4/2 + n**3/3 + B3*n
+
+Here B3 is one of the numbers in Lovelace's sequence. For n = 100, both ways
+give the same total:
 
 >>> n = 100
 >>> _, b3 = note_g(2)
@@ -118,11 +122,9 @@ def _bernoulli_numbers() -> Iterator[Fraction]:
     """
     earlier: list[Fraction] = []  # B1, B3, ..., B(2n-3)
     for n in count(1):
-        known_terms = _constant_term(n) + sum(
-            a * b for a, b in zip(_coefficients(n), earlier)
-        )
+        terms = (a * b for a, b in zip(_coefficients(n), earlier))
         # B(2n-1) has a coefficient of 1, so it is what balances the sum.
-        value = -known_terms
+        value = -sum(terms, _constant_term(n))
         earlier.append(value)
         yield value
 
