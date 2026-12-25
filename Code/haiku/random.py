@@ -6,7 +6,7 @@ import argparse
 import random
 from collections.abc import Sequence
 from dataclasses import dataclass
-from typing import Final, Literal, get_args
+from typing import Final, Literal, cast, get_args
 
 __all__ = [
     "BAR_CHAR",
@@ -25,7 +25,7 @@ Mood = Literal["shy", "loud", "sleepy", "suspicious", "hopeful"]
 
 STARTS: Final[tuple[str, ...]] = ("Vel", "Or", "Ka", "Mun", "Ith", "Bo")
 ENDS: Final[tuple[str, ...]] = ("ara", "ix", "o", "une", "eth", "py")
-MOODS: Final[tuple[Mood, ...]] = get_args(Mood)
+MOODS: Final[tuple[Mood, ...]] = cast(tuple[Mood, ...], get_args(Mood))
 MIN_SIZE: Final[int] = 1
 MAX_SIZE: Final[int] = 9
 DEFAULT_COUNT: Final[int] = 5
@@ -51,13 +51,12 @@ def _require_int(value: object, field: str) -> int:
     return value
 
 
-def _require_non_empty_str(value: object, field: str) -> str:
-    """Return `value` if it is a non-empty str, otherwise raise an error."""
-    if not isinstance(value, str):
-        raise TypeError(f"{field} must be a str, got {type(value).__name__}")
-    if not value:
-        raise ValueError(f"{field} must be a non-empty string")
-    return value
+def _require_in_range(value: object, field: str, low: int, high: int) -> int:
+    """Return `value` if it is an int within [low, high], otherwise raise an error."""
+    number = _require_int(value, field)
+    if not low <= number <= high:
+        raise ValueError(f"{field} must be between {low} and {high}, got {number}")
+    return number
 
 
 def _require_non_negative(value: object, field: str) -> int:
@@ -68,13 +67,22 @@ def _require_non_negative(value: object, field: str) -> int:
     return number
 
 
-def _require_mood(value: object) -> str:
+def _require_non_empty_str(value: object, field: str) -> str:
+    """Return `value` if it is a non-empty str, otherwise raise an error."""
+    if not isinstance(value, str):
+        raise TypeError(f"{field} must be a str, got {type(value).__name__}")
+    if not value:
+        raise ValueError(f"{field} must be a non-empty string")
+    return value
+
+
+def _require_mood(value: object) -> Mood:
     """Return `value` if it is one of MOODS, otherwise raise an error."""
     if not isinstance(value, str):
         raise TypeError(f"mood must be a str, got {type(value).__name__}")
     if value not in _MOOD_SET:
         raise ValueError(f"mood must be one of {MOODS}, got {value!r}")
-    return value
+    return cast(Mood, value)
 
 
 @dataclass(frozen=True, slots=True)
@@ -88,11 +96,7 @@ class Moon:
     def __post_init__(self) -> None:
         _require_non_empty_str(self.name, "name")
         _require_mood(self.mood)
-        size = _require_int(self.size, "size")
-        if not MIN_SIZE <= size <= MAX_SIZE:
-            raise ValueError(
-                f"size must be between {MIN_SIZE} and {MAX_SIZE}, got {size}"
-            )
+        _require_in_range(self.size, "size", MIN_SIZE, MAX_SIZE)
 
     @property
     def title(self) -> str:
@@ -115,6 +119,7 @@ def _make_name(rng: random.Random) -> str:
 def make_moon(rng: random.Random | None = None) -> Moon:
     """Return a randomly generated Moon."""
     rng = _resolve_rng(rng)
+    # Draw order is fixed so that a given seed always yields the same moons.
     return Moon(
         name=_make_name(rng),
         mood=rng.choice(MOODS),
