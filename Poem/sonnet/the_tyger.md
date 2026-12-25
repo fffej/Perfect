@@ -16,13 +16,13 @@ Who strung the sinew, hinged the feet?
 And when thy heart began to drum,
 What hammer, hearing it, fell dumb?
 
-Who leaned upon the bellows, slow,
-Until thy skull began to glow?
+Who worked the bellows, long and low,
+Till all thy skull was white aglow?
 Who drew thee, hissing, from the stream,
-Barred black with shadow, wreathed in steam?
+Barred with shadow, wreathed in steam?
 
 When the stars threw down their spears
-And salted heaven with their tears,
+And salted all the dark with tears,
 Did he who curled the lamb's soft fleece
 Watch thee wake, and know no peace?
 
