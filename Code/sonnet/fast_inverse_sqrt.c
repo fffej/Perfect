@@ -570,10 +570,14 @@ static bool run(int argc, char **argv, const char *program)
     return true;
 }
 
-/* Reports a failed write, such as to a full disk, to the caller. */
+/* Closes standard output, so that even a write failure reported only at close
+ * reaches the caller. Nothing may be written to it afterwards. */
 static int finish_output(void)
 {
-    if (fflush(stdout) == EOF || ferror(stdout)) {
+    const bool write_failed = ferror(stdout) != 0;
+    const bool close_failed = fclose(stdout) == EOF;
+
+    if (write_failed || close_failed) {
         /* An earlier write may have failed, so errno cannot be trusted. */
         fputs("error writing to standard output\n", stderr);
         return EXIT_FAILURE;
