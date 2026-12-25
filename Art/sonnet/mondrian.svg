@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="560" height="720" viewBox="-80 -84 560 720" role="img" aria-labelledby="title desc">
   <title id="title">Composition with Red, Blue and Yellow, after Mondrian</title>
-  <desc id="desc">A painting in a pale wooden strip frame, hanging on a deep grey gallery wall under a domed brass picture lamp. As the scene opens, the lamp glows amber and then warms to full light, spreading down over the painting and revealing specks of dust that drift slowly on the air. A pinned museum label hangs below, above a dark skirting board and a polished oak plank floor that softly mirrors the painting's colours. A crimson rope hooked between two brass posts guards the work. A large red square at the upper right, a smaller blue square at the lower left and a small yellow rectangle at the lower right are divided by black bars on off-white, with a small painted monogram near the foot.</desc>
+  <desc id="desc">A painting in a pale wooden strip frame, hanging on a deep grey gallery wall under a domed brass picture lamp. As the scene opens, the lamp glows amber and then warms to full light, spreading down over the painting and revealing specks of dust that drift slowly on the air. A pinned museum label hangs below, above a dark skirting board and a polished oak plank floor that softly mirrors the painting's colours. A crimson rope hooked between two brass posts guards the work. A large red square at the upper right, a smaller blue square at the lower left and a small yellow rectangle at the lower right are divided by black bars on off-white, with a small painted monogram near the foot. Pointing at or focusing the painting hushes the room around it, and doing the same to the label brings it closer for reading.</desc>
   <style>
     /* The picture lamp comes up once, like a filament warming: the hood first,
        then the light on the painting, then the dust it catches. Each lit element
@@ -37,8 +37,16 @@
       65% { transform: translate(-10px, -7px); opacity: 0.2; }
       100% { transform: translate(-19px, -12px); opacity: 0.6; }
     }
+    /* Looking closely: the room recedes from the painting */
+    #look, .card { outline: none; }
+    .hush { opacity: 0; transition: opacity 0.9s ease; }
+    #look:hover + .hush, #look:focus + .hush { opacity: 1; }
+    /* Leaning in to read the label */
+    .card { transform-origin: 200px 483px; transition: transform 0.45s cubic-bezier(0.3, 0, 0.2, 1); }
+    .card:hover, .card:focus { transform: scale(1.35); }
     @media (prefers-reduced-motion: reduce) {
       .mote, .lit, .ember { animation: none; }
+      .hush, .card { transition: none; }
     }
   </style>
   <defs>
@@ -234,6 +242,12 @@
     <radialGradient id="vignette" gradientUnits="userSpaceOnUse" cx="200" cy="200" r="460">
       <stop offset="0.55" stop-color="#0d0c0b" stop-opacity="0"/>
       <stop offset="1" stop-color="#0d0c0b" stop-opacity="0.44"/>
+    </radialGradient>
+    <!-- The deeper shade that gathers while the painting is being looked at -->
+    <radialGradient id="hush" gradientUnits="userSpaceOnUse" cx="200" cy="190" r="420">
+      <stop offset="0.5" stop-color="#0b0a09" stop-opacity="0"/>
+      <stop offset="0.72" stop-color="#0b0a09" stop-opacity="0.48"/>
+      <stop offset="1" stop-color="#0b0a09" stop-opacity="0.72"/>
     </radialGradient>
     <!-- Warm pool thrown by the picture lamp -->
     <radialGradient id="lamp">
@@ -518,11 +532,11 @@
       <circle class="mote" cx="256" cy="132" r="0.9"/>
       <circle class="mote" cx="133" cy="147" r="1.6"/>
       <circle class="mote" cx="339" cy="158" r="1.1"/>
-      <circle class="mote" cx="54" cy="181" r="1.1"/>
+      <circle class="mote" cx="74" cy="181" r="1.1"/>
       <circle class="mote" cx="197" cy="196" r="1.3"/>
       <circle class="mote" cx="291" cy="228" r="0.9"/>
-      <circle class="mote" cx="30" cy="62" r="0.9"/>
-      <circle class="mote" cx="372" cy="96" r="1"/>
+      <circle class="mote" cx="98" cy="62" r="0.9"/>
+      <circle class="mote" cx="334" cy="96" r="1"/>
       <circle class="mote" cx="174" cy="-18" r="0.9"/>
       <circle class="mote" cx="246" cy="12" r="0.8"/>
       <circle class="mote" cx="96" cy="236" r="0.8"/>
@@ -568,33 +582,35 @@
   </g>
 
   <!-- Gallery label, centred under the painting and held by two small brass pins -->
-  <rect x="72" y="441" width="260" height="96" fill="#15130f" opacity="0.3" filter="url(#card-shadow)"/>
-  <rect x="69" y="437" width="264" height="95" fill="#15130f" opacity="0.34" filter="url(#contact)"/>
-  <!-- Thickness of the card -->
-  <path fill="#a9a498" d="M332,435 L333.5,436.5 V532.5 H69.5 L68,531 H332 Z"/>
-  <g style="isolation:isolate">
-    <rect x="68" y="435" width="264" height="96" rx="0.8" fill="#f1efe8"/>
-    <rect x="68" y="435" width="264" height="96" filter="url(#grain)" opacity="0.18" style="mix-blend-mode:soft-light"/>
-    <rect x="68" y="435" width="264" height="96" rx="0.8" fill="url(#light)"/>
-    <rect x="68" y="435" width="264" height="96" rx="0.8" fill="url(#card-shade)" style="mix-blend-mode:multiply"/>
-    <path fill="none" stroke="#fffdf4" stroke-opacity="0.7" stroke-width="0.6" d="M68.3,530.7 V435.3 H331.7"/>
-  </g>
-  <g fill="#2b271e" opacity="0.35">
-    <circle cx="76" cy="443.4" r="2.2"/>
-    <circle cx="326" cy="443.4" r="2.2"/>
-  </g>
-  <g fill="url(#pin)">
-    <circle cx="75" cy="442" r="2.2"/>
-    <circle cx="325" cy="442" r="2.2"/>
-  </g>
-  <!-- Set as a museum label: artist, then work, then the original's details -->
-  <g font-family="EB Garamond, Garamond, Georgia, Times New Roman, serif" text-rendering="geometricPrecision">
-    <text x="86" y="457" font-size="14.5" font-weight="bold" fill="#141310">After Piet Mondrian</text>
-    <text x="86" y="471" font-size="11.5" fill="#38352f">Dutch, 1872–1944</text>
-    <text x="86" y="490" font-size="14.5" font-style="italic" fill="#141310" textLength="228" lengthAdjust="spacingAndGlyphs">Composition with Red, Blue and Yellow</text>
-    <path stroke="#7a7468" stroke-width="0.6" d="M86,498.5 H114"/>
-    <text x="86" y="511.5" font-size="11.5" fill="#2c2a25">Original: 1930, oil on canvas, 46 × 46 cm</text>
-    <text x="86" y="524" font-size="11.5" fill="#2c2a25">Kunsthaus Zürich</text>
+  <g class="card" tabindex="0">
+    <rect x="72" y="441" width="260" height="96" fill="#15130f" opacity="0.3" filter="url(#card-shadow)"/>
+    <rect x="69" y="437" width="264" height="95" fill="#15130f" opacity="0.34" filter="url(#contact)"/>
+    <!-- Thickness of the card -->
+    <path fill="#a9a498" d="M332,435 L333.5,436.5 V532.5 H69.5 L68,531 H332 Z"/>
+    <g style="isolation:isolate">
+      <rect x="68" y="435" width="264" height="96" rx="0.8" fill="#f1efe8"/>
+      <rect x="68" y="435" width="264" height="96" filter="url(#grain)" opacity="0.18" style="mix-blend-mode:soft-light"/>
+      <rect x="68" y="435" width="264" height="96" rx="0.8" fill="url(#light)"/>
+      <rect x="68" y="435" width="264" height="96" rx="0.8" fill="url(#card-shade)" style="mix-blend-mode:multiply"/>
+      <path fill="none" stroke="#fffdf4" stroke-opacity="0.7" stroke-width="0.6" d="M68.3,530.7 V435.3 H331.7"/>
+    </g>
+    <g fill="#2b271e" opacity="0.35">
+      <circle cx="76" cy="443.4" r="2.2"/>
+      <circle cx="326" cy="443.4" r="2.2"/>
+    </g>
+    <g fill="url(#pin)">
+      <circle cx="75" cy="442" r="2.2"/>
+      <circle cx="325" cy="442" r="2.2"/>
+    </g>
+    <!-- Set as a museum label: artist, then work, then the original's details -->
+    <g font-family="EB Garamond, Garamond, Georgia, Times New Roman, serif" text-rendering="geometricPrecision">
+      <text x="86" y="457" font-size="14.5" font-weight="bold" fill="#141310">After Piet Mondrian</text>
+      <text x="86" y="471" font-size="11.5" fill="#38352f">Dutch, 1872–1944</text>
+      <text x="86" y="490" font-size="14.5" font-style="italic" fill="#141310" textLength="228" lengthAdjust="spacingAndGlyphs">Composition with Red, Blue and Yellow</text>
+      <path stroke="#7a7468" stroke-width="0.6" d="M86,498.5 H114"/>
+      <text x="86" y="511.5" font-size="11.5" fill="#2c2a25">Original: 1930, oil on canvas, 46 × 46 cm</text>
+      <text x="86" y="524" font-size="11.5" fill="#2c2a25">Kunsthaus Zürich</text>
+    </g>
   </g>
 
   <!-- Rope barrier in the foreground, slung low enough to leave the label clear -->
@@ -633,4 +649,8 @@
       <path stroke="#4d3916" stroke-width="0.8" d="M-19,-5.5 V5.5 M-12,-5.5 V5.5"/>
     </g>
   </g>
+
+  <!-- An unseen target over the painting; the shade it summons must stay directly after it -->
+  <rect id="look" tabindex="0" width="405" height="405" fill="none" pointer-events="all"/>
+  <rect class="hush" x="-80" y="-84" width="560" height="720" fill="url(#hush)" pointer-events="none"/>
 </svg>
