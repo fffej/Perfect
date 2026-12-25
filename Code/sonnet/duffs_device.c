@@ -36,9 +36,13 @@
 #  define FALLTHROUGH ((void)0)
 #endif
 
-/* Number of copy statements in duff_copy's loop. Changing it also requires
- * changing the case labels and copy statements. */
+/* Number of copy statements in duff_copy's loop. */
 enum { UNROLL = 8 };
+
+/* The case labels and copy statements are written out by hand, so stop the
+ * build if UNROLL is changed without them. A negative array size is an error,
+ * which makes this a compile-time check that works in C99. */
+typedef char unroll_must_match_duff_copy[UNROLL == 8 ? 1 : -1];
 
 /* Copy `count` elements (not bytes) from `from` to `to`. Both regions must hold
  * at least `count` elements and must not overlap. If `count` is zero, neither
