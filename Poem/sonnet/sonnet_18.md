@@ -27,15 +27,16 @@ When in eternal lines to time thou grow’st:
 
 ## In Brief
 
-Should I compare you to a summer’s day? No: you are lovelier and gentler than that. Summer can be rough, scorching or overcast, and it is soon over. Everything beautiful fades, but your beauty will not, because this poem will preserve it.
+Should I compare you to a summer’s day? You are lovelier and gentler than that. Summer can be rough, scorching or overcast, and it is soon over. Everything beautiful fades, but your beauty will not, because this poem will preserve it.
 
 ## Glossary
 
 | Line | Word or phrase | Meaning |
 | ---: | :--- | :--- |
-| 2 | *temperate* | mild; also self-controlled |
+| 1 | *thee* | you (also *thou*, “you,” and *thy*, “your”) |
+| 2 | *temperate* | mild; also even-tempered and self-controlled |
 | 3 | *darling* | dearly loved, precious |
-| 3 | *May* | under the calendar then used in England, May ran into what is now early June |
+| 3 | *May* | in the calendar then used in England, May ran into what is now early June |
 | 4 | *lease* | allotted term |
 | 4 | *date* | duration, especially the fixed term of a lease |
 | 5 | *Sometime* | sometimes |
@@ -61,16 +62,16 @@ Should I compare you to a summer’s day? No: you are lovelier and gentler than 
 
 - **A transformed image:** Summer begins as something outside the beloved, a standard of comparison. By line 9 it has become a quality the beloved possesses (“thy eternal summer”).
 - **A rule and its exception:** Line 7 says that *every* “fair” declines. Line 10 uses the same word to insist that this one will not.
-- **Too much and too little:** Summer’s lease is “all too short” and its sun sometimes “too hot,” while the beloved is “more temperate,” avoiding extremes.
+- **Balance against excess:** Summer’s lease is “all too short” and its sun sometimes “too hot,” while the beloved is “more temperate,” avoiding extremes.
 - **Personification:** The sun has an “eye” and a “complexion,” and Death can “brag.”
 - **Legal and financial language:** “Lease,” “date,” “possession,” and “ow’st” treat beauty as property. Summer holds only a short lease, but the beloved will never lose possession.
 - **Repetition:** “Nor … Nor” builds the defiance of the third quatrain, while “So long … So long” and “this … this” give the couplet its air of certainty.
 
 ## Context
 
-Sonnet 18 belongs to the group usually called the “Fair Youth” sonnets (1–126), generally read as addressed to a young man, although this poem itself never specifies the beloved’s sex. The first seventeen chiefly urge him to have children so that his beauty will survive. The idea that verse might also preserve him surfaces in Sonnets 15–17, but in Sonnet 18 poetry takes on the task alone.
+Sonnet 18 belongs to the group usually called the “Fair Youth” sonnets (1–126), generally read as addressed to a young man, although this poem never specifies the beloved’s sex. The first seventeen chiefly urge him to have children so that his beauty will survive. The idea that verse might also preserve him surfaces in Sonnets 15–17, but in Sonnet 18 poetry takes on the task alone.
 
-The boast that poetry can outlast death was an old one, found in classical poets such as Horace and Ovid. Here it makes the poem as much about the power of verse as about the beloved. We learn almost nothing about what this person looks like, and the sonnet never names them. Its promise has therefore come true in an odd way: the verse has survived for centuries, while the identity of its subject remains uncertain.
+The boast that poetry can outlast death was already an old one, found in classical poets such as Horace and Ovid. It makes this poem as much about the power of verse as about the beloved. We learn almost nothing about what this person looks like, and the sonnet never names them. Its promise has therefore come true in an odd way: the verse has survived for centuries, while the identity of its subject remains uncertain.
 
 ## Form
 
