@@ -1,12 +1,14 @@
 /* The fast inverse square root trick made famous by Quake III Arena.
  * Approximates 1/sqrt(x) for positive, normal, finite floats.
- * Zero, negative, subnormal, infinite and NaN inputs give meaningless results.
+ * Zero, negative, subnormal, infinite and NaN inputs are not supported by the
+ * approximations.
  * Assumes float is an IEEE 754 binary32 value with the same byte order as
  * uint32_t.
  *
- * Two variants are compared: the classic Quake III constants, and a retuned
- * set (due to Jan Kadlec) with a worst error about 2.7 times smaller for the
- * same number of arithmetic operations.
+ * Two variants of the trick are compared: the classic Quake III constants, and
+ * a retuned set (due to Jan Kadlec) with a worst error about 2.7 times smaller
+ * for the same number of arithmetic operations. The straightforward
+ * 1.0f / sqrtf(x) is included as a baseline for accuracy.
  *
  * For illustration: on modern hardware, 1.0f / sqrtf(x) or a dedicated
  * reciprocal square root estimate instruction is usually the better choice.
@@ -59,13 +61,20 @@ static inline float tuned_rsqrt(float x)
     return y * (0.703952253F * (2.38924456F - x * y * y));
 }
 
-/* The variants to compare. Both reports below are driven by this table. */
+/* The baseline: a square root and a division in single precision. */
+static inline float library_rsqrt(float x)
+{
+    return 1.0F / sqrtf(x);
+}
+
+/* The functions to compare. Both reports below are driven by this table. */
 static const struct variant {
     const char *name;
     float (*rsqrt)(float);
 } variants[] = {
     {"classic", q_rsqrt},
     {"tuned", tuned_rsqrt},
+    {"sqrtf", library_rsqrt},
 };
 
 static double reference_rsqrt(float x)
@@ -104,9 +113,9 @@ static void print_samples(void)
     }
 }
 
-/* The relative error repeats each time x is multiplied by 4 (apart from
- * rounding effects at the extremes), so testing every float in [1, 4)
- * covers the whole pattern. */
+/* For the approximations, the relative error repeats each time x is multiplied
+ * by 4 (apart from rounding effects at the extremes), so testing every float
+ * in [1, 4) covers the whole pattern. */
 static void print_error_summary(const struct variant *variant)
 {
     double worst_error = 0.0;
@@ -126,7 +135,8 @@ static void print_error_summary(const struct variant *variant)
         }
     }
 
-    printf("%-8s worst %.4f%% (at x = %.9g), mean %.4f%%\n",
+    /* %g keeps very small errors from being shown as zero. */
+    printf("%-8s worst %.4g%% (at x = %.9g), mean %.4g%%\n",
            variant->name, 100.0 * worst_error, worst_x,
            100.0 * total_error / (double)count);
 }
