@@ -1,20 +1,29 @@
 import argparse
 import heapq
 import io
+import os
 import re
 import sys
 import unicodedata
 from collections import Counter
 
 # Combining marks (accents, vowel signs) are part of a word, but \w leaves them out.
-# This covers the two lowest planes, where the marks used to write words are found.
-MARKS = "".join(c for c in map(chr, range(0x20000)) if unicodedata.category(c).startswith("M"))
+# Scan the basic and supplementary multilingual planes, plus the variation selectors.
+MARKS = "".join(
+    c
+    for block in (range(0x20000), range(0xE0100, 0xE01F0))
+    for c in map(chr, block)
+    if unicodedata.category(c).startswith("M")
+)
 
-# Letters and digits, each optionally followed by marks. Underscores are separators.
-SEGMENT = rf"[^\W_]+(?:[{MARKS}]+[^\W_]*)*"
+# Zero-width (non-)joiners occur inside words in Persian and several Indic scripts.
+JOINERS = "\u200c\u200d"
 
-# Segments may be joined by internal apostrophes (e.g. "don't").
-WORD_RE = re.compile(rf"{SEGMENT}(?:'{SEGMENT})*")
+# A letter or digit, then any more letters, digits and marks. Underscores are separators.
+SEGMENT = rf"[^\W_](?:[^\W_]|[{MARKS}])*"
+
+# Segments may be linked by a single internal apostrophe or joiner (e.g. "don't").
+WORD_RE = re.compile(rf"{SEGMENT}(?:['{JOINERS}]{SEGMENT})*")
 
 
 def positive_int(value):
@@ -28,11 +37,12 @@ def positive_int(value):
 
 
 def count_words(lines):
-    """Count words, ignoring case and differences in how characters are encoded."""
+    """Count words, ignoring case and canonical differences in character encoding."""
     counts = Counter()
     for line in lines:
-        # Case folding can undo normalization, so normalize afterwards.
-        text = unicodedata.normalize("NFC", line.casefold())
+        # Normalize before and after case folding, as either order alone can miss matches.
+        text = unicodedata.normalize("NFD", line).casefold()
+        text = unicodedata.normalize("NFC", text)
         counts.update(WORD_RE.findall(text.replace("’", "'")))
     return counts
 
@@ -62,13 +72,21 @@ def main():
     except (OSError, UnicodeError) as e:
         source = "standard input" if args.path == "-" else args.path
         parser.error(f"cannot read {source}: {e}")
+    except KeyboardInterrupt:
+        sys.exit(130)
 
     # Write UTF-8 too, so that non-English words can't fail to print.
     sys.stdout.reconfigure(encoding="utf-8")
 
-    # Most frequent first; ties are listed alphabetically.
-    for word, count in heapq.nsmallest(args.top, counts.items(), key=lambda item: (-item[1], item[0])):
-        print(word, count)
+    # Most frequent first; ties are listed in code point order.
+    top = heapq.nsmallest(args.top, counts.items(), key=lambda item: (-item[1], item[0]))
+    try:
+        for word, count in top:
+            print(word, count)
+        sys.stdout.flush()
+    except BrokenPipeError:
+        # The reader (e.g. "head") stopped early. Discard the rest quietly.
+        os.dup2(os.open(os.devnull, os.O_WRONLY), sys.stdout.fileno())
 
 
 if __name__ == "__main__":
