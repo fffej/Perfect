@@ -9,7 +9,7 @@ Could frame thy fearful symmetry?
 In what deeps, what starless skies,
 Smouldered first thy lantern eyes?
 Who on wings of smoke would rise,
-Cupping flame of such a size?
+Cupping embers for his prize?
 
 And what shoulder, & what art,
 Could twist the sinews of thy heart?
@@ -19,7 +19,7 @@ Did thy maker thrill, or dread?
 What the hammer? what the chain?
 In what furnace seethed thy brain?
 What the anvil? what the tong
-Clenched its terrors, white and strong?
+Held thee, writhing, white and strong?
 
 When the stars threw down their spears
 And salted heaven with their tears,
