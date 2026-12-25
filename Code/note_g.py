@@ -3,8 +3,8 @@
 Note G is one of the notes Lovelace appended to her translation of Luigi
 Menabrea's memoir on Charles Babbage's Analytical Engine. It gives a program
 for computing Bernoulli numbers under a subscript convention shifted from the
-modern one: Note G's B_k is the modern B_{2k}. Ada's B_1 is therefore the
-modern B_2, Ada's B_2 is the modern B_4, and so on.
+modern one: Note G's B_k is the modern B_{2k}. So Ada's B_1 is the modern B_2,
+Ada's B_2 is the modern B_4, and so on.
 
 This module uses the convention B_1 = -1/2. Under it, every odd-indexed modern
 value B_m with m >= 3 is zero, so those values are skipped rather than computed.
@@ -28,7 +28,7 @@ Example:
 from __future__ import annotations
 
 import argparse
-from collections.abc import Sequence
+from collections.abc import Iterable, Sequence
 from fractions import Fraction
 from math import comb
 from typing import Final
@@ -64,10 +64,10 @@ def _is_known_zero(m: int) -> bool:
 
 
 def _next_bernoulli(m: int, values: Sequence[Fraction]) -> Fraction:
-    """Return B_m from the previous values B_0, ..., B_{m-1}.
+    """Return B_m given the previous values B_0, ..., B_{m-1}.
 
-    Solves sum_{j=0}^{m} C(m+1, j) * B_j = 0 for B_m. Known-zero terms
-    contribute nothing, so they are skipped.
+    Solves sum_{j=0}^{m} C(m+1, j) * B_j = 0 for B_m. Terms known to be zero
+    are skipped.
 
     >>> _next_bernoulli(1, [Fraction(1)])
     Fraction(-1, 2)
@@ -140,7 +140,7 @@ def bernoulli_up_to(m_max: int) -> list[Fraction]:
 def note_g(n: int) -> list[Fraction]:
     """Return the first n Note G values: modern B_2, B_4, ..., B_{2n}.
 
-    The recurrence depends on every lower index, so this computes B_0 through
+    Each value depends on all lower indices, so this computes B_0 through
     B_{2n} and keeps the even-indexed values from B_2 onward. Numerators and
     denominators grow quickly with n, so this is practical only for modest n.
 
@@ -209,7 +209,7 @@ def _format_decimal(value: Fraction, digits: int = DEFAULT_DIGITS) -> str:
     magnitude = abs(value)
 
     # floor(|value| * scale + 1/2), computed exactly in integers. Doubling
-    # numerator and denominator keeps the 1/2 in integer form.
+    # the numerator and denominator keeps the 1/2 in integer form.
     rounded = (
         2 * magnitude.numerator * scale + magnitude.denominator
     ) // (2 * magnitude.denominator)
@@ -245,8 +245,8 @@ def format_row(k: int, value: Fraction) -> str:
     )
 
 
-def format_rows(values: Sequence[Fraction]) -> list[str]:
-    """Format a sequence of Note G values, numbering them from k=1.
+def format_rows(values: Iterable[Fraction]) -> list[str]:
+    """Format Note G values, numbering them from k=1.
 
     >>> format_rows([Fraction(1, 6)])
     ['Ada B_1 = standard B_2 = 1/6  (~0.166667)']
