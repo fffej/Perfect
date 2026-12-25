@@ -36,6 +36,7 @@ examples:
   %(prog)s --percent book.txt
   cat notes.txt | %(prog)s
   cat notes.txt | %(prog)s intro.txt -
+  cat common.txt | %(prog)s --stop-words - book.txt
 
 output:
   Each line is a word, a space and its count, most frequent first.
@@ -46,7 +47,8 @@ output:
 
 what counts as a word:
   Words are runs of letters and digits, which may contain apostrophes.
-  Apostrophes at the start or end of a word are dropped.
+  Apostrophes at the start or end of a word are dropped. Those inside a
+  word count towards --min-length, so "don't" has five characters.
   Hyphens, underscores and other punctuation separate words, so "3.14"
   counts as "3" and "14". Case is ignored.
   Text written without spaces between words, such as Chinese, Japanese
@@ -83,6 +85,10 @@ SEPARATORS = (
     + string.punctuation.replace("'", "")
     # No-break space, guillemets, en and em dashes, quotation marks and ellipsis.
     + "\u00a0\u00ab\u00bb\u2013\u2014\u2018\u201c\u201d\u2026"
+    # Zero-width space, which marks word boundaries in some scripts, such as Khmer.
+    + "\u200b"
+    # Hyphen and horizontal bar.
+    + "\u2010\u2015"
     # Inverted exclamation and question marks, low and single angle quotation marks.
     + "\u00a1\u00bf\u201a\u201e\u2039\u203a"
     # Arabic comma, semicolon, question mark and full stop.
@@ -548,7 +554,7 @@ def add_selection_options(parser: argparse.ArgumentParser) -> None:
         metavar="FILE",
         help=(
             "leave every word found in this UTF-8 text file out of the results "
-            "(may be repeated)"
+            '("-" means standard input; may be repeated)'
         ),
     )
 
