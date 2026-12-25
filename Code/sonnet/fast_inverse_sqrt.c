@@ -149,6 +149,8 @@ static const struct variant {
     {"sqrtf", library_rsqrt, "1.0f / sqrtf(x), the accuracy baseline"},
 };
 
+/* Double precision carries 29 more significand bits than float, so the
+ * rounding errors of the reference are negligible here. */
 static double reference_rsqrt(float x)
 {
     return 1.0 / sqrt((double)x);
@@ -356,7 +358,7 @@ static void print_usage(const char *program)
          "  -h, --help       show this usage\n");
     printf("Each X, A and B must be a positive, normal, finite float "
            "(%s to %s),\n"
-           "and A must not exceed B.\n",
+           "written in decimal or hexadecimal, and A must not exceed B.\n",
            format_float(FLT_MIN, min_text), format_float(FLT_MAX, max_text));
     printf("\nExamples:\n"
            "  %s 2 10 0x1p-4\n"
