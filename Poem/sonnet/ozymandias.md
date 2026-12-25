@@ -2,6 +2,8 @@
 
 *Percy Bysshe Shelley (1792–1822)*
 
+**First reading:** read the poem aloud, following the punctuation instead of pausing at the end of every line. Notice where your voice changes.
+
 I met a traveller from an antique land,\
 Who said—“Two vast and trunkless legs of stone\
 Stand in the desert.&nbsp;.&nbsp;.&nbsp;. Near them, on the sand,\
@@ -21,9 +23,7 @@ The lone and level sands stretch far away.”
 
 ## In brief
 
-A traveller describes a broken statue in an empty desert. Its inscription tells the mighty to look on the king’s works and despair, but there are no works left to see. A monument built to display power now displays the loss of it.
-
-**Before reading on:** read the poem aloud once, following the punctuation rather than pausing at the end of every line. Notice where your voice changes.
+A traveller describes a broken statue in an empty desert. Its inscription tells the mighty to look on the king’s works and despair, but there are no works to be seen. A monument built to display power now displays the loss of it.
 
 ## Words and phrases
 
@@ -64,11 +64,11 @@ The grammar is famously knotted. In plainer order:
 
 > The frown, lip and sneer show that the sculptor read those passions well. The passions, stamped on lifeless stone, still outlive both the hand that mocked them and the heart that fed them.
 
-The hand is usually taken to be the sculptor’s and the heart the king’s. Both men are gone, but the sneer remains. “Mocked” matters here: in faithfully copying his ruler, the sculptor may also have been exposing him. The king may have paid for a display of command and received a portrait of his arrogance.
+The hand is usually taken to be the sculptor’s and the heart the king’s. Both men are gone, but the sneer remains. “Mocked” matters here: in faithfully copying his ruler, the sculptor may also have been exposing him. The king may have ordered an image of command and received a portrait of arrogance.
 
 ### The irony of line 11
 
-The king meant that rivals should despair of ever equalling his works. Amid the ruins, the words suggest a different reason for despair: the rivals’ own works will fare no better. Not a word of the inscription has changed, but its surroundings have reversed its force.
+The king meant that rivals should despair of ever equalling his works. Amid the ruins, the words suggest a different reason for despair: the rivals’ own works will fare no better. The inscription has not changed, but its surroundings have reversed its force.
 
 ### The last three lines
 
@@ -93,11 +93,10 @@ Its interlocking rhyme scheme (*ABABACDCEDEFEF*) follows neither the Italian nor
 | E | 9, 11, 13 | *appear, despair, bare* |
 | F | 12, 14 | *decay, away* |
 
-- As in many Italian sonnets, there is a turn (or *volta*) around line 9, here from the face to the inscription.
+- As in an Italian sonnet, the poem shifts around line 9, here from the face to the inscription. The shift is gentle, since the same sentence carries on across it.
 - The alternating rhymes suggest the English form, though there is no closing couplet.
 - The rhyme *things* / *Kings* crosses the division between the first eight lines and the last six, binding the two together and pairing royalty with lifeless objects.
-
-Some rhymes are only approximate, such as *stone* / *frown* and *appear* / *despair*.
+- Some rhymes are only approximate, such as *stone* / *frown* and *appear* / *despair*.
 
 ### Voices within voices
 
@@ -122,7 +121,7 @@ Shelley wrote the poem in late 1817 in a friendly competition with the writer Ho
 
 The inscription echoes one recorded by the ancient Greek historian Diodorus Siculus: “King of Kings am I, Osymandias. If anyone would know how great I am and where I lie, let him surpass one of my works.” Shelley keeps the royal title and the challenge, but replaces the invitation to surpass the king with a command to despair.
 
-The British Museum’s expected acquisition of a colossal bust of Ramesses II, known as the “Younger Memnon”, was also attracting interest at the time. The bust did not reach England until 1818, however, after the poem was written, so the sonnet is not an eyewitness description of it.
+The British Museum’s expected acquisition of a colossal bust of Ramesses II, known as the “Younger Memnon”, was also attracting interest at the time. The bust did not reach England until 1818, after the poem was written, so the sonnet is not an eyewitness description of it.
 
 ## A companion poem
 
@@ -154,7 +153,7 @@ Smith’s sonnet appeared in *The Examiner* on 1 February 1818, also under the t
 | **What survives** | Legs, a shattered face and a pedestal | A single leg |
 | **Attention to the sculptor** | Central to lines 6–8 | None |
 | **Rhyme scheme** | *ABABACDCEDEFEF* | *ABBABABACCDCDD* |
-| **Where the turn falls** | Gradual, with no single clean break | Sharp, at line 9, from past to future |
+| **Where the turn falls** | Gently, around line 9 | Sharply, at line 9, from present to future |
 | **Where it ends** | In the desert | In a future wilderness where London stood |
 | **The warning to readers** | Implied | Made explicit through London’s imagined fall |
 
@@ -166,9 +165,14 @@ Smith carries the lesson forward to his readers’ own city. Shelley leaves us i
 2. What do the details of the face suggest about the sculptor’s attitude to his ruler? Which words support your view?
 3. Why might Shelley place the inscription after the description of the broken statue? How would the effect change if it came first?
 4. What would be lost if the poem ended at line 11, with the inscription?
-5. Who holds the most power by the end of the poem: the ruler, the sculptor, the poet or time?
+5. Who or what holds the most power by the end of the poem: the ruler, the sculptor, the poet or time?
 6. Which warning do you find more effective, Smith’s direct one or Shelley’s implied one? Why?
 
 ## Try it yourself
 
-Describe a ruin in the distant future, as Smith does with London. Choose one surviving object and a few words written on it. Let the contrast between the words and their surroundings make your point, without stating a moral.
+Write up to fourteen lines about a ruin in the distant future, as Smith does with London.
+
+1. Choose one surviving object.
+2. Give it a few words that once sounded confident, such as an advertisement, a slogan or a sign.
+3. Describe what now surrounds it.
+4. Let the contrast make your point, without stating a moral.
