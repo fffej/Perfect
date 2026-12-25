@@ -2,9 +2,9 @@
   <title id="title">Composition with Red, Blue and Yellow, after Mondrian</title>
   <desc id="desc">A large red square at the upper right, a smaller blue square at the lower left and a narrow yellow rectangle at the lower right, divided by black bars on off-white.</desc>
   <defs>
-    <!-- Canvas grain: centred on mid-grey so soft-light adds texture without darkening the colours -->
+    <!-- Canvas grain: centred on mid-grey so soft-light adds texture with little shift in colour -->
     <filter id="grain" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
-      <feTurbulence type="fractalNoise" baseFrequency="0.75" numOctaves="3" seed="7" stitchTiles="stitch"/>
+      <feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="3" seed="7" stitchTiles="stitch"/>
       <feColorMatrix type="saturate" values="0"/>
       <feComponentTransfer>
         <feFuncR type="linear" slope="1.8" intercept="-0.4"/>
@@ -12,6 +12,13 @@
         <feFuncB type="linear" slope="1.8" intercept="-0.4"/>
         <feFuncA type="linear" slope="0" intercept="1"/>
       </feComponentTransfer>
+    </filter>
+    <!-- Brushwork: noise stretched along one axis, lit from above to make shallow ridges -->
+    <filter id="brush" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency="0.012 0.22" numOctaves="3" seed="11" result="noise"/>
+      <feDiffuseLighting in="noise" surfaceScale="1.6" diffuseConstant="0.707" lighting-color="#fff">
+        <feDistantLight azimuth="250" elevation="45"/>
+      </feDiffuseLighting>
     </filter>
     <!-- Very gentle light from the upper left -->
     <linearGradient id="light" x1="0" y1="0" x2="1" y2="1">
@@ -21,23 +28,26 @@
     </linearGradient>
   </defs>
   <!-- Off-white ground, with slightly different whites in each plane -->
-  <rect width="400" height="400" fill="#edebe2"/>
-  <path fill="#e8e7df" d="M0,0 H93 V133 H0 Z"/>
-  <path fill="#f0eee5" d="M93,303 H373 V400 H93 Z"/>
+  <rect width="400" height="400" fill="#ebeae2"/>
+  <path fill="#e5e5de" d="M0,0 H93 V133 H0 Z"/>
+  <path fill="#efede3" d="M93,303 H373 V400 H93 Z"/>
+  <path fill="#e9e8df" d="M0,133 H93 V303 H0 Z"/>
   <!-- Colour planes: edges run under the bars to avoid seams -->
-  <path fill="#d62b1c" d="M93,0 H400 V303 H93 Z"/>
-  <path fill="#1b4a8c" d="M0,303 H93 V400 H0 Z"/>
-  <path fill="#efc818" d="M373,355 H400 V400 H373 Z"/>
+  <path fill="#d9291a" d="M93,0 H400 V303 H93 Z"/>
+  <path fill="#164a91" d="M0,303 H93 V400 H0 Z"/>
+  <path fill="#f2c80f" d="M373,355 H400 V400 H373 Z"/>
   <!-- Grid: bar weights vary, as in the 1930 painting -->
-  <g fill="#171716">
+  <g fill="#161615">
     <rect x="88" y="0" width="10" height="400"/>
     <rect x="0" y="128" width="93" height="10"/>
     <rect x="0" y="296" width="400" height="14"/>
     <rect x="368" y="303" width="10" height="97"/>
     <rect x="373" y="347" width="27" height="16"/>
   </g>
+  <!-- Surface texture -->
   <g pointer-events="none">
-    <rect width="400" height="400" filter="url(#grain)" opacity="0.22" style="mix-blend-mode:soft-light"/>
+    <rect width="400" height="400" filter="url(#brush)" opacity="0.16" style="mix-blend-mode:soft-light"/>
+    <rect width="400" height="400" filter="url(#grain)" opacity="0.18" style="mix-blend-mode:soft-light"/>
     <rect width="400" height="400" fill="url(#light)"/>
   </g>
 </svg>
