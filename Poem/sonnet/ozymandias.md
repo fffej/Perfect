@@ -2,6 +2,8 @@
 
 *Percy Bysshe Shelley (1792–1822)*
 
+**Before you read:** picture a statue built to make people afraid. What would its face look like? What might be written underneath?
+
 **First reading:** read the poem aloud, following the punctuation instead of pausing at the end of every line. Notice where your voice changes.
 
 I met a traveller from an antique land,\
@@ -18,6 +20,8 @@ Look on my Works, ye Mighty, and despair!’\
 Nothing beside remains. Round the decay\
 Of that colossal Wreck, boundless and bare\
 The lone and level sands stretch far away.”
+
+**Second reading:** listen for who is speaking. Where does one voice hand over to another?
 
 ---
 
@@ -111,9 +115,11 @@ The speaker reports the words of a traveller, who in turn quotes the inscription
 
 ## Themes
 
-- **Power and pride:** the sneer and the inscription present a ruler certain of his supremacy. The ruins expose that certainty as hollow.
-- **Art:** the sculpture has outlasted its maker and its subject, yet it too lies broken. The poem, made of words rather than stone, is still being read.
-- **Time and nature:** the poem names no enemy or act of destruction. The king’s works have simply vanished, and the desert remains.
+| Theme | In the poem | An idea to test |
+|---|---|---|
+| **Power and pride** | “sneer of cold command”; “King of Kings” | The ruins expose the ruler’s certainty as hollow. |
+| **Art** | “its sculptor well those passions read” | Art outlasts its maker and subject, yet stone breaks too. The poem, made of words, is still being read. |
+| **Time and nature** | “Nothing beside remains”; “lone and level sands” | No enemy or act of destruction is named. The king’s works have simply vanished, and the desert remains. |
 
 ## Background
 
@@ -161,10 +167,18 @@ Smith carries the lesson forward to his readers’ own city. Shelley leaves us i
 
 ## Questions for discussion
 
-1. How does hearing the story secondhand affect your sense of the king?
-2. What do the details of the face suggest about the sculptor’s attitude to his ruler? Which words support your view?
+**Looking closely**
+
+1. What do the details of the face suggest about the sculptor’s attitude to his ruler? Which words support your view?
+2. How does hearing the story secondhand affect your sense of the king?
+
+**Testing the structure**
+
 3. Why might Shelley place the inscription after the description of the broken statue? How would the effect change if it came first?
 4. What would be lost if the poem ended at line 11, with the inscription?
+
+**Making a judgement**
+
 5. Who or what holds the most power by the end of the poem: the ruler, the sculptor, the poet or time?
 6. Which warning do you find more effective, Smith’s direct one or Shelley’s implied one? Why?
 
@@ -176,3 +190,5 @@ Write up to fourteen lines about a ruin in the distant future, as Smith does wit
 2. Give it a few words that once sounded confident, such as an advertisement, a slogan or a sign.
 3. Describe what now surrounds it.
 4. Let the contrast make your point, without stating a moral.
+
+**Then check:** read your lines aloud. If any line explains what the reader should think, try cutting it or replacing it with something the reader can see.
