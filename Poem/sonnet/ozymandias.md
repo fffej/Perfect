@@ -21,7 +21,7 @@ The lone and level sands stretch far away.”
 
 ## In brief
 
-A traveller describes a broken statue in the desert. Its inscription orders the mighty to look on the king’s works and despair, but there are no works to see, only the wreck and the sand. A monument built to display power now displays its loss.
+A traveller describes a broken statue in an empty desert. Its inscription orders the mighty to look on the king’s works and despair, but there are no works left to see. A monument built to display power now displays its loss.
 
 ## Words and phrases
 
@@ -33,7 +33,7 @@ A traveller describes a broken statue in the desert. Its inscription orders the 
 | 6 | *Tell* | show (the frown, lip and sneer do the telling) |
 | 6 | *read* | understood (past tense, pronounced “red”) |
 | 7 | *yet* | still |
-| 7 | *survive* | outlive (its objects are *the hand* and *the heart* in line 8) |
+| 7 | *survive* | outlive (usually taken to govern *the hand* and *the heart* in line 8) |
 | 8 | *mocked* | imitated, with a suggestion of “ridiculed” |
 | 8 | *fed* | nourished (the passions) |
 | 10 | *Ozymandias* | a Greek name for the pharaoh Ramesses II, derived from part of his throne name |
@@ -44,7 +44,7 @@ A traveller describes a broken statue in the desert. Its inscription orders the 
 
 ## How the poem moves
 
-The view closes in from the legs to the ruined face and the inscription, then pulls back to the desert.
+The view closes in from the legs to the face and the inscription, then pulls back to the desert.
 
 | Lines | Focus | What happens |
 |---|---|---|
@@ -62,11 +62,11 @@ The grammar is famously knotted. In plainer order:
 
 > The frown, lip and sneer show that the sculptor read those passions well. The passions, stamped on lifeless stone, still outlive both the hand that mocked them and the heart that fed them.
 
-The hand is usually taken to be the sculptor’s and the heart the king’s. Both men are gone, but the sneer remains. “Mocked” matters here: in faithfully copying his ruler, the sculptor may also have been exposing him.
+The hand is usually taken to be the sculptor’s and the heart the king’s. Both men are gone, but the sneer remains. “Mocked” matters here: in faithfully copying his ruler, the sculptor may also have been exposing him. The king paid for a display of command; he may have received a portrait of his arrogance.
 
 ### The irony of line 11
 
-The king meant that rivals should despair of ever equalling his works. Amid the ruins, the words suggest a different reason for despair: the rivals’ own works will fare no better. The inscription has not changed, but its surroundings have transformed its meaning.
+The king meant that rivals should despair of ever equalling his works. Amid the ruins, the words suggest a different reason for despair: the rivals’ own works will fare no better. Not a word of the inscription has changed, but its surroundings have reversed its force.
 
 ### The last three lines
 
@@ -84,7 +84,7 @@ Its interlocking rhyme scheme, *ABABACDCEDEFEF*, follows neither the Italian nor
 
 - As in many Italian sonnets, there is a turn (or *volta*) around line 9, here from the face to the inscription.
 - The alternating rhymes suggest the English form, though there is no closing couplet.
-- The rhyme *things* / *Kings* crosses the division between the first eight lines and the last six, binding the two together.
+- The rhyme *things* / *Kings* crosses the division between the first eight lines and the last six, binding the two together and pairing royalty with lifeless objects.
 
 Some rhymes are only approximate, such as *stone* / *frown* and *appear* / *despair*.
 
@@ -96,14 +96,13 @@ The speaker reports the words of a traveller, who in turn quotes the inscription
 
 - **Stressed openings:** several lines disturb the expected beat by starting on a stressed syllable: “**Stand** in the desert,” “**Look** on my Works,” “**Noth**ing beside remains.”
 - **Harsh consonants:** the hard *c* sounds of “cold command” give the king’s expression a cutting edge.
-- **A sudden stop:** the full stop after “Nothing beside remains” creates a strong pause in the middle of line 12 (a *caesura*), puncturing the boast.
+- **A sudden stop:** the full stop after “Nothing beside remains” creates a strong pause within line 12 (a *caesura*), puncturing the boast.
 - **A long release:** the final sentence then flows across the line endings (*enjambment*), while the alliteration of “boundless and bare” and “lone and level” helps to draw out an unbroken expanse.
 
 ## Themes
 
-- **The impermanence of power:** the monument meant to proclaim the king’s greatness now testifies to its end.
-- **The endurance and limits of art:** the sculpture has outlasted its maker and its subject, yet it too lies broken. The poem, made of words rather than stone, is still being read.
-- **Pride:** the sneer and the inscription present a ruler certain of his supremacy, a certainty the ruins expose as hollow.
+- **Power and pride:** the sneer and the inscription present a ruler certain of his supremacy. The ruins expose that certainty as hollow.
+- **Art:** the sculpture has outlasted its maker and its subject, yet it too lies broken. The poem, made of words rather than stone, is still being read.
 - **Time and nature:** the poem names no enemy or act of destruction. The king’s works have simply vanished, and the desert remains.
 
 ## Background
