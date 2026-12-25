@@ -9,7 +9,8 @@
  * In real code, use memcpy(). This is here to show the technique.
  *
  * Requires C99 or later. The program tests itself and exits with a nonzero
- * status on failure.
+ * status on failure. To also catch out-of-bounds accesses, build with GCC or
+ * Clang using -fsanitize=address,undefined.
  */
 #include <stdbool.h>
 #include <stddef.h>
@@ -103,7 +104,9 @@ int main(void)
 
     int failures = 0;
     for (size_t len = 0; len <= MAX_LEN; len++) {
-        if (!check_length(from, len))
+        /* Use the last `len` elements, so that reading past the end of the
+         * source also reads past the array, where a sanitizer can see it. */
+        if (!check_length(from + (MAX_LEN - len), len))
             failures++;
     }
 
