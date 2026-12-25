@@ -10,8 +10,8 @@
  * for the same number of arithmetic operations. The straightforward
  * 1.0f / sqrtf(x) is included as a baseline for accuracy.
  *
- * Errors are reported with their sign: positive means the result is too large,
- * negative means it is too small.
+ * Errors are relative and reported with their sign: positive means the result
+ * is too large, negative means it is too small.
  *
  * For illustration: on modern hardware, 1.0f / sqrtf(x) or a dedicated
  * reciprocal square root estimate instruction is usually the better choice.
@@ -50,7 +50,7 @@ static inline float initial_guess(float x, uint32_t magic)
 /* The original: a first guess followed by one Newton-Raphson step. In exact
  * arithmetic this step never yields more than 1/sqrt(x), whatever positive
  * guess it starts from, so the errors lean to one side. */
-static inline float q_rsqrt(float x)
+static inline float classic_rsqrt(float x)
 {
     const float y = initial_guess(x, UINT32_C(0x5f3759df));
 
@@ -77,7 +77,7 @@ static const struct variant {
     const char *name;
     float (*rsqrt)(float);
 } variants[] = {
-    {"classic", q_rsqrt},
+    {"classic", classic_rsqrt},
     {"tuned", tuned_rsqrt},
     {"sqrtf", library_rsqrt},
 };
@@ -119,58 +119,70 @@ static void print_samples(void)
     }
 }
 
+struct error_stats {
+    double lowest;  /* most negative signed error */
+    double highest; /* most positive signed error */
+    double worst;   /* largest error magnitude */
+    double mean;    /* mean error magnitude */
+    float worst_x;  /* first input with the largest magnitude */
+};
+
 /* For the approximations, the relative error repeats each time x is multiplied
  * by 4 (apart from rounding effects at the extremes), so testing every float
  * in [1, 4) covers the whole pattern.
  *
- * "Worst" and "mean" refer to the size of the error, ignoring its sign. The
- * range shows the most negative and most positive errors.
- *
  * The mean gives each float equal weight. Floats are twice as dense in [1, 2)
  * as in [2, 4), so this differs from a mean over evenly spaced values of x. */
-static void print_error_summary(const struct variant *variant)
+static struct error_stats measure_errors(float (*rsqrt)(float))
 {
-    double lowest = INFINITY;
-    double highest = -INFINITY;
-    double worst = 0.0;
+    struct error_stats stats = {
+        .lowest = INFINITY,
+        .highest = -INFINITY,
+        .worst = 0.0,
+        .mean = 0.0,
+        .worst_x = 1.0F,
+    };
     double total = 0.0;
-    float worst_x = 1.0F;
     size_t count = 0;
 
     for (float x = 1.0F; x < 4.0F; x = nextafterf(x, 4.0F)) {
-        const double error = relative_error(variant->rsqrt(x), x);
+        const double error = relative_error(rsqrt(x), x);
         const double magnitude = fabs(error);
 
         total += magnitude;
         count++;
 
-        if (magnitude > worst) {
-            worst = magnitude;
-            worst_x = x;
+        if (magnitude > stats.worst) {
+            stats.worst = magnitude;
+            stats.worst_x = x;
         }
-        if (error < lowest) {
-            lowest = error;
-        }
-        if (error > highest) {
-            highest = error;
-        }
+        stats.lowest = fmin(stats.lowest, error);
+        stats.highest = fmax(stats.highest, error);
     }
+    stats.mean = total / (double)count;
 
-    printf("%-8s worst %.4g%% (at x = %.9g), mean %.4g%%, "
-           "range %+.4g%% to %+.4g%%\n",
-           variant->name, 100.0 * worst, worst_x,
-           100.0 * total / (double)count,
-           100.0 * lowest, 100.0 * highest);
+    return stats;
+}
+
+static void print_error_summaries(void)
+{
+    printf("\nRelative error over every float in [1, 4):\n");
+
+    for (size_t v = 0; v < ARRAY_LEN(variants); v++) {
+        const struct error_stats stats = measure_errors(variants[v].rsqrt);
+
+        printf("%-8s worst %.4g%% (at x = %.9g), mean %.4g%%, "
+               "range %+.4g%% to %+.4g%%\n",
+               variants[v].name, 100.0 * stats.worst, stats.worst_x,
+               100.0 * stats.mean,
+               100.0 * stats.lowest, 100.0 * stats.highest);
+    }
 }
 
 int main(void)
 {
     print_samples();
-
-    printf("\nRelative error over every float in [1, 4):\n");
-    for (size_t v = 0; v < ARRAY_LEN(variants); v++) {
-        print_error_summary(&variants[v]);
-    }
+    print_error_summaries();
 
     return 0;
 }
