@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 400 300" role="img" aria-labelledby="title desc">
   <title id="title">The Starry Night, after Van Gogh</title>
-  <desc id="desc">A swirling night sky with glints of light riding its currents, twinkling stars, shooting stars and a glowing crescent moon above layered blue mountains, a turning windmill, hills dotted with orchards, a winding river crossed by a stone bridge and shimmering with moonlight, a lamplit village with a cat on a rooftop, a painter in a straw hat working at his easel by lantern light, wind-stirred grasses and wildflowers, drifting fireflies and a tall cypress swaying in the wind.</desc>
+  <desc id="desc">A swirling night sky with glints of light riding its currents, a dusting of faint stars, twinkling stars, shooting stars and a glowing crescent moon above layered blue mountains, a turning windmill, pine-crested hills dotted with orchards and sleeping sheep, a winding river shimmering with moonlight and crossed by a lantern-lit stone bridge, a lamplit village with a cat on a rooftop, a painter in a straw hat working at his easel by lantern light, wind-stirred grasses and wildflowers, drifting fireflies and a tall cypress swaying in the wind.</desc>
   <style>
     @media (prefers-reduced-motion: no-preference) {
       .f10 { animation: f10 2.4s linear infinite; }
@@ -191,6 +191,19 @@
       <path d="M-5,5 Q0,0 4,5 M-1,-8 Q3,-9 4,-6" stroke="#6f9468" stroke-width="1"/>
     </g>
 
+    <!-- A small stand of pines for the ridges -->
+    <g id="pines" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M-9,2 L-6,-9 L-3,2 Z M-4,3 L0,-14 L4,3 Z M3,2 L7,-8 L10,2 Z" fill="#102a35" stroke="#081a22" stroke-width="0.8"/>
+      <path d="M0.5,-11 L2.5,-2 M-5.5,-6 L-4.5,-1 M7.5,-5 L8.5,0" fill="none" stroke="#5f8f86" stroke-width="0.7"/>
+    </g>
+
+    <!-- A sheep curled up asleep -->
+    <g id="sheep">
+      <path d="M-6,2 C-8,-1 -5,-4 -3,-3 C-2,-6 3,-6 4,-3 C7,-4 8,1 5,2 Z" fill="#b9c9c2" stroke="#0a1430" stroke-width="0.7" stroke-linejoin="round"/>
+      <ellipse cx="5.5" cy="0" rx="2.2" ry="1.8" fill="#162750"/>
+      <path d="M-3,-2 Q0,-5 3,-3" fill="none" stroke="#e4f0e6" stroke-width="0.8" stroke-linecap="round"/>
+    </g>
+
     <!-- A tuft of moonlit grass with wildflowers -->
     <g id="tuft" fill="none" stroke-linecap="round">
       <path d="M0,0 Q-2,-9 -8,-13 M0,0 Q0,-12 2,-18 M0,0 Q3,-8 9,-12" stroke="#4f7a58" stroke-width="1.4"/>
@@ -325,6 +338,12 @@
         <path class="glint" style="animation-delay:-6.5s" pathLength="100" d="M-10,72 C25,48 55,92 95,68 S150,26 205,46 S255,66 282,46 S340,8 410,30"/>
       </g>
 
+      <!-- A dusting of faint, far-off stars -->
+      <g fill="none" stroke="#e4f0e6" stroke-linecap="round">
+        <path stroke-width="0.9" opacity="0.7" d="M12,8h0 M52,46h0 M80,38h0 M119,9h0 M168,8h0 M213,52h0 M249,44h0 M312,5h0 M398,22h0 M6,62h0 M41,82h0 M116,44h0 M262,27h0 M393,132h0 M58,118h0"/>
+        <path stroke-width="0.55" opacity="0.6" d="M20,16h0 M58,6h0 M90,48h0 M132,14h0 M158,54h0 M182,28h0 M208,6h0 M239,52h0 M270,18h0 M298,44h0 M320,14h0 M8,128h0 M35,62h0 M104,54h0 M246,30h0 M397,56h0 M302,66h0 M52,94h0 M354,126h0 M22,138h0"/>
+      </g>
+
       <!-- Distant pinpoint stars -->
       <g fill="#f4f1cf">
         <circle class="pulse" cx="66" cy="14" r="1.1"/>
@@ -421,6 +440,13 @@
     </g>
 
     <g filter="url(#fine)">
+      <!-- Pines bristling along the near ridge -->
+      <use href="#pines" transform="translate(134 216) scale(0.7)"/>
+      <use href="#pines" transform="translate(147 219) scale(0.5)"/>
+      <use href="#pines" transform="translate(297 196) scale(0.65)"/>
+      <use href="#pines" transform="translate(310 194) scale(0.5)"/>
+      <use href="#pines" transform="translate(397 191) scale(0.7)"/>
+
       <!-- Windmill on the ridge, turning in the wind -->
       <path d="M360,136 L363,119 H369 L372,136 Z" fill="#162750" stroke="#0a1430" stroke-width="1" stroke-linejoin="round"/>
       <path d="M362,120 Q366,111 370,120 Z" fill="#56466a" stroke="#0a1430" stroke-width="1" stroke-linejoin="round"/>
@@ -448,9 +474,19 @@
       <use href="#bush" transform="translate(370 208) scale(0.45)"/>
       <use href="#bush" transform="translate(387 213) scale(0.55)"/>
 
+      <!-- Sheep asleep in the pastures -->
+      <use href="#sheep" transform="translate(124 246) scale(0.8)"/>
+      <use href="#sheep" transform="translate(136 250) scale(-0.85 0.85)"/>
+      <use href="#sheep" transform="translate(311 231) scale(0.7)"/>
+      <use href="#sheep" transform="translate(322 228) scale(-0.6 0.6)"/>
+
       <!-- Little stone bridge -->
       <path d="M259,227 Q273,211 289,222 L288,226 L280,225 Q273,215 267,228 Z" fill="#46608a" stroke="#0a1430" stroke-width="0.9" stroke-linejoin="round"/>
       <path d="M260,224 Q273,209 288,219" fill="none" stroke="#b9c9c2" stroke-width="1" stroke-linecap="round" stroke-dasharray="3 1.5"/>
+      <!-- Lantern on the bridge -->
+      <circle class="flicker-c" cx="273" cy="209" r="7" fill="url(#lamp)"/>
+      <path d="M273,217 V210" fill="none" stroke="#0a1430" stroke-width="0.9" stroke-linecap="round"/>
+      <circle class="flicker-c" cx="273" cy="209" r="1.6" fill="#ffd34d" stroke="#8a5a1e" stroke-width="0.6"/>
 
       <!-- Trees behind the village -->
       <use href="#bush" transform="translate(134 262)"/>
