@@ -21,7 +21,7 @@
         to { stroke-dashoffset: -70; }
       }
       @keyframes flowC {
-        to { stroke-dashoffset: -96; }
+        to { stroke-dashoffset: -116; }
       }
       @keyframes breathe {
         0%, 100% { transform: scale(1); }
@@ -194,6 +194,8 @@
     <circle cx="60" cy="150" r="7"/>
     <circle cx="250" cy="20" r="8"/>
     <circle class="tw" style="--dur:4.6s;--delay:-0.9s" cx="200" cy="160" r="6"/>
+    <circle class="tw" style="--dur:3.8s;--delay:-1.2s" cx="88" cy="190" r="7"/>
+    <circle cx="150" cy="8" r="6"/>
   </g>
   <g fill="#fff0a0">
     <circle cx="40" cy="40" r="6"/><circle cx="100" cy="30" r="4.5"/><circle cx="160" cy="45" r="7"/>
@@ -202,6 +204,7 @@
     <circle cx="350" cy="195" r="2.5"/><circle cx="18" cy="170" r="2.5"/><circle cx="190" cy="14" r="2.5"/>
     <circle cx="260" cy="150" r="2"/><circle cx="70" cy="200" r="2"/><circle cx="142" cy="78" r="1.8"/>
     <circle cx="60" cy="150" r="2"/><circle cx="250" cy="20" r="2.5"/><circle cx="200" cy="160" r="2"/>
+    <circle cx="88" cy="190" r="2.2"/><circle cx="150" cy="8" r="2"/>
   </g>
   <g class="tw" style="--dur:6s;--delay:-3s" stroke="#fff6c4" stroke-width="1" stroke-linecap="round" opacity="0.75">
     <line x1="40" y1="30" x2="40" y2="50"/><line x1="30" y1="40" x2="50" y2="40"/>
@@ -289,6 +292,8 @@
         <path d="M48,226 C50,246 52,266 54,286" stroke="#3f8a5e" stroke-width="1.2" opacity="0.35"/>
         <path d="M80,150 C82,176 84,200 86,226" stroke="#3f8a5e" stroke-width="1.2" opacity="0.3"/>
         <path d="M66,36 C68,48 69,56 68,66" stroke="#6fb088" stroke-width="1.5" opacity="0.5"/>
+        <path d="M56,170 C64,164 72,168 76,176" stroke="#3f8a5e" stroke-width="1.2" opacity="0.35"/>
+        <path d="M44,96 C52,104 58,112 60,124" stroke="#3f8a5e" stroke-width="1.2" opacity="0.3"/>
       </g>
     </g>
     <!-- Moonlit edges -->
@@ -300,5 +305,5 @@
   <rect width="400" height="300" fill="url(#vignette)"/>
 
   <!-- Canvas grain -->
-  <rect width="400" height="300" fill="#000" filter="url(#grain)" aria-hidden="true" pointer-events="none"/>
+  <rect width="400" height="300" fill="#000" filter="url(#grain)" aria-hidden="true" style="pointer-events:none"/>
 </svg>
