@@ -9,11 +9,15 @@ the same mathematical method, without following her table step by step, and
 prints the results as exact fractions. It also corrects a well-known misprint
 in the table, in which one division is written the wrong way round.
 
-Lovelace's B1, B3, B5, ... are the numbers now usually called B2, B4, B6, ...
-This program uses her labels unless you ask for modern ones with --modern.
-Her table computes B7 (today's B8), the fourth number in the sequence.
-(Today's B3, B5, B7, ... are all zero, and her sequence leaves them out, as
-well as today's B0 and B1.)
+Lovelace numbered these differently from the way we do today:
+
+    Lovelace's label    B1     B3     B5     B7
+    Modern label        B2     B4     B6     B8
+    Value              1/6  -1/30   1/42  -1/30
+
+Her table computes the last of these, B7. This program uses her labels unless
+you ask for modern ones with --modern. Her sequence leaves out today's B0 and
+B1, and also B3, B5, B7, ..., which are all zero.
 
 Usage (requires Python 3.8 or later, and only the standard library):
 
