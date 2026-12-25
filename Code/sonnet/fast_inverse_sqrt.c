@@ -452,6 +452,43 @@ static void print_default_report(void)
     print_error_summaries(1.0F, nextafterf(4.0F, 0.0F));
 }
 
+/* Carries out the request made by the arguments. Returns false, after
+ * describing the problem, if they are invalid. */
+static bool run(int argc, char **argv, const char *program)
+{
+    if (argc <= 1) {
+        print_default_report();
+        return true;
+    }
+
+    const bool help = is_option(argv[1], "-h", "--help");
+    const bool all = is_option(argv[1], "-a", "--all");
+    const bool range = is_option(argv[1], "-r", "--range");
+
+    if (!help && !all && !range) {
+        return print_given_samples(argc - 1, argv + 1);
+    }
+
+    /* The number of arguments, counting the program and the option. */
+    const int expected = range ? 4 : 2;
+
+    if (argc != expected) {
+        fprintf(stderr, "wrong number of arguments for '%s'\n", argv[1]);
+        return false;
+    }
+
+    if (range) {
+        return print_given_range(argv[2], argv[3]);
+    }
+    if (all) {
+        print_error_summaries(FLT_MIN, FLT_MAX);
+    } else {
+        print_usage(stdout, program);
+    }
+
+    return true;
+}
+
 /* Reports a failed write, such as to a full disk, to the caller. */
 static int finish_output(void)
 {
@@ -468,26 +505,8 @@ static int finish_output(void)
 int main(int argc, char **argv)
 {
     const char *program = argc > 0 ? argv[0] : "rsqrt";
-    bool valid = true;
 
-    if (argc <= 1) {
-        print_default_report();
-    } else if (is_option(argv[1], "-h", "--help") && argc == 2) {
-        print_usage(stdout, program);
-    } else if (is_option(argv[1], "-a", "--all") && argc == 2) {
-        print_error_summaries(FLT_MIN, FLT_MAX);
-    } else if (is_option(argv[1], "-r", "--range") && argc == 4) {
-        valid = print_given_range(argv[2], argv[3]);
-    } else if (is_option(argv[1], "-h", "--help") ||
-               is_option(argv[1], "-a", "--all") ||
-               is_option(argv[1], "-r", "--range")) {
-        fprintf(stderr, "wrong number of arguments for '%s'\n", argv[1]);
-        valid = false;
-    } else {
-        valid = print_given_samples(argc - 1, argv + 1);
-    }
-
-    if (!valid) {
+    if (!run(argc, argv, program)) {
         print_usage(stderr, program);
         return EXIT_USAGE;
     }
