@@ -9,5 +9,5 @@ Its breath went climbing up the pane
 and rubbed away the yard, the rain.
 I drowned the teabag, watched it bleed
 from amber into saddle brown,
-then, palms around the only heat
-I'd need, I drank the morning down.
+then, palms around the warmth I'd need,
+I drank the morning slowly down.
