@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="400" height="300" viewBox="0 0 400 300" role="img" aria-labelledby="title desc">
   <title id="title">Cottage from golden hour to twilight</title>
-  <desc id="desc">A cozy ivy-clad cottage with flickering windows, a fanlit door, twinkling string lights, a rooster weathervane and a smoking chimney, beside a lantern-lit path and nodding sunflowers. The sun slowly sets, the clouds blush pink, the sky flushes rose and violet, and the scene deepens into a starry, lamp-lit twilight with the Milky Way, village windows, glowing balloon burners, rising sky lanterns, a neighbour waving from the window, fireflies, bats, a shooting star and moonlight on the pond before a misty dawn. A moth circles the porch lamp. A robin sings on the fence, near a cat asleep on a red cushion, a listening rabbit, a turning hedgehog, a blinking owl above a child on a tree swing, and a duck with her duckling on a rippling pond where a frog sits, a dragonfly darts and a fish leaps. Sheep graze by a little village church, a lamb hops and a windmill turns on hedged hills before snow-capped mountains, while geese fly in formation and hot air balloons drift by.</desc>
+  <desc id="desc">A cozy ivy-clad cottage with flickering windows, a fanlit door, twinkling string lights, a rooster weathervane and a smoking chimney, beside a lantern-lit path and nodding sunflowers. The sun slowly sets, the clouds blush pink, the snowy peaks catch a rosy alpenglow, the sky flushes rose and violet, and the scene deepens into a starry, lamp-lit twilight with a rising moon, the Milky Way, village windows, glowing balloon burners, rising sky lanterns, chimney sparks, a neighbour waving from the window, fireflies, bats, a shooting star and moonlight on the roof and pond before a misty dawn. A moth circles the porch lamp. A robin sings on the fence, near a cat asleep on a red cushion, a listening rabbit, a turning hedgehog, a blinking owl above a child on a tree swing, and a duck with her duckling on a rippling pond where a frog sits, a dragonfly darts and a fish leaps. Sheep graze by a little village church, a lamb hops and a windmill turns on hedged hills before snow-capped mountains, while geese fly in formation and hot air balloons drift by.</desc>
   <defs>
     <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0" stop-color="#1f3774"/>
@@ -77,6 +77,10 @@
     <radialGradient id="glow">
       <stop offset="0.2" stop-color="#fff3a8" stop-opacity="0.9"/>
       <stop offset="1" stop-color="#ffd98a" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="moonhalo">
+      <stop offset="0.25" stop-color="#dfe6ff" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#b7c4ff" stop-opacity="0"/>
     </radialGradient>
     <radialGradient id="puff" cx="0.6" cy="0.4" r="0.6">
       <stop offset="0" stop-color="#fffaf4"/>
@@ -174,7 +178,9 @@
     <path d="M70 18 l1 3 l3 1 l-3 1 l-1 3 l-1 -3 l-3 -1 l3 -1 Z">
       <animate attributeName="opacity" values="1;0.3;1" dur="5s" repeatCount="indefinite"/>
     </path>
-    <path id="moon" d="M123 12 A11 11 0 1 0 130 31 A9 9 0 0 1 123 12 Z" fill="#fff6dc" opacity="0.9"/>
+    <path id="moon" d="M123 12 A11 11 0 1 0 130 31 A9 9 0 0 1 123 12 Z" fill="#fff6dc" opacity="0.9">
+      <animateTransform attributeName="transform" type="translate" values="-14 30;-14 30;0 0;5 -3;-14 30" keyTimes="0;0.3;0.65;0.82;1" dur="48s" repeatCount="indefinite"/>
+    </path>
   </g>
 
   <!-- Sunbeams, fading as the sun goes down -->
@@ -253,9 +259,16 @@
   <!-- Mountains -->
   <path d="M0 184 L55 122 L105 174 L196 108 L266 182 L338 128 L400 178 V240 H0 Z" fill="url(#far)"/>
   <path d="M55 122 L0 184 V200 L40 176 L48 148 Z M196 108 L105 174 L130 196 L182 154 Z M338 128 L266 182 L290 196 L326 162 Z" fill="#465d91" opacity="0.28"/>
-  <path d="M40 139 L55 122 L71 139 L63 136 L57 143 L52 135 L47 139 Z M176 122 L196 108 L215 128 L205 124 L199 133 L193 123 L185 126 L182 120 Z M321 141 L338 128 L355 142 L346 140 L340 147 L334 138 L328 141 Z" fill="#fff6f0"/>
-  <path d="M55 122 L71 139 L63 136 L58 130 Z M196 108 L215 128 L205 124 L200 116 Z M338 128 L355 142 L346 140 L341 134 Z" fill="#ffc0a0"/>
-  <rect y="155" width="400" height="45" fill="url(#mist)"/>
+  <!-- Snow caps, catching the alpenglow and then the moon -->
+  <path d="M40 139 L55 122 L71 139 L63 136 L57 143 L52 135 L47 139 Z M176 122 L196 108 L215 128 L205 124 L199 133 L193 123 L185 126 L182 120 Z M321 141 L338 128 L355 142 L346 140 L340 147 L334 138 L328 141 Z" fill="#fff6f0">
+    <animate attributeName="fill" values="#fff6f0;#fff6f0;#ffb3b8;#d5dcff;#d5dcff;#ffd0c4;#fff6f0" keyTimes="0;0.28;0.45;0.62;0.8;0.91;1" dur="48s" repeatCount="indefinite"/>
+  </path>
+  <path d="M55 122 L71 139 L63 136 L58 130 Z M196 108 L215 128 L205 124 L200 116 Z M338 128 L355 142 L346 140 L341 134 Z" fill="#ffc0a0">
+    <animate attributeName="fill" values="#ffc0a0;#ffc0a0;#ff6f87;#8c93c8;#8c93c8;#ff9c94;#ffc0a0" keyTimes="0;0.28;0.45;0.62;0.8;0.91;1" dur="48s" repeatCount="indefinite"/>
+  </path>
+  <rect y="155" width="400" height="45" fill="url(#mist)">
+    <animate attributeName="opacity" values="1;1;0.35;0.35;1" keyTimes="0;0.3;0.55;0.8;1" dur="48s" repeatCount="indefinite"/>
+  </rect>
 
   <!-- Distant forest ridge -->
   <path d="M0 184 l8 -7 l6 5 l9 -9 l8 8 l10 -5 l9 8 l12 -4 l14 9 l18 2 l20 8 H0 Z M400 172 l-9 -5 l-7 7 l-9 -8 l-8 9 l-11 -4 l-8 9 l-14 -2 l-16 10 l-20 8 H400 Z" fill="#7896a0" opacity="0.8"/>
@@ -664,12 +677,19 @@
   <!-- Duck pond -->
   <ellipse cx="312" cy="264" rx="49" ry="16" fill="#8a7a58"/>
   <ellipse cx="312" cy="263" rx="45" ry="13" fill="url(#water)"/>
+  <!-- The water takes on the colour of the night sky -->
+  <ellipse cx="312" cy="263" rx="45" ry="13" fill="#27336f" opacity="0">
+    <animate attributeName="opacity" values="0;0;0.65;0.65;0" keyTimes="0;0.35;0.6;0.8;1" dur="48s" repeatCount="indefinite"/>
+  </ellipse>
   <g clip-path="url(#pond)">
     <ellipse cx="290" cy="249" rx="30" ry="7" fill="#2a6b31" opacity="0.3"/>
     <path d="M353 263 q-3 5 0 9 M347 259 q-2 5 1 10" fill="none" stroke="#2f7d32" stroke-width="1.5" opacity="0.4"/>
-    <path d="M335 253 h12 M332 257 h18 M337 261 h9" stroke="#fff3a8" stroke-width="1.5" stroke-linecap="round">
-      <animate attributeName="opacity" values="0.9;0.4;0.9" dur="2.5s" repeatCount="indefinite"/>
-    </path>
+    <g>
+      <animate attributeName="opacity" values="1;1;0;0;1" keyTimes="0;0.36;0.52;0.85;1" dur="48s" repeatCount="indefinite"/>
+      <path d="M335 253 h12 M332 257 h18 M337 261 h9" stroke="#fff3a8" stroke-width="1.5" stroke-linecap="round">
+        <animate attributeName="opacity" values="0.9;0.4;0.9" dur="2.5s" repeatCount="indefinite"/>
+      </path>
+    </g>
   </g>
   <path d="M282 263 h16 M318 273 h16 M300 274 h9" stroke="#fff" stroke-width="1.2" stroke-linecap="round" opacity="0.6"/>
   <ellipse cx="339" cy="266" rx="9" ry="3.5" fill="none" stroke="#fff" stroke-width="0.8" opacity="0">
@@ -863,8 +883,13 @@
       <ellipse cx="210" cy="38" rx="200" ry="28" fill="url(#milky)"/>
       <path d="M48 40h0 M72 33h0 M91 46h0 M118 36h0 M137 44h0 M155 29h0 M171 39h0 M188 47h0 M197 32h0 M213 41h0 M226 35h0 M239 48h0 M252 29h0 M268 40h0 M289 34h0 M307 45h0 M331 37h0 M356 42h0" stroke="#e6eaff" stroke-width="0.8" stroke-linecap="round" opacity="0.75"/>
     </g>
-    <circle cx="124" cy="22" r="24" fill="url(#glow)" opacity="0.4"/>
+    <g>
+      <circle cx="124" cy="22" r="28" fill="url(#moonhalo)"/>
+      <animateTransform attributeName="transform" type="translate" values="-14 30;-14 30;0 0;5 -3;-14 30" keyTimes="0;0.3;0.65;0.82;1" dur="48s" repeatCount="indefinite"/>
+    </g>
     <use href="#moon"/>
+    <!-- Moonlight along the roof and chimney -->
+    <path d="M67 141 L140 78 M168 84 H180 M170.5 91 V102" fill="none" stroke="#c4d2ff" stroke-width="1.6" stroke-linecap="round" opacity="0.65"/>
     <path d="M24 20h0 M96 14h0 M142 30h0 M208 12h0 M272 22h0 M58 36h0 M388 16h0 M164 9h0 M314 28h0 M364 44h0 M196 56h0 M14 52h0 M290 8h0 M112 46h0 M344 12h0 M160 66h0 M378 82h0" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/>
     <path d="M222 26h0 M316 62h0 M82 30h0 M254 58h0 M354 96h0" stroke="#cfe0ff" stroke-width="1.2" stroke-linecap="round">
       <animate attributeName="opacity" values="1;0.2;1" dur="2.6s" repeatCount="indefinite"/>
@@ -875,6 +900,17 @@
       <circle r="1.3" fill="#fff"/>
       <animateTransform attributeName="transform" type="translate" values="232 12;232 12;166 39;166 39" keyTimes="0;0.8;0.9;1" dur="8s" repeatCount="indefinite"/>
       <animate attributeName="opacity" values="0;0;1;0;0" keyTimes="0;0.8;0.83;0.9;1" dur="8s" repeatCount="indefinite"/>
+    </g>
+    <!-- Sparks from the hearth -->
+    <g fill="#ffb457">
+      <circle r="1.1" opacity="0">
+        <animateMotion path="M177 82 q6 -10 1 -18 t-5 -20" dur="3.7s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values="0;1;0.7;0" dur="3.7s" repeatCount="indefinite"/>
+      </circle>
+      <circle r="0.8" opacity="0">
+        <animateMotion path="M181 82 q-4 -9 3 -16 t-3 -18" dur="2.9s" begin="-1.3s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values="0;1;0.6;0" dur="2.9s" begin="-1.3s" repeatCount="indefinite"/>
+      </circle>
     </g>
     <!-- Balloon burners glowing -->
     <g>
