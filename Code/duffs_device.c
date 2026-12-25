@@ -2,12 +2,12 @@
  * Duff's device (Tom Duff, 1983).
  *
  * duff_copy() copies `count` shorts from `from` to `to`, unrolled UNROLL ways.
- * The switch jumps into the middle of the do-while. The (count % UNROLL)
- * leftover copies run first, then the loop runs full passes of UNROLL copies.
- * The two ranges must not overlap; `restrict` tells the compiler so.
+ * A switch on count % UNROLL jumps into the middle of a do-while loop. The
+ * leftover copies run first, and then the loop runs full passes of UNROLL
+ * copies. The two ranges must not overlap; `restrict` tells the compiler so.
  *
- * The test covers every length in [0, MAX_LEN], every source offset in
- * [0, UNROLL), and every destination offset in [0, UNROLL). Each destination
+ * The test copies every length in [0, MAX_LEN] from every source offset in
+ * [0, UNROLL) to every destination offset in [0, UNROLL). Each destination
  * sits in a buffer ringed by sentinel words, so any write outside the
  * destination is caught. Source values are all distinct, so a copy from the
  * wrong place cannot pass. After each copy the test also checks that the
@@ -30,14 +30,16 @@ enum {
 /* The case labels in duff_copy() are written for exactly UNROLL == 8. */
 static_assert(UNROLL == 8, "duff_copy's case labels assume UNROLL == 8");
 
-/* Source value i is SRC_STEP * i + SRC_OFFSET, for i in [0, SRC_LEN). */
+/* Source value i is SRC_STEP * i + SRC_OFFSET, for i in [0, SRC_LEN).
+ * The values are distinct and fit in a short. */
 #define SRC_STEP   3
 #define SRC_OFFSET (-50)
-#define SRC_MAX    (SRC_STEP * (SRC_LEN - 1) + SRC_OFFSET)
 
-/* Must fit in a short and lie above every source value. */
+/* The sentinel must be above every source value so it can never be
+ * mistaken for copied data. */
 #define SENTINEL ((short)12345)
-static_assert(SENTINEL > SRC_MAX, "SENTINEL must be above the source range");
+static_assert(SENTINEL > SRC_STEP * (SRC_LEN - 1) + SRC_OFFSET,
+              "SENTINEL must be above the source range");
 
 #if defined(__GNUC__) || defined(__clang__)
 #define FALL_THROUGH __attribute__((fallthrough))
@@ -48,14 +50,14 @@ static_assert(SENTINEL > SRC_MAX, "SENTINEL must be above the source range");
 /* One unrolled copy step. */
 #define COPY_ONE (*to++ = *from++)
 
-static short source_value(size_t i)
+static inline short source_value(size_t i)
 {
-    return (short)(SRC_STEP * (long)i + SRC_OFFSET);
+    return (short)(SRC_STEP * (int)i + SRC_OFFSET);
 }
 
 static void duff_copy(short *restrict to, const short *restrict from, size_t count)
 {
-    /* Checked first: otherwise the do-while body would run once and the
+    /* Checked first. Otherwise the do-while body would run once, and the
      * pass counter would wrap around. */
     if (count == 0)
         return;
@@ -65,30 +67,23 @@ static void duff_copy(short *restrict to, const short *restrict from, size_t cou
     size_t passes = count / UNROLL + (count % UNROLL != 0);
 
     /* Every case falls through on purpose. Entering at case r performs the
-     * r leftover copies, and the first pass of the do-while finishes the rest. */
+     * r leftover copies, and the first pass of the loop finishes the rest. */
     switch (count % UNROLL) {
     case 0:
         do {
-            COPY_ONE;
-            FALL_THROUGH;
+            COPY_ONE; FALL_THROUGH;
     case 7:
-            COPY_ONE;
-            FALL_THROUGH;
+            COPY_ONE; FALL_THROUGH;
     case 6:
-            COPY_ONE;
-            FALL_THROUGH;
+            COPY_ONE; FALL_THROUGH;
     case 5:
-            COPY_ONE;
-            FALL_THROUGH;
+            COPY_ONE; FALL_THROUGH;
     case 4:
-            COPY_ONE;
-            FALL_THROUGH;
+            COPY_ONE; FALL_THROUGH;
     case 3:
-            COPY_ONE;
-            FALL_THROUGH;
+            COPY_ONE; FALL_THROUGH;
     case 2:
-            COPY_ONE;
-            FALL_THROUGH;
+            COPY_ONE; FALL_THROUGH;
     case 1:
             COPY_ONE;
         } while (--passes > 0);
@@ -109,8 +104,8 @@ static bool source_intact(const short *src_buf)
 }
 
 /* Copies n shorts from src_buf + soff into buf + GUARD + doff, where buf is
- * guarded on both sides by SENTINEL. Varying doff and soff varies the
- * alignment of the destination and source. Reports the first problem found
+ * guarded on both sides by SENTINEL. Varying soff and doff varies the
+ * alignment of the source and destination. Reports the first problem found
  * and returns false on failure. */
 static bool check_copy(const short *src_buf, size_t soff, size_t n, size_t doff)
 {
