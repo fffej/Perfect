@@ -1,8 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="800" height="560" viewBox="0 0 400 280" role="img" aria-labelledby="print-title print-desc">
   <title id="print-title">The Great Wave off Kanagawa, after Hokusai</title>
-  <desc id="print-desc">A towering wave with flickering claws of foam curls over three rowing boats, flinging spray as it breaks into churning surf at its foot, with snow-capped Mount Fuji small in the distance, one flank in shadow and its reflection broken on a band of open sea where two tiny sails pass, against a dark sky where the last stars fade and a red sun lifts out of the haze and lays a broken path of light on the water, beneath banks of pale cloud and drifting mist, while a small flight of plovers crosses the sky.</desc>
+  <desc id="print-desc">A towering wave with flickering claws of foam curls over three rowing boats, flinging spray as it breaks into churning surf at its foot, with snow-capped Mount Fuji small in the distance, one flank in shadow and its reflection broken on a band of open sea where two tiny sails pass, against a dark sky where the last stars fade and a red sun lifts out of the haze, fanning faint rays across the sky and laying a broken path of light on the water, beneath banks of pale cloud and drifting mist, while a small flight of plovers crosses the sky.</desc>
   <style>
-    /* A slow swell: the great wave gathers and its claws reach and flicker, spray bursts from the lip at the height of each surge, the boats pitch and row, the sun lifts, the stars twinkle, the clouds, mist and plovers slide */
+    /* A slow swell: the great wave gathers and its claws reach and flicker, spray bursts from the lip at the height of each surge, the boats pitch and row, the sun lifts and its rays breathe, the stars twinkle, the clouds, mist and plovers slide */
     @media (prefers-reduced-motion: no-preference) {
       .surge { animation: surge 6s ease-in-out -1s infinite; transform-origin: 0px 280px; }
       .grasp { animation: grasp 6s ease-in-out -0.4s infinite; transform-origin: 140px 90px; }
@@ -102,6 +102,12 @@
     <radialGradient id="daybreak">
       <stop offset="0" stop-color="#f9d29a" stop-opacity="0.7"/>
       <stop offset="1" stop-color="#f6d3a0" stop-opacity="0"/>
+    </radialGradient>
+    <!-- Rays of first light, dying away with distance from the sun -->
+    <radialGradient id="rays" gradientUnits="userSpaceOnUse" cx="217" cy="192" r="110">
+      <stop offset="0.1" stop-color="#ffe2ad" stop-opacity="0.55"/>
+      <stop offset="0.55" stop-color="#f8cf9c" stop-opacity="0.22"/>
+      <stop offset="1" stop-color="#f8cf9c" stop-opacity="0"/>
     </radialGradient>
     <!-- The red sun, softening where it meets the haze -->
     <linearGradient id="sun" x1="0" y1="0" x2="0" y2="1">
@@ -349,6 +355,8 @@
     <!-- Mount Fuji, small and distant, lifted so a band of open sea shows above the wave -->
     <g transform="translate(0,-13)">
       <ellipse cx="258" cy="200" rx="128" ry="56" fill="url(#gloom)"/>
+      <!-- Faint rays fanning up from the hidden rim of the day -->
+      <path class="dawn" d="M217,192 L325.9,176.7 L323.7,165.4 Z M217,192 L312.3,137 L306,127.3 Z M217,192 L281.7,103 L272,96.7 Z M217,192 L236.1,83.7 L224.7,82.3 Z M217,192 L186.7,86.3 L175.8,90 Z M217,192 L143.4,110.3 L135.3,118.4 Z M217,192 L115,150.8 L111.3,161.7 Z" fill="url(#rays)"/>
       <ellipse class="dawn" cx="244" cy="182" rx="54" ry="26" fill="url(#daybreak)"/>
       <!-- The sun lifting out of the haze beside the mountain -->
       <g transform="translate(0,6)">
@@ -382,6 +390,9 @@
       <path d="M252,231.5 h7 M261,234.5 h4" fill="none" stroke="#f4ead0" stroke-width="0.6" stroke-linecap="round" opacity="0.8"/>
       <!-- The sun's broken path on the water -->
       <path class="shimmer" d="M205,227.5 h24 M210,230 h15 M202,232.5 h9 M217,232.5 h12 M211,235 h11" fill="none" stroke="#e9a06c" stroke-width="0.9" stroke-linecap="round"/>
+      <!-- Stray sparks of morning light on either side of the path -->
+      <path class="twinkle" d="M189,229 h2.5 M197,236 h3 M233,231 h3 M229,237 h2 M216,238.5 h5" fill="none" stroke="#f9d29a" stroke-width="0.8" stroke-linecap="round"/>
+      <path class="twinkle twinkle-late" d="M193,232.5 h2 M236,227.5 h2.5 M206,238 h3 M224,235.5 h2.5 M281,232 h2" fill="none" stroke="#fbf1d8" stroke-width="0.7" stroke-linecap="round"/>
       <!-- Two tiny sails far out, to give the distance its scale -->
       <g class="sail">
         <path d="M232,229 v-7 q4.5,2.5 3.8,6 Z M289,226 v-5 q3,2 2.6,4 Z" fill="#f4ead0" stroke="#2a3f55" stroke-width="0.4" stroke-linejoin="round"/>
@@ -770,6 +781,8 @@
           <path d="M160,268 C142,262 130,252 120,240"/>
           <path d="M2,268 C30,262 52,252 68,240 M176,266 C204,258 232,254 256,265 M318,269 C346,265 372,254 402,246"/>
         </g>
+        <!-- A net of thinning foam left lying on the near water -->
+        <path d="M6,277 q7,-6 15,-2 q7,4 14,-1 q8,-5 16,0 q6,5 14,3 q8,-2 14,3 M21,275 q0,4 7,7 M35,274 q-4,-6 3,-10 q7,-3 12,2 q3,4 1,7 M50,266 q7,1 12,-5 M65,277 q3,-7 11,-8 q7,0 10,5 M86,274 q8,-1 14,4 M204,278 q6,-6 13,-4 q7,3 13,-1 M217,274 q-1,-5 5,-8" fill="none" stroke="#b9d0dc" stroke-width="0.7" stroke-linecap="round" opacity="0.55"/>
         <use href="#swell-foam" transform="translate(0,3.5)" fill="#061a30" opacity="0.45"/>
         <use href="#swell-foam" fill="url(#foam)" stroke="#173a63" stroke-width="0.8" stroke-linejoin="round"/>
         <path d="M64,229 C75,223 84,213 94,208 C105,213 112,222 120,229" fill="none" stroke="#8fb4cf" stroke-width="1.1" stroke-linecap="round"/>
