@@ -27,16 +27,16 @@ When in eternal lines to time thou grow’st:
 
 ## In Brief
 
-Should I compare you to a summer’s day? You are lovelier and gentler than that. Summer is rough and soon over, and everything beautiful fades. But you will not, because this poem will keep you alive for as long as there are people to read it.
+Should I compare you to a summer’s day? You are lovelier and gentler than that. Summer is rough and soon over, and everything beautiful fades. Your summer will not. Death will never claim you, because you will live in this poem for as long as there are people to read it.
 
 ## How the Argument Moves
 
 | Lines | Step | What happens |
 | :--- | :--- | :--- |
-| 1–2 | **The question** | The speaker proposes a comparison and at once judges the beloved superior. |
+| 1–2 | **The question** | The speaker proposes a comparison and at once finds the beloved superior. |
 | 3–6 | **The case against summer** | Its winds are rough, its stay is short, its sun too hot or too dim. |
 | 7–8 | **Everything fades** | The complaint widens from summer to all beautiful things. |
-| 9–12 | **The turn** | “But” makes the beloved the exception, whom even Death cannot claim. |
+| 9–12 | **The turn** | “But” makes the beloved the exception, beyond the reach of time and Death. |
 | 13–14 | **The promise** | The poem will give the beloved life as long as it has readers. |
 
 ## Glossary
@@ -64,7 +64,8 @@ Should I compare you to a summer’s day? You are lovelier and gentler than that
 
 ## Things to Notice
 
-- **Summer changes owners.** It begins as an outside standard of comparison. By line 9 it belongs to the beloved: “*thy* eternal summer.”
+- **The question answers itself.** Line 1 asks permission to compare; line 2 has already decided that summer is not good enough. The poem then makes the comparison anyway.
+- **Summer changes owners.** It begins as an outside standard. By line 9 it belongs to the beloved: “*thy* eternal summer.”
 - **A rule and its exception.** Line 7 says that *every* “fair” declines. Line 10 picks up the same word to insist that this one will not.
 - **The language of property.** “Lease,” “date,” “possession” and “ow’st” treat beauty as something held for a term. Summer’s lease is short, but the beloved’s has no end.
 - **Piling up, then pushing back.** “And” opens lines 4, 6 and 7, heaping one loss on another. “But” halts the slide, and “Nor . . . Nor” follows with a run of denials.
@@ -80,7 +81,11 @@ The meter is iambic pentameter: five two-syllable feet per line, each typically 
 
 > Shall **I** | com**pare** | thee **to** | a **sum** | mer’s **day**?
 
-This is the underlying pattern, not a script for performance: most readers would put little weight on “to.” Line 3 pushes the other way. “Rough winds” invites two heavy stresses where the pattern expects only one, so the line opens with a buffet.
+This is the underlying pattern, not a script for performance: most readers would put little weight on “to.” Line 3 pushes the other way:
+
+> **Rough winds** | do **shake** | the **dar** | ling **buds** | of **May**
+
+“Rough winds” invites two heavy stresses where the pattern expects only one, so the line opens with a buffet.
 
 ## Context
 
