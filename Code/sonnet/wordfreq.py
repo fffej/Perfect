@@ -17,6 +17,9 @@ from collections import Counter
 from collections.abc import Iterable, Iterator, Mapping, Sequence
 from typing import NoReturn, TextIO
 
+# Kept separate from the docstring, which "python -OO" removes.
+DESCRIPTION = "Print the most common words in text files."
+
 STDIN_PATH = "-"
 
 # Matches the words in normalized ASCII text, without the cost of the Unicode pattern.
@@ -234,14 +237,16 @@ def single_word(value: str) -> str:
 def build_parser() -> argparse.ArgumentParser:
     """Describe the command line interface."""
     parser = argparse.ArgumentParser(
-        description=__doc__,
+        description=DESCRIPTION,
         epilog=(
             "Each output line is a word, a space and its count, most frequent first. "
             "Words are runs of letters and digits, which may contain apostrophes. "
             "Hyphens and underscores separate words. Case is ignored. "
             "Text written without spaces between words, such as Chinese, Japanese "
             "or Thai, is not split into individual words. "
-            "Words with equal counts are listed in code point order."
+            "Words with equal counts are listed in code point order. "
+            "The exit status is 0 on success, 1 if reading or writing fails, "
+            "2 for invalid arguments and 130 if interrupted."
         ),
     )
     parser.add_argument(
