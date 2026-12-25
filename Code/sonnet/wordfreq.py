@@ -27,12 +27,25 @@ DESCRIPTION = "Print the most common words in text files."
 # Shown below the options in the help text, with these line breaks.
 EPILOG = """\
 examples:
+  # the 10 most common words in a file
   %(prog)s book.txt
+
+  # the top 20 across two files, leaving out "the" and "and"
   %(prog)s -n 20 -i the -i and chapter1.txt chapter2.txt
+
+  # leave out every word listed in a file
   %(prog)s --stop-words common.txt book.txt
+
+  # only words of four or more characters
   %(prog)s --min-length 4 book.txt
+
+  # every word which occurs at least five times
   %(prog)s --all --min-count 5 book.txt
+
+  # show each word's share of the text
   %(prog)s --percent book.txt
+
+  # read standard input, on its own or along with files
   cat notes.txt | %(prog)s
   cat notes.txt | %(prog)s intro.txt -
   cat common.txt | %(prog)s --stop-words - book.txt
@@ -85,6 +98,8 @@ SEPARATORS = (
     # ASCII whitespace and punctuation, except the apostrophe.
     string.whitespace
     + string.punctuation.replace("'", "")
+    # Next line, line separator and paragraph separator.
+    + "\u0085\u2028\u2029"
     # No-break space, guillemets, en and em dashes, quotation marks and ellipsis.
     + "\u00a0\u00ab\u00bb\u2013\u2014\u2018\u201c\u201d\u2026"
     # Zero-width space, which marks word boundaries in some scripts, such as Khmer.
