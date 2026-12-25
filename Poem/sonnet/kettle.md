@@ -21,5 +21,5 @@ still clicked, with long and longer stops.
 And yours sat steaming by your chair.
 *Wait,* you would say, and bump my knee,
 and blow across, and let it be.
-I held it while it still was warm,
-and went on holding. So would you.
+It's cold now. I have left it there.
+I'm waiting, like you told me to.
