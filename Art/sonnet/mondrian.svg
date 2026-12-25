@@ -13,12 +13,23 @@
         <feFuncA type="linear" slope="0" intercept="1"/>
       </feComponentTransfer>
     </filter>
-    <!-- Brushwork: noise stretched along one axis, lit from above to make shallow ridges -->
-    <filter id="brush" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+    <!-- Brushwork in two directions: stretched noise, lit to make shallow ridges -->
+    <filter id="brush-across" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
       <feTurbulence type="fractalNoise" baseFrequency="0.012 0.22" numOctaves="3" seed="11" result="noise"/>
       <feDiffuseLighting in="noise" surfaceScale="1.6" diffuseConstant="0.707" lighting-color="#fff">
         <feDistantLight azimuth="250" elevation="45"/>
       </feDiffuseLighting>
+    </filter>
+    <filter id="brush-down" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency="0.22 0.012" numOctaves="3" seed="23" result="noise"/>
+      <feDiffuseLighting in="noise" surfaceScale="1.6" diffuseConstant="0.707" lighting-color="#fff">
+        <feDistantLight azimuth="200" elevation="45"/>
+      </feDiffuseLighting>
+    </filter>
+    <!-- Slight waver so the bar edges look painted by hand -->
+    <filter id="hand" filterUnits="userSpaceOnUse" x="-10" y="-10" width="420" height="420" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency="0.09" numOctaves="2" seed="5" result="waver"/>
+      <feDisplacementMap in="SourceGraphic" in2="waver" scale="1.2" xChannelSelector="R" yChannelSelector="G"/>
     </filter>
     <!-- Very gentle light from the upper left -->
     <linearGradient id="light" x1="0" y1="0" x2="1" y2="1">
@@ -36,17 +47,25 @@
   <path fill="#d9291a" d="M93,0 H400 V303 H93 Z"/>
   <path fill="#164a91" d="M0,303 H93 V400 H0 Z"/>
   <path fill="#f2c80f" d="M373,355 H400 V400 H373 Z"/>
-  <!-- Grid: bar weights vary, as in the 1930 painting -->
-  <g fill="#161615">
-    <rect x="88" y="0" width="10" height="400"/>
-    <rect x="0" y="128" width="93" height="10"/>
-    <rect x="0" y="296" width="400" height="14"/>
-    <rect x="368" y="303" width="10" height="97"/>
-    <rect x="373" y="347" width="27" height="16"/>
+  <!-- Brush direction changes from plane to plane; the joins sit under the bars -->
+  <g pointer-events="none" opacity="0.18" style="mix-blend-mode:soft-light">
+    <rect x="93" y="0" width="307" height="303" filter="url(#brush-across)"/>
+    <rect x="0" y="133" width="93" height="170" filter="url(#brush-across)"/>
+    <rect x="93" y="303" width="280" height="97" filter="url(#brush-across)"/>
+    <rect x="0" y="0" width="93" height="133" filter="url(#brush-down)"/>
+    <rect x="0" y="303" width="93" height="97" filter="url(#brush-down)"/>
+    <rect x="373" y="303" width="27" height="97" filter="url(#brush-down)"/>
   </g>
-  <!-- Surface texture -->
+  <!-- Grid: bar weights vary, as in the 1930 painting; ends run past the canvas -->
+  <g fill="#161615" filter="url(#hand)">
+    <rect x="88" y="-5" width="10" height="410"/>
+    <rect x="-5" y="128" width="98" height="10"/>
+    <rect x="-5" y="296" width="410" height="14"/>
+    <rect x="368" y="303" width="10" height="102"/>
+    <rect x="373" y="347" width="32" height="16"/>
+  </g>
+  <!-- Surface texture over paint and bars alike -->
   <g pointer-events="none">
-    <rect width="400" height="400" filter="url(#brush)" opacity="0.16" style="mix-blend-mode:soft-light"/>
     <rect width="400" height="400" filter="url(#grain)" opacity="0.18" style="mix-blend-mode:soft-light"/>
     <rect width="400" height="400" fill="url(#light)"/>
   </g>
