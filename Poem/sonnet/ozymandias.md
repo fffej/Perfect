@@ -2,7 +2,7 @@
 
 *Percy Bysshe Shelley (1792–1822)*
 
-**In this guide:** [The poem](#the-poem) · [Understanding the poem](#understanding-the-poem) · [Looking closer](#looking-closer) · [Background](#background) · [A companion poem](#a-companion-poem) · [Discussion](#questions-for-discussion) · [Writing](#writing-about-the-poem) · [Creative task](#try-it-yourself)
+**In this guide:** [The poem](#the-poem) · [Understanding the poem](#understanding-the-poem) · [Looking closer](#looking-closer) · [Background](#background) · [A companion poem](#a-companion-poem) · [Your response](#your-response)
 
 **The big question:** what lasts, and who decides how we are remembered?
 
@@ -31,12 +31,12 @@ The lone and level sands stretch far away.”
 
 **Pause:** which single image stays with you? How does this statue compare with the one you imagined?
 
-**Quick check:** which parts of the statue are left, and where is each one?
+**Quick check:** which parts of the monument are left, and where is each one?
 
 <details>
 <summary>Check your answer</summary>
 
-Two legs still stand in the desert. The face lies near them, shattered and half sunk in the sand. The pedestal, with its inscription, also survives. There is no torso (the “trunk”).
+Two legs still stand in the desert. The face lies near them, shattered and half sunk in the sand. The pedestal, with its inscription, also survives. The legs are “trunkless”: there is no torso.
 
 </details>
 
@@ -70,13 +70,11 @@ He claims to address the “Mighty” directly, yet others now decide how he is 
 | 1 | *antique* | ancient |
 | 2 | *trunkless* | without a torso |
 | 4 | *visage* | face |
-| 6 | *Tell* | show (the subject is the frown, lip and sneer) |
+| 6 | *Tell* | show (the subject is “frown,” “lip” and “sneer”) |
 | 6 | *read* | understood (past tense, pronounced “red”) |
 | 7 | *yet* | still |
-| 7 | *survive* | outlive (see [Untangling lines 6–8](#untangling-lines-68)) |
 | 7 | *stamped* | pressed or imprinted |
-| 8 | *mocked* | imitated, with a suggestion of “ridiculed” |
-| 8 | *fed* | nourished (the passions) |
+| 8 | *mocked* | imitated or copied; also ridiculed |
 | 9 | *pedestal* | the base on which a statue stands |
 | 10 | *Ozymandias* | a Greek name for the pharaoh Ramesses II, derived from part of his throne name |
 | 11 | *Works* | great achievements, such as buildings and monuments |
@@ -111,24 +109,24 @@ Before opening the table, sum up the poem in one sentence. Then trace where your
 
 ### Untangling lines 6–8
 
-The grammar here is famously knotted. Before reading on, try to work out two things: *what* survives, and *whose* are the “hand” and the “heart”?
+The grammar here is famously knotted. Before opening the answer, try to work out two things: *what* survives, and *whose* are the “hand” and the “heart”?
 
 <details>
 <summary>Untie the knot</summary>
 
-The key is that *survive* takes an object: the passions survive (outlive) the hand and the heart. *Them* in line 8 means the passions too. In plainer order:
+The key is that *survive* takes an object. It means “outlive”: the passions outlive the hand and the heart. *Them* in line 8 means the passions too. In plainer order:
 
-> The frown, lip and sneer show that the sculptor read those passions well. The passions, stamped on lifeless stone, still outlive both the hand that mocked them and the heart that fed them.
+> The frown, lip and sneer show that the sculptor understood those passions well. The passions, stamped on lifeless stone, still outlive both the hand that mocked them and the heart that fed them.
 
-The hand is the sculptor’s. The heart is usually taken to be the king’s, feeding his own pride and scorn. Both men are gone, but the sneer remains.
+The hand is the sculptor’s. The heart is usually taken to be the king’s, feeding (nourishing) his own pride and scorn. Both men are gone, but the sneer remains.
 
-“Mocked” matters here: in faithfully copying his ruler, the sculptor may also have been exposing him. The king may have ordered an image of command and received a portrait of arrogance.
+“Mocked” matters here: in faithfully copying his ruler, the sculptor may also have been ridiculing him. The king may have ordered an image of command and received a portrait of arrogance.
 
 </details>
 
 ### The irony of line 11
 
-**Irony** arises when words or events turn out to mean something different from what was intended. The king meant that rivals should despair of ever equalling his works. Amid the ruins, the words suggest a different reason for despair: the rivals’ own works will fare no better. The inscription has not changed, but its surroundings have reversed its force.
+**Irony** arises when words or events turn out to mean something different from what was intended. The king meant that rivals should despair of ever equalling his works. Among the ruins, the words suggest a different reason for despair: the rivals’ own works will fare no better. The inscription has not changed, but its surroundings have reversed its force.
 
 **Try it:** read line 11 aloud twice, first as the king intends it and then as it sounds among the ruins. What changes in your voice?
 
