@@ -21,10 +21,22 @@ The lone and level sands stretch far away.”
 
 ### Notes
 
-- **Ozymandias:** a Greek name for the pharaoh Ramesses II.
+- **Ozymandias (line 10):** a Greek name for the pharaoh Ramesses II.
+- **Trunkless (line 2):** without a torso.
+- **Visage (line 4):** face.
 - **Lines 6–8:** the passions have outlived (*survive*) both the sculptor’s *hand* that *mocked* them and the king’s *heart* that *fed* them.
 - **Mocked (line 8):** can mean both “imitated” and “ridiculed”.
-- **Form:** a sonnet with an unconventional, interlocking rhyme scheme.
+- **Line 11:** the king meant that rivals should despair of matching his works. Amid the ruins, the words suggest that even the greatest power will not last.
+
+### Form
+
+A sonnet in iambic pentameter, with an unconventional, interlocking rhyme scheme (*ABABACDCEDEFEF*). Some of the rhymes are only approximate, such as *stone* / *frown* and *appear* / *despair*.
+
+The poem also nests one voice inside another: the speaker reports the words of a traveller, who in turn reads out the words of the king.
+
+### Background
+
+Shelley wrote the poem in a friendly competition with Horace Smith, who produced a sonnet on the same subject. The inscription echoes one recorded by the ancient Greek historian Diodorus Siculus.
 
 ### Publication
 
