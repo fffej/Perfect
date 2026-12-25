@@ -166,8 +166,8 @@ static void print_sample(float x)
 
 static void print_default_samples(void)
 {
-    /* Spread over many orders of magnitude, to show that the accuracy does
-     * not depend on the size of the input. */
+    /* Spread over many orders of magnitude, to show that the errors do not
+     * grow or shrink with the size of the input. */
     static const float inputs[] = {
         1e-20F, 0.01F, 0.5F, 1.0F, 2.0F, 100.0F, 1e20F
     };
@@ -264,6 +264,36 @@ static void print_usage(FILE *stream, const char *program)
             program, program, program);
 }
 
+static bool is_help_option(const char *arg)
+{
+    return strcmp(arg, "-h") == 0 || strcmp(arg, "--help") == 0;
+}
+
+/* Compares the variants at the inputs given as text. Every input is checked
+ * before anything is printed, to avoid a partial report. Returns false, after
+ * describing the first bad input, if any of them is unsupported. */
+static bool print_given_samples(int count, char **texts)
+{
+    float x = 0.0F;
+
+    for (int i = 0; i < count; i++) {
+        if (!parse_input(texts[i], &x)) {
+            fprintf(stderr, "not a positive, normal, finite float: '%s'\n",
+                    texts[i]);
+            return false;
+        }
+    }
+
+    print_sample_header();
+    for (int i = 0; i < count; i++) {
+        if (parse_input(texts[i], &x)) {
+            print_sample(x);
+        }
+    }
+
+    return true;
+}
+
 /* Reports a failed write, such as to a full disk, to the caller. */
 static int finish_output(void)
 {
@@ -278,30 +308,13 @@ static int finish_output(void)
 int main(int argc, char **argv)
 {
     const char *program = argc > 0 ? argv[0] : "rsqrt";
-    float x;
 
-    if (argc == 2
-        && (strcmp(argv[1], "-h") == 0 || strcmp(argv[1], "--help") == 0)) {
+    if (argc == 2 && is_help_option(argv[1])) {
         print_usage(stdout, program);
-        return finish_output();
-    }
-
-    /* Check every argument before printing, to avoid a partial report. */
-    for (int i = 1; i < argc; i++) {
-        if (!parse_input(argv[i], &x)) {
-            fprintf(stderr, "not a positive, normal, finite float: '%s'\n",
-                    argv[i]);
+    } else if (argc > 1) {
+        if (!print_given_samples(argc - 1, argv + 1)) {
             print_usage(stderr, program);
             return EXIT_FAILURE;
-        }
-    }
-
-    if (argc > 1) {
-        print_sample_header();
-        for (int i = 1; i < argc; i++) {
-            if (parse_input(argv[i], &x)) {
-                print_sample(x);
-            }
         }
     } else {
         print_default_samples();
