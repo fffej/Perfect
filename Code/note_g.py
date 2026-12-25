@@ -1,10 +1,16 @@
 """Bernoulli numbers from Ada Lovelace's Note G (1843), computed exactly.
 
-Note G is one of the notes appended to Lovelace's translation of Luigi Menabrea's memoir on Charles Babbage's Analytical Engine. It gives a program for computing Bernoulli numbers, using subscripts shifted relative to the modern convention: Note G's B_1, B_2, B_3, ... are the modern B_2, B_4, B_6, ...
+Note G is one of the notes appended to Lovelace's translation of Luigi
+Menabrea's memoir on Charles Babbage's Analytical Engine. It gives a program
+for computing Bernoulli numbers, using subscripts shifted relative to the
+modern convention: Note G's B_1, B_2, B_3, ... are the modern B_2, B_4, B_6, ...
 
-Note G uses the sign convention B_1 = -1/2. Under that convention every odd-indexed modern value B_m with m >= 3 is zero, so those values are never computed.
+Note G uses the sign convention B_1 = -1/2. Under that convention every
+odd-indexed modern value B_m with m >= 3 is zero, so those values are never
+computed.
 
-All arithmetic uses exact rational numbers (fractions.Fraction), so the results have no floating-point error.
+All arithmetic uses exact rational numbers (fractions.Fraction), so the
+results have no floating-point error.
 
 Usage:
     python note_g.py [N]
@@ -41,9 +47,12 @@ __all__ = [
 DEFAULT_COUNT: Final = 4
 DEFAULT_DIGITS: Final = 6
 
+_ZERO: Final = Fraction(0)
+_ONE: Final = Fraction(1)
+
 
 def _is_known_zero(m: int) -> bool:
-    """Return True if B_m is known to be zero, so it need not be computed.
+    """Return True if the modern B_m is known to be zero.
 
     Every odd index m >= 3 has B_m = 0. B_1 is not zero: under the sign
     convention used here it is -1/2, so it is computed like any other value.
@@ -55,10 +64,10 @@ def _is_known_zero(m: int) -> bool:
 
 
 def _next_bernoulli(m: int, values: Sequence[Fraction]) -> Fraction:
-    """Return B_m computed from the previous values B_0, ..., B_{m-1}.
+    """Return B_m from the previous values B_0, ..., B_{m-1}.
 
-    Solves the identity sum_{j=0}^{m} C(m+1, j) * B_j = 0 for B_m. Known-zero
-    terms contribute nothing to the sum, so they are skipped.
+    Solves sum_{j=0}^{m} C(m+1, j) * B_j = 0 for B_m. Known-zero terms
+    contribute nothing, so they are skipped.
 
     >>> _next_bernoulli(1, [Fraction(1)])
     Fraction(-1, 2)
@@ -74,7 +83,7 @@ def _next_bernoulli(m: int, values: Sequence[Fraction]) -> Fraction:
     if m < 1:
         raise ValueError("m must be at least 1")
     if _is_known_zero(m):
-        return Fraction(0)
+        return _ZERO
 
     total = sum(
         (
@@ -82,7 +91,7 @@ def _next_bernoulli(m: int, values: Sequence[Fraction]) -> Fraction:
             for j in range(m)
             if not _is_known_zero(j)
         ),
-        Fraction(0),
+        _ZERO,
     )
     return -total / (m + 1)
 
@@ -122,14 +131,14 @@ def bernoulli_up_to(m_max: int) -> list[Fraction]:
     if m_max < 0:
         raise ValueError("m_max must be non-negative")
 
-    values: list[Fraction] = [Fraction(1)]  # B_0
+    values: list[Fraction] = [_ONE]  # B_0
     for m in range(1, m_max + 1):
         values.append(_next_bernoulli(m, values))
     return values
 
 
 def note_g(n: int) -> list[Fraction]:
-    """Return the first n Note G values: modern B_2, B_4, ..., B_{2n}.
+    """Return the first n Note G values, modern B_2, B_4, ..., B_{2n}.
 
     The recurrence needs every lower index, so this computes B_0 through
     B_{2n} and keeps the even-indexed values from B_2 onward. Numerators and
@@ -200,8 +209,7 @@ def _format_decimal(value: Fraction, digits: int = DEFAULT_DIGITS) -> str:
     rounded = (2 * scaled + value.denominator) // (2 * value.denominator)
 
     int_part, frac_part = divmod(rounded, scale)
-    is_negative = value < 0 and rounded != 0
-    sign = "-" if is_negative else ""
+    sign = "-" if value < 0 and rounded != 0 else ""
     return f"{sign}{int_part}.{frac_part:0{digits}d}"
 
 
