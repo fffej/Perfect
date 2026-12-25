@@ -2,7 +2,15 @@
 """Ada Lovelace's Note G (1843): Bernoulli numbers on the Analytical Engine.
 
 Bernoulli numbers are fractions that appear throughout mathematics, for example
-in formulas for sums of powers such as 1^k + 2^k + ... + n^k.
+in formulas for sums of powers such as 1^k + 2^k + ... + n^k. The last term of
+the formula for fourth powers is the number Lovelace called B3, times n:
+
+>>> n = 100
+>>> b3 = note_g(2)[1]
+>>> formula = (Fraction(n**5, 5) + Fraction(n**4, 2)
+...            + Fraction(n**3, 3) + b3 * n)
+>>> sum(k**4 for k in range(1, n + 1)) == formula
+True
 
 Note G includes a table of operations showing how Charles Babbage's proposed
 machine could compute one of these numbers from the earlier ones. This program
