@@ -1,8 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="840" height="600" viewBox="-10 -10 420 300" role="img" aria-labelledby="print-title print-desc">
   <title id="print-title">The Great Wave off Kanagawa, after Hokusai</title>
-  <desc id="print-desc">A towering wave with flickering claws of foam curls over three rowing boats, dripping into its own hollow and flinging spray as it breaks into churning surf at its foot, with snow-capped Mount Fuji small in the distance, one flank in shadow and its reflection broken on a band of open sea where two tiny sails pass, against a dark sky where the last stars fade and a red sun lifts out of the haze, fanning faint rays across the sky, warming the crest and the gunwales and laying a broken path of light on the water, beneath banks of pale cloud and drifting mist, while a small flight of plovers crosses the sky. The picture is mounted on a margin of old paper.</desc>
+  <desc id="print-desc">A towering wave with flickering claws and fine lace of foam curls over three rowing boats, dripping into its own hollow and flinging spray as it breaks into churning surf at its foot, with snow-capped Mount Fuji small in the distance, one flank in shadow and its reflection broken on a band of moving open sea where two tiny sails pass, against a dark sky where the last stars fade and a red sun lifts out of the haze, fanning faint rays across the sky, warming the crest and the gunwales and laying a broken path of light on the water, beneath banks of pale cloud and drifting mist, while a small flight of plovers crosses the sky and the rowers pull at their oars. The picture is mounted on a margin of old, lightly foxed paper.</desc>
   <style>
-    /* A slow swell: the great wave gathers and its claws reach and flicker, water drips from the curl, spray bursts from the lip at the height of each surge, the boats pitch and row, the sun lifts and its rays breathe, the stars twinkle, the clouds, mist and plovers slide */
+    /* A slow swell: the great wave gathers and its claws reach and flicker, water drips from the curl, spray bursts from the lip at the height of each surge, the boats pitch and the oars sweep, the sun lifts and its rays breathe, the stars twinkle, the sea ripples, and the clouds, mist and plovers slide */
     @media (prefers-reduced-motion: no-preference) {
       .surge { animation: surge 6s ease-in-out -1s infinite; transform-origin: 0px 280px; }
       .grasp { animation: grasp 6s ease-in-out -0.4s infinite; transform-origin: 140px 90px; }
@@ -15,6 +15,7 @@
       .heave { animation: heave 6s ease-in-out -2.5s infinite; }
       .drift { animation: drift 7s ease-in-out infinite; }
       .drift-late { animation-delay: -3.5s; }
+      .drift-slow { animation-duration: 11s; animation-delay: -2s; }
       .fall { animation: fall 9s linear infinite; }
       .fall-late { animation-delay: -4.5s; }
       .drip { animation: drip 3s ease-in infinite; }
@@ -27,12 +28,13 @@
       .wing { animation: wing 1.2s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
       .wing-late { animation-delay: -0.5s; }
       .splash { animation: splash 3s ease-in-out infinite; }
-      .row { animation: row 3s ease-in-out infinite; }
+      .row { animation: row 3s ease-in-out infinite; transform-box: fill-box; transform-origin: 60% 0%; }
       .lean { animation: lean 3s ease-in-out infinite; }
       .spume { animation: splash 6s ease-in-out -1s infinite; }
       .stream { animation: stream 1.8s linear infinite; }
       .stream-face { animation: stream-face 1.5s linear infinite; }
       .glint { animation: glint 6s ease-in-out infinite; }
+      .ripple { animation: ripple 5s linear infinite; }
       .shimmer { animation: splash 4s ease-in-out -2s infinite; }
       .twinkle { animation: splash 5s ease-in-out infinite; }
       .twinkle-late { animation-delay: -2.3s; }
@@ -71,11 +73,15 @@
     @keyframes flock { 50% { transform: translate(-22px, -5px); } }
     @keyframes wing { 50% { transform: scale(1, 0.35); } }
     @keyframes splash { 50% { opacity: 0.35; } }
-    @keyframes row { 50% { transform: translate(-1.8px, -1.2px); } }
+    @keyframes row {
+      0%, 100% { transform: rotate(-5deg); }
+      50% { transform: rotate(6deg) translate(0, -1.2px); }
+    }
     @keyframes lean { 50% { transform: translate(-1.5px, 0.6px); } }
     @keyframes stream { to { stroke-dashoffset: -7.1; } }
     @keyframes stream-face { to { stroke-dashoffset: -5.6; } }
     @keyframes glint { to { stroke-dashoffset: -400; } }
+    @keyframes ripple { to { stroke-dashoffset: -40; } }
     @keyframes veil { 50% { opacity: 0.3; transform: translate(2px, -3px); } }
     @keyframes sunrise { 50% { transform: translate(0, -4px); } }
   </style>
@@ -315,6 +321,12 @@
   <rect x="-10" y="-10" width="420" height="300" fill="#eee1bf"/>
   <rect x="-10" y="-10" width="420" height="300" fill="url(#age)"/>
   <rect x="-10" y="-10" width="420" height="300" filter="url(#grain)" opacity="0.55"/>
+  <!-- Foxing: the small rust freckles of an old sheet -->
+  <g fill="#9a6a34" opacity="0.28">
+    <circle cx="-5" cy="34" r="0.9"/><circle cx="-6.5" cy="37" r="0.4"/><circle cx="405" cy="96" r="0.7"/>
+    <circle cx="404" cy="251" r="1.2"/><circle cx="406.5" cy="247" r="0.4"/><circle cx="71" cy="286" r="0.8"/>
+    <circle cx="232" cy="-6" r="0.6"/><circle cx="356" cy="285" r="0.5"/><circle cx="-4" cy="214" r="0.5"/>
+  </g>
   <g clip-path="url(#frame)">
     <rect width="400" height="280" fill="url(#sky)"/>
     <rect width="400" height="230" filter="url(#woodgrain)" opacity="0.4"/>
@@ -397,6 +409,12 @@
       <path d="M190,223 C216,213 233,200 242,189" fill="none" stroke="#e9c3a8" stroke-width="0.7" stroke-linecap="round" opacity="0.75"/>
       <!-- Open water beneath the mountain -->
       <path d="M140,227 C200,225.5 300,228 404,225 L404,262 L140,262 Z" fill="url(#offing)"/>
+      <!-- Long low swells running in from the horizon, wider spaced as they near -->
+      <g class="ripple" fill="none" stroke="#a9c0c6" stroke-linecap="round" opacity="0.5">
+        <path d="M142,229 H404" stroke-width="0.35" stroke-dasharray="5 7 2 6"/>
+        <path d="M142,234 H404" stroke-width="0.5" stroke-dasharray="11 9 4 16"/>
+        <path d="M142,241 H404" stroke-width="0.7" stroke-dasharray="14 26"/>
+      </g>
       <ellipse cx="260" cy="227" rx="100" ry="5" fill="url(#mist)"/>
       <!-- The mountain's reflection, broken by the ripples -->
       <path class="shimmer" d="M243,230 h11 M257,230 h16 M248,233 h19 M270,233 h4 M253,236 h9" fill="none" stroke="#17324f" stroke-width="1.2" stroke-linecap="round" opacity="0.7"/>
@@ -580,6 +598,8 @@
         <g fill="none" stroke="#f7f1df" stroke-linecap="round" clip-path="url(#wave-clip)">
           <path d="M25,131 q-4,6 -5,13 M45,109 q-5,6 -6,13 M67,86 q-6,5 -9,12 M91,69 q-7,4 -11,10 M118,58 q-7,3 -12,8 M145,59 q-6,2 -10,6" stroke-width="1.2"/>
           <path d="M18,149 h0.1 M37,127 h0.1 M55,103 h0.1 M76,83 h0.1 M102,69 h0.1 M131,68 h0.1" stroke-width="2"/>
+          <!-- A fine lace of beads hanging just below the scalloped edge -->
+          <path d="M199,79 Q193,70 186,74 Q178,60 168,68 Q157,53 145,63 Q130,48 118,62 Q101,53 93,73 Q76,69 71,90 Q52,91 50,113 Q33,113 30,135 Q15,138 4,154" stroke-width="1" stroke-dasharray="0.1 3.4" opacity="0.8"/>
         </g>
         <!-- Shading lines inside the foam -->
         <path d="M12,112 C34,70 80,34 138,31 M40,92 C62,62 96,44 134,43 M132,28 C172,27 204,45 218,70" fill="none" stroke="#8fb4cf" stroke-width="1.5" stroke-linecap="round"/>
@@ -701,6 +721,8 @@
         <circle cx="229" cy="169" r="0.6"/><circle cx="171" cy="90" r="0.8"/><circle cx="160" cy="101" r="0.6"/>
         <circle cx="215" cy="91" r="1.4"/><circle cx="255" cy="68" r="0.8"/><circle cx="234" cy="97" r="0.9"/>
         <circle cx="218" cy="30" r="0.7"/><circle cx="233" cy="72" r="1"/><circle cx="246" cy="91" r="0.6"/>
+      </g>
+      <g class="drift drift-slow">
         <circle cx="220" cy="106" r="0.7"/><circle cx="195" cy="88" r="0.7"/><circle cx="282" cy="112" r="0.7"/>
         <circle cx="292" cy="141" r="0.6"/><circle cx="181" cy="112" r="0.6"/><circle cx="244" cy="163" r="0.5"/>
         <circle cx="196" cy="24" r="0.8"/><circle cx="161" cy="10" r="0.7"/><circle cx="186" cy="13" r="1"/>
