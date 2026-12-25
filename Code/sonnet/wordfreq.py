@@ -47,7 +47,8 @@ output:
 what counts as a word:
   Words are runs of letters and digits, which may contain apostrophes.
   Apostrophes at the start or end of a word are dropped.
-  Hyphens and underscores separate words. Case is ignored.
+  Hyphens, underscores and other punctuation separate words, so "3.14"
+  counts as "3" and "14". Case is ignored.
   Text written without spaces between words, such as Chinese, Japanese
   or Thai, is not split into individual words.
   Stop word files are split into words by these same rules, so an entry
@@ -632,32 +633,36 @@ def collect_ignored(words: Iterable[str], paths: Iterable[str]) -> set[str]:
     return set(words).union(iter_words(read_inputs(paths)))
 
 
+def select_words(args: argparse.Namespace) -> tuple[list[tuple[str, int]], int]:
+    """Count the inputs, returning the chosen words and the total number of words."""
+    # Read the stop words first, to report any problem before the slower counting.
+    ignored = collect_ignored(args.ignore, args.stop_words)
+    counts = count_words(read_inputs(args.paths))
+    results = most_common(
+        counts,
+        args.top,
+        min_length=args.min_length,
+        min_count=args.min_count,
+        ignored=ignored,
+    )
+    return results, sum(counts.values())
+
+
 def run(argv: Sequence[str] | None) -> None:
     """Parse the arguments, count the words and print the results."""
     parser = build_parser()
     args = parse_arguments(parser, argv)
 
     try:
-        # Read the stop words first, to report any problem before the slower counting.
-        ignored = collect_ignored(args.ignore, args.stop_words)
-        counts = count_words(read_inputs(args.paths))
-        results = most_common(
-            counts,
-            args.top,
-            min_length=args.min_length,
-            min_count=args.min_count,
-            ignored=ignored,
-        )
+        results, total = select_words(args)
     except ReadError as error:
         fail(parser, str(error))
     except MemoryError:
         # Very varied or endless input can need more memory than is available.
         fail(parser, "not enough memory to count the words")
 
-    total = sum(counts.values()) if args.percent else None
-
     with handle_output_errors(parser):
-        write_counts(results, sys.stdout, total=total)
+        write_counts(results, sys.stdout, total=total if args.percent else None)
 
 
 def main(argv: Sequence[str] | None = None) -> None:
