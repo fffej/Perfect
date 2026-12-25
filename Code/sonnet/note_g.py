@@ -66,12 +66,22 @@ def note_g(how_many: int) -> list[Fraction]:
 
     The results agree with the usual modern recurrence:
 
-    >>> from math import comb
+    >>> from math import comb, prod
     >>> modern = [Fraction(1)]
     >>> for m in range(1, 41):
     ...     total = sum(comb(m + 1, k) * modern[k] for k in range(m))
     ...     modern.append(-total / (m + 1))
     >>> note_g(20) == modern[2::2]
+    True
+
+    Their denominators also obey the von Staudt-Clausen theorem. The one for
+    modern B(m) is the product of the primes p for which p-1 divides m:
+
+    >>> primes = [p for p in range(2, 42) if all(p % d for d in range(2, p))]
+    >>> all(
+    ...     b.denominator == prod(p for p in primes if m % (p - 1) == 0)
+    ...     for m, b in zip(range(2, 41, 2), note_g(20))
+    ... )
     True
     """
     if how_many < 0:
@@ -111,8 +121,9 @@ def _bernoulli_numbers() -> Iterator[Fraction]:
             a * b for a, b in zip(_coefficients(n), earlier)
         )
         # B(2n-1) has a coefficient of 1, so it is what balances the sum.
-        earlier.append(-known_terms)
-        yield earlier[-1]
+        value = -known_terms
+        earlier.append(value)
+        yield value
 
 
 def _constant_term(n: int) -> Fraction:
@@ -281,16 +292,17 @@ def main(argv: Sequence[str] | None = None) -> None:
 
     first_index = 2 if args.modern else 1
     indices = range(first_index, first_index + 2 * args.how_many, 2)
-    width = len(str(indices[-1])) if indices else 0
+    width = len(f"B{indices[-1]}") if indices else 0
     labels: list[str] = []
     with _unlimited_int_digits():
         # The finite range goes first so that zip stops without computing
         # one number too many.
         for index, value in zip(indices, _bernoulli_numbers()):
-            labels.append(f"B{index}")
+            label = f"B{index}"
+            labels.append(label)
             if args.working:
                 print(f"    {_equation(labels)}")
-            print(f"B{index:<{width}} = {value}", flush=True)
+            print(f"{label:<{width}} = {value}", flush=True)
 
 
 def _run() -> int:
