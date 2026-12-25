@@ -4,7 +4,7 @@
 
 **The big question:** what lasts, and who decides how we are remembered?
 
-**Before you read:** picture a statue built to make people afraid. What expression is on its face? What is written underneath? Jot down your answers. You will return to them at the end.
+**Before you read:** picture a statue built to make people afraid. What expression is on its face? What is written underneath? What surrounds it? Jot down your answers. You will return to them at the end.
 
 **In this guide:** [The poem](#the-poem) · [First responses](#first-responses) · [Looking closer](#looking-closer) · [Background](#background) · [A companion poem](#a-companion-poem) · [Your response](#your-response) · [One last look](#one-last-look)
 
@@ -50,6 +50,7 @@ The lone and level sands stretch far away.”
 | 8 | *fed* | nourished |
 | 9 | *pedestal* | the base on which a statue stands |
 | 10 | *Ozymandias* | a Greek form of a royal name of the pharaoh Ramesses II (to keep the rhythm, say *oz-ee-MAN-dyus*) |
+| 10 | *King of Kings* | the supreme ruler, above all other kings |
 | 11 | *ye Mighty* | you powerful people, especially rulers |
 | 12 | *Nothing beside* | nothing else |
 | 12 | *decay* | decayed remains |
@@ -177,7 +178,7 @@ This steady line sounds calm and unhurried, as flat and even as the sands it des
 <details>
 <summary>Check your answer</summary>
 
-“**Stand** in the desert”, “**Look** on my Works” and “**Noth**ing beside remains” each begin on a stress. This disturbs the expected beat and demands attention.
+“**Stand** in the desert”, “**Look** on my Works” and “**Noth**ing beside remains” each begin on a stress. This disturbs the expected beat and demands attention. Line 12 can be heard to do it twice, with another early stress just after the full stop: “**Round** the decay”.
 
 Listen, too, for the hard *c* sounds of “cold command” (line 5), which give the king’s expression a cutting edge.
 
@@ -254,7 +255,7 @@ The older inscription is proud, but it still imagines a contest that someone mig
 
 Smith’s sonnet appeared in *The Examiner* on 1 February 1818, also under the title “Ozymandias”. As you read, look for the moment where it leaves Shelley’s path.
 
-**Helpful words:** *saith* means “says”; *naught*, “nothing”; *thro’*, “through”; *chace* is an old spelling of “chase”; *dwelt* means “lived”; *annihilated*, “completely destroyed”. *Babylon*, a great city of the ancient world, here stands for a vanished centre of power.
+**Helpful words:** *saith* means “says”; *naught*, “nothing”; *disclose*, “reveal”; *thro’*, “through”; *holding the Wolf in chace*, “chasing the wolf”; *dwelt*, “lived”; *annihilated*, “completely destroyed”. *Babylon*, a great city of the ancient world, here stands for a vanished centre of power.
 
 > In Egypt’s sandy silence, all alone,\
 > Stands a gigantic Leg, which far off throws\
