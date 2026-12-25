@@ -46,7 +46,7 @@ static_assert(FLT_RADIX == 2 && FLT_MANT_DIG == 24 && FLT_MAX_EXP == 128,
 /* Positive normal floats occupy bit patterns FIRST_NORMAL_BITS..LAST_NORMAL_BITS. */
 #define FIRST_NORMAL_BITS UINT32_C(0x00800000)
 #define LAST_NORMAL_BITS  UINT32_C(0x7F7FFFFF)
-#define NORMAL_COUNT      (UINT64_C(LAST_NORMAL_BITS) - FIRST_NORMAL_BITS + 1)
+#define NORMAL_COUNT      ((uint64_t)LAST_NORMAL_BITS - FIRST_NORMAL_BITS + 1)
 
 /* A progress dot is written to stderr every 2^PROGRESS_SHIFT values. */
 #define PROGRESS_SHIFT 24
@@ -141,15 +141,15 @@ static void print_samples(void)
         const double exact  = exact_rsqrt((double)x);
         const float  approx = Q_rsqrt(x);
 
-        printf("%12.6g %14.8f %14.8f %+12.4e\n",
+        printf("%12.6g %14.9g %14.9g %+12.4e\n",
                (double)x, (double)approx, exact, rel_error(x, approx));
     }
 }
 
 typedef struct {
-    double   max_abs_rel;  /* largest |relative error| seen              */
-    double   signed_rel;   /* signed relative error at that point        */
-    uint32_t worst_bits;   /* bit pattern of the input at that point     */
+    uint32_t worst_bits;   /* bit pattern of the input with the largest error */
+    double   worst_rel;    /* signed relative error at worst_bits             */
+    double   max_abs_rel;  /* |worst_rel|                                     */
 } SweepResult;
 
 /*
@@ -160,7 +160,7 @@ typedef struct {
  */
 static SweepResult sweep(void)
 {
-    SweepResult r = { 0.0, 0.0, FIRST_NORMAL_BITS };
+    SweepResult r = { FIRST_NORMAL_BITS, 0.0, 0.0 };
     uint32_t    b = FIRST_NORMAL_BITS;
 
     fputs("sweeping", stderr);
@@ -170,7 +170,7 @@ static SweepResult sweep(void)
 
         if (fabs(rel) > r.max_abs_rel) {
             r.max_abs_rel = fabs(rel);
-            r.signed_rel  = rel;
+            r.worst_rel   = rel;
             r.worst_bits  = b;
         }
         if ((b & ((UINT32_C(1) << PROGRESS_SHIFT) - 1)) == 0)
@@ -197,17 +197,15 @@ int main(void)
     print_samples();
 
     const SweepResult r = sweep();
-
-    const float worst_x      = bits_to_float(r.worst_bits);
-    const float worst_approx = Q_rsqrt(worst_x);
+    const float worst_x = bits_to_float(r.worst_bits);
 
     printf("\ntested %" PRIu64 " positive normal floats\n", NORMAL_COUNT);
     printf("max relative error: %.4e (%.4f%%), signed at worst point: %+.4e\n",
-           r.max_abs_rel, r.max_abs_rel * 100.0, r.signed_rel);
+           r.max_abs_rel, r.max_abs_rel * 100.0, r.worst_rel);
     printf("worst case: x = %.9g (bits 0x%08" PRIx32 "), "
            "Q_rsqrt(x) = %.9g, 1/sqrt(x) = %.9g\n",
            (double)worst_x, r.worst_bits,
-           (double)worst_approx, exact_rsqrt((double)worst_x));
+           (double)Q_rsqrt(worst_x), exact_rsqrt((double)worst_x));
 
     if (r.max_abs_rel > MAX_REL_ERR) {
         fprintf(stderr, "FAIL: maximum error exceeds bound of %.1e\n",
