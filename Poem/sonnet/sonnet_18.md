@@ -27,17 +27,17 @@ When in eternal lines to time thou grow’st:
 
 ## The Poem in Brief
 
-Should I compare you to a summer’s day? You are lovelier and gentler than that. Summer can be rough, scorching or overcast, and it is soon over. In fact, everything beautiful eventually fades. But *your* summer will not, because this poem will keep you alive for as long as there are people to read it.
+Should I compare you to a summer’s day? No, you are lovelier and gentler. Summer is windy, sometimes scorching, sometimes overcast, and soon over. Everything beautiful fades. But *your* summer won’t, because this poem will keep you alive for as long as there are people to read it.
 
 ## How the Argument Moves
 
 | Lines | Step | What happens |
 | :--- | :--- | :--- |
 | 1–2 | **The question** | The speaker proposes a comparison and at once finds the beloved superior. |
-| 3–6 | **The case against summer** | Its winds are rough, its stay is short, its sun too hot or hidden. |
+| 3–6 | **The case against summer** | It is rough, brief and unreliable. |
 | 7–8 | **Everything fades** | The complaint widens from summer to all beautiful things. |
-| 9–12 | **The turn** | “But” makes the beloved the exception, beyond the reach of time and Death. |
-| 13–14 | **The promise** | The source of that immortality is made plain: the poem itself. |
+| 9–12 | **The turn** | “But” exempts the beloved from decay and death. |
+| 13–14 | **The promise** | The poem itself is the source of that immortality. |
 
 ## Words to Know
 
@@ -45,7 +45,6 @@ Should I compare you to a summer’s day? You are lovelier and gentler than that
 | ---: | :--- | :--- |
 | 1 | *thee* (also *thou*, *thy*) | you, your; the familiar singular forms, which could express intimacy |
 | 2 | *temperate* | mild; also moderate and self-controlled |
-| 3 | *darling* | dearly loved, precious |
 | 3 | *May* | under the calendar England then used, May ran into what is now early June |
 | 4 | *lease*, *date* | a term of tenancy, and how long it lasts |
 | 5 | *Sometime* | sometimes |
@@ -63,36 +62,34 @@ Should I compare you to a summer’s day? You are lovelier and gentler than that
 ## Things to Notice
 
 - **A question already answered.** Line 2 decides that summer falls short, yet the poem goes on making the comparison.
-- **Nature gets a face.** The sun has an “eye” and a “complexion.” Summer is described in human terms just as a human is being measured against it.
+- **Nature gets a face.** The sun has an “eye” and a “complexion.” Summer is made human just as a human is being measured against it.
 - **Summer changes owners.** It begins as an outside standard. By line 9 it belongs to the beloved: “*thy* eternal summer.”
 - **The language of property.** “Lease,” “date,” “possession” and “ow’st” treat beauty as something held for a term. Summer’s lease is short, but the beloved’s has no end.
-- **Piling up, then pushing back.** “And” opens lines 4, 6 and 7, heaping one loss on another. “But” halts the slide, and “Nor,” used twice, holds it off.
-- **“Eternal” twice.** The beloved’s summer is eternal (line 9) because the poet’s lines are eternal (line 12). The repeated word ties the promise to its source.
-- **A locking couplet.** “So long” is repeated, “this” meets “this,” and “lives” turns into “life.” Every word has just one syllable, so the largest claim is made in the simplest language. And a poem that boasts of its own power still ends on “thee.”
+- **Piling up, then pushing back.** “And” opens lines 4, 6 and 7, heaping one loss on another. “But” halts the slide, and two uses of “Nor” hold it off.
+- **“Eternal” twice.** The beloved’s summer is eternal (line 9) because the poet’s lines are eternal (line 12).
+- **A locking couplet.** “So long” is repeated, “this” meets “this,” and “lives” turns into “life.” Every word has just one syllable, so the largest claim is made in the simplest language. Even while boasting of its own power, the poem ends on “thee.”
 
 ## Form and Sound
 
-This is an English (Shakespearean) sonnet: three quatrains and a closing couplet, rhymed *ABAB CDCD EFEF GG*. The turn (or *volta*) comes at line 9, where an Italian (Petrarchan) sonnet typically pivots. The couplet then adds a second step, moving from the claim *that* the beloved will endure to an explanation of *how*.
+This is an English (Shakespearean) sonnet: three quatrains and a closing couplet, rhymed *ABAB CDCD EFEF GG*. The turn (or *volta*) comes at line 9, where an Italian (Petrarchan) sonnet typically pivots. The couplet then moves from the claim *that* the beloved will endure to an explanation of *how*.
 
-The meter is iambic pentameter: five two-syllable feet per line, each typically stressed on the second syllable (shown here in bold).
+The meter is iambic pentameter: five two-syllable feet per line, each typically stressed on the second syllable (shown in bold).
 
 > Shall **I** | com**pare** | thee **to** | a **sum** | mer’s **day**?
 
-This is the underlying pattern, not a script for performance: most readers would put little weight on “to.” Line 3 pushes the other way:
+This is the underlying pattern, not a script for performance: most readers put little weight on “to.” Line 3 pushes the other way:
 
 > **Rough winds** | do **shake** | the **dar** | ling **buds** | of **May**
 
 “Rough winds” invites two heavy stresses where the pattern expects only one, so the line opens with a buffet.
 
-To keep the count at ten syllables, “heaven” in line 5 is squeezed into one (*heav’n*), a common habit in verse of the period.
-
 ## Context
 
-Sonnet 18 belongs to the group usually called the “Fair Youth” sonnets (1–126), generally read as addressed to a young man, although this poem never specifies the beloved’s sex. The first seventeen chiefly urge him to have children so that his beauty will survive. Sonnets 15–17 begin to suggest that verse might preserve him too (Sonnet 15 ends “I engraft you new”), but in Sonnet 18 poetry takes on the task alone.
+Sonnet 18 belongs to the so-called “Fair Youth” sonnets (1–126), generally read as addressed to a young man, although this poem never specifies the beloved’s sex. The first seventeen chiefly urge him to have children so that his beauty will survive. Sonnets 15–17 begin to suggest that verse might preserve him too (Sonnet 15 ends “I engraft you new”), but in Sonnet 18 poetry takes on the task alone.
 
-The boast that poetry can outlast death was already old. Horace claimed to have built “a monument more lasting than bronze” (*Odes* 3.30), and Ovid closed the *Metamorphoses* by predicting that he would live on through his fame. Both celebrate their own survival; Shakespeare’s sonnet offers the gift to someone else.
+The boast that poetry can outlast death was already old. Horace claimed to have built “a monument more lasting than bronze” (*Odes* 3.30), and Ovid closed the *Metamorphoses* by predicting that his fame would keep him alive. Both celebrate their own survival; Shakespeare’s sonnet offers the gift to someone else.
 
-The promise has come true in an odd way. The verse has lasted for centuries, but the beloved, never named and scarcely described, has never been identified for certain. The 1609 edition carries a dedication to a mysterious “Mr. W.H.”, signed with the initials of the publisher, Thomas Thorpe. Henry Wriothesley, Earl of Southampton, and William Herbert, Earl of Pembroke, are often proposed as the young man, but neither case is proven. The poem promised life to a person, and what it most vividly preserves may be the act of praising one.
+The promise has come true in an odd way. The verse has lasted for centuries, but the beloved, never named and scarcely described, has never been identified for certain. The 1609 edition carries a dedication to a mysterious “Mr. W.H.”, signed with the initials of the publisher, Thomas Thorpe. Henry Wriothesley, Earl of Southampton, and William Herbert, Earl of Pembroke, are often proposed as the young man, but neither case is proven. What the poem preserves most vividly may not be a person but the act of praising one.
 
 ## Questions to Consider
 
