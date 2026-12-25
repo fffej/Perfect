@@ -6,13 +6,13 @@
 
 **The big question:** what lasts, and who decides how we are remembered?
 
-**Before you read:** picture a statue built to make people afraid. What would its face look like? What might be written underneath? Jot down your answers. You will return to them at the end.
+**Before you read:** picture a statue built to make people afraid. What expression is on its face? What is written underneath? Jot down your answers. You will return to them at the end.
 
 ---
 
 ## The poem
 
-**First reading:** read it aloud, following the punctuation instead of pausing at the end of every line. Notice where your voice changes. (*Ozymandias* is often said *oz-ee-MAN-dee-us*, though in line 10 the last two syllables slide together to fit the rhythm. If a word puzzles you, see [Words and phrases](#words-and-phrases).)
+**First reading:** read it aloud, following the punctuation instead of pausing at the end of every line. Notice where your voice changes. (*Ozymandias* is often said *oz-ee-MAN-dee-us*, though in line 10 the last two syllables slide together to fit the rhythm.) If a word puzzles you, see [Words and phrases](#words-and-phrases).
 
 I met a traveller from an antique land,\
 Who said—“Two vast and trunkless legs of stone\
@@ -36,7 +36,7 @@ The lone and level sands stretch far away.”
 <details>
 <summary>Check your answer</summary>
 
-Two legs still stand in the desert. The face lies near them, shattered and half sunk in the sand. The pedestal, with its inscription, also survives. The legs are “trunkless”: there is no torso.
+Two legs still stand in the desert. Near them lies the face, shattered and half sunk in the sand. The pedestal and its inscription also survive. The legs are “trunkless”: there is no torso.
 
 </details>
 
@@ -71,22 +71,22 @@ The king addresses the “Mighty” directly, yet others now decide how he is he
 | 2 | *trunkless* | without a torso |
 | 4 | *visage* | face |
 | 6 | *Tell* | show, make clear |
-| 6 | *read* | understood (past tense, said “red” and rhyming with *fed*) |
+| 6 | *read* | understood (past tense, said “red”, rhyming with *fed*) |
 | 7 | *yet* | still |
-| 7 | *survive* | continue to exist; here also *outlive* |
+| 7 | *survive* | continue to exist; also *outlive* |
 | 7 | *stamped* | pressed or imprinted |
 | 8 | *mocked* | imitated or copied; also ridiculed |
 | 8 | *fed* | nourished |
 | 9 | *pedestal* | the base on which a statue stands |
-| 10 | *Ozymandias* | a Greek name for the pharaoh Ramesses II, derived from part of his throne name |
+| 10 | *Ozymandias* | a Greek name for the pharaoh Ramesses II, taken from part of his throne name |
 | 10 | *King of Kings* | the supreme ruler, above all other kings |
 | 11 | *Works* | great achievements, such as buildings and monuments |
 | 11 | *ye Mighty* | you powerful people, especially rulers |
 | 12 | *Nothing beside* | nothing else |
 | 12 | *Round* | around |
-| 12 | *decay* | the decayed remains |
+| 12 | *decay* | decayed remains |
 | 13 | *colossal* | gigantic (a *colossus* is a huge statue) |
-| 13 | *boundless* | without any limit |
+| 13 | *boundless* | without limit |
 | 14 | *lone and level* | empty and flat |
 
 ### How the poem moves
@@ -114,16 +114,16 @@ Sum up the poem in one sentence. Then trace where your eye is led, and compare y
 
 ### Untangling lines 6–8
 
-The grammar here is famously knotted. Try to work out three things: what is doing the telling, what *survives* what, and *whose* are the “hand” and the “heart”? If you get stuck, try reading *survive* as “outlive”.
+The grammar here is famously knotted. Work out three things: what is doing the telling, what *survives* what, and *whose* are the “hand” and the “heart”? If you get stuck, try reading *survive* as “outlive”.
 
 <details>
 <summary>Untie the knot</summary>
 
 The frown, lip and sneer do the telling. The key to the rest is that *survive* takes an object: the passions outlive the hand and the heart. *Them* in line 8 means the passions too. In plainer order:
 
-> The frown, lip and sneer show that the sculptor understood those passions well. The passions, stamped on lifeless stone, still outlive both the hand that mocked them and the heart that fed them.
+> The frown, lip and sneer show that the sculptor understood those passions well. The passions, stamped on lifeless stone, have outlived both the hand that mocked them and the heart that fed them.
 
-The hand is the sculptor’s. The heart is usually taken to be the king’s, feeding (nourishing) his own pride and scorn. Both men are gone, but the sneer remains.
+The hand is the sculptor’s. The heart is usually taken to be the king’s, nourishing his own pride and scorn. Both men are gone, but the sneer remains.
 
 “Mocked” matters here: in faithfully copying his ruler, the sculptor may also have been ridiculing him. The king may have ordered an image of command and received a portrait of arrogance.
 
@@ -144,7 +144,7 @@ The grandest claim in the poem is followed at once by its barest statement: “N
 <details>
 <summary>One way to answer</summary>
 
-The matching capitals invite us to compare them. The king points proudly to his “Works”; what the traveller finds is a “Wreck”. The second word seems to answer the first.
+The king points proudly to his “Works”; what the traveller finds is a “Wreck”. The second word seems to answer the first. Capitals appear elsewhere in the poem, so treat the visual link as support for this contrast rather than proof of it.
 
 </details>
 
@@ -156,7 +156,7 @@ A **sonnet** is a fourteen-line poem. This one is mainly in **iambic pentameter*
 
 After the disruptions earlier in the poem, this steady line sounds calm and unhurried, as flat and even as the sands it describes.
 
-The poem’s **rhyme scheme** (the pattern of line endings, with a new letter for each new rhyme) is *ABABACDCEDEFEF*. This interlocking pattern follows neither the Italian (Petrarchan) nor the English (Shakespearean) form but recalls both:
+The **rhyme scheme** (the pattern of line endings, with a new letter for each new rhyme) is *ABABACDCEDEFEF*:
 
 | Rhyme | Lines | Words |
 |---|---|---|
@@ -167,17 +167,22 @@ The poem’s **rhyme scheme** (the pattern of line endings, with a new letter fo
 | E | 9, 11, 13 | *appear, despair, bare* |
 | F | 12, 14 | *decay, away* |
 
-- As in an Italian sonnet, there is a turn (or ***volta***, a shift in direction) around line 9, where the first eight lines (the **octave**) give way to the last six (the **sestet**). Here the poem moves from the face to the inscription. The turn is gentle, since the same sentence carries on across it.
-- The alternating rhymes suggest the English form, though there is no closing couplet.
-- The rhyme *things* / *Kings* crosses the division between octave and sestet, binding the two together and pairing royalty with lifeless objects.
-- Some rhymes are only approximate, such as *stone* / *frown* and *appear* / *despair*.
+This interlocking pattern follows neither of the two best-known sonnet forms, but recalls both:
+
+- As in an **Italian (Petrarchan)** sonnet, there is a turn (***volta***, a shift in direction) around line 9, where the first eight lines (the **octave**) give way to the last six (the **sestet**). The poem moves from the face to the inscription. The turn is gentle, since one sentence carries on across it.
+- The alternating rhymes suggest the **English (Shakespearean)** form, though there is no closing couplet.
+
+The rhyme *things* / *Kings* crosses from octave to sestet, binding the two together and pairing royalty with lifeless objects. Some rhymes are only approximate, such as *stone* / *frown* and *appear* / *despair*.
 
 ### Sound and rhythm
 
-- **Stressed openings:** several lines disturb the expected beat by starting on a stressed syllable: “**Stand** in the desert” (line 3), “**Look** on my Works” (line 11), “**Noth**ing beside remains” (line 12).
-- **Harsh consonants:** the hard *c* sounds of “cold command” (line 5) give the king’s expression a cutting edge.
-- **A sudden stop:** the full stop after “Nothing beside remains” creates a strong pause within line 12 (a ***caesura***), puncturing the boast.
-- **A long release:** the final sentence then flows across the line endings (***enjambment***), while the **alliteration** (repeated opening sounds) of “boundless and bare” and “lone and level” helps to draw out an unbroken expanse.
+| Feature | Example | Effect to consider |
+|---|---|---|
+| **Stressed openings** | “**Stand** in the desert” (line 3), “**Look** on my Works” (line 11), “**Noth**ing beside remains” (line 12) | Each disturbs the expected beat and demands attention. |
+| **Harsh consonants** | the hard *c* sounds of “cold command” (line 5) | They give the king’s expression a cutting edge. |
+| **Caesura** (a pause within a line) | the full stop after “Nothing beside remains” | The sudden stop punctures the boast. |
+| **Enjambment** (a sentence running across line endings) | lines 12–14 | The final sentence flows on, like the view. |
+| **Alliteration** (repeated opening sounds) | “boundless and bare”, “lone and level” | The repetition helps to draw out an unbroken expanse. |
 
 ### Themes
 
@@ -195,7 +200,7 @@ Each reading below can be challenged. Test both sides against the text.
 
 **The poet and the contest.** Shelley was a political radical and a fierce critic of monarchy and tyranny. He wrote the poem in late 1817 in a friendly competition with the writer Horace Smith, who produced a sonnet on the same subject. Shelley’s poem first appeared in *The Examiner* on 11 January 1818, under the pen name “Glirastes” (“dormouse-lover”, a playful nod to his pet name for Mary Shelley). It was later collected in *Rosalind and Helen* (1819).
 
-**The king.** Ramesses II ruled Egypt for more than sixty years in the thirteenth century BCE and was a great builder of monuments. The inscription in the poem echoes one recorded by the ancient Greek historian Diodorus Siculus: “King of Kings am I, Osymandias. If anyone would know how great I am and where I lie, let him surpass one of my works.” Shelley keeps the royal title and the challenge, but replaces the invitation to surpass the king with a command to despair. What difference does that change make to the king’s character?
+**The king.** Ramesses II ruled Egypt for more than sixty years in the thirteenth century BCE and was a great builder of monuments. The poem’s inscription echoes one recorded by the ancient Greek historian Diodorus Siculus: “King of Kings am I, Osymandias. If anyone would know how great I am and where I lie, let him surpass one of my works.” Shelley keeps the royal title and the challenge, but replaces the invitation to surpass the king with a command to despair. What difference does that change make to the king’s character?
 
 <details>
 <summary>One way to answer</summary>
@@ -297,7 +302,7 @@ A strong paragraph makes a claim, quotes briefly and explains how particular wor
 
 Here is the stronger opening developed into a paragraph:
 
-> Shelley lets the setting defeat the king without any need for comment. The inscription’s capitalised “Works” promises something magnificent, but it is answered by the blunt statement that “Nothing beside remains.” The word “Nothing” cancels that promise, and its stressed first syllable makes the denial hard to miss. The full stop after “remains” then leaves a pause in the middle of line 12, as though there were simply nothing more to show. No one has to tell us that the king was wrong, because the empty space has already done so.
+> Shelley lets the setting defeat the king without any need for comment. The inscription’s command to “Look on my Works” promises something magnificent, but it is answered by the blunt statement that “Nothing beside remains.” The word “Nothing” cancels that promise, and its stressed first syllable makes the denial hard to miss. The full stop after “remains” then leaves a pause in the middle of line 12, as though there were simply nothing more to show. No one has to tell us that the king was wrong, because the empty space has already done so.
 
 **Your turn:** find the claim, the evidence, the explanation and the conclusion in this example.
 
@@ -305,13 +310,13 @@ Here is the stronger opening developed into a paragraph:
 <summary>Check your answer</summary>
 
 - **Claim:** the first sentence.
-- **Evidence:** “Works” and “Nothing beside remains.”
-- **Explanation:** how the capital letter, the word “Nothing”, its stress and the full stop shape the effect.
+- **Evidence:** “Look on my Works” and “Nothing beside remains.”
+- **Explanation:** how the word “Nothing”, its stress and the full stop shape the effect.
 - **Conclusion:** the last sentence, which links the details back to the claim.
 
 </details>
 
-**Push further:** how might someone disagree with this paragraph? Write one sentence that challenges it, using evidence from the poem.
+**Push further:** write one sentence that challenges this paragraph, using evidence from the poem.
 
 <details>
 <summary>Compare with one possible challenge</summary>
@@ -349,6 +354,6 @@ For example, you might begin:
 > Its doorway lies beneath a drift of sand,\
 > and where the counter stood, a fox is sleeping.
 
-**Then check:** read your lines aloud. If any line explains what the reader should think, try cutting it or replacing it with something the reader can see.
+**Then check:** read your lines aloud. If any line explains what the reader should think, cut it or replace it with something the reader can see.
 
-**One last look:** return to the statue you imagined before reading. How does it compare with Shelley’s? Would you now change its face, its inscription or its surroundings? Why? Then answer the big question in a sentence: what lasts, and who decides how we are remembered?
+**One last look:** return to the statue you imagined before reading. How does it compare with Shelley’s? Would you now change its expression, its inscription or its surroundings? Why? Finally, answer the big question in a sentence: what lasts, and who decides how we are remembered?
