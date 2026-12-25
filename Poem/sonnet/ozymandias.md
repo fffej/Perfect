@@ -10,7 +10,7 @@
 
 **How to use it:** try each question before opening the answer beneath it. Answers to interpretive questions are suggestions, so disagree with them if the text lets you.
 
-**Short on time?** Read the poem, try [First responses](#first-responses) and [lines 6–8](#untangling-lines-68), then finish with [One last look](#one-last-look).
+**Short on time?** Read [the poem](#the-poem), try [First responses](#first-responses) and [lines 6–8](#untangling-lines-68), then finish with [One last look](#one-last-look).
 
 ---
 
@@ -51,13 +51,15 @@ The lone and level sands stretch far away.”
 | 8 | *mocked* | imitated or copied; also ridiculed |
 | 8 | *fed* | nourished |
 | 9 | *pedestal* | the base on which a statue stands |
-| 10 | *Ozymandias* | a Greek form of a royal name of the pharaoh Ramesses II (to keep the rhythm, say *oz-ee-MAN-dyus*) |
+| 10 | *Ozymandias* | a Greek form of a royal name of the pharaoh Ramesses II |
 | 10 | *King of Kings* | the supreme ruler, above all other kings |
 | 11 | *ye Mighty* | you powerful people, especially rulers |
 | 12 | *Nothing beside* | nothing else |
 | 12 | *decay* | decayed remains |
 | 13 | *colossal* | gigantic |
 | 14 | *lone* | lonely, empty of other things |
+
+**Saying the name:** to keep the rhythm, try *oz-ee-MAN-dyus*.
 
 ---
 
@@ -253,7 +255,11 @@ Which of these readings do you find strongest? Test each one, and the objection 
 
 **The poet and the contest.** Shelley was a political radical and a fierce critic of monarchy and tyranny. He wrote the poem in late 1817 in a friendly competition with the writer Horace Smith, who produced a sonnet on the same subject. Shelley’s poem first appeared in *The Examiner* on 11 January 1818, under the pen name “Glirastes” (“dormouse-lover”, a playful nod to his pet name for Mary Shelley). It was later collected in *Rosalind and Helen* (1819).
 
-**The king.** Ramesses II ruled Egypt for more than sixty years in the thirteenth century BCE and was a great builder of monuments. The ancient Greek historian Diodorus Siculus recorded an inscription that the poem’s words echo: “King of Kings am I, Osymandias. If anyone would know how great I am and where I lie, let him surpass one of my works.” Shelley keeps the royal title and the challenge, but replaces the invitation to surpass the king with a command to despair. What difference does that make to the king’s character?
+**The king.** Ramesses II ruled Egypt for more than sixty years in the thirteenth century BCE and was a great builder of monuments. The ancient Greek historian Diodorus Siculus recorded an inscription that the poem’s words echo:
+
+> “King of Kings am I, Osymandias. If anyone would know how great I am and where I lie, let him surpass one of my works.”
+
+Shelley keeps the royal title and the challenge, but replaces the invitation to surpass the king with a command to despair. What difference does that make to the king’s character?
 
 <details>
 <summary>One way to answer</summary>
@@ -321,11 +327,11 @@ Smith carries the lesson forward to his readers’ own city. Shelley leaves us i
 
 1. What do the details of the face (lines 4–8) suggest about the sculptor’s attitude to his ruler? Which words support your view?
 2. How does hearing the story secondhand affect your sense of the king?
+3. The traveller is never named, and nor is his “antique land”. What does the poem gain or lose by leaving them vague?
 
 **Testing the structure**
 
-3. Why might Shelley place the inscription after the description of the broken statue? How would the effect change if it came first?
-4. The statue has broken, yet we are still reading the king’s words. Does the poem suggest that words last longer than stone?
+4. Why might Shelley place the inscription after the description of the broken statue? How would the effect change if it came first?
 
 **Making a judgement**
 
@@ -337,8 +343,8 @@ Smith carries the lesson forward to his readers’ own city. Shelley leaves us i
 
 1. Weigh “well those passions read” against “mocked”. Is the sculptor admiring, critical or simply accurate?
 2. Consider whether distance makes the king seem mysterious, small or both.
-3. Think about what you already know by the time you hear the king’s boast.
-4. Compare what the words were meant to do with what they do now. Has their survival helped the king?
+3. Try adding a real name and place to line 1. What changes?
+4. Think about what you already know by the time you hear the king’s boast.
 5. Consider which of your candidates still has an effect on a reader today.
 6. Decide whether you prefer to be told a connection or to discover it.
 
@@ -354,6 +360,8 @@ A strong paragraph makes a claim, quotes briefly and explains how particular wor
 Here is the stronger opening developed into a paragraph:
 
 > Shelley lets the setting defeat the king without any need for comment. The inscription’s command to “Look on my Works” promises something magnificent, but it is answered by the blunt statement that “Nothing beside remains.” The word “Nothing” cancels that promise, and its stressed first syllable makes the denial hard to miss. The full stop after “remains” then leaves a pause in the middle of line 12, as though there were simply nothing more to show. No one has to tell us that the king was wrong, because the empty space has already done so.
+
+**Take it apart:** label the claim, the evidence, the explanation and the conclusion. Which sentence does the most work?
 
 **Push back:** write one sentence that challenges this paragraph, using evidence from the poem.
 
