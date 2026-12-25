@@ -9,14 +9,14 @@ Could frame thy fearful symmetry?
 Under what seas, what starless skies,
 Smouldered first thy furnace eyes?
 Who reached bare-handed through the black,
-Cupped the coal, nor snatched it back?
+And bore that coal, and burned, nor drew back?
 
-Who bent the ribs to cage that heat?
+Who bent the ribs to cage such heat?
 Who strung the hocks and hushed the feet?
 And when thy heart began to drum,
 What hammer, hearing it, fell dumb?
 
-Who whet the claw, and bade it keep
+Who honed the claw, and bade it keep
 Sheathed in a paw as soft as sleep?
 Who drew thee, hissing, from the stream,
 Barred by the tongs and robed in steam?
