@@ -1,13 +1,14 @@
 /*
  * Duff's device (Tom Duff, 1983).
  *
- * duff_copy() copies `count` shorts from `from` to `to`, unrolled eight ways.
+ * duff_copy() copies `count` shorts from `from` to `to`, unrolled UNROLL ways.
  * The switch jumps into the middle of the do-while, so the leftover
  * (count % UNROLL) copies run first, then the loop runs full passes of UNROLL.
- * The ranges must not overlap, which `restrict` expresses.
+ * The two ranges must not overlap; `restrict` tells the compiler so.
  */
 #include <stddef.h>
 #include <stdio.h>
+#include <stdlib.h>
 
 enum {
     UNROLL  = 8,
@@ -16,11 +17,12 @@ enum {
     BUF_LEN = GUARD + MAX_LEN + GUARD
 };
 
-#define SENTINEL ((short)0x5A5A)    /* outside the source value range below */
+/* Source values run from -50 to 67, so this value never appears in the source. */
+#define SENTINEL ((short)0x5A5A)
 
 static void duff_copy(short *restrict to, const short *restrict from, size_t count)
 {
-    /* With count == 0 the do-while would run once, and --passes would wrap. */
+    /* With count == 0 the do-while would still run once, and --passes would wrap. */
     if (count == 0)
         return;
 
@@ -91,15 +93,23 @@ int main(void)
     for (size_t i = 0; i < MAX_LEN; i++)
         source[i] = (short)((int)i * 3 - 50);
 
+    for (size_t i = 0; i < MAX_LEN; i++) {
+        if (source[i] == SENTINEL) {
+            fprintf(stderr, "source[%zu] collides with SENTINEL\n", i);
+            return EXIT_FAILURE;
+        }
+    }
+
     /* Test every count from 0 to MAX_LEN so that all eight remainders
      * are hit, with multiple passes for each. */
     for (size_t n = 0; n <= MAX_LEN; n++)
         failures += check_copy(n);
 
-    if (failures == 0)
+    if (failures == 0) {
         printf("all copy sizes 0..%d passed\n", MAX_LEN);
-    else
-        fprintf(stderr, "%d failure(s)\n", failures);
+        return EXIT_SUCCESS;
+    }
 
-    return failures == 0 ? 0 : 1;
+    fprintf(stderr, "%d failure(s)\n", failures);
+    return EXIT_FAILURE;
 }
