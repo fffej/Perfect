@@ -29,10 +29,12 @@ modern Bernoulli numbers (B0, B1 and the odd-numbered ones, which are zero from
 B3 onwards) are not printed.
 
 Requires Python 3.8 or later. To print the first seven numbers, to label them
-the modern way, or to run the examples in the docstrings:
+the modern way, to show the equation that gives each one, or to run the
+examples in the docstrings:
 
     python3 <this file> 7
     python3 <this file> --modern 7
+    python3 <this file> --working
     python3 -m doctest -v <this file>
 """
 
@@ -99,8 +101,8 @@ def _bernoulli_numbers() -> Iterator[Fraction]:
 
         0 = A0 + A1*B1 + A3*B3 + ... + A(2n-3)*B(2n-3) + B(2n-1)
 
-    where A0 = -1/2 * (2n-1)/(2n+1), and the other coefficients come from
-    `_coefficients`. For example:
+    where A0 comes from `_constant_term`, and the other coefficients come
+    from `_coefficients`. For example:
 
         n = 1:  0 = -1/6 + B1                              so B1 = 1/6
         n = 2:  0 = -3/10 + 2*B1 + B3                      so B3 = -1/30
@@ -121,14 +123,22 @@ def _bernoulli_numbers() -> Iterator[Fraction]:
     """
     earlier: list[Fraction] = []  # B1, B3, ..., B(2n-3)
     for n in count(1):
-        a0 = Fraction(-(2 * n - 1), 2 * (2 * n + 1))
         # The products A1*B1, A3*B3, ..., A(2n-3)*B(2n-3).
         products = (a * b for a, b in zip(_coefficients(n), earlier))
 
         # B(2n-1) has a coefficient of 1, so it is what balances the sum.
-        value = -sum(products, a0)
+        value = -sum(products, _constant_term(n))
         earlier.append(value)
         yield value
+
+
+def _constant_term(n: int) -> Fraction:
+    """Return A0 = -1/2 * (2n-1)/(2n+1).
+
+    >>> str(_constant_term(4))
+    '-7/18'
+    """
+    return Fraction(-(2 * n - 1), 2 * (2 * n + 1))
 
 
 def _coefficients(n: int) -> Iterator[Fraction]:
@@ -161,6 +171,21 @@ def _coefficients(n: int) -> Iterator[Fraction]:
             (2 * n - k) * (2 * n - k - 1),
             (k + 2) * (k + 3),
         )
+
+
+def _equation(labels: Sequence[str]) -> str:
+    """Write out the relation that determines the last number in `labels`.
+
+    >>> _equation(["B1", "B3", "B5", "B7"])
+    '0 = -7/18 + 4*B1 + 14*B3 + (28/3)*B5 + B7'
+    """
+    n = len(labels)
+    terms = [str(_constant_term(n))]
+    for a, label in zip(_coefficients(n), labels):
+        factor = str(a) if a.denominator == 1 else f"({a})"
+        terms.append(f"{factor}*{label}")
+    terms.append(labels[-1])
+    return "0 = " + " + ".join(terms)
 
 
 def _non_negative_int(text: str) -> int:
@@ -220,6 +245,7 @@ def _build_parser() -> argparse.ArgumentParser:
             f"  %(prog)s             print B1 through B{default_last}\n"
             "  %(prog)s 7           print B1 through B13\n"
             "  %(prog)s --modern 7  print the same values as B2 through B14\n"
+            "  %(prog)s --working   also show the equation behind each one\n"
             "\n"
             "Each number takes more work than the one before. Press Ctrl-C\n"
             "to stop a long run."
@@ -240,6 +266,11 @@ def _build_parser() -> argparse.ArgumentParser:
         action="store_true",
         help="label the results B2, B4, B6, ... as is usual today",
     )
+    parser.add_argument(
+        "--working",
+        action="store_true",
+        help="before each result, show the equation that determines it",
+    )
     return parser
 
 
@@ -256,6 +287,11 @@ def main(argv: Sequence[str] | None = None) -> None:
     >>> main(["--modern", "2"])
     B2 = 1/6
     B4 = -1/30
+    >>> main(["--working", "2"])
+        0 = -1/6 + B1
+    B1 = 1/6
+        0 = -3/10 + 2*B1 + B3
+    B3 = -1/30
     >>> main(["0"])
 
     The equals signs line up when the labels differ in length:
@@ -274,10 +310,14 @@ def main(argv: Sequence[str] | None = None) -> None:
     indices = range(first_index, first_index + 2 * args.how_many, 2)
     # Pad every index to the width of the largest one.
     width = len(str(indices[-1])) if indices else 0
+    labels: list[str] = []
     with _unlimited_int_digits():
         # The finite range goes first so that zip stops without computing
         # one number too many.
         for index, value in zip(indices, _bernoulli_numbers()):
+            labels.append(f"B{index}")
+            if args.working:
+                print(f"    {_equation(labels)}")
             print(f"B{index:<{width}} = {value}", flush=True)
 
 
