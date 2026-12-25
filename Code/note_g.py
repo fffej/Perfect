@@ -39,13 +39,13 @@ DEFAULT_COUNT: Final = 4
 DEFAULT_DIGITS: Final = 6
 
 
-def _vanishes(m: int) -> bool:
+def _is_forced_zero(m: int) -> bool:
     """Return True if the modern Bernoulli number B_m is zero by definition.
 
     B_m is zero for every odd m >= 3. B_1 is excluded because it is -1/2 and
     is produced by the recurrence like any other value.
 
-    >>> [m for m in range(8) if _vanishes(m)]
+    >>> [m for m in range(8) if _is_forced_zero(m)]
     [3, 5, 7]
     """
     return m >= 3 and m % 2 == 1
@@ -66,8 +66,8 @@ def bernoulli_up_to(m_max: int) -> list[Fraction]:
     B_1 = -1/2. The sign convention is a consequence of the identity rather
     than an extra choice.
 
-    Values B_m with m >= 3 and m odd are zero, so they are set directly and
-    skipped in the sum.
+    Values B_m with m >= 3 and m odd are zero, so they are set directly.
+    Zero terms contribute nothing to the sum, so they are skipped there too.
 
     >>> [str(b) for b in bernoulli_up_to(4)]
     ['1', '-1/2', '1/6', '0', '-1/30']
@@ -86,11 +86,11 @@ def bernoulli_up_to(m_max: int) -> list[Fraction]:
 
     b: list[Fraction] = [Fraction(1)]  # B_0
     for m in range(1, m_max + 1):
-        if _vanishes(m):
+        if _is_forced_zero(m):
             b.append(Fraction(0))
             continue
         total = sum(
-            (comb(m + 1, j) * b[j] for j in range(m) if not _vanishes(j)),
+            (comb(m + 1, j) * b[j] for j in range(m) if b[j]),
             Fraction(0),
         )
         b.append(-total / (m + 1))
@@ -101,9 +101,8 @@ def note_g(n: int) -> list[Fraction]:
     """Return the first n Note G values: modern B_2, B_4, ..., B_{2n}.
 
     The recurrence needs every lower index, so this computes B_0 through B_{2n}
-    and keeps the even-indexed values from B_2 onward. Cost grows quickly with
-    n because the numerators and denominators grow, so this is intended for
-    modest n.
+    and keeps the even-indexed values from B_2 onward. Numerators and
+    denominators grow quickly with n, so this is intended for modest n.
 
     >>> [str(b) for b in note_g(3)]
     ['1/6', '-1/30', '1/42']
@@ -217,7 +216,8 @@ def main(argv: Sequence[str] | None = None) -> None:
     >>> main(["0"])
     """
     parser = argparse.ArgumentParser(
-        description="Print the Bernoulli numbers from Ada Lovelace's Note G."
+        prog="note_g.py",
+        description="Print the Bernoulli numbers from Ada Lovelace's Note G.",
     )
     parser.add_argument(
         "n",
