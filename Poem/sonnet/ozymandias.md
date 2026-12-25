@@ -21,7 +21,7 @@ The lone and level sands stretch far away.”
 
 ## In brief
 
-A traveller describes a broken statue in an empty desert. Its inscription orders the mighty to look on the king’s works and despair, but there are no works left to see. A monument built to display power now displays its loss.
+A traveller describes a broken statue in an empty desert. Its inscription tells the mighty to look on the king’s works and despair, but there are no works left to see. A monument built to display power now displays its loss.
 
 ## Words and phrases
 
@@ -62,7 +62,7 @@ The grammar is famously knotted. In plainer order:
 
 > The frown, lip and sneer show that the sculptor read those passions well. The passions, stamped on lifeless stone, still outlive both the hand that mocked them and the heart that fed them.
 
-The hand is usually taken to be the sculptor’s and the heart the king’s. Both men are gone, but the sneer remains. “Mocked” matters here: in faithfully copying his ruler, the sculptor may also have been exposing him. The king paid for a display of command; he may have received a portrait of his arrogance.
+The hand is usually taken to be the sculptor’s and the heart the king’s. Both men are gone, but the sneer remains. “Mocked” matters here: in faithfully copying his ruler, the sculptor may also have been exposing him. The king may have paid for a display of command and received a portrait of his arrogance.
 
 ### The irony of line 11
 
@@ -80,7 +80,7 @@ The poem has fourteen lines, mainly in iambic pentameter: five beats to a line, 
 
 > the **LONE** | and **LEV** | el **SANDS** | stretch **FAR** | a**WAY**
 
-Its interlocking rhyme scheme follows neither the Italian nor the English pattern but recalls both:
+Its interlocking rhyme scheme (*ABABACDCEDEFEF*) follows neither the Italian nor the English pattern but recalls both:
 
 | Rhyme | Lines | Words |
 |---|---|---|
