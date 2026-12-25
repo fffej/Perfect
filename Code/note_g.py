@@ -3,8 +3,8 @@
 Note G, one of the notes appended to Lovelace's translation of Menabrea's memoir
 on the Analytical Engine, describes a program for computing Bernoulli numbers.
 Its subscripts are shifted relative to the modern convention: Note G's B_1, B_3,
-B_5, ... are the modern B_2, B_4, B_6, ... All values use exact rational
-arithmetic (fractions.Fraction), so there is no floating-point error.
+B_5, ... are the modern B_2, B_4, B_6, ... All arithmetic uses exact rational
+numbers (fractions.Fraction), so there is no floating-point error.
 
 Usage:
     python note_g.py [N]
@@ -31,6 +31,7 @@ __all__ = [
     "bernoulli_up_to",
     "note_g",
     "format_row",
+    "format_rows",
     "non_negative_int",
     "main",
 ]
@@ -65,8 +66,7 @@ def bernoulli_up_to(m_max: int) -> list[Fraction]:
     At m = 1 this reads 1 + 2*B_1 = 0, so it forces B_1 = -1/2. The sign
     convention follows from the identity rather than being a separate choice.
 
-    Odd B_m with m >= 3 are set to zero directly. Zero terms add nothing to
-    the sum, so they are skipped there as well.
+    Odd B_m with m >= 3 are set to zero directly, without running the sum.
 
     >>> [str(b) for b in bernoulli_up_to(4)]
     ['1', '-1/2', '1/6', '0', '-1/30']
@@ -89,7 +89,7 @@ def bernoulli_up_to(m_max: int) -> list[Fraction]:
             b.append(Fraction(0))
             continue
         total = sum(
-            (comb(m + 1, j) * b[j] for j in range(m) if b[j]),
+            (comb(m + 1, j) * b[j] for j in range(m)),
             Fraction(0),
         )
         b.append(-total / (m + 1))
@@ -180,6 +180,17 @@ def format_row(k: int, value: Fraction) -> str:
     )
 
 
+def format_rows(values: Sequence[Fraction]) -> list[str]:
+    """Format a sequence of Note G values, numbering them from k=1.
+
+    >>> format_rows([Fraction(1, 6)])
+    ['Ada B_1 = standard B_2 = 1/6  (~0.166667)']
+    >>> format_rows([])
+    []
+    """
+    return [format_row(k, value) for k, value in enumerate(values, start=1)]
+
+
 def non_negative_int(text: str) -> int:
     """Parse a non-negative integer for use as an argparse type.
 
@@ -227,8 +238,8 @@ def main(argv: Sequence[str] | None = None) -> None:
     )
     args = parser.parse_args(argv)
 
-    for k, value in enumerate(note_g(args.n), start=1):
-        print(format_row(k, value))
+    for line in format_rows(note_g(args.n)):
+        print(line)
 
 
 if __name__ == "__main__":
