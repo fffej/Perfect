@@ -7,12 +7,12 @@ import os
 import sys
 from collections.abc import Iterator, Sequence
 from fractions import Fraction
-from itertools import islice
+from itertools import count, islice
 from math import comb
 
 
-def note_g(count: int) -> list[Fraction]:
-    """Return the first `count` Bernoulli numbers in Lovelace's numbering.
+def note_g(how_many: int) -> list[Fraction]:
+    """Return the first `how_many` Bernoulli numbers in Lovelace's numbering.
 
     Her B1, B3, B5, ... are the modern B2, B4, B6, ...
 
@@ -23,11 +23,11 @@ def note_g(count: int) -> list[Fraction]:
     >>> note_g(-1)
     Traceback (most recent call last):
         ...
-    ValueError: count must be non-negative
+    ValueError: how_many must be non-negative
     """
-    if count < 0:
-        raise ValueError("count must be non-negative")
-    return list(islice(_bernoulli_numbers(), count))
+    if how_many < 0:
+        raise ValueError("how_many must be non-negative")
+    return list(islice(_bernoulli_numbers(), how_many))
 
 
 def _bernoulli_numbers() -> Iterator[Fraction]:
@@ -35,8 +35,8 @@ def _bernoulli_numbers() -> Iterator[Fraction]:
     earlier: list[Fraction] = []
     while True:
         value = _next_bernoulli(earlier)
-        earlier.append(value)
         yield value
+        earlier.append(value)
 
 
 def _next_bernoulli(earlier: Sequence[Fraction]) -> Fraction:
@@ -47,12 +47,12 @@ def _next_bernoulli(earlier: Sequence[Fraction]) -> Fraction:
         0 = A0 + A1*B1 + A3*B3 + ... + A(2n-3)*B(2n-3) + B(2n-1)
 
     where
-        A0 = -1/2 * (2n-1)/(2n+1)
-        A1 = 2n/2
-        A3 = 2n(2n-1)(2n-2) / (2*3*4), and so on.
 
-    In general, for k = 1, 3, 5, ..., A(k) = C(2n, k) / (k+1), where C is the
-    binomial coefficient.
+        A0 = -1/2 * (2n-1)/(2n+1)
+        A(k) = C(2n, k) / (k+1)   for k = 1, 3, 5, ...
+
+    and C is the binomial coefficient. For example, A1 = 2n/2 and
+    A3 = 2n(2n-1)(2n-2) / (2*3*4).
 
     Fractions keep the results exact, with no floating-point rounding.
 
@@ -67,16 +67,13 @@ def _next_bernoulli(earlier: Sequence[Fraction]) -> Fraction:
     # often called the first computer bug. This is the corrected order.
     a0 = Fraction(-(2 * n - 1), 2 * (2 * n + 1))
 
-    known_terms = sum(
-        (
-            Fraction(comb(2 * n, k), k + 1) * b_k
-            for k, b_k in zip(range(1, 2 * n - 1, 2), earlier)
-        ),
-        start=Fraction(0),
+    known_terms = (
+        Fraction(comb(2 * n, k), k + 1) * b_k
+        for k, b_k in zip(count(1, 2), earlier)
     )
 
     # B(2n-1) has a coefficient of 1, so it is what balances the sum.
-    return -(a0 + known_terms)
+    return -sum(known_terms, start=a0)
 
 
 def _non_negative_int(text: str) -> int:
@@ -86,7 +83,7 @@ def _non_negative_int(text: str) -> int:
     except ValueError:
         raise argparse.ArgumentTypeError(f"not an integer: {text!r}") from None
     if value < 0:
-        raise argparse.ArgumentTypeError("count must be non-negative")
+        raise argparse.ArgumentTypeError("must be non-negative")
     return value
 
 
@@ -118,8 +115,8 @@ def main(argv: Sequence[str] | None = None) -> None:
         sys.set_int_max_str_digits(0)
 
     values = islice(_bernoulli_numbers(), args.count)
-    for n, value in enumerate(values, start=1):
-        print(f"B{2 * n - 1} = {value}", flush=True)
+    for index, value in zip(count(1, 2), values):
+        print(f"B{index} = {value}", flush=True)
 
 
 if __name__ == "__main__":
