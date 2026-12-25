@@ -118,7 +118,7 @@ The king addresses the “Mighty” directly, yet others now decide how he is he
 
 The grammar here is famously knotted. Take it one step at a time:
 
-1. What is doing the telling? (Look back to line 5 and earlier.)
+1. What is doing the telling? (Look back to lines 4–5.)
 2. What *survives* what? (*Survive* can mean “outlive”.)
 3. Whose are the “hand” and the “heart”?
 
@@ -126,7 +126,7 @@ The grammar here is famously knotted. Take it one step at a time:
 <summary>Untie the knot</summary>
 
 1. The frown, lip and sneer do the telling.
-2. The passions outlive the hand and the heart. (*Them* in line 8 means the passions, and is also understood after *fed*.)
+2. The passions outlive the hand and the heart. (*Them* in line 8 means the passions, and is also understood after *fed*: the heart fed them.)
 3. The hand is the sculptor’s. The heart is usually taken to be the king’s, nourishing his own pride and scorn.
 
 In plainer order:
@@ -146,7 +146,7 @@ Find the verbs. Which describe the past, and which the present? What has stopped
 <details>
 <summary>One way to answer</summary>
 
-The meeting is in the past (“met”, “said”), and so are the actions of the sculptor and the heart (“read”, “mocked”, “fed”). The ruin is described in the present: the legs “Stand”, the face “lies”, the passions “survive” and the sands “stretch”. The people have finished acting, but the scene they left behind goes on. Even the king’s “My name is” is still in the present tense, although he is not.
+The meeting is in the past (“met”, “said”), and so are the actions of the sculptor and the heart (“read”, “mocked”, “fed”). The ruin is described in the present: the legs “Stand”, the face “lies”, the passions “survive” and the sands “stretch”. The people have finished acting, but the scene they left behind goes on. Even the inscription still says “My name is”, as if the king were there to say it.
 
 </details>
 
@@ -192,7 +192,7 @@ This steady line sounds calm and unhurried, as flat and even as the sands it des
 <details>
 <summary>Check your answer</summary>
 
-“**Stand** in the desert”, “**Look** on my Works” and “**Noth**ing beside remains” each begin on a stress. This disturbs the expected beat and demands attention. Line 12 can be heard to do it twice, with another early stress just after the full stop: “**Round** the decay”.
+“**Stand** in the desert”, “**Look** on my Works” and “**Noth**ing beside remains” each begin on a stress. This disturbs the expected beat and demands attention. In line 12 you may hear the same effect again just after the full stop: “**Round** the decay”.
 
 Listen, too, for the hard *c* sounds of “cold command” (line 5), which give the king’s expression a cutting edge.
 
@@ -200,7 +200,7 @@ Listen, too, for the hard *c* sounds of “cold command” (line 5), which give 
 
 ### A restless sonnet
 
-A **sonnet** is a fourteen-line poem. Work out this one’s **rhyme scheme** (the pattern of line endings, with a new letter for each new rhyme). Which rhymes are only approximate?
+A **sonnet** is traditionally a fourteen-line poem with a set pattern of rhyme. Work out this one’s **rhyme scheme** (the pattern of line endings, with a new letter for each new rhyme). Which rhymes are only approximate?
 
 <details>
 <summary>Check your answer</summary>
