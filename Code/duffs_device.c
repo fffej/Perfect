@@ -21,28 +21,29 @@ enum {
     BUF_LEN = GUARD + MAX_LEN + GUARD
 };
 
-/* The case labels in duff_copy() are written for exactly UNROLL copies per pass. */
+/* The case labels in duff_copy() are written for exactly UNROLL == 8. */
 _Static_assert(UNROLL == 8, "duff_copy's case labels assume UNROLL == 8");
 
 /* Source value i is SRC_STEP * i + SRC_OFFSET, for i in [0, MAX_LEN). */
 #define SRC_STEP   3
 #define SRC_OFFSET (-50)
+#define SRC_MAX    (SRC_STEP * (MAX_LEN - 1) + SRC_OFFSET)
 
 /* Must fit in a short and lie outside the range of source values. */
 #define SENTINEL ((short)12345)
-#define SRC_MAX  (SRC_STEP * (MAX_LEN - 1) + SRC_OFFSET)
-_Static_assert(SENTINEL > SRC_MAX, "SENTINEL must be outside the source range");
+_Static_assert(SENTINEL > SRC_MAX, "SENTINEL must be above the source range");
 
 static short source[MAX_LEN];
 
 static void duff_copy(short *restrict to, const short *restrict from, size_t count)
 {
-    /* With count == 0 the do-while would still run once, and --passes would wrap. */
+    /* Must be checked first: the do-while body would otherwise run once,
+     * and passes would wrap around. */
     if (count == 0)
         return;
 
-    /* Full passes through the unrolled loop, rounded up. Written this way
-     * rather than (count + UNROLL - 1) / UNROLL so it cannot overflow. */
+    /* Passes through the unrolled loop, rounded up. Written this way rather
+     * than (count + UNROLL - 1) / UNROLL so it cannot overflow. */
     size_t passes = count / UNROLL + (count % UNROLL != 0);
 
     /* Every case falls through on purpose. */
@@ -65,13 +66,12 @@ static void fill_source(void)
         source[i] = (short)((int)i * SRC_STEP + SRC_OFFSET);
 }
 
-/* Copies n shorts into the middle of a guarded buffer and returns the number
- * of mismatches or stray writes. */
-static int check_copy(size_t n)
+/* Copies n shorts into the middle of a guarded buffer. Reports the first
+ * problem found and returns 1, or returns 0 if the copy is correct. */
+static int check_length(size_t n)
 {
     short buf[BUF_LEN];
     short *dst = buf + GUARD;
-    int failures = 0;
 
     for (size_t i = 0; i < BUF_LEN; i++)
         buf[i] = SENTINEL;
@@ -81,45 +81,44 @@ static int check_copy(size_t n)
     for (size_t i = 0; i < BUF_LEN; i++) {
         if (i < GUARD) {
             if (buf[i] != SENTINEL) {
-                fprintf(stderr, "count %zu: wrote before start at offset %zu\n",
+                fprintf(stderr, "count %zu: wrote before start (guard offset %zu)\n",
                         n, i);
-                failures++;
+                return 1;
             }
         } else if (i < GUARD + n) {
             size_t k = i - GUARD;
             if (buf[i] != source[k]) {
                 fprintf(stderr, "count %zu: dst[%zu] = %hd, expected %hd\n",
                         n, k, buf[i], source[k]);
-                failures++;
+                return 1;
             }
-        } else {
-            if (buf[i] != SENTINEL) {
-                fprintf(stderr, "count %zu: wrote past end at offset %zu\n",
-                        n, i - GUARD - n);
-                failures++;
-            }
+        } else if (buf[i] != SENTINEL) {
+            fprintf(stderr, "count %zu: wrote past end (offset %zu)\n",
+                    n, i - GUARD - n);
+            return 1;
         }
     }
 
-    return failures;
+    return 0;
 }
 
 int main(void)
 {
-    int failures = 0;
+    int failing_lengths = 0;
 
     fill_source();
 
     /* Every length from 0 to MAX_LEN, so all UNROLL remainders are hit,
      * each with several passes. */
     for (size_t n = 0; n <= MAX_LEN; n++)
-        failures += check_copy(n);
+        failing_lengths += check_length(n);
 
-    if (failures == 0) {
-        printf("all copy sizes 0..%d passed\n", MAX_LEN);
+    if (failing_lengths == 0) {
+        printf("duff_copy: all copy sizes 0..%d passed\n", MAX_LEN);
         return EXIT_SUCCESS;
     }
 
-    fprintf(stderr, "%d failure(s)\n", failures);
+    fprintf(stderr, "duff_copy: %d of %d sizes failed\n",
+            failing_lengths, MAX_LEN + 1);
     return EXIT_FAILURE;
 }
