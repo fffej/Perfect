@@ -40,18 +40,6 @@ DEFAULT_COUNT: Final = 4
 DEFAULT_DIGITS: Final = 6
 
 
-def _is_forced_zero(m: int) -> bool:
-    """Return True if the modern Bernoulli number B_m is zero by definition.
-
-    B_m is zero for every odd m >= 3. B_1 is not forced: it equals -1/2 and
-    comes out of the recurrence like any other value.
-
-    >>> [m for m in range(8) if _is_forced_zero(m)]
-    [3, 5, 7]
-    """
-    return m >= 3 and m % 2 == 1
-
-
 def bernoulli_up_to(m_max: int) -> list[Fraction]:
     """Return [B_0, B_1, ..., B_m_max] as exact Fractions.
 
@@ -64,14 +52,15 @@ def bernoulli_up_to(m_max: int) -> list[Fraction]:
         B_m = -(sum_{j<m} C(m+1, j) * B_j) / (m + 1).
 
     At m = 1 this reads 1 + 2*B_1 = 0, so it forces B_1 = -1/2. That is the
-    sign convention used here.
-
-    Odd B_m with m >= 3 are set to zero directly, without running the sum.
+    sign convention used here. The odd-indexed values B_3, B_5, ... come out
+    as exactly zero from the same recurrence, so no special case is needed.
 
     >>> [str(b) for b in bernoulli_up_to(4)]
     ['1', '-1/2', '1/6', '0', '-1/30']
     >>> [str(b) for b in bernoulli_up_to(0)]
     ['1']
+    >>> [str(b) for b in bernoulli_up_to(7)][3::2]
+    ['0', '0', '0']
     >>> b = bernoulli_up_to(8)
     >>> all(
     ...     sum(comb(m + 1, j) * b[j] for j in range(m + 1)) == 0
@@ -88,9 +77,6 @@ def bernoulli_up_to(m_max: int) -> list[Fraction]:
 
     b: list[Fraction] = [Fraction(1)]  # B_0
     for m in range(1, m_max + 1):
-        if _is_forced_zero(m):
-            b.append(Fraction(0))
-            continue
         total = sum(
             (comb(m + 1, j) * b[j] for j in range(m)),
             Fraction(0),
