@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="400" height="300" viewBox="0 0 400 300" role="img" aria-labelledby="title desc">
   <title id="title">Cottage from golden hour to twilight</title>
-  <desc id="desc">A cozy cottage clad in ivy and climbing roses, with candlelit windows, a stone-arched fanlit door, twinkling string lights, a swinging rooster weathervane and a smoking chimney, beside a lantern-lit path and nodding sunflowers. By day, a soft rainbow fades over the hills, swallows swoop, cloud shadows glide over the meadows and dew sparkles on the lawn. The sun slowly sets, the clouds blush pink, the snowy peaks catch a rosy alpenglow, the sky flushes rose and violet, and the scene deepens into a starry, lamp-lit twilight with an aurora, a rising moon mirrored in the pond, the Milky Way, fireworks that tint the sky, roof, snow and pond with their colours and end in a small finale, village windows, glowing balloon burners, rising sky lanterns, chimney sparks, a neighbour waving from the window, fireflies, bats, a shooting star, a warm glow on the cottage walls and moonlight on the roof, tree and pond before a misty dawn. A moth circles the porch lamp. A robin sings on the fence, near a cat on a red cushion that opens its eyes after dark, a listening rabbit, a turning hedgehog, a creeping snail, a blinking owl above a child on a tree swing, and a duck with her duckling on a rippling pond where a frog sits, a dragonfly darts and a fish leaps. An apple drops from the tree, bees hum around a straw hive and foreground grasses sway in the breeze. Sheep graze by a little village church, a lamb hops and a windmill turns on hedged hills before layered snow-capped mountains, while geese flap across the sky in formation and hot air balloons drift by.</desc>
+  <desc id="desc">A cozy cottage clad in ivy and climbing roses, with candlelit windows, a stone-arched fanlit door, twinkling string lights, a swinging rooster weathervane and a smoking chimney, beside a lantern-lit path and nodding sunflowers. By day, a soft rainbow fades over the hills, swallows swoop, cloud shadows glide over the meadows and dew sparkles on the lawn. The sun slowly sets, the clouds blush pink, the snowy peaks catch a rosy alpenglow, the sky and pond flush rose and violet, and the scene deepens into a starry, lamp-lit twilight with an aurora, a rising moon mirrored in the pond, the Milky Way, fireworks that tint the sky, roof, snow and pond with their colours and end in a small finale, village windows, glowing balloon burners, rising sky lanterns, chimney sparks, a neighbour waving from the window, fireflies, bats, a shooting star, a warm glow on the cottage walls and moonlight on the roof, tree and pond before a misty dawn. A moth circles the porch lamp. A robin sings on the fence, near a cat on a red cushion that opens its eyes after dark, a listening rabbit, a turning hedgehog, a creeping snail, a blinking owl and a swaying jar lantern above a child on a tree swing, and a duck with her duckling on a rippling pond where a frog sits, a dragonfly darts and a fish leaps. An apple drops from the tree, bees hum around a straw hive and foreground grasses sway in the breeze. Sheep graze by a little village church, a lamb hops and a windmill turns on hedged hills before layered snow-capped mountains, while geese flap across the sky in formation and hot air balloons drift by.</desc>
   <defs>
     <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0" stop-color="#1f3774"/>
@@ -766,6 +766,16 @@
       <circle cx="317" cy="143" r="4.5"/>
     </g>
     <path d="M263 168h0 M303 118h0 M327 165h0 M299 175h0 M278 142h0 M318 141h0" stroke="#ffb0a6" stroke-width="2" stroke-linecap="round"/>
+    <!-- Jar lantern hanging from a bough -->
+    <g id="treelantern">
+      <g>
+        <path d="M335 184 V197" stroke="#5d4037" stroke-width="0.8"/>
+        <circle cx="335" cy="202" r="11" fill="url(#glow)" opacity="0.7"/>
+        <rect x="332" y="198" width="6" height="8" rx="2" fill="#fff3a8" stroke="#4e342e" stroke-width="0.8"/>
+        <path d="M332 198 H338" stroke="#4e342e" stroke-width="2" stroke-linecap="round"/>
+        <animateTransform attributeName="transform" type="rotate" values="-5 335 184;5 335 184;-5 335 184" dur="3.8s" calcMode="spline" keySplines="0.4 0 0.6 1;0.4 0 0.6 1" repeatCount="indefinite"/>
+      </g>
+    </g>
     <!-- Owl in the leaves -->
     <ellipse cx="307" cy="161" rx="9" ry="10" fill="#1d4a25"/>
     <path d="M301 157 L301 151 L304 154 H310 L313 151 V157 Q315 168 307 169 Q299 168 301 157 Z" fill="#a9754f"/>
@@ -813,6 +823,10 @@
   <!-- Duck pond -->
   <ellipse cx="312" cy="264" rx="49" ry="16" fill="#8a7a58"/>
   <ellipse cx="312" cy="263" rx="45" ry="13" fill="url(#water)"/>
+  <!-- The water mirrors the rose afterglow -->
+  <ellipse cx="312" cy="263" rx="45" ry="13" fill="#f27c8e" opacity="0">
+    <animate attributeName="opacity" values="0;0;0.55;0.2;0;0;0.35;0" keyTimes="0;0.28;0.44;0.58;0.66;0.8;0.91;1" dur="48s" repeatCount="indefinite"/>
+  </ellipse>
   <!-- The water takes on the colour of the night sky -->
   <ellipse cx="312" cy="263" rx="45" ry="13" fill="#27336f" opacity="0">
     <animate attributeName="opacity" values="0;0;0.65;0.65;0" keyTimes="0;0.35;0.6;0.8;1" dur="48s" repeatCount="indefinite"/>
@@ -928,7 +942,7 @@
     <animateTransform attributeName="transform" type="translate" values="-7 0;7 0;7 0;-7 0;-7 0" keyTimes="0;0.4;0.5;0.9;1" dur="16s" repeatCount="indefinite"/>
   </g>
 
-  <!-- A snail taking its time, once across per day -->
+  <!-- A snail taking its time, once across every two days -->
   <g>
     <path d="M-7 3 Q0 1 5 2 Q7 -3 9 -1 Q10 3 6 4 H-7 Z" fill="#d9c08a"/>
     <path d="M7 -2 L6 -6 M8.5 -1.5 L10 -5" stroke="#d9c08a" stroke-width="0.9" stroke-linecap="round"/>
@@ -936,6 +950,7 @@
     <circle cx="-1" cy="-1" r="4.5" fill="#b86b45"/>
     <path d="M-1 -1 q2 0 1.5 1.8 q-2 1.8 -3.5 -0.5 q-1 -3.5 2.5 -4" fill="none" stroke="#f0c08a" stroke-width="0.8" stroke-linecap="round"/>
     <animateTransform attributeName="transform" type="translate" values="44 292;86 292" dur="96s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.03;0.97;1" dur="96s" repeatCount="indefinite"/>
   </g>
 
   <!-- Pumpkins by the fence -->
@@ -1286,6 +1301,7 @@
     <use href="#lanterns"/>
     <g>
       <use href="#owl-eyes"/>
+      <use href="#treelantern"/>
       <animateTransform attributeName="transform" type="rotate" values="-0.8 291 190;0.8 291 190;-0.8 291 190" dur="6s" calcMode="spline" keySplines="0.4 0 0.6 1;0.4 0 0.6 1" repeatCount="indefinite"/>
     </g>
     <!-- The cat wakes to watch the night -->
