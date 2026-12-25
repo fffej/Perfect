@@ -6,7 +6,7 @@
 
 **Before you read:** picture a statue built to make people afraid. What expression is on its face? What is written underneath? What surrounds it? Jot down your answers. You will return to them at the end.
 
-**In this guide:** [The poem](#the-poem) · [First responses](#first-responses) · [Looking closer](#looking-closer) · [Background](#background) · [A companion poem](#a-companion-poem) · [Your response](#your-response) · [One last look](#one-last-look)
+**In this guide:** [The poem](#the-poem) · [First responses](#first-responses) · [Looking closer](#looking-closer) · [Themes](#themes) · [Background](#background) · [A companion poem](#a-companion-poem) · [Your response](#your-response) · [One last look](#one-last-look)
 
 **How to use it:** try each question before opening the answer beneath it. Answers to interpretive questions are suggestions, so disagree with them if the text lets you.
 
@@ -16,7 +16,7 @@
 
 ## The poem
 
-Read it aloud, following the punctuation instead of pausing at the end of every line. Notice where your voice changes.
+Read it aloud, following the punctuation instead of pausing at the end of every line. Notice where your voice changes. Don’t worry if one part seems tangled; we will come back to it.
 
 I met a traveller from an antique land,\
 Who said—“Two vast and trunkless legs of stone\
@@ -47,6 +47,7 @@ The lone and level sands stretch far away.”
 | 6 | *read* | understood (past tense, said “red”) |
 | 6 | *passions* | strong feelings |
 | 7 | *yet* | still |
+| 7 | *survive* | live on; can also mean “outlive” |
 | 7 | *stamped* | pressed or carved into |
 | 8 | *mocked* | imitated or copied; also ridiculed |
 | 8 | *fed* | nourished |
@@ -121,7 +122,7 @@ The king addresses the “Mighty” directly, yet others now decide how he is he
 The grammar here is famously knotted. Take it one step at a time:
 
 1. What is doing the telling? (Look back to lines 4–5.)
-2. What *survives* what? (*Survive* can mean “outlive”.)
+2. What *survives* what?
 3. Whose are the “hand” and the “heart”?
 
 <details>
@@ -185,7 +186,7 @@ The king points proudly to his “Works”; what the traveller finds is a “Wre
 
 ### Rhythm and sound
 
-The poem is mainly in **iambic pentameter**: five beats to a line, each usually made of an unstressed syllable followed by a stressed one. Tap out the last line:
+The poem is mainly in **iambic pentameter**: five beats to a line. Each unit, or **iamb**, is usually an unstressed syllable followed by a stressed one. Tap out the last line, where capitals show the stresses and upright bars divide the units:
 
 > the **LONE** | and **LEV** | el **SANDS** | stretch **FAR** | a**WAY**
 
@@ -362,6 +363,18 @@ Here is the stronger opening developed into a paragraph:
 > Shelley lets the setting defeat the king without any need for comment. The inscription’s command to “Look on my Works” promises something magnificent, but it is answered by the blunt statement that “Nothing beside remains.” The word “Nothing” cancels that promise, and its stressed first syllable makes the denial hard to miss. The full stop after “remains” then leaves a pause in the middle of line 12, as though there were simply nothing more to show. No one has to tell us that the king was wrong, because the empty space has already done so.
 
 **Take it apart:** label the claim, the evidence, the explanation and the conclusion. Which sentence does the most work?
+
+<details>
+<summary>Check your labels</summary>
+
+- **Claim:** the first sentence.
+- **Evidence:** the two quotations in the second sentence.
+- **Explanation:** the third and fourth sentences, on the word “Nothing”, its stress and the full stop.
+- **Conclusion:** the last sentence, which returns to the idea that no comment is needed.
+
+Evidence and explanation can overlap: the second sentence already begins to explain by setting one quotation against the other. You might say that the third or fourth sentence does the most work, because it shows *how* the words create their effect.
+
+</details>
 
 **Push back:** write one sentence that challenges this paragraph, using evidence from the poem.
 
