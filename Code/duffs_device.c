@@ -7,8 +7,9 @@
  * The two ranges must not overlap; `restrict` tells the compiler so.
  *
  * The test copies every length in [0, MAX_LEN] to every destination offset in
- * [0, UNROLL) inside a buffer ringed by guard words. It then checks the copied
- * values and that no word outside the destination changed.
+ * [0, UNROLL) inside a buffer ringed by guard words. For each copy it checks
+ * the copied values and that no word outside the destination changed. After
+ * all copies it checks that the source was not modified.
  */
 #include <stdbool.h>
 #include <stddef.h>
@@ -30,11 +31,23 @@ _Static_assert(UNROLL == 8, "duff_copy's case labels assume UNROLL == 8");
 #define SRC_OFFSET (-50)
 #define SRC_MAX    (SRC_STEP * (MAX_LEN - 1) + SRC_OFFSET)
 
-/* Must fit in a short and lie outside the range of source values. */
+/* Must fit in a short and lie above every source value. */
 #define SENTINEL ((short)12345)
 _Static_assert(SENTINEL > SRC_MAX, "SENTINEL must be above the source range");
 
-static short source[MAX_LEN];
+#if defined(__GNUC__) || defined(__clang__)
+#define FALL_THROUGH __attribute__((fallthrough))
+#else
+#define FALL_THROUGH ((void)0)
+#endif
+
+/* One unrolled copy step. */
+#define STEP (*to++ = *from++)
+
+static short source_value(size_t i)
+{
+    return (short)((int)i * SRC_STEP + SRC_OFFSET);
+}
 
 static void duff_copy(short *restrict to, const short *restrict from, size_t count)
 {
@@ -52,43 +65,37 @@ static void duff_copy(short *restrict to, const short *restrict from, size_t cou
     switch (count % UNROLL) {
     case 0:
         do {
-            *to++ = *from++;
-            /* fall through */
+            STEP;
+            FALL_THROUGH;
     case 7:
-            *to++ = *from++;
-            /* fall through */
+            STEP;
+            FALL_THROUGH;
     case 6:
-            *to++ = *from++;
-            /* fall through */
+            STEP;
+            FALL_THROUGH;
     case 5:
-            *to++ = *from++;
-            /* fall through */
+            STEP;
+            FALL_THROUGH;
     case 4:
-            *to++ = *from++;
-            /* fall through */
+            STEP;
+            FALL_THROUGH;
     case 3:
-            *to++ = *from++;
-            /* fall through */
+            STEP;
+            FALL_THROUGH;
     case 2:
-            *to++ = *from++;
-            /* fall through */
+            STEP;
+            FALL_THROUGH;
     case 1:
-            *to++ = *from++;
+            STEP;
         } while (--passes > 0);
     }
 }
 
-static void fill_source(void)
-{
-    for (size_t i = 0; i < MAX_LEN; i++)
-        source[i] = (short)((int)i * SRC_STEP + SRC_OFFSET);
-}
-
-/* Copies n shorts to dst = buf + GUARD + off, where buf is guarded on both
- * sides. The offset is in shorts relative to buf; the destination's address
- * modulo any alignment boundary therefore varies with off.
+/* Copies n shorts from src to dst = buf + GUARD + off, where buf is guarded on
+ * both sides. The offset is in shorts relative to buf, so the destination's
+ * address modulo any alignment boundary varies with off.
  * Reports the first problem found and returns false on failure. */
-static bool check_copy(size_t n, size_t off)
+static bool check_copy(const short *src, size_t n, size_t off)
 {
     short buf[BUF_LEN];
     const size_t head = GUARD + off;   /* words before the destination */
@@ -97,14 +104,14 @@ static bool check_copy(size_t n, size_t off)
     for (size_t i = 0; i < BUF_LEN; i++)
         buf[i] = SENTINEL;
 
-    duff_copy(dst, source, n);
+    duff_copy(dst, src, n);
 
     for (size_t i = 0; i < BUF_LEN; i++) {
         if (i >= head && i < head + n) {
             size_t k = i - head;
-            if (buf[i] != source[k]) {
+            if (buf[i] != src[k]) {
                 fprintf(stderr, "count %zu, offset %zu: dst[%zu] = %hd, expected %hd\n",
-                        n, off, k, buf[i], source[k]);
+                        n, off, k, buf[i], src[k]);
                 return false;
             }
         } else if (buf[i] != SENTINEL) {
@@ -119,22 +126,39 @@ static bool check_copy(size_t n, size_t off)
     return true;
 }
 
+static bool source_intact(const short *src)
+{
+    for (size_t i = 0; i < MAX_LEN; i++) {
+        if (src[i] != source_value(i)) {
+            fprintf(stderr, "source[%zu] was modified: %hd, expected %hd\n",
+                    i, src[i], source_value(i));
+            return false;
+        }
+    }
+    return true;
+}
+
 int main(void)
 {
+    short source[MAX_LEN];
     size_t failures = 0;
     size_t total = 0;
 
-    fill_source();
+    for (size_t i = 0; i < MAX_LEN; i++)
+        source[i] = source_value(i);
 
     /* Every length at every offset, so all UNROLL remainders are hit with
      * several passes each. */
     for (size_t n = 0; n <= MAX_LEN; n++) {
         for (size_t off = 0; off < UNROLL; off++) {
             total++;
-            if (!check_copy(n, off))
+            if (!check_copy(source, n, off))
                 failures++;
         }
     }
+
+    if (!source_intact(source))
+        failures++;
 
     if (failures == 0) {
         printf("duff_copy: all %zu cases (sizes 0..%d, offsets 0..%d) passed\n",
