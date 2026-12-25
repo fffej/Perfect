@@ -125,8 +125,8 @@ static double rel_error(double approx, double exact)
     return (approx - exact) / exact;
 }
 
-/* Prints msg to stderr if cond is false. Returns cond unchanged. */
-static bool check(bool cond, const char *msg)
+/* Reports msg to stderr if cond is false. Returns cond unchanged. */
+static bool expect(bool cond, const char *msg)
 {
     if (!cond)
         fprintf(stderr, "FAIL: %s\n", msg);
@@ -141,12 +141,12 @@ static bool check_special_cases(void)
 {
     bool ok = true;
 
-    ok &= check(isnan(Q_rsqrt(NAN)),        "Q_rsqrt(NaN) is not NaN");
-    ok &= check(isnan(Q_rsqrt(-1.0F)),      "Q_rsqrt(-1) is not NaN");
-    ok &= check(isnan(Q_rsqrt(-INFINITY)),  "Q_rsqrt(-inf) is not NaN");
-    ok &= check(Q_rsqrt(0.0F) == INFINITY,  "Q_rsqrt(+0) is not +inf");
-    ok &= check(Q_rsqrt(-0.0F) == INFINITY, "Q_rsqrt(-0) is not +inf");
-    ok &= check(Q_rsqrt(INFINITY) == 0.0F,  "Q_rsqrt(+inf) is not 0");
+    ok &= expect(isnan(Q_rsqrt(NAN)),        "Q_rsqrt(NaN) is not NaN");
+    ok &= expect(isnan(Q_rsqrt(-1.0F)),      "Q_rsqrt(-1) is not NaN");
+    ok &= expect(isnan(Q_rsqrt(-INFINITY)),  "Q_rsqrt(-inf) is not NaN");
+    ok &= expect(Q_rsqrt(0.0F) == INFINITY,  "Q_rsqrt(+0) is not +inf");
+    ok &= expect(Q_rsqrt(-0.0F) == INFINITY, "Q_rsqrt(-0) is not +inf");
+    ok &= expect(Q_rsqrt(INFINITY) == 0.0F,  "Q_rsqrt(+inf) is not 0");
 
     return ok;
 }
