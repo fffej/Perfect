@@ -16,25 +16,15 @@ Note G includes a table of operations showing how Charles Babbage's proposed
 machine could compute one of these numbers from the earlier ones. This program
 follows the same mathematical method, but not the table step by step.
 
-Run with no arguments, it prints:
+The results are numbered as Lovelace numbered them: her B1, B3, B5, ... are
+the numbers now usually called B2, B4, B6, ... Use --modern to label them the
+modern way. The other modern Bernoulli numbers (B0, B1 and the odd-numbered
+ones, which are zero from B3 onwards) are not printed.
 
-    B1 = 1/6
-    B3 = -1/30
-    B5 = 1/42
-    B7 = -1/30
+Requires Python 3.8 or later.
 
-This is Lovelace's numbering: her B1, B3, B5, ... are the numbers now usually
-called B2, B4, B6, ... Use --modern to label them the modern way. The other
-modern Bernoulli numbers (B0, B1 and the odd-numbered ones, which are zero from
-B3 onwards) are not printed.
-
-Requires Python 3.8 or later. Some ways to run it:
-
-    python3 <this file>               # the first four numbers
-    python3 <this file> 7             # the first seven
-    python3 <this file> --modern 7    # the same seven, labelled B2 to B14
-    python3 <this file> --working     # show the equation that gives each one
-    python3 <this file> --help        # list the options
+    python3 <this file>               # print the first four numbers
+    python3 <this file> --help        # list the options, with examples
     python3 -m doctest -v <this file> # run the examples in the docstrings
 """
 
@@ -317,9 +307,8 @@ def main(argv: Sequence[str] | None = None) -> None:
     args = _build_parser().parse_args(argv)
 
     first_index = 2 if args.modern else 1
-    last_index = first_index + 2 * (args.how_many - 1)
-    indices = range(first_index, last_index + 1, 2)  # Empty if COUNT is 0.
-    width = len(str(last_index))  # Pad every index to the widest one.
+    indices = range(first_index, first_index + 2 * args.how_many, 2)
+    width = len(str(indices[-1])) if indices else 0  # Widest index.
     labels: list[str] = []
     with _unlimited_int_digits():
         # The finite range goes first so that zip stops without computing
