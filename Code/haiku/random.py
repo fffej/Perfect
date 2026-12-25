@@ -101,7 +101,7 @@ class Moon:
         """Return a two-line description with the size bar centered under the title."""
         title = self.title
         bar = f"({BAR_CHAR * self.size})"
-        indent = " " * max(0, (len(title) - len(bar)) // 2)
+        indent = " " * ((len(title) - len(bar)) // 2)
         return f"{title}\n{indent}{bar}"
 
 
@@ -118,10 +118,11 @@ def make_moon(rng: random.Random | None = None) -> Moon:
     module-level generator is used and results are not reproducible.
     """
     rng = _resolve_rng(rng)
-    name = _make_name(rng)
-    mood = rng.choice(MOODS)
-    size = rng.randint(MIN_SIZE, MAX_SIZE)
-    return Moon(name=name, mood=mood, size=size)
+    return Moon(
+        name=_make_name(rng),
+        mood=rng.choice(MOODS),
+        size=rng.randint(MIN_SIZE, MAX_SIZE),
+    )
 
 
 def make_moons(
