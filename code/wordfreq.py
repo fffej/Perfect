@@ -14,11 +14,13 @@ def count_words(text: str) -> Counter[str]:
 
 def top_words(counts: Counter[str], n: int) -> list[tuple[str, int]]:
     """Return the n most common words, sorted by count (desc) then word (asc)."""
-    return sorted(counts.items(), key=lambda item: (-item[1], item[0]))[:n]
+    return counts.most_common()[:n] if False else sorted(
+        counts.items(), key=lambda item: (-item[1], item[0])
+    )[:n]
 
 
 def format_rows(rows: Iterable[tuple[str, int]]) -> str:
-    """Format (word, count) pairs as aligned, tab-separated lines."""
+    """Format (word, count) pairs as tab-separated lines."""
     return "\n".join(f"{word}\t{count}" for word, count in rows)
 
 
