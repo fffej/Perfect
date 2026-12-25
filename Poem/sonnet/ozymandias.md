@@ -6,6 +6,8 @@
 
 **The big question:** what lasts, and who decides how we are remembered?
 
+**How to use this guide:** try each question before opening the answer beneath it. The answers to interpretive questions are suggestions, so disagree with them if the text lets you.
+
 **Before you read:** picture a statue built to make people afraid. What expression is on its face? What is written underneath? Jot down your answers. You will return to them at the end.
 
 ---
@@ -169,7 +171,7 @@ The **rhyme scheme** (the pattern of line endings, with a new letter for each ne
 
 This interlocking pattern follows neither of the two best-known sonnet forms, but recalls both:
 
-- As in an **Italian (Petrarchan)** sonnet, there is a turn (***volta***, a shift in direction) around line 9, where the first eight lines (the **octave**) give way to the last six (the **sestet**). The poem moves from the face to the inscription. The turn is gentle, since one sentence carries on across it.
+- An **Italian (Petrarchan)** sonnet has a turn (***volta***, a shift in direction) where its first eight lines (the **octave**) give way to its last six (the **sestet**). Here the poem moves from the face to the inscription at line 9. The turn is gentle, since one sentence carries on across it.
 - The alternating rhymes suggest the **English (Shakespearean)** form, though there is no closing couplet.
 
 The rhyme *things* / *Kings* crosses from octave to sestet, binding the two together and pairing royalty with lifeless objects. Some rhymes are only approximate, such as *stone* / *frown* and *appear* / *despair*.
@@ -180,9 +182,9 @@ The rhyme *things* / *Kings* crosses from octave to sestet, binding the two toge
 |---|---|---|
 | **Stressed openings** | “**Stand** in the desert” (line 3), “**Look** on my Works” (line 11), “**Noth**ing beside remains” (line 12) | Each disturbs the expected beat and demands attention. |
 | **Harsh consonants** | the hard *c* sounds of “cold command” (line 5) | They give the king’s expression a cutting edge. |
-| **Caesura** (a pause within a line) | the full stop after “Nothing beside remains” | The sudden stop punctures the boast. |
+| **Caesura** (a pause within a line) | the full stop after “Nothing beside remains” (line 12) | The sudden stop punctures the boast. |
 | **Enjambment** (a sentence running across line endings) | lines 12–14 | The final sentence flows on, like the view. |
-| **Alliteration** (repeated opening sounds) | “boundless and bare”, “lone and level” | The repetition helps to draw out an unbroken expanse. |
+| **Alliteration** (repeated opening sounds) | “boundless and bare”, “lone and level” (lines 13–14) | The repetition helps to draw out an unbroken expanse. |
 
 ### Themes
 
@@ -356,4 +358,10 @@ For example, you might begin:
 
 **Then check:** read your lines aloud. If any line explains what the reader should think, cut it or replace it with something the reader can see.
 
-**One last look:** return to the statue you imagined before reading. How does it compare with Shelley’s? Would you now change its expression, its inscription or its surroundings? Why? Finally, answer the big question in a sentence: what lasts, and who decides how we are remembered?
+---
+
+## One last look
+
+Return to the statue you imagined before reading. How does it compare with Shelley’s? Would you now change its expression, its inscription or its surroundings? Why?
+
+Finally, answer the big question in a sentence: **what lasts, and who decides how we are remembered?**
