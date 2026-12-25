@@ -82,12 +82,17 @@ SEPARATORS = (
     + string.punctuation.replace("'", "")
     # No-break space, guillemets, en and em dashes, quotation marks and ellipsis.
     + "\u00a0\u00ab\u00bb\u2013\u2014\u2018\u201c\u201d\u2026"
-    # Arabic comma and question mark, and the Devanagari danda.
-    + "\u060c\u061f\u0964"
-    # Ideographic space, comma and full stop.
-    + "\u3000\u3001\u3002"
-    # Full-width exclamation mark, comma, full stop, colon, semicolon and question mark.
-    + "\uff01\uff0c\uff0e\uff1a\uff1b\uff1f"
+    # Arabic comma, question mark and full stop.
+    + "\u060c\u061f\u06d4"
+    # Devanagari danda and double danda.
+    + "\u0964\u0965"
+    # Armenian, Myanmar and Ethiopic sentence punctuation.
+    + "\u0589\u104a\u104b\u1362"
+    # Ideographic space, comma, full stop and corner brackets.
+    + "\u3000\u3001\u3002\u300c\u300d\u300e\u300f"
+    # Full-width parentheses, exclamation mark, comma, full stop, colon,
+    # semicolon and question mark.
+    + "\uff08\uff09\uff01\uff0c\uff0e\uff1a\uff1b\uff1f"
 )
 
 # Byte order marks of encodings which are not supported. UTF-32 comes first,
@@ -345,7 +350,7 @@ def describe_decode_error(error: UnicodeDecodeError) -> str:
                 return f"it looks like {encoding} text; save it as UTF-8 and try again"
 
     # The codec's byte position is relative to an internal buffer, so omit it.
-    return "not valid UTF-8 text"
+    return "not valid UTF-8 text; save it as UTF-8 and try again"
 
 
 def describe_error(error: Exception) -> str:
