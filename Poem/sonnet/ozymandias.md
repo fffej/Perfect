@@ -21,7 +21,7 @@ The lone and level sands stretch far away.”
 
 ## In brief
 
-A traveller describes a shattered statue in a desert. The inscription on its pedestal tells the mighty to look on the king’s works and despair, but around it there is only sand. A monument built to display power now displays its loss.
+A traveller describes a broken statue in a desert. Its pedestal orders the mighty to look on the king’s works and despair, but there are no works to see, only sand. A monument built to display power now displays its loss.
 
 ## How the poem moves
 
@@ -63,7 +63,7 @@ A traveller describes a shattered statue in a desert. The inscription on its ped
 
 **A restless sonnet.** The poem has fourteen lines, mainly in iambic pentameter (five beats to a line, in an unstressed–stressed pattern). Its interlocking rhyme scheme, *ABABACDCEDEFEF*, follows neither the Italian nor the English pattern but recalls both:
 
-- As in many Italian sonnets, there is a turn at line 9, here from the face to the inscription.
+- As in many Italian sonnets, there is a turn (or *volta*) at line 9, here from the face to the inscription.
 - The alternating rhymes suggest the English form, though there is no closing couplet.
 - Rhymes carry across the division between the first eight lines and the last six, binding the two together.
 
@@ -71,7 +71,7 @@ Some rhymes are only approximate, such as *stone* / *frown* and *appear* / *desp
 
 **Voices within voices.** The speaker reports the words of a traveller, who in turn quotes the inscription. Even our picture of the king’s face comes by way of the sculptor. The once-mighty ruler reaches us only at several removes.
 
-**Sound and rhythm.** Several lines disturb the expected beat by opening on a stressed syllable: “**Stand** in the desert,” “**Look** on my Works,” “**Noth**ing beside remains.” The hard *c* sounds of “cold command” give the king’s expression a harsh edge. The short sentence “Nothing beside remains” punctures his boast and stops in the middle of line 12. The next sentence then flows across the line endings to the close, where the alliteration of “boundless and bare” and “lone and level” draws out an unbroken expanse.
+**Sound and rhythm.** Several lines disturb the expected beat by opening on a stressed syllable: “**Stand** in the desert,” “**Look** on my Works,” “**Noth**ing beside remains.” The hard *c* sounds of “cold command” give the king’s expression a harsh edge. The short sentence “Nothing beside remains” punctures his boast and stops in the middle of line 12, creating a strong pause (a *caesura*). The next sentence then flows across the line endings to the close (*enjambment*), where the alliteration of “boundless and bare” and “lone and level” draws out an unbroken expanse.
 
 ## Themes
 
