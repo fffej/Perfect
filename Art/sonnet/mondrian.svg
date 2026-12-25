@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="560" height="720" viewBox="-80 -84 560 720" role="img" aria-labelledby="title desc">
   <title id="title">Composition with Red, Blue and Yellow, after Mondrian</title>
-  <desc id="desc">A painting in a pale wooden strip frame, hanging on a deep grey gallery wall under a domed brass picture lamp that throws a soft fan of warm light, with a pinned museum label below, above a dark skirting board and an oak plank floor. A large red square at the upper right, a smaller blue square at the lower left and a small yellow rectangle at the lower right are divided by black bars on off-white.</desc>
+  <desc id="desc">A painting in a pale wooden strip frame, hanging on a deep grey gallery wall under a domed brass picture lamp that throws a soft fan of warm light, with a pinned museum label below, above a dark skirting board and a polished oak plank floor. A large red square at the upper right, a smaller blue square at the lower left and a small yellow rectangle at the lower right are divided by black bars on off-white.</desc>
   <defs>
     <clipPath id="canvas">
       <rect width="400" height="400"/>
@@ -132,6 +132,10 @@
     <filter id="bounce" filterUnits="userSpaceOnUse" x="-20" y="-20" width="440" height="440">
       <feGaussianBlur stdDeviation="9"/>
     </filter>
+    <!-- Smeared reflections in the polished floor -->
+    <filter id="polish" filterUnits="userSpaceOnUse" x="-80" y="570" width="560" height="80">
+      <feGaussianBlur stdDeviation="9 3"/>
+    </filter>
     <!-- Very gentle light from above and a little to the left -->
     <linearGradient id="light" x1="0" y1="0" x2="0.6" y2="1">
       <stop offset="0" stop-color="#fff6e0" stop-opacity="0.11"/>
@@ -156,6 +160,11 @@
     <linearGradient id="falloff" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0.35" stop-color="#3a3020" stop-opacity="0"/>
       <stop offset="1" stop-color="#3a3020" stop-opacity="0.14"/>
+    </linearGradient>
+    <!-- The label sits below the lamp's reach, so it is shaded a little -->
+    <linearGradient id="card-shade" x1="0" y1="0" x2="0.25" y2="1">
+      <stop offset="0" stop-color="#3a3020" stop-opacity="0.08"/>
+      <stop offset="1" stop-color="#3a3020" stop-opacity="0.22"/>
     </linearGradient>
     <!-- The fan of light spilling from the hood onto the wall -->
     <linearGradient id="beam" gradientUnits="userSpaceOnUse" x1="0" y1="-30" x2="0" y2="400">
@@ -242,6 +251,7 @@
     <rect x="-80" y="566" width="560" height="18" fill="#34322e"/>
     <path stroke="#8b857a" stroke-width="1" d="M-80,566.5 H480"/>
     <path stroke="#1c1b19" stroke-width="1" d="M-80,570.5 H480"/>
+    <path stroke="#5a564e" stroke-width="0.7" d="M-80,571.6 H480"/>
     <rect x="-80" y="584" width="560" height="52" fill="url(#oak)"/>
     <!-- Board-to-board variation in the oak -->
     <g clip-path="url(#floor-area)">
@@ -253,6 +263,18 @@
     <g clip-path="url(#floor-area)" fill="none" stroke="#2a1d10" stroke-opacity="0.55" stroke-width="0.9">
       <path d="M-68,584 L-117,636 M-24,584 L-65,636 M20,584 L-13,636 M64,584 L39,636 M108,584 L91,636 M152,584 L143,636 M196,584 L195,636 M240,584 L247,636 M284,584 L299,636 M328,584 L352,636 M372,584 L404,636 M416,584 L456,636 M460,584 L508,636"/>
       <path d="M-42.9,608 H4.8 M-3.5,621 H46.2 M103.8,597 H149.8 M195.5,613 H243.9 M242.2,600 H288.6 M346.9,625 H397.2 M383.7,603 H430.6"/>
+    </g>
+    <!-- Nail heads either side of the end joints -->
+    <g fill="#24180c" opacity="0.5">
+      <path stroke="#24180c" stroke-width="1.6" stroke-linecap="round" d="M-31,605 h0 M-7,605 h0 M-33,611 h0 M-9,611 h0 M10,618 h0 M34,618 h0 M8,624 h0 M32,624 h0 M116,594 h0 M138,594 h0 M115,600 h0 M137,600 h0 M208,610 h0 M232,610 h0 M208,616 h0 M232,616 h0 M254,597 h0 M276,597 h0 M255,603 h0 M277,603 h0 M360,622 h0 M384,622 h0 M363,628 h0 M387,628 h0 M395,600 h0 M418,600 h0 M398,606 h0 M421,606 h0"/>
+    </g>
+    <!-- The pale frame and lamplight, softly mirrored in the polish -->
+    <g clip-path="url(#floor-area)" style="mix-blend-mode:screen">
+      <g filter="url(#polish)" fill="#fff0cc">
+        <rect x="60" y="590" width="280" height="10" opacity="0.1"/>
+        <rect x="100" y="606" width="200" height="14" opacity="0.07"/>
+        <rect x="170" y="588" width="60" height="44" opacity="0.08"/>
+      </g>
     </g>
     <ellipse cx="200" cy="610" rx="230" ry="30" fill="url(#lamp)" opacity="0.55" style="mix-blend-mode:soft-light"/>
     <rect x="-80" y="584" width="560" height="14" fill="url(#floor-shade)"/>
@@ -300,6 +322,7 @@
       </g>
     </g>
     <path fill="none" stroke="#6f6859" stroke-opacity="0.38" stroke-width="0.7" d="M0,0 L28,28 M400,0 L372,28 M0,400 L28,372 M400,400 L372,372"/>
+    <path fill="none" stroke="#fffdf4" stroke-opacity="0.45" stroke-width="0.5" d="M0.8,0 L28.8,28 M400,0.8 L372,28.8 M0.8,400 L28.8,372"/>
     <rect width="400" height="400" fill="url(#light)"/>
     <!-- Crisp arrises on the outer edge of the frame -->
     <path fill="none" stroke="#fffdf4" stroke-opacity="0.8" stroke-width="0.8" d="M0.4,399.6 V0.4 H399.6"/>
@@ -444,10 +467,14 @@
   <!-- Gallery label, centred under the painting and held by two small brass pins -->
   <rect x="72" y="441" width="260" height="96" fill="#15130f" opacity="0.3" filter="url(#card-shadow)"/>
   <rect x="69" y="437" width="264" height="95" fill="#15130f" opacity="0.34" filter="url(#contact)"/>
+  <!-- Thickness of the card -->
+  <path fill="#a9a498" d="M332,435 L333.5,436.5 V532.5 H69.5 L68,531 H332 Z"/>
   <g style="isolation:isolate">
     <rect x="68" y="435" width="264" height="96" rx="0.8" fill="#f1efe8"/>
     <rect x="68" y="435" width="264" height="96" filter="url(#grain)" opacity="0.18" style="mix-blend-mode:soft-light"/>
     <rect x="68" y="435" width="264" height="96" rx="0.8" fill="url(#light)"/>
+    <rect x="68" y="435" width="264" height="96" rx="0.8" fill="url(#card-shade)" style="mix-blend-mode:multiply"/>
+    <path fill="none" stroke="#fffdf4" stroke-opacity="0.7" stroke-width="0.6" d="M68.3,530.7 V435.3 H331.7"/>
   </g>
   <g fill="#2b271e" opacity="0.35">
     <circle cx="76" cy="443.4" r="2.2"/>
@@ -459,11 +486,11 @@
   </g>
   <!-- Set as a museum label: artist, then work, then the original's details -->
   <g font-family="EB Garamond, Garamond, Georgia, Times New Roman, serif" text-rendering="geometricPrecision">
-    <text x="86" y="457" font-size="14" font-weight="bold" fill="#24221e">After Piet Mondrian</text>
-    <text x="86" y="470.5" font-size="10.5" fill="#575249">Dutch, 1872–1944</text>
-    <text x="86" y="490" font-size="14" font-style="italic" fill="#24221e" textLength="228" lengthAdjust="spacingAndGlyphs">Composition with Red, Blue and Yellow</text>
-    <path stroke="#8a8478" stroke-width="0.6" d="M86,498.5 H114"/>
-    <text x="86" y="511.5" font-size="10.5" fill="#45413a">Original: 1930, oil on canvas, 46 × 46 cm</text>
-    <text x="86" y="523.5" font-size="10.5" fill="#45413a">Kunsthaus Zürich</text>
+    <text x="86" y="457" font-size="14" font-weight="bold" fill="#1d1b17">After Piet Mondrian</text>
+    <text x="86" y="470.5" font-size="11" fill="#4a463e">Dutch, 1872–1944</text>
+    <text x="86" y="490" font-size="14" font-style="italic" fill="#1d1b17" textLength="228" lengthAdjust="spacingAndGlyphs">Composition with Red, Blue and Yellow</text>
+    <path stroke="#7a7468" stroke-width="0.6" d="M86,498.5 H114"/>
+    <text x="86" y="511.5" font-size="11" fill="#3a3731">Original: 1930, oil on canvas, 46 × 46 cm</text>
+    <text x="86" y="523.5" font-size="11" fill="#3a3731">Kunsthaus Zürich</text>
   </g>
 </svg>
