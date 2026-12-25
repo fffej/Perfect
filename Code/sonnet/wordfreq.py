@@ -133,7 +133,7 @@ def write_counts(items: Iterable[tuple[str, int]]) -> None:
 def discard_output() -> None:
     """Point standard output at the null device, so that exiting can't fail again."""
     # A closed or replacement stream may have no file descriptor to redirect.
-    with contextlib.suppress(AttributeError, OSError):
+    with contextlib.suppress(AttributeError, OSError, ValueError):
         target = sys.stdout.fileno()
         devnull = os.open(os.devnull, os.O_WRONLY)
         if devnull != target:
@@ -186,16 +186,21 @@ def main(argv: Sequence[str] | None = None) -> None:
 
     # The command was valid, so report failures from here on without the usage text.
     try:
-        write_counts(most_common(count_paths(args.paths), args.top))
-    except ReadError as e:
-        parser.exit(1, f"{parser.prog}: error: {e}\n")
-    except BrokenPipeError:
-        # The reader (e.g. "head") stopped early. Discard the rest quietly.
-        discard_output()
-    except OSError as e:
-        # For example, the disk is full.
-        discard_output()
-        parser.exit(1, f"{parser.prog}: error: cannot write output: {e.strerror or e}\n")
+        try:
+            items = most_common(count_paths(args.paths), args.top)
+        except ReadError as e:
+            parser.exit(1, f"{parser.prog}: error: {e}\n")
+
+        try:
+            write_counts(items)
+        except BrokenPipeError:
+            # The reader (e.g. "head") stopped early. Discard the rest quietly.
+            discard_output()
+        except (OSError, ValueError) as e:
+            # For example, the disk is full or the stream has been closed.
+            discard_output()
+            reason = getattr(e, "strerror", None) or e
+            parser.exit(1, f"{parser.prog}: error: cannot write output: {reason}\n")
     except KeyboardInterrupt:
         sys.exit(130)
 
