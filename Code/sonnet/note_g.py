@@ -7,7 +7,7 @@ these numbers from the earlier ones: the fourth that this program prints.
 The program follows the same mathematical method, but not the table step by
 step: each number is found from an equation involving the numbers before it.
 
-Requires Python 3.8 or later.
+Requires Python 3.8 or later, and nothing outside the standard library.
 
     python3 <this file>               # print the first four numbers
     python3 <this file> 10            # print the first ten
@@ -119,6 +119,9 @@ def _bernoulli_numbers() -> Iterator[Fraction]:
     Note G finds B(2n-1) from the relation
 
         0 = A0 + A1*B1 + A3*B3 + ... + A(2n-3)*B(2n-3) + B(2n-1)
+
+    where the A's are fractions that depend only on n. Every term but the
+    last is therefore already known.
 
     For n = 1 to 4, the relation reads:
 
