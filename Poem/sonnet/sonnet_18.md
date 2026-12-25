@@ -54,7 +54,7 @@ Should I compare you to a summer’s day? You are lovelier and gentler than that
 | 6 | *complexion* | face or appearance; also temperament, which links back to *temperate* |
 | 7 | *fair from fair* | every beautiful thing (the first *fair*) declines from its beauty (the second) |
 | 8 | *untrimm’d* | stripped of ornament; possibly also suggesting sails not adjusted to the wind |
-| 10 | *thou ow’st* | you own |
+| 10 | *thou ow’st* | you own (with a possible hint of “owe”) |
 | 11 | *shade* | shadow; the realm of the dead, perhaps echoing the “shadow of death” in Psalm 23 |
 | 12 | *lines* | lines of verse; possibly also lines of descent or the threads of life |
 | 12 | *to time thou grow’st* | you are grafted onto time and become inseparable from it |
@@ -67,12 +67,13 @@ Should I compare you to a summer’s day? You are lovelier and gentler than that
 - **The sky gets a face, and so does Death.** The sun has an “eye” and a “complexion,” and Death can “brag.” Imagined as a person, Death becomes a rival who can be beaten.
 - **The language of property.** “Lease,” “date,” “possession” and “ow’st” treat beauty as something held for a term. Summer’s lease runs out; the beloved’s never does.
 - **Piling up, then pushing back.** “And” opens lines 4, 6 and 7, heaping one loss on another. “But” halts the slide, and two uses of “Nor” hold it off.
-- **Eyes above and below.** The fickle “eye of heaven” in line 5 gives way to the human “eyes” of line 13. The beloved’s survival depends not on the sun but on readers.
+- **“Eternal,” twice.** The beloved’s “eternal summer” (line 9) depends on “eternal lines” (line 12). The repetition quietly ties one kind of permanence to the other.
+- **Eyes above and below.** The fickle “eye of heaven” in line 5 gives way to the human “eyes” of line 13. The beloved’s survival now rests with readers.
 - **A locking couplet.** “So long” is repeated, “this” meets “this,” and the *l* sounds run from “long” to “lives” to “life.” Every word has just one syllable, so the largest claim is made in the simplest language. Even while boasting of its own power, the poem ends on “thee.”
 
 ## Form and Sound
 
-This is an English (Shakespearean) sonnet: three quatrains and a closing couplet, rhymed *ABAB CDCD EFEF GG*. The turn (or *volta*) comes at line 9, where an Italian (Petrarchan) sonnet typically pivots. The couplet then seals the argument by explaining *how* the beloved will endure.
+This is an English (Shakespearean) sonnet: three quatrains and a closing couplet, rhymed *ABAB CDCD EFEF GG*. The turn (or *volta*) comes at line 9, about where an Italian (Petrarchan) sonnet typically pivots. The couplet then seals the argument by explaining *how* the beloved will endure.
 
 The meter is iambic pentameter: five two-syllable feet per line, each typically stressed on the second syllable (shown in bold).
 
