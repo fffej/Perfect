@@ -24,7 +24,7 @@ When in eternal lines to time thou grow’st:\
 
 ## In Brief
 
-Should I compare you to a summer’s day? No: you are lovelier and gentler. Summer can be rough, scorching or overcast, and it is soon over. Everything beautiful fades, but your beauty will not, because this poem will keep it alive for as long as there are people to read it.
+Should I compare you to a summer’s day? You are lovelier and gentler than that. Summer can be rough, scorching or overcast, and it is soon over. Everything beautiful eventually fades, but your beauty will not, because this poem will keep it alive for as long as there are people to read it.
 
 ## Glossary
 
@@ -65,6 +65,8 @@ Should I compare you to a summer’s day? No: you are lovelier and gentler. Summ
 - **A rule and its exception.** Line 7 says that *every* “fair” declines. Line 10 picks up the same word to insist that this one will not.
 - **The language of property.** “Lease,” “date,” “possession” and “ow’st” treat beauty as something held for a term. Summer’s lease is short, but the beloved’s has no end.
 - **Excess and balance.** Summer’s lease is “all *too* short,” and the sun is sometimes “*too* hot.” The beloved, by contrast, is “temperate.”
+- **Living abstractions.** The sun has an eye and a complexion, and Death can brag. The poem turns time and mortality into rivals that can be answered.
+- **Mounting complaints.** Lines 4, 6 and 7 each begin with “And,” as if the speaker could go on listing summer’s faults. “But” in line 9 stops the slide.
 - **Eternity twice over.** The “eternal summer” of line 9 depends on the “eternal lines” of line 12. The beauty lasts because the verse does.
 - **Insistent repetition.** “Nor … Nor” piles up the defiance in lines 10–11, while “So long … So long” and “this … this” give the couplet its certainty.
 - **Plain words.** Every word in the couplet has just one syllable. The poem’s largest claim is made in its simplest language.
@@ -74,7 +76,7 @@ Should I compare you to a summer’s day? No: you are lovelier and gentler. Summ
 
 Sonnet 18 belongs to the group usually called the “Fair Youth” sonnets (1–126), generally read as addressed to a young man, although this poem never specifies the beloved’s sex. The first seventeen chiefly urge him to have children so that his beauty will survive. Sonnets 15–17 begin to suggest that verse might preserve him too (Sonnet 15 ends “I engraft you new”), but in Sonnet 18 poetry takes on the task alone.
 
-The boast that poetry can outlast death was already old, found in classical poets such as Horace and Ovid. Here it has come true in an odd way. The verse has survived for centuries, but the beloved, never named and scarcely described, remains unidentified for certain. What the poem has preserved most vividly may be the act of praising.
+The boast that poetry can outlast death was already old, found in classical poets such as Horace and Ovid. Here it has come true in an odd way. The verse has survived for centuries, but the beloved, never named and scarcely described, has never been identified for certain. What the poem preserves most vividly may be the act of praising.
 
 ## Form
 
