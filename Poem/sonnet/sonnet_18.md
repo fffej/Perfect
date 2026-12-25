@@ -27,7 +27,7 @@ When in eternal lines to time thou grow’st:
 
 ## The Poem in Brief
 
-Should I compare you to a summer’s day? No: you are lovelier and gentler than that. Summer can be rough, scorching or overcast, and it is soon over. Everything beautiful fades. But *your* summer will not, because you will live in this poem for as long as there are people to read it.
+Should I compare you to a summer’s day? You are lovelier and gentler than that. Summer can be rough, scorching or overcast, and it is soon over. Everything beautiful fades. But *your* summer will not, because you will live in this poem for as long as there are people to read it.
 
 ## Words to Know
 
@@ -35,7 +35,7 @@ Should I compare you to a summer’s day? No: you are lovelier and gentler than 
 | ---: | :--- | :--- |
 | 1 | *thee* (also *thou*, *thy*) | familiar forms of “you” and “your,” which could express intimacy |
 | 2 | *temperate* | mild; also self-controlled |
-| 3 | *May* | in the calendar England then used, May ran into what is now early June |
+| 3 | *May* | under the calendar England then used, May ran into what is now early June |
 | 4 | *lease*, *date* | a term of tenancy, and how long it lasts |
 | 5 | *Sometime* | sometimes |
 | 5 | *eye of heaven* | the sun |
@@ -49,15 +49,18 @@ Should I compare you to a summer’s day? No: you are lovelier and gentler than 
 | 12 | *to time thou grow’st* | you are grafted onto time and become inseparable from it |
 | 14 | *this* | this poem |
 
-## How the Argument Moves
+## The Shape of the Argument
 
-| Lines | Step | What happens |
-| :--- | :--- | :--- |
-| 1–2 | **The question** | The speaker proposes a comparison and at once finds the beloved superior. |
-| 3–6 | **The case against summer** | It is rough, brief and changeable. |
-| 7–8 | **Everything fades** | The complaint widens from summer to all beautiful things. |
-| 9–12 | **The turn** | “But” exempts the beloved from decay and death. |
-| 13–14 | **The promise** | The poem reveals itself as the source of that immortality. |
+This is an English (Shakespearean) sonnet: three quatrains and a closing couplet. Each has its own job.
+
+| Lines | Rhyme | Step | What happens |
+| :--- | :--- | :--- | :--- |
+| 1–4 | *ABAB* | **The comparison** | The beloved surpasses summer, which is rough and brief. |
+| 5–8 | *CDCD* | **The loss** | Summer is changeable too, and the complaint widens to all beautiful things. |
+| 9–12 | *EFEF* | **The turn** | “But” exempts the beloved from decay and death. |
+| 13–14 | *GG* | **The promise** | The poem reveals itself as the source of that immortality. |
+
+The turn (or *volta*) falls at line 9, where an Italian (Petrarchan) sonnet typically pivots. The couplet then drives the answer home: the beloved will last because the poem will.
 
 ## Things to Notice
 
@@ -69,9 +72,7 @@ Should I compare you to a summer’s day? No: you are lovelier and gentler than 
 - **Eyes above and below.** The changeable “eye of heaven” in line 5 gives way to the human “eyes” of line 13. The beloved’s survival now rests with readers.
 - **A locking couplet.** “So long” and “this” are each repeated, and *l* sounds run from “long” to “lives” to “life.” Every word has just one syllable, so the largest claim is made in the simplest language. Even while boasting of its own power, the poem ends on “thee.”
 
-## Form and Sound
-
-This is an English (Shakespearean) sonnet: three quatrains and a closing couplet, rhymed *ABAB CDCD EFEF GG*. The turn (or *volta*) comes at line 9, where an Italian (Petrarchan) sonnet typically pivots. The couplet then seals the argument by explaining *how* the beloved will endure.
+## Hearing the Meter
 
 The meter is iambic pentameter: five two-syllable feet per line, each typically stressed on the second syllable (shown in bold).
 
