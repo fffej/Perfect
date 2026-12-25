@@ -36,7 +36,7 @@ A summer’s day sounds like high praise. For this speaker, it isn’t nearly hi
 | 9–12 | *EFEF* | **The turn** | But *your* summer will not fade, and Death will never claim you, because you will live in poetry. |
 | 13–14 | *GG* | **The promise** | As long as there are people to read this poem, you will live in it. |
 
-This is an English, or Shakespearean, sonnet: three quatrains and a couplet. Its main turn, or *volta*, arrives with “But” at line 9, the point where an Italian (Petrarchan) sonnet usually turns. The couplet then clinches the case.
+This is an English, or Shakespearean, sonnet: three quatrains and a couplet. Its main turn, or *volta*, arrives with “But” at line 9, where an Italian (Petrarchan) sonnet usually turns. The couplet then clinches the case.
 
 ## Words to Know
 
