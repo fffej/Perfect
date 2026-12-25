@@ -21,7 +21,7 @@ The lone and level sands stretch far away.”
 
 ## In brief
 
-A traveller describes a broken statue in the desert. Its inscription tells the mighty to look on the king’s works and despair, but no works are to be seen, only the wreck and the sand. A monument built to display power now displays its loss.
+A traveller describes a broken statue in the desert. Its inscription orders the mighty to look on the king’s works and despair, but there are no works to see, only the wreck and the sand. A monument built to display power now displays its loss.
 
 ## Words and phrases
 
@@ -32,6 +32,7 @@ A traveller describes a broken statue in the desert. Its inscription tells the m
 | 4 | *visage* | face |
 | 6 | *Tell* | show (the frown, lip and sneer do the telling) |
 | 6 | *read* | understood (past tense, pronounced “red”) |
+| 7 | *yet* | still |
 | 7 | *survive* | outlive (its objects are *the hand* and *the heart* in line 8) |
 | 8 | *mocked* | imitated, with a suggestion of “ridiculed” |
 | 8 | *fed* | nourished (the passions) |
@@ -59,7 +60,7 @@ The view closes in from the legs to the ruined face and the inscription, then pu
 
 The grammar is famously knotted. In plainer order:
 
-> The frown, lip and sneer show that the sculptor read those passions well. The passions, stamped on lifeless stone, have outlived both the hand that mocked them and the heart that fed them.
+> The frown, lip and sneer show that the sculptor read those passions well. The passions, stamped on lifeless stone, still outlive both the hand that mocked them and the heart that fed them.
 
 The hand is usually taken to be the sculptor’s and the heart the king’s. Both men are gone, but the sneer remains. “Mocked” matters here: in faithfully copying his ruler, the sculptor may also have been exposing him.
 
