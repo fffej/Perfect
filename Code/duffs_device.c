@@ -1,9 +1,18 @@
-/* Duff's device (Tom Duff, 1983). */
+/* Duff's device (Tom Duff, 1983).
+ *
+ * Copies `count` shorts from `from` to `to`. The loop is unrolled 8x, and a
+ * switch jumps into the middle of the do-while to handle the remainder first.
+ */
 #include <stdio.h>
+#include <stddef.h>
 
-void send(short *to, short *from, int count)
+void send(short *to, const short *from, size_t count)
 {
-    register int n = (count + 7) / 8;
+    if (count == 0)
+        return;
+
+    size_t n = (count + 7) / 8;   /* number of passes through the unrolled loop */
+
     switch (count % 8) {
     case 0: do { *to++ = *from++;
     case 7:      *to++ = *from++;
@@ -19,11 +28,17 @@ void send(short *to, short *from, int count)
 
 int main(void)
 {
-    short from[20], to[20];
-    int i;
-    for (i = 0; i < 20; i++) from[i] = i;
-    send(to, from, 20);
-    for (i = 0; i < 20; i++) printf("%d ", to[i]);
+    enum { N = 20 };
+    short from[N], to[N];
+
+    for (size_t i = 0; i < N; i++)
+        from[i] = (short)i;
+
+    send(to, from, N);
+
+    for (size_t i = 0; i < N; i++)
+        printf("%d ", to[i]);
     printf("\n");
+
     return 0;
 }
