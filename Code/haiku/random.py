@@ -36,6 +36,13 @@ _MOOD_SET: Final[frozenset[str]] = frozenset(MOODS)
 _SHARED_RNG: Final[random.Random] = random.Random()
 
 
+def _check_type(value: object, kind: type, field: str) -> None:
+    """Raise TypeError unless `value` is an instance of `kind` (bools are not ints)."""
+    is_bool_as_int = kind is int and isinstance(value, bool)
+    if is_bool_as_int or not isinstance(value, kind):
+        raise TypeError(f"{field} must be {kind.__name__}, got {type(value).__name__}")
+
+
 def _require_int(
     value: object,
     field: str,
@@ -43,8 +50,8 @@ def _require_int(
     high: int | None = None,
 ) -> int:
     """Return `value` if it is an int (not a bool) within the optional bounds."""
-    if isinstance(value, bool) or not isinstance(value, int):
-        raise TypeError(f"{field} must be an int, got {type(value).__name__}")
+    _check_type(value, int, field)
+    assert isinstance(value, int)
     if low is not None and value < low:
         raise ValueError(f"{field} must be at least {low}, got {value}")
     if high is not None and value > high:
@@ -54,8 +61,8 @@ def _require_int(
 
 def _require_name(value: object) -> str:
     """Return `value` if it is a non-empty str."""
-    if not isinstance(value, str):
-        raise TypeError(f"name must be a str, got {type(value).__name__}")
+    _check_type(value, str, "name")
+    assert isinstance(value, str)
     if not value:
         raise ValueError("name must be a non-empty string")
     return value
@@ -63,8 +70,7 @@ def _require_name(value: object) -> str:
 
 def _require_mood(value: object) -> Mood:
     """Return `value` if it is one of MOODS."""
-    if not isinstance(value, str):
-        raise TypeError(f"mood must be a str, got {type(value).__name__}")
+    _check_type(value, str, "mood")
     if value not in _MOOD_SET:
         raise ValueError(f"mood must be one of {MOODS}, got {value!r}")
     return cast(Mood, value)
@@ -74,8 +80,7 @@ def _resolve_rng(rng: random.Random | None) -> random.Random:
     """Return `rng`, or the shared module-level generator if it is None."""
     if rng is None:
         return _SHARED_RNG
-    if not isinstance(rng, random.Random):
-        raise TypeError(f"rng must be a random.Random, got {type(rng).__name__}")
+    _check_type(rng, random.Random, "rng")
     return rng
 
 
@@ -101,7 +106,7 @@ class Moon:
         """Return a two-line description with the size bar centered under the title."""
         title = self.title
         bar = f"({BAR_CHAR * self.size})"
-        indent = " " * ((len(title) - len(bar)) // 2)
+        indent = " " * max(0, (len(title) - len(bar)) // 2)
         return f"{title}\n{indent}{bar}"
 
 
