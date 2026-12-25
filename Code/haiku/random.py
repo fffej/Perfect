@@ -26,12 +26,12 @@ Mood = Literal["shy", "loud", "sleepy", "suspicious", "hopeful"]
 STARTS: Final[tuple[str, ...]] = ("Vel", "Or", "Ka", "Mun", "Ith", "Bo")
 ENDS: Final[tuple[str, ...]] = ("ara", "ix", "o", "une", "eth", "py")
 MOODS: Final[tuple[Mood, ...]] = get_args(Mood)
-_MOOD_SET: Final[frozenset[str]] = frozenset(MOODS)
 MIN_SIZE: Final[int] = 1
 MAX_SIZE: Final[int] = 9
 DEFAULT_COUNT: Final[int] = 5
 BAR_CHAR: Final[str] = "#"
 
+_MOOD_SET: Final[frozenset[str]] = frozenset(MOODS)
 _SHARED_RNG: Final[random.Random] = random.Random()
 
 
@@ -68,6 +68,15 @@ def _require_non_negative(value: object, field: str) -> int:
     return number
 
 
+def _require_mood(value: object) -> str:
+    """Return `value` if it is one of MOODS, otherwise raise an error."""
+    if not isinstance(value, str):
+        raise TypeError(f"mood must be a str, got {type(value).__name__}")
+    if value not in _MOOD_SET:
+        raise ValueError(f"mood must be one of {MOODS}, got {value!r}")
+    return value
+
+
 @dataclass(frozen=True, slots=True)
 class Moon:
     """A named moon with a mood and a size from MIN_SIZE to MAX_SIZE."""
@@ -78,12 +87,11 @@ class Moon:
 
     def __post_init__(self) -> None:
         _require_non_empty_str(self.name, "name")
-        if not isinstance(self.mood, str) or self.mood not in _MOOD_SET:
-            raise ValueError(f"mood must be one of {MOODS}, got {self.mood!r}")
-        _require_int(self.size, "size")
-        if not MIN_SIZE <= self.size <= MAX_SIZE:
+        _require_mood(self.mood)
+        size = _require_int(self.size, "size")
+        if not MIN_SIZE <= size <= MAX_SIZE:
             raise ValueError(
-                f"size must be between {MIN_SIZE} and {MAX_SIZE}, got {self.size}"
+                f"size must be between {MIN_SIZE} and {MAX_SIZE}, got {size}"
             )
 
     @property
