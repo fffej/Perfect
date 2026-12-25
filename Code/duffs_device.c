@@ -16,8 +16,8 @@
  *   - Each source is a separate heap block of exactly soff + n shorts, so an
  *     overread of a non-empty source is out of bounds. Value checks cannot see
  *     overreads; AddressSanitizer can. An empty source gets one spare short,
- *     because malloc(0) may return NULL, so overreads of an empty source are
- *     not detectable.
+ *     because malloc(0) may return NULL. Overreads of an empty source are
+ *     therefore not detectable.
  *   - The source is checked for modification after each copy.
  *   - Before the real run, deliberately broken copies (mutants) must each be
  *     rejected in exactly the cases where they are wrong, and accepted
@@ -38,7 +38,7 @@
 enum {
     UNROLL      = 8,
     MAX_LEN     = 40,                              /* largest count tested */
-    GUARD       = 8,                               /* sentinel shorts on each side of dst */
+    GUARD       = 8,                               /* sentinel shorts before dst[0], at minimum */
     MAX_HEAD    = GUARD + UNROLL - 1,              /* largest index of dst[0] within buf */
     SRC_LIMIT   = UNROLL - 1 + MAX_LEN,            /* source indices are below this */
     BUF_LEN     = MAX_HEAD + MAX_LEN + GUARD,      /* head, copy, and trailing guard */
@@ -62,7 +62,7 @@ static_assert(UNROLL == 8, "duff_copy's case labels are written for UNROLL == 8"
 static_assert(MAX_LEN >= 2 * UNROLL, "MAX_LEN must cover several passes");
 
 /* The broken copies write one short before and one short after the copy, so
- * the guards must be at least one short wide. */
+ * the buffer must have room on both sides of dst. */
 static_assert(GUARD >= 1, "GUARD must hold the out-of-bounds writes of the mutants");
 
 /* Source values must be distinct, so the step must be positive. */
@@ -205,6 +205,13 @@ static void drop_last_short(short *restrict to, const short *restrict from, size
         duff_copy(to, from, count - 1);
 }
 
+/* Broken copy: forgets the partial pass, so the remainder is never copied.
+ * Wrong exactly when count % UNROLL != 0. */
+static void drops_partial_pass(short *restrict to, const short *restrict from, size_t count)
+{
+    duff_copy(to, from, count - count % UNROLL);
+}
+
 /* Broken copy: mishandles only the zero-remainder path, which enters at case 0.
  * Wrong exactly when count is a nonzero multiple of UNROLL. */
 static void zero_remainder_drops_one(short *restrict to, const short *restrict from, size_t count)
@@ -226,16 +233,18 @@ static void partial_after_full_drops_one(short *restrict to, const short *restri
         duff_copy(to, from, count);
 }
 
-/* Broken copy: writes one short just past the end of the copy. Wrong in every
- * case, including count == 0. The slot lies inside the trailing guard. */
+/* Broken copy: writes one short at dst[count], just past the end of the copy.
+ * Wrong in every case, including count == 0. The slot is inside buf in every
+ * case, so ASan does not catch it. The sentinel check does. */
 static void write_past_end(short *restrict to, const short *restrict from, size_t count)
 {
     duff_copy(to, from, count);
     to[count] = CLOBBER;
 }
 
-/* Broken copy: writes one short just before dst[0]. Wrong in every case,
- * including count == 0. The slot lies inside the leading guard. */
+/* Broken copy: writes one short at dst[-1], just before the copy. Wrong in
+ * every case, including count == 0. The slot is inside buf in every case,
+ * since head >= GUARD >= 1. The sentinel check catches it. */
 static void write_before_dst(short *restrict to, const short *restrict from, size_t count)
 {
     duff_copy(to, from, count);
@@ -260,6 +269,13 @@ static bool always_rejected(const copy_case *c)
 static bool rejected_when_data_copied(const copy_case *c)
 {
     return c->n >= 1;
+}
+
+/* Predicate: drops_partial_pass must be rejected exactly when the count has a
+ * remainder. */
+static bool rejected_when_remainder(const copy_case *c)
+{
+    return c->n % UNROLL != 0;
 }
 
 /* Predicate: zero_remainder_drops_one must be rejected exactly when the count
@@ -424,11 +440,24 @@ static suite_result run_suite(copy_fn copy, reject_pred should_reject)
 int main(void)
 {
     static const mutant mutants[] = {
-        { "drop_last_short",              drop_last_short,              rejected_when_data_copied },
-        { "zero_remainder_drops_one",     zero_remainder_drops_one,     rejected_when_full_passes },
-        { "partial_after_full_drops_one", partial_after_full_drops_one, rejected_when_partial_after_full },
-        { "write_past_end",               write_past_end,               always_rejected },
-        { "write_before_dst",             write_before_dst,             always_rejected },
+        { "drop_last_short",
+          drop_last_short,
+          rejected_when_data_copied },
+        { "drops_partial_pass",
+          drops_partial_pass,
+          rejected_when_remainder },
+        { "zero_remainder_drops_one",
+          zero_remainder_drops_one,
+          rejected_when_full_passes },
+        { "partial_after_full_drops_one",
+          partial_after_full_drops_one,
+          rejected_when_partial_after_full },
+        { "write_past_end",
+          write_past_end,
+          always_rejected },
+        { "write_before_dst",
+          write_before_dst,
+          always_rejected },
     };
 
     if (!HAVE_ASAN)
