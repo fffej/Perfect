@@ -60,9 +60,15 @@ INPUT_ENCODING = "utf-8-sig"
 # read all at once.
 READ_SIZE = 64 * 1024
 
-# ASCII characters which are never part of a word, so it is safe to split text
-# after any of them.
-SEPARATORS = string.whitespace + string.punctuation.replace("'", "")
+# Characters which are never part of a word, so it is safe to split text after
+# any of them: ASCII whitespace and punctuation except the apostrophe, then the
+# no-break space, em dash, ideographic space, comma and full stop, and the
+# full-width comma. The non-ASCII ones help with long lines lacking ASCII ones.
+SEPARATORS = (
+    string.whitespace
+    + string.punctuation.replace("'", "")
+    + "\u00a0\u2014\u3000\u3001\u3002\uff0c"
+)
 
 # Byte order marks of encodings which are not supported. UTF-32 comes first,
 # because its little-endian mark begins with the UTF-16 one.
