@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+import os
 import sys
 from collections.abc import Iterator, Sequence
 from fractions import Fraction
@@ -114,3 +115,9 @@ if __name__ == "__main__":
         main()
     except KeyboardInterrupt:
         sys.exit(130)  # Stop quietly if a long run is interrupted.
+    except BrokenPipeError:
+        # The reader (such as `head`) has closed the pipe. Point stdout at
+        # devnull so that the final flush on exit doesn't fail as well.
+        devnull = os.open(os.devnull, os.O_WRONLY)
+        os.dup2(devnull, sys.stdout.fileno())
+        sys.exit(1)
