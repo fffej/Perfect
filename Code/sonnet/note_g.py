@@ -19,16 +19,15 @@ from contextlib import contextmanager
 from fractions import Fraction
 from itertools import count, islice
 
-# Printing four numbers ends at B7 (modern B8), the one Lovelace's program
-# targets.
+# Lovelace's program computes B7 (modern B8), the fourth number printed.
 _DEFAULT_COUNT = 4
 
 
 def note_g(how_many: int) -> list[Fraction]:
     """Return the first `how_many` Bernoulli numbers, starting with B1 = 1/6.
 
-    These are the numbers at odd positions in Lovelace's numbering (B1, B3,
-    B5, ...), so `note_g(n)[-1]` is her B(2n-1), or the modern B(2n).
+    In Lovelace's numbering these are B1, B3, B5, ..., so `note_g(n)[-1]`
+    (for positive n) is her B(2n-1), or the modern B(2n).
 
     Raise ValueError if `how_many` is negative.
 
@@ -68,10 +67,11 @@ def _bernoulli_numbers() -> Iterator[Fraction]:
 
         A0 = -1/2 * (2n-1)/(2n+1)
 
-    and the other coefficients come from `_coefficients`. When n = 1 the
-    relation is just 0 = -1/6 + B1, so B1 = 1/6. When n = 2 it is
-    0 = -3/10 + 2*(1/6) + B3, so B3 = -1/30. When n = 3 it is
-    0 = -5/14 + 3*(1/6) + 5*(-1/30) + B5, so B5 = 1/42.
+    and the other coefficients come from `_coefficients`. For example:
+
+        n = 1:  0 = -1/6 + B1                             so B1 = 1/6
+        n = 2:  0 = -3/10 + 2*(1/6) + B3                  so B3 = -1/30
+        n = 3:  0 = -5/14 + 3*(1/6) + 5*(-1/30) + B5      so B5 = 1/42
 
     >>> [str(b) for b in islice(_bernoulli_numbers(), 3)]
     ['1/6', '-1/30', '1/42']
@@ -209,11 +209,11 @@ def main(argv: Sequence[str] | None = None) -> None:
     )
     args = parser.parse_args(argv)
 
-    first = 2 if args.modern else 1
+    first_index = 2 if args.modern else 1
     with _unlimited_int_digits():
         # A range has no upper size limit (unlike islice), and putting it
         # first stops zip from computing one number more than is needed.
-        indices = range(first, first + 2 * args.how_many, 2)
+        indices = range(first_index, first_index + 2 * args.how_many, 2)
         for index, value in zip(indices, _bernoulli_numbers()):
             print(f"B{index} = {value}", flush=True)
 
