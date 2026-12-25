@@ -1,10 +1,8 @@
 """Bernoulli numbers from Ada Lovelace's Note G (1843), computed exactly.
 
-Note G, one of the notes appended to Lovelace's translation of Menabrea's memoir
-on the Analytical Engine, describes a program for computing Bernoulli numbers.
-Its subscripts are shifted relative to the modern convention: Note G's B_1, B_3,
-B_5, ... are the modern B_2, B_4, B_6, ... All arithmetic uses exact rational
-numbers (fractions.Fraction), so there is no floating-point error.
+Note G is one of the notes appended to Lovelace's translation of Menabrea's memoir on the Analytical Engine. It gives a program for computing Bernoulli numbers, using subscripts shifted relative to the modern convention: Note G's B_1, B_3, B_5, ... are the modern B_2, B_4, B_6, ...
+
+All arithmetic uses exact rational numbers (fractions.Fraction), so the results have no floating-point error.
 
 Usage:
     python note_g.py [N]
@@ -42,13 +40,13 @@ DEFAULT_COUNT: Final = 4
 DEFAULT_DIGITS: Final = 6
 
 
-def _is_zero_index(m: int) -> bool:
-    """Return True if B_m is zero for every index m, so it need not be computed.
+def _is_known_zero(m: int) -> bool:
+    """Return True if B_m is known to be zero, so it need not be computed.
 
     Every odd index m >= 3 has B_m = 0. B_1 is not zero; under the sign
     convention used here it is -1/2, so it is computed like any other value.
 
-    >>> [_is_zero_index(m) for m in range(6)]
+    >>> [_is_known_zero(m) for m in range(6)]
     [False, False, False, True, False, True]
     """
     return m >= 3 and m % 2 == 1
@@ -91,12 +89,12 @@ def bernoulli_up_to(m_max: int) -> list[Fraction]:
 
     values: list[Fraction] = [Fraction(1)]  # B_0
     for m in range(1, m_max + 1):
-        if _is_zero_index(m):
+        if _is_known_zero(m):
             values.append(Fraction(0))
             continue
         # Known-zero terms contribute nothing, so they are skipped.
         total = sum(
-            (comb(m + 1, j) * values[j] for j in range(m) if not _is_zero_index(j)),
+            (comb(m + 1, j) * values[j] for j in range(m) if not _is_known_zero(j)),
             Fraction(0),
         )
         values.append(-total / (m + 1))
@@ -171,8 +169,8 @@ def _format_decimal(value: Fraction, digits: int = DEFAULT_DIGITS) -> str:
 def format_row(k: int, value: Fraction) -> str:
     """Format the k-th Note G value with both Ada's and the modern subscript.
 
-    k is 1-based: k=1 is Ada's B_1, which is the modern B_2. In general,
-    Ada's B_{2k-1} is the modern B_{2k}.
+    k is 1-based. Ada's B_{2k-1} is the modern B_{2k}, so k=1 gives
+    Ada's B_1 = standard B_2.
 
     >>> print(format_row(1, Fraction(1, 6)))
     Ada B_1 = standard B_2 = 1/6  (~0.166667)
@@ -210,6 +208,8 @@ def non_negative_int(text: str) -> int:
 
     >>> non_negative_int("7")
     7
+    >>> non_negative_int("0")
+    0
     >>> non_negative_int("-2")
     Traceback (most recent call last):
     ...
