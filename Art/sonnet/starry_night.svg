@@ -254,6 +254,13 @@
         <feDistantLight azimuth="225" elevation="55"/>
       </feDiffuseLighting>
     </filter>
+    <!-- Little wet highlights on the ridges of thick paint, lit from the moon's side -->
+    <filter id="gloss" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency="0.09 0.22" numOctaves="3" seed="19" result="t"/>
+      <feSpecularLighting in="t" surfaceScale="4" specularConstant="0.9" specularExponent="24" lighting-color="#e8f4ff">
+        <feDistantLight azimuth="315" elevation="42"/>
+      </feSpecularLighting>
+    </filter>
     <radialGradient id="vignette" cx="0.5" cy="0.45" r="0.72">
       <stop offset="0.65" stop-color="#030618" stop-opacity="0"/>
       <stop offset="1" stop-color="#030618" stop-opacity="0.5"/>
@@ -415,6 +422,12 @@
 
       <!-- The great swirl -->
       <g fill="none" stroke-linecap="round">
+        <!-- A luminous wake that lifts the curls off the sky -->
+        <g stroke="#6fc4d8" stroke-width="32" opacity="0.14">
+          <use href="#swirl"/>
+          <use href="#eddy"/>
+          <use href="#tail"/>
+        </g>
         <!-- Shadow beneath the thick paint -->
         <g stroke="#081146" stroke-width="23" opacity="0.55">
           <use href="#swirl" x="1.5" y="2.5"/>
@@ -848,6 +861,10 @@
         <path fill="#1b2c52" d="M168,284 V258 H202 V284 Z M320,285 V256 H352 V285 Z"/>
         <path fill="#31506f" d="M224,284 V256 H256 V284 Z"/>
       </g>
+      <!-- Depth on the walls: shaded sides, deep eaves and moonlit corners -->
+      <path fill="#070d22" opacity="0.38" d="M140.6,267.6 h3.8 v17.8 h-3.8 Z M168.6,258.6 h4.6 v24.8 h-4.6 Z M204.6,266.6 h4.8 v18.8 h-4.8 Z M224.6,256.6 h3.6 v26.8 h-3.6 Z M262.6,262.6 h5.6 v22.8 h-5.6 Z M320.6,256.6 h4.4 v27.8 h-4.4 Z M358.6,268.6 h7 v18.8 h-7 Z"/>
+      <path fill="none" stroke="#070d22" stroke-width="2" opacity="0.5" d="M141,269.5 H159 M169,260.5 H201 M205,268.5 H223 M225,258.5 H255 M263,264.5 H307 M321,258.5 H351 M359,270.5 H387"/>
+      <path fill="none" stroke="#9fc0d8" stroke-width="0.8" stroke-linecap="round" opacity="0.6" d="M158.6,270 V284 M200.6,261 V282 M222.6,269 V284 M254.6,259 V282 M306.6,265 V284 M350.6,259 V283 M386.6,271 V286"/>
       <!-- Brush marks on the walls -->
       <path fill="none" stroke="#6188b8" stroke-width="1" stroke-linecap="round" stroke-dasharray="4 3" opacity="0.6" d="M142,282 h15 M170,278 h30 M206,281 h15 M227,278 h26 M264,281 h42 M323,276 h26 M361,282 h24"/>
       <!-- Roofs -->
@@ -898,7 +915,9 @@
         <path class="flicker-c" fill="#ffc43a" d="M211,271 h6 v7 h-6 Z M245,264 h5 v9 h-5 Z M326,263 h7 v8 h-7 Z"/>
       </g>
       <path fill="none" stroke="#8a5a1e" stroke-width="0.8" d="M177.5,264 v8 M192.5,264 v8 M273.5,269 v7 M294.5,269 v7 M329.5,263 v8 M189,268 h7 M291,272.5 h7 M341,267 h6"/>
-      <path class="flicker-c" fill="none" stroke="#e9a93a" stroke-width="1.5" stroke-linecap="round" opacity="0.7" d="M173,287 h9 M189,288 h8 M269,289 h10 M290,289 h9 M325,288 h9 M229,287 h6"/>
+      <g opacity="0.7">
+        <path class="flicker-c" fill="none" stroke="#e9a93a" stroke-width="1.5" stroke-linecap="round" d="M173,287 h9 M189,288 h8 M269,289 h10 M290,289 h9 M325,288 h9 M229,287 h6"/>
+      </g>
 
       <!-- Olive trees -->
       <path d="M-10,310 L-10,272 Q15,252 35,270 Q60,250 95,268 Q110,252 128,270 Q142,276 158,280 Q180,272 200,286 Q230,276 255,288 Q290,274 320,288 Q350,276 372,286 Q388,268 410,272 L410,310 Z" fill="#112927"/>
@@ -910,10 +929,12 @@
       </g>
 
       <!-- Lamplight pooling on the ground outside -->
-      <g class="flicker" fill="url(#lamp)" opacity="0.7">
-        <ellipse cx="185" cy="289" rx="13" ry="4"/>
-        <ellipse cx="284.5" cy="291" rx="14" ry="4"/>
-        <ellipse cx="338" cy="290" rx="13" ry="4"/>
+      <g opacity="0.7">
+        <g class="flicker" fill="url(#lamp)">
+          <ellipse cx="185" cy="289" rx="13" ry="4"/>
+          <ellipse cx="284.5" cy="291" rx="14" ry="4"/>
+          <ellipse cx="338" cy="290" rx="13" ry="4"/>
+        </g>
       </g>
 
       <!-- Sunflowers nodding in the foreground -->
@@ -1005,12 +1026,13 @@
     <!-- Moonlight washing across the whole scene -->
     <rect width="400" height="300" fill="url(#moonlight)" style="mix-blend-mode:screen"/>
     <rect width="400" height="300" filter="url(#impasto)" opacity="0.34" style="mix-blend-mode:multiply"/>
+    <rect width="400" height="300" filter="url(#gloss)" opacity="0.16" style="mix-blend-mode:screen"/>
     <rect width="400" height="300" fill="url(#vignette)"/>
 
     <!-- Bloom: gives the lights back the brilliance the canvas texture takes away -->
     <g style="mix-blend-mode:screen">
       <g fill="url(#bloom-warm)">
-        <circle class="pulse" cx="350" cy="50" r="48" opacity="0.7"/>
+        <g opacity="0.7"><circle class="pulse" cx="350" cy="50" r="48"/></g>
         <circle class="pulse" cx="30" cy="34" r="20"/>
         <circle class="pulse" style="--delay:-2.7s" cx="146" cy="31" r="21"/>
         <circle class="pulse" style="--delay:-4.4s" cx="277" cy="66" r="24"/>
@@ -1025,19 +1047,25 @@
         <circle class="pulse" style="--delay:-5s" cx="387" cy="98" r="10"/>
         <circle class="pulse" cx="128" cy="147" r="24"/>
       </g>
-      <g class="flicker" fill="url(#bloom-warm)" opacity="0.5">
-        <circle cx="192.5" cy="268" r="10"/>
-        <circle cx="238" cy="232" r="7"/>
-        <circle cx="294.5" cy="272.5" r="10"/>
-        <circle cx="344" cy="267" r="10"/>
-        <circle cx="256" cy="294" r="9"/>
+      <g opacity="0.5">
+        <g class="flicker" fill="url(#bloom-warm)">
+          <circle cx="192.5" cy="268" r="10"/>
+          <circle cx="238" cy="232" r="7"/>
+          <circle cx="294.5" cy="272.5" r="10"/>
+          <circle cx="344" cy="267" r="10"/>
+          <circle cx="256" cy="294" r="9"/>
+        </g>
       </g>
     </g>
 
     <!-- Sparkles on the brightest lights, above the paint so they stay sharp -->
-    <path class="pulse" style="--delay:-1.5s" fill="#fffdf0" opacity="0.9" d="M128,131 Q129,146 144,147 Q129,148 128,163 Q127,148 112,147 Q127,146 128,131 Z"/>
-    <path class="pulse" style="--delay:-3.4s" fill="#fffbd8" opacity="0.8" d="M277,55 Q277.6,65.4 288,66 Q277.6,66.6 277,77 Q276.4,66.6 266,66 Q276.4,65.4 277,55 Z"/>
-    <path class="pulse" style="--delay:-0.7s" fill="#fffbd8" opacity="0.8" d="M30,25 Q30.5,33.5 39,34 Q30.5,34.5 30,43 Q29.5,34.5 21,34 Q29.5,33.5 30,25 Z"/>
+    <g opacity="0.9">
+      <path class="pulse" style="--delay:-1.5s" fill="#fffdf0" d="M128,131 Q129,146 144,147 Q129,148 128,163 Q127,148 112,147 Q127,146 128,131 Z"/>
+    </g>
+    <g fill="#fffbd8" opacity="0.8">
+      <path class="pulse" style="--delay:-3.4s" d="M277,55 Q277.6,65.4 288,66 Q277.6,66.6 277,77 Q276.4,66.6 266,66 Q276.4,65.4 277,55 Z"/>
+      <path class="pulse" style="--delay:-0.7s" d="M30,25 Q30.5,33.5 39,34 Q30.5,34.5 30,43 Q29.5,34.5 21,34 Q29.5,33.5 30,25 Z"/>
+    </g>
 
     <!-- Moths circling the painter's lantern -->
     <g transform="translate(256 294)" fill="#fff6d0">
