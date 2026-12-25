@@ -21,12 +21,16 @@ enum {
     BUF_LEN = GUARD + MAX_LEN + GUARD
 };
 
-/* The case labels below are written for exactly 8 copies per pass. */
+/* The case labels below are written for exactly UNROLL copies per pass. */
 _Static_assert(UNROLL == 8, "duff_copy's case labels assume UNROLL == 8");
 
-/* Source values are 3*i - 50 for i in [0, MAX_LEN), so they run from -50 to 67. */
-#define SENTINEL ((short)0x5A5A)    /* 23130, outside the source range */
-_Static_assert(SENTINEL > 3 * (MAX_LEN - 1) - 50, "SENTINEL must not occur in source");
+/* Source values are 3*i - 50 for i in [0, MAX_LEN), so they lie in [SRC_MIN, SRC_MAX]. */
+#define SRC_MIN (-50)
+#define SRC_MAX (3 * (MAX_LEN - 1) - 50)
+
+/* Must fit in a short and lie outside the source range. */
+#define SENTINEL ((short)12345)
+_Static_assert(SENTINEL > SRC_MAX, "SENTINEL must be outside the source range");
 
 static short source[MAX_LEN];
 
@@ -36,8 +40,8 @@ static void duff_copy(short *restrict to, const short *restrict from, size_t cou
     if (count == 0)
         return;
 
-    /* Passes through the unrolled loop, rounded up. Written this way rather
-     * than (count + UNROLL - 1) / UNROLL so that it cannot overflow. */
+    /* Full passes through the unrolled loop, rounded up. Written this way
+     * rather than (count + UNROLL - 1) / UNROLL so it cannot overflow. */
     size_t passes = count / UNROLL + (count % UNROLL != 0);
 
     /* Every case falls through on purpose. */
@@ -106,7 +110,7 @@ int main(void)
 
     fill_source();
 
-    /* Every length from 0 to MAX_LEN, so all eight remainders are hit,
+    /* Every length from 0 to MAX_LEN, so all UNROLL remainders are hit,
      * each with several passes. */
     for (size_t n = 0; n <= MAX_LEN; n++)
         failures += check_copy(n);
