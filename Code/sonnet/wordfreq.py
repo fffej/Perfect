@@ -68,16 +68,21 @@ class ReadError(Exception):
     """An input could not be read or decoded."""
 
 
+def is_mark(char: str) -> bool:
+    """Check whether a character is a combining mark, such as an accent or vowel sign."""
+    return unicodedata.category(char).startswith("M")
+
+
 @functools.cache
 def unicode_word_pattern() -> re.Pattern[str]:
     """Build the regular expression matching any word, on first use only."""
-    # Combining marks (accents, vowel signs) are part of a word, but \w leaves them out.
+    # Combining marks are part of a word, but \w leaves them out.
     # Scan the basic and supplementary multilingual planes, plus the variation selectors.
     marks = "".join(
         c
         for block in (range(0x20000), range(0xE0100, 0xE01F0))
         for c in map(chr, block)
-        if unicodedata.category(c).startswith("M")
+        if is_mark(c)
     )
 
     # A letter or digit, then any more letters, digits and marks. Underscores are separators.
@@ -113,6 +118,13 @@ def count_words(lines: Iterable[str]) -> Counter[str]:
     for line in lines:
         counts.update(find_words(line))
     return counts
+
+
+def word_length(word: str) -> int:
+    """Count the characters in a word, not counting combining marks or joiners."""
+    if word.isascii():
+        return len(word)
+    return sum(c not in JOINERS and not is_mark(c) for c in word)
 
 
 def show_stdin_hint() -> None:
@@ -203,7 +215,7 @@ def most_common(
     eligible = (
         (word, count)
         for word, count in counts.items()
-        if len(word) >= min_length and word not in excluded
+        if word not in excluded and word_length(word) >= min_length
     )
     return heapq.nsmallest(limit, eligible, key=lambda item: (-item[1], item[0]))
 
@@ -311,7 +323,10 @@ def build_parser() -> argparse.ArgumentParser:
         type=positive_int,
         default=1,
         metavar="N",
-        help="only show words of at least N code points (default: %(default)s)",
+        help=(
+            "only show words of at least N characters, not counting combining marks "
+            "(default: %(default)s)"
+        ),
     )
     parser.add_argument(
         "-i",
