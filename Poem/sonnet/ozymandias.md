@@ -12,7 +12,7 @@
 
 ## The poem
 
-**First reading:** read it aloud, following the punctuation instead of pausing at the end of every line. Notice where your voice changes. (*Ozymandias* is often said *oz-ee-MAN-dee-us*. If a word puzzles you, see [Words and phrases](#words-and-phrases).)
+**First reading:** read it aloud, following the punctuation instead of pausing at the end of every line. Notice where your voice changes. (*Ozymandias* is often said *oz-ee-MAN-dee-us*, though in line 10 the last two syllables slide together to fit the rhythm. If a word puzzles you, see [Words and phrases](#words-and-phrases).)
 
 I met a traveller from an antique land,\
 Who said—“Two vast and trunkless legs of stone\
@@ -29,7 +29,7 @@ Nothing beside remains. Round the decay\
 Of that colossal Wreck, boundless and bare\
 The lone and level sands stretch far away.”
 
-**Pause:** which single image stays with you? How does this statue compare with the one you imagined?
+**Pause:** which single image stays with you, and why?
 
 **Quick check:** which parts of the monument are left, and where is each one?
 
@@ -351,4 +351,4 @@ For example, you might begin:
 
 **Then check:** read your lines aloud. If any line explains what the reader should think, try cutting it or replacing it with something the reader can see.
 
-**One last look:** return to the statue you imagined before reading. Would you now change its face, its inscription or its surroundings? Why? Then answer the big question in a sentence: what lasts, and who decides how we are remembered?
+**One last look:** return to the statue you imagined before reading. How does it compare with Shelley’s? Would you now change its face, its inscription or its surroundings? Why? Then answer the big question in a sentence: what lasts, and who decides how we are remembered?
