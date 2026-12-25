@@ -36,8 +36,8 @@ _DEFAULT_COUNT = 4
 def note_g(how_many: int) -> list[Fraction]:
     """Return the first `how_many` Bernoulli numbers, starting with B1 = 1/6.
 
-    In Lovelace's numbering these are B1, B3, B5, ..., so `note_g(n)[-1]`
-    (for positive n) is her B(2n-1), or the modern B(2n).
+    In Lovelace's numbering these are B1, B3, B5, ..., so for positive n,
+    `note_g(n)[-1]` is her B(2n-1), or the modern B(2n).
 
     Raise ValueError if `how_many` is negative.
 
@@ -130,11 +130,12 @@ def _coefficients(n: int) -> Iterator[Fraction]:
     >>> list(_coefficients(10)) == direct
     True
     """
-    coefficient = Fraction(n)  # A1 = 2n/2
-    for k in range(1, 2 * n - 1, 2):
+    two_n = 2 * n
+    coefficient = Fraction(two_n, 2)  # A1
+    for k in range(1, two_n - 1, 2):
         yield coefficient
         coefficient *= Fraction(
-            (2 * n - k) * (2 * n - k - 1),
+            (two_n - k) * (two_n - k - 1),
             (k + 2) * (k + 3),
         )
 
@@ -195,6 +196,7 @@ def _build_parser() -> argparse.ArgumentParser:
         description=__doc__,
         epilog=(
             "examples:\n"
+            "  %(prog)s             print B1 through B7\n"
             "  %(prog)s 7           print B1 through B13\n"
             "  %(prog)s --modern 7  print the same values as B2 through B14"
         ),
