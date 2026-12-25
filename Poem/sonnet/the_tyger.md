@@ -14,15 +14,15 @@ And bore them, spitting, blistering, back?
 Who bent the ribs to cage that heat?
 Who strung the hocks and hushed the feet?
 And when the heart began to drum,
-Whose hammer hung above it, dumb?
+Whose hammer faltered, and fell dumb?
 
 Who honed the hooks, and sheathed them deep
 In paws that knead the moss in sleep?
-Who plunged thee, screaming, in the stream,
+Who plunged thee, hissing, in the stream,
 And drew thee out, all stripe and steam?
 
 When bracken rusted on the hill
-And frost came feeling for the sill,
+And frost came feeling at the sill,
 Did he who knelt where lambs are born
 Hear breathing underneath the thorn?
 
