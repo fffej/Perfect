@@ -25,6 +25,7 @@ EPILOG = """\
 examples:
   %(prog)s book.txt
   %(prog)s -n 20 -i the -i and chapter1.txt chapter2.txt
+  %(prog)s --stop-words common.txt book.txt
   %(prog)s --min-length 4 book.txt
   cat notes.txt | %(prog)s
 
@@ -337,6 +338,17 @@ def build_parser() -> argparse.ArgumentParser:
         metavar="WORD",
         help='leave a word such as "the" out of the results (may be repeated)',
     )
+    parser.add_argument(
+        "-s",
+        "--stop-words",
+        action="append",
+        default=[],
+        metavar="FILE",
+        help=(
+            "leave every word found in this UTF-8 text file out of the results "
+            "(may be repeated)"
+        ),
+    )
     return parser
 
 
@@ -368,13 +380,20 @@ def run(argv: Sequence[str] | None) -> None:
     parser = build_parser()
     args = parse_arguments(parser, argv)
 
+    # Standard input can only be read once, so it can't serve both purposes.
+    if STDIN_PATH in args.paths and STDIN_PATH in args.stop_words:
+        parser.error("standard input can't supply both the text and the stop words")
+
     try:
+        # Read the stop words first, to report any problem before the slower counting.
+        ignored = set(args.ignore)
+        ignored.update(count_words(read_lines(args.stop_words)))
         counts = count_words(read_lines(args.paths))
     except ReadError as e:
         fail(parser, str(e))
 
     results = most_common(
-        counts, args.top, min_length=args.min_length, ignored=args.ignore
+        counts, args.top, min_length=args.min_length, ignored=ignored
     )
 
     with handle_output_errors(parser):
