@@ -109,7 +109,8 @@ static bool check_length(size_t len)
 
     for (size_t i = 0; i < BUF_LEN; i++) {
         if (actual[i] != expected[i]) {
-            /* A negative offset means a write before the destination. */
+            /* Offsets are relative to the start of the destination. Those
+             * below zero or at least `len` indicate a stray write. */
             ptrdiff_t offset = (ptrdiff_t)i - GUARD;
             fprintf(stderr, "FAIL: len=%zu, offset=%td: got %d, want %d\n",
                     len, offset, actual[i], expected[i]);
