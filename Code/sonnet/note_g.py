@@ -34,10 +34,9 @@ _DEFAULT_COUNT = 4
 
 
 def note_g(how_many: int) -> list[Fraction]:
-    """Return the first `how_many` Bernoulli numbers, starting with B1 = 1/6.
+    """Return the first `how_many` Bernoulli numbers in Note G's sequence.
 
-    In Lovelace's numbering these are B1, B3, B5, ..., so for positive n,
-    `note_g(n)[-1]` is her B(2n-1), or the modern B(2n).
+    These are Lovelace's B1, B3, B5, ..., or the modern B2, B4, B6, ...
 
     Raise ValueError if `how_many` is negative.
 
@@ -73,39 +72,28 @@ def _bernoulli_numbers() -> Iterator[Fraction]:
 
         0 = A0 + A1*B1 + A3*B3 + ... + A(2n-3)*B(2n-3) + B(2n-1)
 
-    where
+    where A0 = -1/2 * (2n-1)/(2n+1), and the other coefficients come from
+    `_coefficients`. For example:
 
-        A0 = -1/2 * (2n-1)/(2n+1)
-
-    and the other coefficients come from `_coefficients`. For example:
-
-        n = 1:  0 = -1/6 + B1
-                so B1 = 1/6
-        n = 2:  0 = -3/10 + 2*B1 + B3
-                so B3 = -1/30
-        n = 3:  0 = -5/14 + 3*B1 + 5*B3 + B5
-                so B5 = 1/42
-        n = 4:  0 = -7/18 + 4*B1 + 14*B3 + (28/3)*B5 + B7
-                so B7 = -1/30
+        n = 1:  0 = -1/6 + B1                              so B1 = 1/6
+        n = 2:  0 = -3/10 + 2*B1 + B3                      so B3 = -1/30
+        n = 3:  0 = -5/14 + 3*B1 + 5*B3 + B5               so B5 = 1/42
+        n = 4:  0 = -7/18 + 4*B1 + 14*B3 + (28/3)*B5 + B7  so B7 = -1/30
 
     The last of these is the calculation set out in Lovelace's table.
-
-    >>> [str(b) for b in islice(_bernoulli_numbers(), 4)]
-    ['1/6', '-1/30', '1/42', '-1/30']
     """
     earlier: list[Fraction] = []
     for n in count(1):
-        # Operation 4 of the published table, a step towards A0, divides the
-        # wrong way round: it gives (2n+1)/(2n-1) instead of (2n-1)/(2n+1).
-        # This is often called the first published computer bug. The order
-        # used here is the correct one.
+        # Operation 4 of the published table divides the wrong way round,
+        # giving (2n+1)/(2n-1) instead of (2n-1)/(2n+1). This is often
+        # called the first published computer bug. It is corrected here.
         a0 = Fraction(-(2 * n - 1), 2 * (2 * n + 1))
 
-        # There are n-1 earlier numbers, each paired with its coefficient.
-        known_terms = (a * b for a, b in zip(_coefficients(n), earlier))
-
         # B(2n-1) has a coefficient of 1, so it is what balances the sum.
-        value = -sum(known_terms, start=a0)
+        value = -sum(
+            (a * b for a, b in zip(_coefficients(n), earlier)),
+            start=a0,
+        )
         earlier.append(value)
         yield value
 
@@ -113,13 +101,12 @@ def _bernoulli_numbers() -> Iterator[Fraction]:
 def _coefficients(n: int) -> Iterator[Fraction]:
     """Yield A1, A3, ..., A(2n-3), each built from the one before it.
 
-    As in Note G, A1 = 2n/2, A3 = A1 * (2n-1)(2n-2) / (3*4), and so on.
-    In general, for odd k,
+    As in Note G, A1 = 2n/2 and, for odd k,
 
         A(k+2) = A(k) * (2n-k)(2n-k-1) / ((k+2)(k+3))
 
-    which avoids working out every coefficient from scratch. In modern
-    notation, A(k) is the binomial coefficient C(2n, k) divided by k+1.
+    In modern notation, A(k) is the binomial coefficient C(2n, k) divided
+    by k+1.
 
     >>> [str(a) for a in _coefficients(4)]
     ['4', '14', '28/3']
@@ -133,12 +120,11 @@ def _coefficients(n: int) -> Iterator[Fraction]:
     ... )
     True
     """
-    two_n = 2 * n
-    coefficient = Fraction(two_n, 2)  # A1
-    for k in range(1, two_n - 1, 2):
+    coefficient = Fraction(n)  # A1 = 2n/2
+    for k in range(1, 2 * n - 1, 2):
         yield coefficient
         coefficient *= Fraction(
-            (two_n - k) * (two_n - k - 1),
+            (2 * n - k) * (2 * n - k - 1),
             (k + 2) * (k + 3),
         )
 
@@ -232,9 +218,6 @@ def main(argv: Sequence[str] | None = None) -> None:
     B3 = -1/30
     B5 = 1/42
     B7 = -1/30
-    >>> main(["2"])
-    B1 = 1/6
-    B3 = -1/30
     >>> main(["--modern", "2"])
     B2 = 1/6
     B4 = -1/30
@@ -243,10 +226,10 @@ def main(argv: Sequence[str] | None = None) -> None:
     args = _build_parser().parse_args(argv)
 
     first_index = 2 if args.modern else 1
+    indices = range(first_index, first_index + 2 * args.how_many, 2)
     with _unlimited_int_digits():
         # The finite range goes first so that zip stops without computing
         # one number too many.
-        indices = range(first_index, first_index + 2 * args.how_many, 2)
         for index, value in zip(indices, _bernoulli_numbers()):
             print(f"B{index} = {value}", flush=True)
 
