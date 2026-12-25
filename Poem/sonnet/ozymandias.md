@@ -21,13 +21,13 @@ The lone and level sands stretch far away.”
 
 ## In brief
 
-A traveller describes a ruined statue in the desert: two vast legs of stone and, nearby, a shattered, sneering face. The pedestal tells the mighty to look on the king’s works and despair. But there are no works to see, only wreckage and sand.
+A king ordered the mighty to look on his works and despair. All that is left to look at is a broken statue in an empty desert.
 
 ## How the poem moves
 
 | Lines | Focus | What happens |
 |---|---|---|
-| 1 | The frame | The speaker introduces a traveller. |
+| 1–2 | The frame | The speaker meets a traveller, who begins to talk. |
 | 2–5 | The ruin | We see the legs, then the broken face and its expression. |
 | 6–8 | The artist | The face shows how well the sculptor understood his subject. |
 | 9–11 | The boast | The inscription lets the king speak for himself. |
@@ -59,7 +59,7 @@ A traveller describes a ruined statue in the desert: two vast legs of stone and,
 
 ## Form and style
 
-**A restless sonnet.** The poem has fourteen lines, mainly in iambic pentameter (five pairs of syllables, usually stressed on the second), with an unusual interlocking rhyme scheme (*ABABACDCEDEFEF*). Some rhymes are only approximate, such as *stone* / *frown* and *appear* / *despair*. The scheme follows neither the Italian nor the English pattern but recalls both. As in an Italian sonnet, there is a turn at line 9, from the face to the inscription. The alternating rhymes suggest the English form, though there is no closing couplet. Rhyme also carries across the break between the first eight lines and the last six, binding the two together.
+**A restless sonnet.** The poem has fourteen lines, mainly in iambic pentameter (five beats to a line, in an unstressed–stressed pattern), with an unusual interlocking rhyme scheme (*ABABACDCEDEFEF*). Some rhymes are only approximate, such as *stone* / *frown* and *appear* / *despair*. The scheme follows neither the Italian nor the English pattern but recalls both. As in an Italian sonnet, there is a turn at line 9, from the face to the inscription. The alternating rhymes suggest the English form, though there is no closing couplet. Rhyme also carries across the break between the first eight lines and the last six, binding the two together.
 
 **Voices within voices.** The speaker reports the words of a traveller, who in turn quotes the inscription. Even our picture of the king’s face comes by way of the sculptor. The once-mighty ruler reaches us only at several removes.
 
@@ -74,23 +74,21 @@ A traveller describes a ruined statue in the desert: two vast legs of stone and,
 
 ## Background
 
-Shelley wrote the poem in late 1817 in a friendly competition with the writer Horace Smith, who produced a sonnet on the same subject. The inscription echoes one recorded by the ancient Greek historian Diodorus Siculus: “King of Kings am I, Osymandias. If anyone would know how great I am and where I lie, let him surpass one of my works.” Shelley keeps the royal title and the challenge, but replaces the invitation to surpass the king with a command to despair.
+Shelley wrote the poem in late 1817 in a friendly competition with the writer Horace Smith, who produced a sonnet on the same subject. It first appeared in *The Examiner* on 11 January 1818, under the pen name “Glirastes”, and was later collected in *Rosalind and Helen* (1819).
+
+The inscription echoes one recorded by the ancient Greek historian Diodorus Siculus: “King of Kings am I, Osymandias. If anyone would know how great I am and where I lie, let him surpass one of my works.” Shelley keeps the royal title and the challenge, but replaces the invitation to surpass the king with a command to despair.
 
 News that the British Museum was to receive a colossal bust of Ramesses II, known as the “Younger Memnon”, was also attracting interest at the time. However, the bust did not reach England until 1818, after the poem was written, so the sonnet should not be read as an eyewitness description of it.
 
 ## A companion poem
 
-Smith’s sonnet opens like this:
+Smith’s sonnet, published in *The Examiner* on 1 February 1818, opens like this:
 
 > In Egypt’s sandy silence, all alone,\
 > Stands a gigantic Leg, which far off throws\
 > The only shadow that the Desert knows:—
 
 Smith takes us straight to the ruin, while Shelley places a traveller between us and the statue. Smith later imagines a future hunter coming across a similar fragment where London once stood, making the warning to his own readers explicit. Shelley leaves us to draw it for ourselves.
-
-## Publication
-
-Shelley’s poem first appeared in *The Examiner* on 11 January 1818, under the pen name “Glirastes”, and was later collected in *Rosalind and Helen* (1819). Smith’s sonnet appeared in *The Examiner* on 1 February 1818.
 
 ## Questions for discussion
 
