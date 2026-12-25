@@ -86,12 +86,12 @@ This is the underlying pattern, though a natural reading would probably put less
 
 Sonnet 18 belongs to the group usually called the “Fair Youth” sonnets (1–126), generally read as addressed to a young man, although this poem never specifies the beloved’s sex. The first seventeen chiefly urge him to have children so that his beauty will survive. Sonnets 15–17 begin to suggest that verse might preserve him too (Sonnet 15 ends “I engraft you new”), but in Sonnet 18 poetry takes on the task alone.
 
-The boast that poetry can outlast death was already old, found in classical poets such as Horace and Ovid. Here it has come true in an odd way. The verse has survived for centuries, but the beloved, never named and scarcely described, has never been identified for certain. What the poem preserves most vividly may be the act of praising.
+The boast that poetry can outlast death was already old. Horace claimed to have built “a monument more lasting than bronze” (*Odes* 3.30), and Ovid closed the *Metamorphoses* by predicting that he would live on through his fame. In both, the poet chiefly celebrates his own survival; here the gift is offered to someone else. It has come true in an odd way. The verse has survived for centuries, but the beloved, never named and scarcely described, has never been identified for certain. What the poem preserves most vividly may be the act of praising.
 
 ## Questions to Consider
 
 1. Is the poem more a tribute to the beloved or to the poet’s own skill? Which lines support your view?
 2. What do we actually learn about the beloved? What kind of life can a poem give to someone it barely describes?
-3. At what point does the opening question give way to complete confidence?
+3. Where does the speaker’s confidence seem strongest? Is there any point where it sounds less secure?
 4. The promise holds only “So long as men can breathe, or eyes can see.” How eternal is that?
 5. Read the poem aloud. Where does your voice want to break from the regular meter, and what do those moments emphasize?
