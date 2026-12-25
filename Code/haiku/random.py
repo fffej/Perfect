@@ -158,7 +158,8 @@ def main(
     """
     text = format_moons(make_moons(count, rng))
     if text:
-        print(text, file=out or sys.stdout)
+        # Compare against None rather than relying on truthiness of the stream.
+        print(text, file=out if out is not None else sys.stdout)
 
 
 def _non_negative_int(text: str) -> int:
