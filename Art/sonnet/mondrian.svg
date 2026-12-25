@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="560" height="720" viewBox="-80 -84 560 720" role="group" aria-labelledby="title" aria-describedby="desc">
   <title id="title">Composition with Red, Blue and Yellow, after Mondrian</title>
-  <desc id="desc">A painting in a pale wooden strip frame, hanging on a deep grey gallery wall under a domed brass picture lamp with a beaded pull chain. As the scene opens, the lamp glows amber and then warms to full light, spreading down over the painting and revealing specks of dust that drift slowly on the air. A pinned museum label hangs below, above a dark skirting board and a polished oak plank floor that softly mirrors the painting's colours. A crimson rope hooked between two brass posts guards the work. A large red square at the upper right, a smaller blue square at the lower left and a small yellow rectangle at the lower right are divided by black bars on off-white, with a small painted monogram near the foot. Pointing at or focusing the painting hushes the room around it and sends a glint of light across the varnish, doing the same to the label brings it closer for reading, and doing so to the lamp or its chain switches it off: the chain dips, the filament cools, evening settles over the gallery, and moonlight from an unseen window falls across the wall and floor.</desc>
+  <desc id="desc">A painting in a pale wooden strip frame, hanging on a deep grey gallery wall under a domed brass picture lamp with a beaded pull chain that now and then stirs. As the scene opens, the lamp glows amber and then warms to full light, spreading down over the painting and revealing specks of dust that drift slowly on the air. A pinned museum label hangs below, above a dark skirting board and a polished oak plank floor that softly mirrors the painting's colours. A crimson rope hooked between two brass posts guards the work. A large red square at the upper right, a smaller blue square at the lower left and a small yellow rectangle at the lower right are divided by black bars on off-white, with a small painted monogram near the foot. Pointing at or focusing the painting hushes the room around it and sends a glint of light across the varnish, doing the same to the label brings it closer for reading, and doing so to the lamp or its chain switches it off: the chain dips, the filament cools, evening settles over the gallery, and moonlight from an unseen window falls across the wall and floor, catching the edges of the frame and the brass.</desc>
   <style>
     /* The picture lamp comes up once, like a filament warming: the hood first,
        then the light on the painting, then the dust it catches. Each lit element
@@ -37,9 +37,18 @@
       65% { transform: translate(-10px, -7px); opacity: 0.2; }
       100% { transform: translate(-19px, -12px); opacity: 0.6; }
     }
+    /* Every so often a draught stirs the pull chain, hinting that it can be used */
+    .sway { transform-origin: 248px -34px; animation: sway 12s ease-in-out 5s infinite; }
+    @keyframes sway {
+      0%, 82%, 100% { transform: rotate(0deg); }
+      85% { transform: rotate(-9deg); }
+      88.5% { transform: rotate(6deg); }
+      92% { transform: rotate(-3.5deg); }
+      95.5% { transform: rotate(1.5deg); }
+    }
     /* Looking closely: the room recedes from the painting. The short delay
        keeps a passing pointer from making the room flicker. */
-    #look, .card, #lamp-switch { outline: none; }
+    #look, .card, #lamp-switch { outline: none; -webkit-tap-highlight-color: transparent; }
     .card { cursor: zoom-in; }
     #lamp-switch { cursor: pointer; }
     .hush { opacity: 0; transition: opacity 0.9s ease; }
@@ -53,22 +62,25 @@
       to { transform: translateX(640px); }
     }
     /* Switching the picture lamp off: its light, shadows and dust go with it,
-       the filament cools, the room settles into evening and the moon comes through */
+       the filament cools, the room settles into evening and the moon comes through.
+       The chain answers at once; the light waits a moment, so that a passing
+       pointer does not plunge the room into darkness. */
     .dusk { opacity: 0; transition: opacity 0.9s ease; }
     .moon { opacity: 0; transition: opacity 0.7s ease; }
     .pull { transition: transform 0.3s cubic-bezier(0.3, 1.8, 0.5, 1); }
     svg:has(#lamp-switch:hover) .pull, svg:has(#lamp-switch:focus) .pull { transform: translateY(3px); }
-    svg:has(#lamp-switch:hover) .lit, svg:has(#lamp-switch:focus) .lit { opacity: 0; }
-    svg:has(#lamp-switch:hover) .ember, svg:has(#lamp-switch:focus) .ember { animation: cooling 1.8s ease-out; }
-    svg:has(#lamp-switch:hover) .dusk, svg:has(#lamp-switch:focus) .dusk { opacity: 0.5; }
-    svg:has(#lamp-switch:hover) .moon, svg:has(#lamp-switch:focus) .moon { opacity: 1; transition: opacity 2.4s ease 0.5s; }
+    svg:has(#lamp-switch:hover) .sway, svg:has(#lamp-switch:focus) .sway { animation: none; }
+    svg:has(#lamp-switch:hover) .lit, svg:has(#lamp-switch:focus) .lit { opacity: 0; transition-delay: 0.15s; }
+    svg:has(#lamp-switch:hover) .ember, svg:has(#lamp-switch:focus) .ember { animation: cooling 1.8s ease-out 0.15s backwards; }
+    svg:has(#lamp-switch:hover) .dusk, svg:has(#lamp-switch:focus) .dusk { opacity: 0.5; transition-delay: 0.15s; }
+    svg:has(#lamp-switch:hover) .moon, svg:has(#lamp-switch:focus) .moon { opacity: 1; transition: opacity 2.4s ease 0.65s; }
     @keyframes cooling {
       from { opacity: 0.9; }
       to { opacity: 0; }
     }
     /* Leaning in to read the label, which also comes out of the shade */
     .card { transform-origin: 200px 483px; transition: transform 0.45s cubic-bezier(0.3, 0, 0.2, 1); }
-    .card:hover, .card:focus { transform: scale(1.35); }
+    .card:hover, .card:focus { transform: scale(1.35); transition-delay: 0.1s; }
     .card-dim { transition: opacity 0.45s ease; }
     .card:hover .card-dim, .card:focus .card-dim { opacity: 0.15; }
     /* A clear marker for anyone moving through the scene by keyboard */
@@ -76,7 +88,7 @@
     .ring { opacity: 0; }
     .card:focus-visible .ring { opacity: 1; }
     @media (prefers-reduced-motion: reduce) {
-      .mote, .lit, .ember { animation: none; }
+      .mote, .lit, .ember, .sway { animation: none; }
       svg:has(#lamp-switch:hover) .ember, svg:has(#lamp-switch:focus) .ember { animation: none; }
       .lit, .dusk, .hush, .card, .card-dim, .pull { transition: none; }
       .moon, svg:has(#lamp-switch:hover) .moon, svg:has(#lamp-switch:focus) .moon { transition: none; }
@@ -608,9 +620,11 @@
     </g>
     <!-- Beaded pull chain, its upper end tucked behind the hood; it dips when the lamp is switched -->
     <g class="pull">
-      <path fill="none" stroke="#5b441a" stroke-width="0.7" d="M248,-34 V-11"/>
-      <path fill="none" stroke="#d9bd70" stroke-width="1.9" stroke-linecap="round" stroke-dasharray="0 3" d="M248,-34 V-11"/>
-      <circle cx="248" cy="-9" r="2.6" fill="url(#pin)"/>
+      <g class="sway">
+        <path fill="none" stroke="#5b441a" stroke-width="0.7" d="M248,-34 V-11"/>
+        <path fill="none" stroke="#d9bd70" stroke-width="1.9" stroke-linecap="round" stroke-dasharray="0 3" d="M248,-34 V-11"/>
+        <circle cx="248" cy="-9" r="2.6" fill="url(#pin)"/>
+      </g>
     </g>
     <!-- Warm glow from the open underside -->
     <rect class="lit" x="140" y="-30" width="120" height="7" rx="3.5" fill="#ffe3a3" opacity="0.85" filter="url(#glow)"/>
@@ -723,6 +737,17 @@
     </g>
     <!-- The last of the window falls across the polished floor -->
     <path filter="url(#polish)" fill="#8ea6dc" opacity="0.14" d="M-36,592 H18 L48,630 H-14 Z M30,592 H82 L120,630 H62 Z"/>
+    <!-- Cool edges on the side of things that faces the window -->
+    <g fill="none" stroke="#b7c8ee" stroke-linecap="round">
+      <path stroke-width="0.9" stroke-opacity="0.45" d="M0.5,399 V0.5 H130"/>
+      <path stroke-width="1.1" stroke-opacity="0.55" d="M123,-36 C124,-46 134,-51 148,-51.5"/>
+    </g>
+    <!-- A point of light on the chain's knob and on each post -->
+    <g fill="#dbe5ff">
+      <circle cx="255.6" cy="-8.4" r="0.9" opacity="0.8"/>
+      <circle cx="-38.5" cy="535" r="1.2" opacity="0.7"/>
+      <circle cx="433.5" cy="535" r="1.2" opacity="0.45"/>
+    </g>
   </g>
 
   <!-- The filament's amber, above the evening shade so it can be seen cooling -->
