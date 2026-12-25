@@ -107,7 +107,8 @@ static void print_samples(void)
         for (size_t v = 0; v < ARRAY_LEN(variants); v++) {
             const float approx = variants[v].rsqrt(x);
 
-            printf(" %13.4f%%", 100.0 * relative_error(approx, x));
+            /* %g keeps very small errors from being shown as zero. */
+            printf(" %13.4g%%", 100.0 * relative_error(approx, x));
         }
         putchar('\n');
     }
@@ -115,7 +116,10 @@ static void print_samples(void)
 
 /* For the approximations, the relative error repeats each time x is multiplied
  * by 4 (apart from rounding effects at the extremes), so testing every float
- * in [1, 4) covers the whole pattern. */
+ * in [1, 4) covers the whole pattern.
+ *
+ * The mean gives each float equal weight. Floats are twice as dense in [1, 2)
+ * as in [2, 4), so this differs from a mean over evenly spaced values of x. */
 static void print_error_summary(const struct variant *variant)
 {
     double worst_error = 0.0;
@@ -135,7 +139,6 @@ static void print_error_summary(const struct variant *variant)
         }
     }
 
-    /* %g keeps very small errors from being shown as zero. */
     printf("%-8s worst %.4g%% (at x = %.9g), mean %.4g%%\n",
            variant->name, 100.0 * worst_error, worst_x,
            100.0 * total_error / (double)count);
