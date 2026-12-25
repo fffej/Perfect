@@ -28,6 +28,10 @@
       <stop offset="0.6" stop-color="#f7d046"/>
       <stop offset="1" stop-color="#e8b92e"/>
     </radialGradient>
+    <radialGradient id="vignette" cx="0.5" cy="0.5" r="0.75">
+      <stop offset="0.55" stop-color="#02060f" stop-opacity="0"/>
+      <stop offset="1" stop-color="#02060f" stop-opacity="0.6"/>
+    </radialGradient>
     <linearGradient id="hill" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0" stop-color="#2f5b96"/>
       <stop offset="1" stop-color="#15305c"/>
@@ -42,8 +46,8 @@
       <stop offset="1" stop-color="#050f09"/>
     </linearGradient>
     <filter id="paint" x="-5%" y="-5%" width="110%" height="110%">
-      <feTurbulence type="fractalNoise" baseFrequency="0.035 0.08" numOctaves="2" seed="7" result="noise"/>
-      <feDisplacementMap in="SourceGraphic" in2="noise" scale="8" xChannelSelector="R" yChannelSelector="G"/>
+      <feTurbulence type="fractalNoise" baseFrequency="0.035 0.08" numOctaves="3" seed="7" result="noise"/>
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="9" xChannelSelector="R" yChannelSelector="G"/>
     </filter>
     <filter id="soft" x="-50%" y="-50%" width="200%" height="200%">
       <feGaussianBlur stdDeviation="1.2"/>
@@ -55,7 +59,7 @@
       <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="3" result="grain"/>
       <feColorMatrix in="grain" type="saturate" values="0"/>
       <feComponentTransfer>
-        <feFuncA type="linear" slope="0.08"/>
+        <feFuncA type="linear" slope="0.1"/>
       </feComponentTransfer>
     </filter>
   </defs>
@@ -70,6 +74,7 @@
     <path d="M-10,250 C50,210 100,236 150,206 C200,176 240,220 300,190 C340,170 380,176 410,160" stroke="#264c8a" stroke-width="22" opacity="0.6"/>
     <path d="M-10,190 C30,160 60,176 100,160" stroke="#22457f" stroke-width="16" opacity="0.5"/>
     <path d="M-10,40 C40,20 70,30 110,16" stroke="#224a8c" stroke-width="12" opacity="0.5"/>
+    <path d="M30,96 C70,64 110,78 136,56" stroke="#2a5494" stroke-width="10" opacity="0.45"/>
 
     <!-- Main swirling river -->
     <path d="M0,162 C50,112 110,152 160,106 C205,66 250,96 236,136 C223,170 186,142 199,119 C211,99 241,111 271,96 C311,76 351,96 410,71" stroke="#4a7cc0" stroke-width="16"/>
@@ -99,6 +104,7 @@
     <path d="M220,160 C232,152 244,154 252,162" stroke="#8fb6e4" stroke-width="2.5" opacity="0.5"/>
     <path d="M370,110 C380,104 390,106 396,112" stroke="#8fb6e4" stroke-width="2.5" opacity="0.6"/>
     <path d="M90,80 C98,74 106,76 112,82" stroke="#8fb6e4" stroke-width="2" opacity="0.5"/>
+    <path d="M160,250 C170,246 180,247 186,252" stroke="#8fb6e4" stroke-width="1.5" opacity="0.3"/>
   </g>
 
   <!-- Moon bloom, halo, rays and moon -->
@@ -111,6 +117,8 @@
     <line x1="362" y1="60" x2="378" y2="60"/>
     <line x1="309" y1="39" x2="298" y2="28"/>
     <line x1="351" y1="81" x2="362" y2="92"/>
+    <line x1="351" y1="39" x2="362" y2="28"/>
+    <line x1="309" y1="81" x2="298" y2="92"/>
   </g>
   <circle cx="330" cy="60" r="26" fill="url(#moonFace)"/>
   <circle cx="324" cy="54" r="6" fill="#e0ad22" opacity="0.4"/>
@@ -141,6 +149,7 @@
     <line x1="275" y1="74" x2="275" y2="96"/><line x1="264" y1="85" x2="286" y2="85"/>
     <line x1="100" y1="22" x2="100" y2="38"/><line x1="92" y1="30" x2="108" y2="30"/>
     <line x1="250" y1="12" x2="250" y2="28"/><line x1="242" y1="20" x2="258" y2="20"/>
+    <line x1="375" y1="160" x2="375" y2="180"/><line x1="365" y1="170" x2="385" y2="170"/>
   </g>
 
   <!-- Distant hills -->
@@ -201,6 +210,11 @@
     <path d="M56,80 C58,100 60,108 60,120" stroke="#3f8a5e" stroke-width="1.5" opacity="0.5"/>
     <path d="M74,70 C76,88 78,100 78,114" stroke="#3f8a5e" stroke-width="1.5" opacity="0.4"/>
   </g>
+  <!-- Moonlit edge on the cypress -->
+  <path d="M66,28 C60,46 56,58 44,96 C40,130 36,176 36,200" fill="none" stroke="#5f9f74" stroke-width="1.2" stroke-linecap="round" opacity="0.35"/>
+
+  <!-- Vignette -->
+  <rect width="400" height="300" fill="url(#vignette)"/>
 
   <!-- Canvas grain over everything -->
   <rect width="400" height="300" fill="#ffffff" filter="url(#canvas)" style="mix-blend-mode:overlay"/>
