@@ -20,13 +20,15 @@
 #include <stdio.h>
 #include <string.h>
 
+#define ARRAY_LEN(a) (sizeof (a) / sizeof (a)[0])
+
 _Static_assert(sizeof(float) == sizeof(uint32_t), "float must be 32 bits");
 _Static_assert(FLT_RADIX == 2 && FLT_MANT_DIG == 24 && FLT_MAX_EXP == 128,
                "float must be IEEE 754 binary32");
 
-/* A float's bit pattern is roughly a scaled and offset log2 of its value.
- * Halving and negating that logarithm, with the magic constant correcting
- * the offset, gives a first guess at 1/sqrt(x). */
+/* A positive float's bit pattern is roughly a scaled and offset log2 of its
+ * value. Halving and negating that logarithm, with the magic constant
+ * correcting the offset, gives a first guess at 1/sqrt(x). */
 static inline float initial_guess(float x, uint32_t magic)
 {
     uint32_t bits;
@@ -57,7 +59,14 @@ static inline float tuned_rsqrt(float x)
     return y * (0.703952253F * (2.38924456F - x * y * y));
 }
 
-typedef float (*rsqrt_fn)(float);
+/* The variants to compare. Both reports below are driven by this table. */
+static const struct variant {
+    const char *name;
+    float (*rsqrt)(float);
+} variants[] = {
+    {"classic", q_rsqrt},
+    {"tuned", tuned_rsqrt},
+};
 
 static double reference_rsqrt(float x)
 {
@@ -65,40 +74,51 @@ static double reference_rsqrt(float x)
 }
 
 /* Error of an approximation relative to a double-precision reference. */
-static double relative_error(rsqrt_fn approx, float x)
+static double relative_error(float approx, float x)
 {
     const double exact = reference_rsqrt(x);
 
-    return fabs((double)approx(x) - exact) / exact;
+    return fabs((double)approx - exact) / exact;
 }
 
 static void print_samples(void)
 {
     static const float inputs[] = {0.01F, 0.25F, 1.0F, 2.0F, 4.0F, 100.0F};
 
-    printf("%8s %12s %14s %14s\n",
-           "x", "exact", "classic error", "tuned error");
+    printf("%8s %12s", "x", "exact");
+    for (size_t v = 0; v < ARRAY_LEN(variants); v++) {
+        printf(" %8s error", variants[v].name);
+    }
+    putchar('\n');
 
-    for (size_t i = 0; i < sizeof inputs / sizeof inputs[0]; i++) {
+    for (size_t i = 0; i < ARRAY_LEN(inputs); i++) {
         const float x = inputs[i];
 
-        printf("%8g %12.6f %13.4f%% %13.4f%%\n",
-               x, reference_rsqrt(x),
-               100.0 * relative_error(q_rsqrt, x),
-               100.0 * relative_error(tuned_rsqrt, x));
+        printf("%8g %12.6f", x, reference_rsqrt(x));
+        for (size_t v = 0; v < ARRAY_LEN(variants); v++) {
+            const float approx = variants[v].rsqrt(x);
+
+            printf(" %13.4f%%", 100.0 * relative_error(approx, x));
+        }
+        putchar('\n');
     }
 }
 
 /* The relative error repeats each time x is multiplied by 4 (apart from
  * rounding effects at the extremes), so testing every float in [1, 4)
- * measures the worst case. */
-static void print_worst_error(const char *name, rsqrt_fn approx)
+ * covers the whole pattern. */
+static void print_error_summary(const struct variant *variant)
 {
     double worst_error = 0.0;
+    double total_error = 0.0;
     float worst_x = 1.0F;
+    size_t count = 0;
 
     for (float x = 1.0F; x < 4.0F; x = nextafterf(x, 4.0F)) {
-        const double error = relative_error(approx, x);
+        const double error = relative_error(variant->rsqrt(x), x);
+
+        total_error += error;
+        count++;
 
         if (error > worst_error) {
             worst_error = error;
@@ -106,16 +126,19 @@ static void print_worst_error(const char *name, rsqrt_fn approx)
         }
     }
 
-    printf("Worst %s error in [1, 4): %.4f%% at x = %.9g\n",
-           name, 100.0 * worst_error, worst_x);
+    printf("%-8s worst %.4f%% (at x = %.9g), mean %.4f%%\n",
+           variant->name, 100.0 * worst_error, worst_x,
+           100.0 * total_error / (double)count);
 }
 
 int main(void)
 {
     print_samples();
-    putchar('\n');
-    print_worst_error("classic", q_rsqrt);
-    print_worst_error("tuned", tuned_rsqrt);
+
+    printf("\nRelative error over every float in [1, 4):\n");
+    for (size_t v = 0; v < ARRAY_LEN(variants); v++) {
+        print_error_summary(&variants[v]);
+    }
 
     return 0;
 }
