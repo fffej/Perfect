@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 400 300" role="img" aria-labelledby="title desc">
   <title id="title">The Starry Night, after Van Gogh</title>
-  <desc id="desc">A swirling night sky with twinkling stars and a glowing crescent moon above moonlit blue hills, a lamplit village and a tall cypress swaying in the wind.</desc>
+  <desc id="desc">A swirling night sky with glints of light riding its currents, twinkling stars and a glowing crescent moon above moonlit blue hills dotted with orchards, a lamplit village and a tall cypress swaying in the wind.</desc>
   <style>
     @media (prefers-reduced-motion: no-preference) {
       .f10 { animation: f10 2.4s linear infinite; }
@@ -10,6 +10,7 @@
       .f21 { animation: f21 4.2s linear infinite; }
       .f22 { animation: f22 4s linear infinite; }
       .f25 { animation: f25 3.4s linear infinite; }
+      .glint { animation: glint 9s linear infinite; }
       .spin { animation: spin 36s linear infinite; }
       .counter { animation: spin 52s linear infinite reverse; }
       .pulse { animation: pulse 4.5s ease-in-out var(--delay, 0s) infinite alternate; }
@@ -28,6 +29,7 @@
     @keyframes f21 { to { stroke-dashoffset: -21; } }
     @keyframes f22 { to { stroke-dashoffset: -22; } }
     @keyframes f25 { to { stroke-dashoffset: -25; } }
+    @keyframes glint { to { stroke-dashoffset: -100; } }
     @keyframes spin { to { transform: rotate(360deg); } }
     @keyframes pulse { from { opacity: 0.66; } to { opacity: 1; } }
     @keyframes flicker { from { opacity: 0.72; } to { opacity: 1; } }
@@ -271,6 +273,24 @@
         </g>
       </g>
 
+      <!-- Glints of light riding the currents -->
+      <g fill="none" stroke="#fff8cf" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="3 97" opacity="0.9">
+        <path class="glint" pathLength="100" d="M42,104 C78,70 138,52 190,62 C238,72 258,128 228,160 C200,188 150,178 142,142 C136,108 166,88 196,94 C224,101 232,138 210,153 C190,166 165,153 167,132 C169,116 188,109 200,118 C210,127 204,142 192,140 C184,138 182,130 188,127"/>
+        <path class="glint" style="animation-delay:-4s" pathLength="100" d="M70,132 C130,118 160,196 230,188 C285,181 306,152 296,126 C286,100 248,102 240,124 C233,146 256,162 273,150 C286,140 280,122 266,123 C255,125 254,139 264,140"/>
+        <path class="glint" style="animation-delay:-6.5s" pathLength="100" d="M-10,72 C25,48 55,92 95,68 S150,26 205,46 S255,66 282,46 S340,8 410,30"/>
+      </g>
+
+      <!-- Distant pinpoint stars -->
+      <g fill="#f4f1cf">
+        <circle class="pulse" cx="66" cy="14" r="1.1"/>
+        <circle class="pulse" style="--delay:-1.3s" cx="172" cy="42" r="0.9"/>
+        <circle class="pulse" style="--delay:-2.2s" cx="253" cy="11" r="1.2"/>
+        <circle class="pulse" style="--delay:-3.1s" cx="304" cy="24" r="0.9"/>
+        <circle class="pulse" style="--delay:-0.8s" cx="47" cy="139" r="1"/>
+        <circle class="pulse" style="--delay:-4s" cx="330" cy="127" r="1.1"/>
+        <circle class="pulse" style="--delay:-2.9s" cx="391" cy="70" r="0.9"/>
+      </g>
+
       <!-- An occasional shooting star (hidden when motion is reduced) -->
       <path class="shoot" d="M236,6 Q272,14 306,38" pathLength="100" fill="none" stroke="#fffbe2" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="24 200" opacity="0"/>
 
@@ -334,6 +354,20 @@
     </g>
 
     <g filter="url(#fine)">
+      <!-- Orchards stepping up the near hill -->
+      <use href="#bush" transform="translate(101 229) scale(0.45)"/>
+      <use href="#bush" transform="translate(116 235) scale(0.5)"/>
+      <use href="#bush" transform="translate(151 238) scale(0.45)"/>
+      <use href="#bush" transform="translate(179 236) scale(0.55)"/>
+      <use href="#bush" transform="translate(193 231) scale(0.4)"/>
+      <use href="#bush" transform="translate(268 226) scale(0.45)"/>
+      <use href="#bush" transform="translate(283 220) scale(0.55)"/>
+      <use href="#bush" transform="translate(316 215) scale(0.4)"/>
+      <use href="#bush" transform="translate(331 210) scale(0.5)"/>
+      <use href="#bush" transform="translate(348 224) scale(0.6)"/>
+      <use href="#bush" transform="translate(370 208) scale(0.45)"/>
+      <use href="#bush" transform="translate(387 213) scale(0.55)"/>
+
       <!-- Trees behind the village -->
       <use href="#bush" transform="translate(134 262)"/>
       <use href="#bush" transform="translate(166 252) scale(0.9)"/>
@@ -376,6 +410,8 @@
         <path fill="#56466a" d="M165,259 L185,242 L205,259 Z M317,257 L336,239 L355,257 Z"/>
         <path fill="#2b477c" d="M221,257 L240,243 L259,257 Z"/>
       </g>
+      <!-- Rows of tiles -->
+      <path fill="none" stroke="#0f1b3b" stroke-width="0.8" stroke-linecap="round" stroke-dasharray="3 2" opacity="0.7" d="M145,264 h10 M209,263 h10 M270,259 h30 M278,254 h14 M364,265 h18 M174,255 h22 M180,249 h10 M326,253 h20 M332,247 h9 M229,254 h22"/>
       <!-- Church tower and steeple, reaching into the sky -->
       <g stroke="#0a1430" stroke-width="1.2" stroke-linejoin="round">
         <path fill="#162750" d="M232,250 V220 H244 V250 Z"/>
@@ -383,6 +419,8 @@
       </g>
       <path d="M238,161 V153 M235,156 H241" fill="none" stroke="#0a1430" stroke-width="1.1" stroke-linecap="round"/>
       <path d="M237,169 L232,219 M165,259 L185,242 M259,263 L285,247 M317,257 L336,239 M137,268 L150,256 M355,269 L373,256" fill="none" stroke="#8fb3dc" stroke-width="1.3" stroke-linecap="round"/>
+      <!-- Warm moonlight on the slopes that face the moon -->
+      <path d="M239,169 L245,219 M150,256 L162,267 M214,254 L226,266 M185,242 L204,258 M240,243 L258,256 M285,247 L310,262 M336,239 L354,256 M373,256 L390,268" fill="none" stroke="#d9dfb0" stroke-width="0.9" stroke-linecap="round" opacity="0.7"/>
 
       <!-- Doors -->
       <path fill="#0c1530" d="M182,284 v-7 q3,-4 6,0 v7 Z M281,286 v-8 q3.5,-4 7,0 v8 Z M335,285 v-8 q3,-4 6,0 v8 Z"/>
@@ -415,6 +453,8 @@
           <path stroke="#7a5a2a" stroke-width="2" stroke-dasharray="10 6" d="M68,300 C56,262 84,240 68,220 C60,205 76,195 68,180 C60,165 76,150 68,135 M42,295 C34,275 52,268 46,248 M94,292 C100,270 84,262 92,246"/>
           <path stroke="#1d432a" stroke-width="3" stroke-dasharray="12 3" d="M45,290 C68,260 30,240 56,215 C70,195 42,185 54,165 M98,295 C78,270 112,250 90,232 C74,215 104,200 84,182 C70,170 96,150 80,135 M60,150 C50,130 75,120 62,105 M76,110 C92,90 70,75 75,40"/>
           <path stroke="#4c7446" stroke-width="1.3" stroke-dasharray="7 8" d="M50,285 C45,265 68,255 55,235 M76,260 C88,240 68,228 80,205 M58,180 C50,160 72,150 64,130 M82,160 C92,140 70,128 80,105 M70,80 C66,65 75,55 74,30"/>
+          <!-- Cool moonlit edge -->
+          <path stroke="#5f8f86" stroke-width="3.5" stroke-dasharray="9 4" opacity="0.7" d="M75,6 C80,26 84,40 82,56 C96,74 82,86 90,102 C104,118 86,132 96,148 C102,162 88,168 94,180 M106,128 C108,150 118,164 110,186 C104,202 122,214 108,234 C102,250 130,268 118,310"/>
         </g>
       </g>
       <!-- Shorter companion spire -->
