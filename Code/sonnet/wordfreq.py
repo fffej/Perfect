@@ -260,10 +260,15 @@ def most_common(
     eligible = (
         (word, count)
         for word, count in counts.items()
-        # Every word has at least one character, so only measure for longer minimums.
         if count >= min_count
         and word not in excluded
-        and (min_length <= 1 or word_length(word) >= min_length)
+        # Every word has at least one character, so only measure for longer minimums.
+        # A word can't be long enough if it has too few code points, which is
+        # much quicker to check.
+        and (
+            min_length <= 1
+            or (len(word) >= min_length and word_length(word) >= min_length)
+        )
     )
     if limit is None:
         return sorted(eligible, key=rank)
