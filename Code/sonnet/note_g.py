@@ -96,12 +96,18 @@ def _bernoulli_numbers() -> Iterator[Fraction]:
     >>> b1, b3, b5, b7 = islice(_bernoulli_numbers(), 4)
     >>> Fraction(-7, 18) + 4 * b1 + 14 * b3 + Fraction(28, 3) * b5 + b7 == 0
     True
+
+    As published, operation 4 of the table divides the wrong way round,
+    giving (2n+1)/(2n-1) instead of (2n-1)/(2n+1). This is often called
+    the first published computer bug. It is corrected here. Left in place,
+    it would turn A0 into -9/14 and spoil the result for B7:
+
+    >>> misprinted_a0 = Fraction(-9, 14)
+    >>> str(-(misprinted_a0 + 4 * b1 + 14 * b3 + Fraction(28, 3) * b5))
+    '139/630'
     """
     earlier: list[Fraction] = []
     for n in count(1):
-        # Operation 4 of the published table divides the wrong way round,
-        # giving (2n+1)/(2n-1) instead of (2n-1)/(2n+1). This is often
-        # called the first published computer bug. It is corrected here.
         a0 = Fraction(-(2 * n - 1), 2 * (2 * n + 1))
         terms = (a * b for a, b in zip(_coefficients(n), earlier))
 
@@ -194,11 +200,13 @@ def _unlimited_int_digits() -> Iterator[None]:
 
 def _build_parser() -> argparse.ArgumentParser:
     """Describe the command-line interface."""
+    # The label of the last number printed by default, in Lovelace's numbering.
+    default_last = 2 * _DEFAULT_COUNT - 1
     parser = argparse.ArgumentParser(
         description=_DESCRIPTION,
         epilog=(
             "examples:\n"
-            "  %(prog)s             print B1 through B7\n"
+            f"  %(prog)s             print B1 through B{default_last}\n"
             "  %(prog)s 7           print B1 through B13\n"
             "  %(prog)s --modern 7  print the same values as B2 through B14\n"
             "\n"
