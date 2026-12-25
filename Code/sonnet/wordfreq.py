@@ -208,6 +208,11 @@ def read_lines(paths: Iterable[str]) -> Iterator[str]:
             ) from e
 
 
+def read_words(paths: Iterable[str]) -> set[str]:
+    """Collect the distinct words found in the inputs."""
+    return {word for line in read_lines(paths) for word in find_words(line)}
+
+
 def most_common(
     counts: Mapping[str, int],
     limit: int,
@@ -220,7 +225,9 @@ def most_common(
     eligible = (
         (word, count)
         for word, count in counts.items()
-        if word not in excluded and word_length(word) >= min_length
+        # Every word has at least one character, so only measure for longer minimums.
+        if word not in excluded
+        and (min_length <= 1 or word_length(word) >= min_length)
     )
     return heapq.nsmallest(limit, eligible, key=lambda item: (-item[1], item[0]))
 
@@ -330,7 +337,7 @@ def build_parser() -> argparse.ArgumentParser:
         metavar="N",
         help=(
             "only show words of at least N characters, not counting combining marks "
-            "(default: %(default)s)"
+            "or joiners (default: %(default)s)"
         ),
     )
     parser.add_argument(
@@ -390,8 +397,7 @@ def run(argv: Sequence[str] | None) -> None:
 
     try:
         # Read the stop words first, to report any problem before the slower counting.
-        ignored = set(args.ignore)
-        ignored.update(count_words(read_lines(args.stop_words)))
+        ignored = read_words(args.stop_words).union(args.ignore)
         counts = count_words(read_lines(args.paths))
     except ReadError as e:
         fail(parser, str(e))
