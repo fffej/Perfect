@@ -78,10 +78,12 @@ def read_stdin() -> Counter[str]:
     # (If stderr were None, print would write the notice to standard output.)
     if sys.stdin.isatty() and sys.stderr is not None:
         end_keys = "Ctrl-Z then Enter" if os.name == "nt" else "Ctrl-D"
-        print(
-            f"Reading from standard input; finish with {end_keys} on a new line.",
-            file=sys.stderr,
-        )
+        # Failing to show this notice is no reason to give up on reading.
+        with contextlib.suppress(OSError, ValueError):
+            print(
+                f"Reading from standard input; finish with {end_keys} on a new line.",
+                file=sys.stderr,
+            )
 
     # A replacement stream, such as io.StringIO, is already decoded.
     if not hasattr(sys.stdin, "buffer"):
@@ -194,6 +196,22 @@ def build_parser() -> argparse.ArgumentParser:
     return parser
 
 
+def parse_arguments(
+    parser: argparse.ArgumentParser, argv: Sequence[str] | None
+) -> argparse.Namespace:
+    """Parse the command line, exiting cleanly if the help text can't be written."""
+    try:
+        return parser.parse_args(argv)
+    except SystemExit:
+        # The help text may still be buffered, e.g. when piped to a command which exited.
+        try:
+            if sys.stdout is not None:
+                sys.stdout.flush()
+        except (OSError, ValueError):
+            discard_output()
+        raise
+
+
 def fail(parser: argparse.ArgumentParser, message: str) -> NoReturn:
     """Report a failure without the usage text, and exit with status 1."""
     parser.exit(1, f"{parser.prog}: error: {message}\n")
@@ -202,7 +220,7 @@ def fail(parser: argparse.ArgumentParser, message: str) -> NoReturn:
 def run(argv: Sequence[str] | None) -> None:
     """Parse the arguments, count the words and print the results."""
     parser = build_parser()
-    args = parser.parse_args(argv)
+    args = parse_arguments(parser, argv)
 
     try:
         counts = count_paths(args.paths)
