@@ -36,9 +36,13 @@
 #  define FALLTHROUGH ((void)0)
 #endif
 
-/* Copies per full pass of duff_copy(). The case labels there are written out by
- * hand, so changing this value means changing them too. */
+/* Copies per full pass of duff_copy(). */
 enum { UNROLL = 8 };
+
+/* The case labels in duff_copy() are written out by hand. This C99-compatible
+ * check stops the build (with a negative array size) if UNROLL is changed
+ * without revisiting them. */
+typedef char unroll_must_match_case_labels[UNROLL == 8 ? 1 : -1];
 
 /* Copy `count` shorts from `from` to `to`. Both regions must hold at least
  * `count` elements and must not overlap. If `count` is zero, neither pointer is
