@@ -7,7 +7,6 @@ import os
 import sys
 from collections.abc import Iterator, Sequence
 from fractions import Fraction
-from itertools import count as count_from
 from itertools import islice
 from math import comb
 
@@ -34,14 +33,14 @@ def note_g(count: int) -> list[Fraction]:
 def _bernoulli_numbers() -> Iterator[Fraction]:
     """Yield B1, B3, B5, ... without end, each built from those before it."""
     earlier: list[Fraction] = []
-    for n in count_from(1):
-        value = _next_bernoulli(n, earlier)
+    while True:
+        value = _next_bernoulli(earlier)
         earlier.append(value)
         yield value
 
 
-def _next_bernoulli(n: int, earlier: Sequence[Fraction]) -> Fraction:
-    """Return B(2n-1), given B1, B3, ..., B(2n-3).
+def _next_bernoulli(earlier: Sequence[Fraction]) -> Fraction:
+    """Return B(2n-1), given all of B1, B3, ..., B(2n-3).
 
     Note G uses the relation
 
@@ -56,14 +55,24 @@ def _next_bernoulli(n: int, earlier: Sequence[Fraction]) -> Fraction:
     binomial coefficient.
 
     Fractions keep the results exact, with no floating-point rounding.
+
+    >>> _next_bernoulli([])
+    Fraction(1, 6)
+    >>> _next_bernoulli([Fraction(1, 6)])
+    Fraction(-1, 30)
     """
+    n = len(earlier) + 1
+
     # The published table inverts the division used to build A0 (operation 4),
     # often called the first computer bug. This is the corrected order.
     a0 = Fraction(-(2 * n - 1), 2 * (2 * n + 1))
 
     known_terms = sum(
-        Fraction(comb(2 * n, 2 * j - 1), 2 * j) * previous
-        for j, previous in enumerate(earlier, start=1)
+        (
+            Fraction(comb(2 * n, k), k + 1) * b_k
+            for k, b_k in zip(range(1, 2 * n - 1, 2), earlier)
+        ),
+        start=Fraction(0),
     )
 
     # B(2n-1) has a coefficient of 1, so it is what balances the sum.
@@ -86,9 +95,11 @@ def main(argv: Sequence[str] | None = None) -> None:
 
     Each number is printed as soon as it has been computed.
 
-    >>> main(["2"])
+    >>> main(["4"])
     B1 = 1/6
     B3 = -1/30
+    B5 = 1/42
+    B7 = -1/30
     """
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
@@ -101,16 +112,17 @@ def main(argv: Sequence[str] | None = None) -> None:
     )
     args = parser.parse_args(argv)
 
+    # Large Bernoulli numbers can exceed Python's default limit on the number
+    # of digits when converting an integer to text, so lift it before printing.
+    if hasattr(sys, "set_int_max_str_digits"):
+        sys.set_int_max_str_digits(0)
+
     values = islice(_bernoulli_numbers(), args.count)
     for n, value in enumerate(values, start=1):
         print(f"B{2 * n - 1} = {value}", flush=True)
 
 
 if __name__ == "__main__":
-    # Large Bernoulli numbers can exceed Python's default limit on the number
-    # of digits when converting an integer to text, so lift it for this script.
-    if hasattr(sys, "set_int_max_str_digits"):
-        sys.set_int_max_str_digits(0)
     try:
         main()
     except KeyboardInterrupt:
