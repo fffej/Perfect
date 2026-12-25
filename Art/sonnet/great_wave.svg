@@ -1,8 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="800" height="560" viewBox="0 0 400 280" role="img" aria-labelledby="print-title print-desc">
   <title id="print-title">The Great Wave off Kanagawa, after Hokusai</title>
-  <desc id="print-desc">A towering wave with flickering claws of foam curls over three rowing boats, flinging spray as it breaks into churning surf at its foot, with snow-capped Mount Fuji small in the distance, one flank in shadow, against a dark sky warmed by a rising dawn, beneath banks of pale cloud and drifting mist, while a small flight of plovers crosses the sky.</desc>
+  <desc id="print-desc">A towering wave with flickering claws of foam curls over three rowing boats, flinging spray as it breaks into churning surf at its foot, with snow-capped Mount Fuji small in the distance, one flank in shadow, against a dark sky where a red sun lifts out of the haze and lays a broken path of light on the sea, beneath banks of pale cloud and drifting mist, while a small flight of plovers crosses the sky.</desc>
   <style>
-    /* A slow swell: the great wave gathers and its claws reach and flicker, spray bursts from the lip at the height of each surge, the boats pitch and row, the clouds, mist and plovers slide */
+    /* A slow swell: the great wave gathers and its claws reach and flicker, spray bursts from the lip at the height of each surge, the boats pitch and row, the sun lifts, the clouds, mist and plovers slide */
     @media (prefers-reduced-motion: no-preference) {
       .surge { animation: surge 6s ease-in-out -1s infinite; transform-origin: 0px 280px; }
       .grasp { animation: grasp 6s ease-in-out -0.4s infinite; transform-origin: 140px 90px; }
@@ -34,6 +34,7 @@
       .shimmer { animation: splash 4s ease-in-out -2s infinite; }
       .veil { animation: veil 6s ease-in-out -1s infinite; }
       .dawn { animation: splash 16s ease-in-out infinite; }
+      .sunrise { animation: sunrise 32s ease-in-out infinite; }
     }
     .glint { stroke-dasharray: 26 400; stroke-dashoffset: 26; }
     @keyframes surge { 50% { transform: scale(1.012, 1.018); } }
@@ -66,7 +67,8 @@
     @keyframes stream { to { stroke-dashoffset: -7.1; } }
     @keyframes stream-face { to { stroke-dashoffset: -5.6; } }
     @keyframes glint { to { stroke-dashoffset: -400; } }
-    @keyframes veil { 50% { opacity: 0.5; transform: translate(2px, -3px); } }
+    @keyframes veil { 50% { opacity: 0.3; transform: translate(2px, -3px); } }
+    @keyframes sunrise { 50% { transform: translate(0, -4px); } }
   </style>
   <defs>
     <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
@@ -98,6 +100,17 @@
     <radialGradient id="daybreak">
       <stop offset="0" stop-color="#f9d29a" stop-opacity="0.7"/>
       <stop offset="1" stop-color="#f6d3a0" stop-opacity="0"/>
+    </radialGradient>
+    <!-- The red sun, softening where it meets the haze -->
+    <linearGradient id="sun" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#bd4632"/>
+      <stop offset="0.6" stop-color="#d66a46"/>
+      <stop offset="1" stop-color="#e9a06c" stop-opacity="0.55"/>
+    </linearGradient>
+    <radialGradient id="sunglow">
+      <stop offset="0" stop-color="#f4a66e" stop-opacity="0.75"/>
+      <stop offset="0.45" stop-color="#e98d62" stop-opacity="0.3"/>
+      <stop offset="1" stop-color="#e98d62" stop-opacity="0"/>
     </radialGradient>
     <!-- Thin streaks of rose cloud lit from below -->
     <linearGradient id="rose" x1="0" y1="0" x2="1" y2="0">
@@ -311,11 +324,22 @@
     </g>
     <!-- Towering cloud rolling up from the horizon -->
     <path d="M250,178 C258,166 272,166 278,170 C276,156 292,148 302,156 C300,138 322,130 333,143 C336,124 364,122 369,140 C380,132 396,138 394,152 C402,150 410,153 414,158 L414,200 L250,200 Z" fill="url(#cumulus)" opacity="0.9"/>
+    <!-- Dawn colour caught in the belly of the cloud -->
+    <ellipse class="dawn" cx="300" cy="182" rx="76" ry="22" fill="url(#blush)"/>
     <path d="M302,156 q6,1 9,7 M333,143 q7,1 10,8 M369,140 q6,3 7,9 M278,170 q5,0 8,4" fill="none" stroke="#c4b088" stroke-width="0.7" stroke-linecap="round" opacity="0.7"/>
 
     <!-- Mount Fuji, small and distant -->
     <ellipse cx="258" cy="200" rx="128" ry="56" fill="url(#gloom)"/>
     <ellipse class="dawn" cx="244" cy="182" rx="54" ry="26" fill="url(#daybreak)"/>
+    <!-- The sun lifting out of the haze beside the mountain -->
+    <g class="sunrise">
+      <circle cx="217" cy="186" r="30" fill="url(#sunglow)"/>
+      <circle cx="217" cy="186" r="11.5" fill="url(#sun)"/>
+    </g>
+    <g class="kasumi" fill="url(#band)">
+      <rect x="192" y="189" width="62" height="2.2" rx="1.1"/>
+      <rect x="206" y="194" width="44" height="1.5" rx="0.75"/>
+    </g>
     <path d="M178,227 C213,216 236,199 251,176 Q253,173.5 256,175 Q259,173 261,176 C276,199 303,217 344,227 Z" fill="url(#fuji)" stroke="#10243d" stroke-width="0.6"/>
     <!-- The flank turned away from the sunrise -->
     <path d="M258,175 L261,176 C276,199 303,217 344,227 L292,227 C280,208 268,191 258,175 Z" fill="#06172e" opacity="0.3"/>
@@ -330,6 +354,8 @@
     <!-- Open water beneath the mountain -->
     <path d="M140,227 C200,225.5 300,228 404,225 L404,262 L140,262 Z" fill="url(#offing)"/>
     <ellipse cx="260" cy="224" rx="100" ry="10" fill="url(#mist)"/>
+    <!-- The sun's broken path on the water -->
+    <path class="shimmer" d="M205,227.5 h24 M210,230 h15 M202,232.5 h9 M217,232.5 h12 M211,235 h11" fill="none" stroke="#e9a06c" stroke-width="0.9" stroke-linecap="round"/>
     <!-- Ribbons of mist crossing the distance -->
     <g class="kasumi" fill="url(#band)">
       <rect x="262" y="209" width="150" height="4" rx="2"/>
@@ -442,6 +468,8 @@
           <!-- Light catching the inner face of the curl -->
           <path d="M147,79 C113,105 116,160 158,195 C198,229 270,232 330,218" stroke="#8fb4cf" stroke-width="4.5" opacity="0.75"/>
           <path d="M149,83 C119,108 122,157 161,190 C200,222 268,226 326,213" stroke="#f7f1df" stroke-width="0.8" opacity="0.6"/>
+          <!-- A warm edge where the face of the curl turns toward the sunrise -->
+          <path d="M146,82 C116,108 119,158 159,193" stroke="#e9a983" stroke-width="0.9" opacity="0.65"/>
           <path d="M160,204 C200,237 262,240 315,232" stroke="#f7f1df" stroke-width="1.3" stroke-dasharray="0.1 8" opacity="0.7"/>
         </g>
       </g>
@@ -525,6 +553,8 @@
       </g>
       <!-- The reaching lip -->
       <g class="grasp">
+        <!-- A breath of blown mist behind the breaking lip -->
+        <ellipse class="veil" cx="226" cy="54" rx="32" ry="48" fill="url(#veil)" opacity="0.6"/>
         <g filter="url(#carve)">
           <!-- Fingers hanging from the lip into the hollow -->
           <use href="#claw-long" transform="translate(211,79) rotate(98) scale(0.45)"/>
