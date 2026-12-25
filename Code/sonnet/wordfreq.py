@@ -1,3 +1,5 @@
+"""Print the most common words in a file."""
+
 import argparse
 import heapq
 import io
@@ -18,6 +20,9 @@ MARKS = "".join(
 
 # Zero-width (non-)joiners occur inside words in Persian and several Indic scripts.
 JOINERS = "\u200c\u200d"
+
+# A soft hyphen only suggests where a line may break, so it never separates words.
+SOFT_HYPHEN = "\u00ad"
 
 # A letter or digit, then any more letters, digits and marks. Underscores are separators.
 SEGMENT = rf"[^\W_](?:[^\W_]|[{MARKS}])*"
@@ -41,6 +46,7 @@ def count_words(lines):
     """Count words, ignoring case and canonical differences in character encoding."""
     counts = Counter()
     for line in lines:
+        line = line.replace(SOFT_HYPHEN, "")
         # Normalize before and after case folding, as either order alone can miss matches.
         text = unicodedata.normalize("NFD", line).casefold()
         text = unicodedata.normalize("NFC", text)
@@ -67,18 +73,21 @@ def most_common(counts, limit):
     return heapq.nsmallest(limit, counts.items(), key=lambda item: (-item[1], item[0]))
 
 
-def main():
-    parser = argparse.ArgumentParser(description="Print the most common words in a file.")
+def main(argv=None):
+    """Run the command line interface, using sys.argv if argv is None."""
+    parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("path", nargs="?", default="-", help="UTF-8 text file to read (default: standard input)")
     parser.add_argument("-n", "--top", type=positive_int, default=10, help="number of words to show (default: %(default)s)")
-    args = parser.parse_args()
+    args = parser.parse_args(argv)
 
     try:
         try:
             counts = read_counts(args.path)
         except (OSError, UnicodeError) as e:
+            # The command was valid, so report the failure without the usage text.
             source = "standard input" if args.path == "-" else args.path
-            parser.error(f"cannot read {source}: {e}")
+            reason = getattr(e, "strerror", None) or e
+            parser.exit(1, f"{parser.prog}: error: cannot read {source}: {reason}\n")
 
         # Write UTF-8 too, so that non-English words can't fail to print.
         sys.stdout.reconfigure(encoding="utf-8")
