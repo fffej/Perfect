@@ -200,6 +200,8 @@ def build_parser() -> argparse.ArgumentParser:
         epilog=(
             "Words are runs of letters and digits, which may contain apostrophes. "
             "Hyphens and underscores separate words. Case is ignored. "
+            "Text written without spaces between words, such as Chinese, Japanese "
+            "or Thai, is not split into individual words. "
             "Words with equal counts are listed in code point order."
         ),
     )
