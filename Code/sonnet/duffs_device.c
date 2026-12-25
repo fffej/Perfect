@@ -65,10 +65,9 @@ static void duff_copy(short *restrict to, const short *restrict from,
 enum {
     MAX_LEN = 40,
     GUARD = 8, /* room to catch an extra trip around the loop */
-    BUF_LEN = GUARD + MAX_LEN + GUARD
+    BUF_LEN = GUARD + MAX_LEN + GUARD,
+    SENTINEL = -1 /* does not occur in the source data */
 };
-
-static const short SENTINEL = -1; /* does not occur in the source data */
 
 /* Copy `len` elements into the middle of a sentinel-filled buffer, then check
  * that they arrived and that the elements around them are untouched.
@@ -100,13 +99,15 @@ static bool check_length(size_t len)
 
     bool ok = true;
     for (size_t i = 0; i < BUF_LEN; i++) {
-        const bool in_copy = i >= GUARD && i - GUARD < len;
-        const short expected = in_copy ? from[i - GUARD] : SENTINEL;
+        /* Position relative to the start of the destination. */
+        const ptrdiff_t offset = (ptrdiff_t)i - GUARD;
+        const bool in_copy = offset >= 0 && offset < (ptrdiff_t)len;
+        const int expected = in_copy ? from[offset] : SENTINEL;
 
         if (buf[i] != expected) {
             /* A negative offset means a write before the destination. */
             fprintf(stderr, "FAIL: len=%zu, offset=%td: got %d, want %d\n",
-                    len, (ptrdiff_t)i - GUARD, buf[i], expected);
+                    len, offset, buf[i], expected);
             ok = false;
             break; /* one report per length is enough */
         }
