@@ -26,6 +26,7 @@ Mood = Literal["shy", "loud", "sleepy", "suspicious", "hopeful"]
 STARTS: Final[tuple[str, ...]] = ("Vel", "Or", "Ka", "Mun", "Ith", "Bo")
 ENDS: Final[tuple[str, ...]] = ("ara", "ix", "o", "une", "eth", "py")
 MOODS: Final[tuple[Mood, ...]] = get_args(Mood)
+_MOOD_SET: Final[frozenset[str]] = frozenset(MOODS)
 MIN_SIZE: Final[int] = 1
 MAX_SIZE: Final[int] = 9
 DEFAULT_COUNT: Final[int] = 5
@@ -36,7 +37,11 @@ _SHARED_RNG: Final[random.Random] = random.Random()
 
 def _resolve_rng(rng: random.Random | None) -> random.Random:
     """Return `rng`, or the shared module-level generator if it is None."""
-    return _SHARED_RNG if rng is None else rng
+    if rng is None:
+        return _SHARED_RNG
+    if not isinstance(rng, random.Random):
+        raise TypeError(f"rng must be a random.Random, got {type(rng).__name__}")
+    return rng
 
 
 def _require_int(value: object, field: str) -> int:
@@ -73,7 +78,7 @@ class Moon:
 
     def __post_init__(self) -> None:
         _require_str(self.name, "name")
-        if self.mood not in MOODS:
+        if self.mood not in _MOOD_SET:
             raise ValueError(f"mood must be one of {MOODS}, got {self.mood!r}")
         _require_int(self.size, "size")
         if not MIN_SIZE <= self.size <= MAX_SIZE:
@@ -148,6 +153,7 @@ def _build_parser() -> argparse.ArgumentParser:
         "--seed",
         type=int,
         default=None,
+        metavar="SEED",
         help="seed for reproducible output (default: random)",
     )
     return parser
