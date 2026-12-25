@@ -27,7 +27,7 @@ When in eternal lines to time thou grow’st:
 
 ## In Brief
 
-Should I compare you to a summer’s day? You are lovelier and more even-tempered. Summer can be rough, it can be too hot or overcast, and it is soon over. All beauty fades in time. Yours will not, because you will live in this poem for as long as there are people to read it.
+Should I compare you to a summer’s day? You are lovelier and more even-tempered. Summer is rough on its blossoms, it can be too hot or overcast, and it is soon over. All beauty fades. Yours will not, because you will live in this poem for as long as there are people to read it.
 
 ## How the Argument Moves
 
@@ -66,7 +66,7 @@ Should I compare you to a summer’s day? You are lovelier and more even-tempere
 
 - **The question answers itself.** Line 1 wonders whether to make a comparison; line 2 has already decided that summer falls short. The poem then makes the comparison anyway.
 - **Nature gets a face.** The sun has an “eye” and a “complexion.” Summer is described in human terms just as a human is being measured against summer.
-- **Summer changes owners.** It begins as an outside standard. By line 9 it belongs to the beloved: “*thy* eternal summer.”
+- **Summer changes owners.** It begins as an outside standard. By line 9 it is something the beloved possesses: “*thy* eternal summer.”
 - **The language of property.** “Lease,” “date,” “possession” and “ow’st” treat beauty as something held for a term. Summer’s lease is short, but the beloved’s has no end.
 - **Piling up, then pushing back.** “And” opens lines 4, 6 and 7, heaping one loss on another until line 7 declares that *every* “fair” declines. “But” halts the slide, and line 10 takes up “fair” again to insist that this one will not.
 - **Eternity twice over.** The “eternal summer” of line 9 depends on the “eternal lines” of line 12. The beauty lasts because the verse does.
@@ -74,7 +74,7 @@ Should I compare you to a summer’s day? You are lovelier and more even-tempere
 
 ## Form and Sound
 
-This is an English (Shakespearean) sonnet: three quatrains and a closing couplet, rhymed *ABAB CDCD EFEF GG*. The turn (or *volta*) at line 9 falls where an Italian (Petrarchan) sonnet typically pivots, between the first eight lines and the last six.
+This is an English (Shakespearean) sonnet: three quatrains and a closing couplet, rhymed *ABAB CDCD EFEF GG*. The turn (or *volta*) at line 9 falls where an Italian (Petrarchan) sonnet typically pivots, between the first eight lines and the last six. The couplet then adds a second, smaller step, from declaring that the beloved will endure to explaining how.
 
 The meter is iambic pentameter: five two-syllable feet per line, each typically stressed on the second syllable (shown here in bold).
 
@@ -92,7 +92,7 @@ Sonnet 18 belongs to the group usually called the “Fair Youth” sonnets (1–
 
 The boast that poetry can outlast death was already old. Horace claimed to have built “a monument more lasting than bronze” (*Odes* 3.30), and Ovid closed the *Metamorphoses* by predicting that he would live on through his fame. Both celebrate their own survival; Shakespeare’s sonnet offers the gift to someone else.
 
-The promise has come true in an odd way. The verse has lasted for centuries, but the beloved, never named and scarcely described, has never been identified for certain. The 1609 edition is dedicated to a mysterious “Mr. W.H.,” and readers have often proposed Henry Wriothesley, Earl of Southampton, or William Herbert, Earl of Pembroke, as the young man. Neither case is proven. What the poem preserves most vividly may be the act of praising.
+The promise has come true in an odd way. The verse has lasted for centuries, but the beloved, never named and scarcely described, has never been identified for certain. The 1609 edition carries a dedication, signed with the publisher Thomas Thorpe’s initials, to a mysterious “Mr. W.H.” Readers have often proposed Henry Wriothesley, Earl of Southampton, or William Herbert, Earl of Pembroke, as the young man. Neither case is proven. What the poem preserves most vividly may be the act of praising.
 
 ## Questions to Consider
 
