@@ -21,7 +21,7 @@ The lone and level sands stretch far away.”
 
 ## In brief
 
-A traveller describes a broken statue in the desert. Its inscription tells the mighty to look on the king’s works and despair, but there are no works left to see. A monument built to display power has become evidence of its loss.
+A traveller describes a shattered statue in an empty desert. Its inscription orders the mighty to look on the king’s works and despair, but no works are left to see. A monument built to display power now displays its loss.
 
 ## How the poem moves
 
@@ -40,21 +40,21 @@ A traveller describes a broken statue in the desert. Its inscription tells the m
 | 1 | *antique* | ancient |
 | 2 | *trunkless* | without a torso |
 | 4 | *visage* | face |
-| 6 | *read* | perceived, understood |
+| 6 | *read* | perceived, understood (rhymes with *fed*, so pronounced “red”) |
 | 7 | *survive* | outlive (what they outlive arrives in line 8) |
 | 8 | *mocked* | imitated, with a suggestion of “ridiculed” |
 | 8 | *fed* | nourished (the passions) |
 | 10 | *Ozymandias* | a Greek name for the pharaoh Ramesses II, derived from part of his throne name |
-| 11 | *ye Mighty* | other powerful rulers |
+| 11 | *ye Mighty* | other powerful people, especially rulers |
 | 12 | *Nothing beside* | nothing else |
 | 13 | *colossal* | gigantic |
 | 13 | *Wreck* | ruin |
 
 ## Three close readings
 
-**Untangling lines 6–8.** The grammar is famously knotted. In plain order: *the sculptor read those passions well, and, stamped on lifeless stone, they have outlived both the hand that mocked them and the heart that fed them.* The hand is the sculptor’s and the heart is the king’s. Artist and subject are gone, but the sneer lives on. “Mocked” matters here: in faithfully copying his ruler, the sculptor may also have been exposing him.
+**Untangling lines 6–8.** The grammar is famously knotted. In plain order: *the sculptor read those passions well; stamped on lifeless stone, they have outlived both the hand that mocked them and the heart that fed them.* The hand is the sculptor’s and the heart is the king’s. Artist and subject are gone, but the sneer lives on. “Mocked” matters here: in faithfully copying his ruler, the sculptor may also have been exposing him.
 
-**The irony of line 11.** The king meant that rival rulers should despair of ever equalling his works. Amid the ruins, the words suggest a different reason for despair: the rivals’ own works will fare no better. The inscription has not changed, but its surroundings have transformed its meaning.
+**The irony of line 11.** The king meant that rivals should despair of ever equalling his works. Amid the ruins, the words suggest a different reason for despair: the rivals’ own works will fare no better. The inscription has not changed, but its surroundings have transformed its meaning.
 
 **The last three lines.** The barest statement in the poem, “Nothing beside remains,” follows immediately after the grandest. Neither the speaker nor the traveller states a moral. The eye simply moves outward, past the “colossal Wreck”, to sand that seems to have no end.
 
@@ -62,7 +62,7 @@ A traveller describes a broken statue in the desert. Its inscription tells the m
 
 **A restless sonnet.** The poem has fourteen lines, mainly in iambic pentameter (five beats to a line, in an unstressed–stressed pattern). Its interlocking rhyme scheme, *ABABACDCEDEFEF*, follows neither the Italian nor the English pattern but recalls both:
 
-- As in many Italian sonnets, there is a turn at line 9, from the face to the inscription.
+- As in many Italian sonnets, there is a turn at line 9, here from the face to the inscription.
 - The alternating rhymes suggest the English form, though there is no closing couplet.
 - Rhymes carry across the division between the first eight lines and the last six, binding the two together.
 
@@ -77,7 +77,7 @@ Some rhymes are only approximate, such as *stone* / *frown* and *appear* / *desp
 - **The impermanence of power:** the monument meant to proclaim the king’s greatness now testifies to its end.
 - **The endurance and limits of art:** the sculpture has outlasted its maker and its subject, yet it too lies broken. The poem, made of words rather than stone, is still being read.
 - **Pride:** the sneer and the inscription present a ruler certain of his supremacy, a certainty the ruins expose as hollow.
-- **Time and nature:** the desert dwarfs all that is left of him.
+- **Time and nature:** without any open act of destruction, time and the desert have reduced the king’s works to almost nothing.
 
 ## Background
 
@@ -95,13 +95,13 @@ Smith’s sonnet, published in *The Examiner* on 1 February 1818, opens like thi
 > Stands a gigantic Leg, which far off throws\
 > The only shadow that the Desert knows:—
 
-Smith takes us straight to the ruin, while Shelley places a traveller between us and the statue. Smith later imagines a future hunter coming across a similar fragment where London once stood, making the warning to his own readers explicit. Shelley leaves us to draw it for ourselves.
+Smith takes us straight to the ruin, while Shelley places a traveller between us and the statue. Smith later imagines a future hunter coming across a similar fragment where London once stood, turning the warning directly on his own readers. Shelley leaves us to make that connection ourselves.
 
 ## Questions for discussion
 
 1. How does hearing the story secondhand affect your sense of the king?
 2. What do the details of the face suggest about the sculptor’s attitude to his ruler? Which words support your view?
 3. Why might Shelley place the inscription after the description of the broken statue? How would the effect change if it came first?
-4. Who holds the most power by the end of the poem: the ruler, the sculptor, the poet or time?
-5. What would be lost if the poem ended at line 11, with the inscription?
-6. Which is more effective: stating a warning, as Smith does, or leaving it implied, as Shelley does?
+4. What would be lost if the poem ended at line 11, with the inscription?
+5. Who holds the most power by the end of the poem: the ruler, the sculptor, the poet or time?
+6. Which is more effective: Smith’s direct warning or Shelley’s implied one? Why?
