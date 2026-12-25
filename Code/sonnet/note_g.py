@@ -2,9 +2,9 @@
 """Ada Lovelace's Note G (1843): Bernoulli numbers on the Analytical Engine.
 
 Bernoulli numbers are fractions that appear throughout mathematics, for example
-in formulas for sums of powers. Adding up the fourth powers of 1 to 100 one at
-a time gives the same result as a short formula whose last term is the number
-Lovelace called B3, times n:
+in formulas for sums of powers. The fourth powers of 1 to 100 can be added one
+at a time, or with a short formula whose last term is n times the number
+Lovelace called B3. Both give the same total:
 
 >>> n = 100
 >>> _, b3 = note_g(2)
@@ -182,6 +182,26 @@ def _equation(labels: Sequence[str], known: Sequence[Fraction] = ()) -> str:
     return "0 = " + " + ".join(terms)
 
 
+def _print_working(labels: Sequence[str], earlier: Sequence[Fraction]) -> None:
+    """Show the equation for the last number in `labels`.
+
+    Show it with names and then, if there are any `earlier` values, with
+    those filled in. A blank line first separates it from earlier output.
+
+    >>> _print_working(["B1"], [])
+        0 = -1/6 + B1
+    >>> _print_working(["B1", "B3"], note_g(1))
+    <BLANKLINE>
+        0 = -3/10 + 2*B1 + B3
+        0 = -3/10 + 2*(1/6) + B3
+    """
+    if earlier:
+        print()
+    print(f"    {_equation(labels)}")
+    if earlier:
+        print(f"    {_equation(labels, earlier)}")
+
+
 def _non_negative_int(text: str) -> int:
     """Parse a command-line argument as an integer that is zero or more.
 
@@ -265,7 +285,7 @@ def _build_parser() -> argparse.ArgumentParser:
         action="store_true",
         help=(
             "before each result, show the equation that determines it, "
-            "first with names and then with the earlier values filled in"
+            "first with names and then with any earlier values filled in"
         ),
     )
     return parser
@@ -316,11 +336,7 @@ def main(argv: Sequence[str] | None = None) -> None:
             label = f"B{index}"
             labels.append(label)
             if args.working:
-                if earlier:
-                    print()
-                print(f"    {_equation(labels)}")
-                if earlier:
-                    print(f"    {_equation(labels, earlier)}")
+                _print_working(labels, earlier)
             print(f"{label:<{width}} = {value}", flush=True)
             earlier.append(value)
 
