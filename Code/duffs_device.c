@@ -3,12 +3,12 @@
  *
  * duff_copy() copies `count` shorts from `from` to `to`, unrolled UNROLL ways.
  * A switch on count % UNROLL jumps into the middle of a do-while loop. The
- * first pass copies the remainder (or a full UNROLL when the remainder is
- * zero), and every later pass copies a full UNROLL. The source and destination
+ * first pass copies the remainder, or a full UNROLL when the remainder is
+ * zero. Every later pass copies a full UNROLL. The source and destination
  * ranges must not overlap; `restrict` promises this.
  *
- * The test runs every length in [0, MAX_LEN], from every source offset in
- * [0, UNROLL), to every destination offset in [0, UNROLL). That is
+ * The test runs every length in [0, MAX_LEN] from every source offset in
+ * [0, UNROLL) to every destination offset in [0, UNROLL), for a total of
  * UNROLL * (MAX_LEN + 1) * UNROLL cases.
  *
  *   - The destination lives in a heap buffer surrounded by sentinel words.
@@ -40,6 +40,7 @@ enum {
     BUF_LEN     = MAX_HEAD + MAX_LEN + GUARD,  /* holds the largest head + count + guard */
     SRC_MAX     = UNROLL - 1 + MAX_LEN,        /* upper bound on soff + n */
     MAX_REPORTS = 20,                          /* diagnostics printed at most */
+    TOTAL_CASES = UNROLL * (MAX_LEN + 1) * UNROLL,
 
     SRC_STEP    = 3,                           /* source value i is SRC_STEP * i + SRC_OFFSET */
     SRC_OFFSET  = -50,
@@ -234,8 +235,8 @@ int main(void)
     size_t failures = 0;
     size_t total = 0;
 
-    /* Every length at every source and destination offset. Each length gets
-     * all UNROLL remainders with several passes, and alignment varies on
+    /* Every length at every source and destination offset. Each length covers
+     * all UNROLL remainders over several passes, and alignment varies on
      * both sides. */
     for (size_t soff = 0; soff < UNROLL; soff++) {
         for (size_t n = 0; n <= MAX_LEN; n++) {
@@ -247,6 +248,8 @@ int main(void)
             }
         }
     }
+
+    assert(total == TOTAL_CASES);
 
     if (failures == 0) {
         printf("duff_copy: all %zu cases passed "
