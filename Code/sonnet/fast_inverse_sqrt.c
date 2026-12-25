@@ -7,6 +7,13 @@
  * infinite or NaN inputs. float must be an IEEE 754 binary32 value with the
  * same byte order as uint32_t, which is checked at startup.
  *
+ * As a guide to what to expect, the worst relative errors are roughly:
+ *
+ *     first guess only                   3.4%
+ *     original (one step)                0.175%
+ *     one step with tuned constants      0.065%
+ *     two steps                          0.0005%
+ *
  * Errors are relative to 1/sqrt(x) computed in double precision. Fused
  * multiply-add would change the rounding of the variants, so the build command
  * below disables it. Without that option, some compilers and modes use it, and
