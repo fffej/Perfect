@@ -1,6 +1,6 @@
 """Bernoulli numbers from Ada Lovelace's Note G (1843), computed exactly.
 
-Note G is one of the notes appended to Lovelace's translation of Menabrea's memoir on the Analytical Engine. It gives a program for computing Bernoulli numbers, using subscripts shifted relative to the modern convention: Note G's B_1, B_3, B_5, ... are the modern B_2, B_4, B_6, ...
+Note G is one of the notes appended to Lovelace's translation of Luigi Menabrea's memoir on Charles Babbage's Analytical Engine. It gives a program for computing Bernoulli numbers, using subscripts shifted relative to the modern convention: Note G's B_1, B_3, B_5, ... are the modern B_2, B_4, B_6, ...
 
 The sign convention is B_1 = -1/2, so the odd-indexed modern values B_3, B_5, ... are zero and are never computed.
 
@@ -57,13 +57,15 @@ def _is_known_zero(m: int) -> bool:
 def _next_bernoulli(m: int, values: Sequence[Fraction]) -> Fraction:
     """Return B_m computed from the previous values B_0, ..., B_{m-1}.
 
-    Requires m >= 1 and that B_m is not a known zero. Known-zero terms
-    contribute nothing to the sum, so they are skipped.
+    Solves the identity sum_{j=0}^{m} C(m+1, j) * B_j = 0 for B_m. Known-zero
+    terms contribute nothing to the sum, so they are skipped.
 
     >>> _next_bernoulli(1, [Fraction(1)])
     Fraction(-1, 2)
     >>> _next_bernoulli(2, [Fraction(1), Fraction(-1, 2)])
     Fraction(1, 6)
+    >>> _next_bernoulli(3, [Fraction(1), Fraction(-1, 2), Fraction(1, 6)])
+    Fraction(0, 1)
     >>> _next_bernoulli(0, [Fraction(1)])
     Traceback (most recent call last):
     ...
@@ -71,6 +73,8 @@ def _next_bernoulli(m: int, values: Sequence[Fraction]) -> Fraction:
     """
     if m < 1:
         raise ValueError("m must be at least 1")
+    if _is_known_zero(m):
+        return Fraction(0)
 
     total = sum(
         (
@@ -121,10 +125,7 @@ def bernoulli_up_to(m_max: int) -> list[Fraction]:
 
     values: list[Fraction] = [Fraction(1)]  # B_0
     for m in range(1, m_max + 1):
-        if _is_known_zero(m):
-            values.append(Fraction(0))
-        else:
-            values.append(_next_bernoulli(m, values))
+        values.append(_next_bernoulli(m, values))
     return values
 
 
