@@ -258,7 +258,8 @@ struct error_stats {
     float worst_x;        /* first input with the largest magnitude */
 };
 
-/* Includes the signed error found at x in the statistics. */
+/* Includes the signed error found at x in the statistics. The error must not
+ * be a NaN. */
 static inline void add_error(struct error_stats *stats, float x, double error)
 {
     const double magnitude = fabs(error);
@@ -269,13 +270,19 @@ static inline void add_error(struct error_stats *stats, float x, double error)
         stats->worst = magnitude;
         stats->worst_x = x;
     }
-    stats->lowest = fmin(stats->lowest, error);
-    stats->highest = fmax(stats->highest, error);
+    /* Plain comparisons avoid the cost of calling fmin and fmax, which adds
+     * up over billions of inputs. */
+    if (error < stats->lowest) {
+        stats->lowest = error;
+    }
+    if (error > stats->highest) {
+        stats->highest = error;
+    }
 }
 
 /* Measures the errors of every variant over the count consecutive floats
  * starting at first, filling one element of stats per variant. The count must
- * not be zero, and all of those floats must be positive and finite.
+ * not be zero, and all of those floats must be positive, normal and finite.
  * Consecutive positive floats have consecutive bit patterns, so counting
  * through the bits visits each one. All variants share one pass, so each
  * reference value is computed only once. */
@@ -312,7 +319,7 @@ static void measure_errors(float first, uint32_t count,
 }
 
 /* Summarizes the errors over every float from first to last, inclusive. Both
- * must be positive and finite, with first <= last.
+ * must be positive, normal and finite, with first <= last.
  *
  * The mean and root mean square (RMS) errors give each float equal weight.
  * Floats are twice as dense in [1, 2) as in [2, 4), for example, so these
@@ -367,8 +374,8 @@ static void print_usage(const char *program)
          "  X...             compare at the given inputs only\n"
          "  -r, --range A B  summarize the errors over every float from "
          "A to B\n"
-         "  -a, --all        summarize the errors over every supported "
-         "input (slow)\n"
+         "  -a, --all        summarize the errors over all 2.1 billion "
+         "inputs (slow)\n"
          "  -h, --help       show this usage\n");
     printf("Each X, A and B must be a positive, normal, finite float "
            "(%s to %s),\n"
