@@ -54,6 +54,10 @@ STDIN_PATH = "-"
 # UTF-8, skipping the byte order mark which some editors add.
 INPUT_ENCODING = "utf-8-sig"
 
+# The most characters to request in each read, so that a very long line isn't
+# read all at once.
+READ_SIZE = 64 * 1024
+
 # Byte order marks of encodings which are not supported. UTF-32 comes first,
 # because its little-endian mark begins with the UTF-16 one.
 UNSUPPORTED_MARKS = (
@@ -134,14 +138,14 @@ def find_words(text: str) -> list[str]:
     return pattern.findall(text)
 
 
-def iter_words(lines: Iterable[str]) -> Iterator[str]:
-    """Yield the normalized words of each line in turn."""
-    return itertools.chain.from_iterable(map(find_words, lines))
+def iter_words(pieces: Iterable[str]) -> Iterator[str]:
+    """Yield the normalized words of each piece of text in turn."""
+    return itertools.chain.from_iterable(map(find_words, pieces))
 
 
-def count_words(lines: Iterable[str]) -> Counter[str]:
+def count_words(pieces: Iterable[str]) -> Counter[str]:
     """Count words, ignoring case and canonical differences in character encoding."""
-    return Counter(iter_words(lines))
+    return Counter(iter_words(pieces))
 
 
 def word_length(word: str) -> int:
@@ -167,8 +171,8 @@ def show_stdin_hint() -> None:
 
 
 @contextlib.contextmanager
-def open_input(path: str) -> Iterator[Iterable[str]]:
-    """Open a UTF-8 file, or standard input if path is "-", as lines of text."""
+def open_input(path: str) -> Iterator[TextIO]:
+    """Open a UTF-8 file, or standard input if path is "-", as a text stream."""
     if path != STDIN_PATH:
         with open(path, encoding=INPUT_ENCODING) as file:
             yield file
@@ -191,6 +195,35 @@ def open_input(path: str) -> Iterator[Iterable[str]]:
         yield stdin
     finally:
         stdin.detach()  # leave sys.stdin open
+
+
+def read_pieces(stream: TextIO) -> Iterator[str]:
+    """Yield the text of a stream in pieces which don't split any words."""
+    pending: list[str] = []
+    while chunk := stream.readline(READ_SIZE):
+        # Binary data, and UTF-16 without a byte order mark, can decode as UTF-8
+        # and would silently produce meaningless counts. Check each chunk, so
+        # that endless input such as /dev/zero is rejected straight away.
+        if "\0" in chunk:
+            raise ValueError(
+                "it contains null characters, so it may be a binary or UTF-16 file"
+            )
+
+        # A long line arrives in several chunks. Split it only after whitespace,
+        # and hold back the rest, which may be the start of a word.
+        if chunk.endswith("\n"):
+            end = len(chunk)
+        else:
+            end = max(chunk.rfind(" "), chunk.rfind("\t")) + 1
+
+        if end:
+            pending.append(chunk[:end])
+            yield "".join(pending)
+            pending = [chunk[end:]]
+        else:
+            pending.append(chunk)
+
+    yield "".join(pending)
 
 
 def describe_source(path: str) -> str:
@@ -218,21 +251,12 @@ def describe_error(error: Exception) -> str:
     return getattr(error, "strerror", None) or str(error)
 
 
-def read_lines(paths: Iterable[str]) -> Iterator[str]:
-    """Yield the lines of each input in turn, raising ReadError if one fails."""
+def read_inputs(paths: Iterable[str]) -> Iterator[str]:
+    """Yield the text of each input in turn, raising ReadError if one fails."""
     for path in paths:
         try:
-            with open_input(path) as lines:
-                # Not "yield from", which could close a replacement standard input.
-                for line in lines:
-                    # Binary data, and UTF-16 without a byte order mark, can decode
-                    # as UTF-8 and would silently produce meaningless counts.
-                    if "\0" in line:
-                        raise ValueError(
-                            "it contains null characters, so it may be a binary "
-                            "or UTF-16 file"
-                        )
-                    yield line
+            with open_input(path) as stream:
+                yield from read_pieces(stream)
         except (OSError, ValueError) as e:
             # ValueError covers decoding failures, null characters, and paths which
             # open() rejects.
@@ -449,8 +473,8 @@ def run(argv: Sequence[str] | None) -> None:
 
     try:
         # Read the stop words first, to report any problem before the slower counting.
-        ignored = set(iter_words(read_lines(args.stop_words))).union(args.ignore)
-        counts = count_words(read_lines(args.paths))
+        ignored = set(iter_words(read_inputs(args.stop_words))).union(args.ignore)
+        counts = count_words(read_inputs(args.paths))
     except ReadError as e:
         fail(parser, str(e))
 
