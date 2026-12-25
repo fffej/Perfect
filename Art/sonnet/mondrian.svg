@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="560" height="720" viewBox="-80 -84 560 720" role="group" aria-labelledby="title" aria-describedby="desc">
   <title id="title">Composition with Red, Blue and Yellow, after Mondrian</title>
-  <desc id="desc">A painting in a pale wooden strip frame, hanging on a deep grey gallery wall under a domed brass picture lamp. As the scene opens, the lamp glows amber and then warms to full light, spreading down over the painting and revealing specks of dust that drift slowly on the air. A pinned museum label hangs below, above a dark skirting board and a polished oak plank floor that softly mirrors the painting's colours. A crimson rope hooked between two brass posts guards the work. A large red square at the upper right, a smaller blue square at the lower left and a small yellow rectangle at the lower right are divided by black bars on off-white, with a small painted monogram near the foot. Pointing at or focusing the painting hushes the room around it and sends a glint of light across the varnish, doing the same to the label brings it closer for reading, and doing so to the lamp switches it off: the filament cools, evening settles over the gallery, and moonlight from an unseen window falls across the wall.</desc>
+  <desc id="desc">A painting in a pale wooden strip frame, hanging on a deep grey gallery wall under a domed brass picture lamp with a beaded pull chain. As the scene opens, the lamp glows amber and then warms to full light, spreading down over the painting and revealing specks of dust that drift slowly on the air. A pinned museum label hangs below, above a dark skirting board and a polished oak plank floor that softly mirrors the painting's colours. A crimson rope hooked between two brass posts guards the work. A large red square at the upper right, a smaller blue square at the lower left and a small yellow rectangle at the lower right are divided by black bars on off-white, with a small painted monogram near the foot. Pointing at or focusing the painting hushes the room around it and sends a glint of light across the varnish, doing the same to the label brings it closer for reading, and doing so to the lamp or its chain switches it off: the chain dips, the filament cools, evening settles over the gallery, and moonlight from an unseen window falls across the wall and floor.</desc>
   <style>
     /* The picture lamp comes up once, like a filament warming: the hood first,
        then the light on the painting, then the dust it catches. Each lit element
@@ -56,6 +56,8 @@
        the filament cools, the room settles into evening and the moon comes through */
     .dusk { opacity: 0; transition: opacity 0.9s ease; }
     .moon { opacity: 0; transition: opacity 0.7s ease; }
+    .pull { transition: transform 0.3s cubic-bezier(0.3, 1.8, 0.5, 1); }
+    svg:has(#lamp-switch:hover) .pull, svg:has(#lamp-switch:focus) .pull { transform: translateY(3px); }
     svg:has(#lamp-switch:hover) .lit, svg:has(#lamp-switch:focus) .lit { opacity: 0; }
     svg:has(#lamp-switch:hover) .ember, svg:has(#lamp-switch:focus) .ember { animation: cooling 1.8s ease-out; }
     svg:has(#lamp-switch:hover) .dusk, svg:has(#lamp-switch:focus) .dusk { opacity: 0.5; }
@@ -76,7 +78,7 @@
     @media (prefers-reduced-motion: reduce) {
       .mote, .lit, .ember { animation: none; }
       svg:has(#lamp-switch:hover) .ember, svg:has(#lamp-switch:focus) .ember { animation: none; }
-      .lit, .dusk, .hush, .card, .card-dim { transition: none; }
+      .lit, .dusk, .hush, .card, .card-dim, .pull { transition: none; }
       .moon, svg:has(#lamp-switch:hover) .moon, svg:has(#lamp-switch:focus) .moon { transition: none; }
       .glint { display: none; }
     }
@@ -604,6 +606,12 @@
       <rect x="166" y="-3.5" width="11.4" height="3.5" rx="1.2"/>
       <rect x="222.6" y="-3.5" width="11.4" height="3.5" rx="1.2"/>
     </g>
+    <!-- Beaded pull chain, its upper end tucked behind the hood; it dips when the lamp is switched -->
+    <g class="pull">
+      <path fill="none" stroke="#5b441a" stroke-width="0.7" d="M248,-34 V-11"/>
+      <path fill="none" stroke="#d9bd70" stroke-width="1.9" stroke-linecap="round" stroke-dasharray="0 3" d="M248,-34 V-11"/>
+      <circle cx="248" cy="-9" r="2.6" fill="url(#pin)"/>
+    </g>
     <!-- Warm glow from the open underside -->
     <rect class="lit" x="140" y="-30" width="120" height="7" rx="3.5" fill="#ffe3a3" opacity="0.85" filter="url(#glow)"/>
     <!-- Half-round hood -->
@@ -713,11 +721,13 @@
     <g filter="url(#moon-soft)">
       <path transform="translate(-52 44) skewY(24)" fill="#8ea6dc" opacity="0.15" d="M0,0 H58 V92 H0 Z M67,0 H125 V92 H67 Z M0,101 H58 V193 H0 Z M67,101 H125 V193 H67 Z M0,202 H58 V294 H0 Z M67,202 H125 V294 H67 Z"/>
     </g>
+    <!-- The last of the window falls across the polished floor -->
+    <path filter="url(#polish)" fill="#8ea6dc" opacity="0.14" d="M-36,592 H18 L48,630 H-14 Z M30,592 H82 L120,630 H62 Z"/>
   </g>
 
   <!-- The filament's amber, above the evening shade so it can be seen cooling -->
   <rect class="ember" x="120.6" y="-33" width="158.8" height="2.8" rx="1.4" fill="#ff8a2a" pointer-events="none"/>
 
-  <!-- The lamp's unseen switch -->
-  <rect id="lamp-switch" tabindex="0" role="img" aria-label="Picture lamp: point at or focus it to switch it off" x="118" y="-58" width="164" height="44" rx="8" fill="none" pointer-events="all"/>
+  <!-- The lamp's unseen switch, taking in the hood and its pull chain -->
+  <rect id="lamp-switch" tabindex="0" role="img" aria-label="Picture lamp: point at or focus it to switch it off" x="118" y="-58" width="164" height="55" rx="8" fill="none" pointer-events="all"/>
 </svg>
