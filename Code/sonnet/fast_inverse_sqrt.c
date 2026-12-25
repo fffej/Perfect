@@ -1,5 +1,7 @@
 /* The fast inverse square root trick made famous by Quake III Arena, which
- * approximates 1/sqrt(x) without a division or a square root.
+ * approximates 1/sqrt(x) without a division or a square root. It gets a first
+ * guess by doing integer arithmetic on the bits of x, then refines it with
+ * Newton-Raphson steps.
  *
  * This program measures how accurate the trick is. It compares the original
  * with a few variants, using 1.0f / sqrtf(x) as a baseline. The approximations
@@ -203,6 +205,8 @@ static const struct variant {
     {"sqrtf", library_rsqrt, "1.0f / sqrtf(x), the accuracy baseline"},
 };
 
+#define VARIANT_COUNT ARRAY_LEN(variants)
+
 /* Double precision carries at least 29 more significand bits than float, so
  * the rounding errors of the reference are negligible here. */
 static double reference_rsqrt(float x)
@@ -235,7 +239,7 @@ static void print_sample_header(void)
 {
     puts("Signed relative error at each input:");
     printf("%14s %12s", "x", "exact");
-    for (size_t v = 0; v < ARRAY_LEN(variants); v++) {
+    for (size_t v = 0; v < VARIANT_COUNT; v++) {
         printf(" %*s error", NAME_WIDTH, variants[v].name);
     }
     putchar('\n');
@@ -247,7 +251,7 @@ static void print_sample(float x)
     char text[FLOAT_TEXT_SIZE];
 
     printf("%14s %12.6g", format_float(x, text), exact);
-    for (size_t v = 0; v < ARRAY_LEN(variants); v++) {
+    for (size_t v = 0; v < VARIANT_COUNT; v++) {
         const float approx = variants[v].rsqrt(x);
 
         /* %g keeps very small errors from being shown as zero. */
@@ -361,7 +365,7 @@ static void measure_errors(float first, uint32_t count,
      * step is too large for any report. */
     const uint32_t step = count >= PROGRESS_THRESHOLD ? count / 10 + 1 : count;
 
-    for (size_t v = 0; v < ARRAY_LEN(variants); v++) {
+    for (size_t v = 0; v < VARIANT_COUNT; v++) {
         stats[v] = (struct error_stats){
             .lowest = INFINITY,
             .highest = -INFINITY,
@@ -373,7 +377,7 @@ static void measure_errors(float first, uint32_t count,
         const float x = float_from_bits(begin + i);
         const double exact = reference_rsqrt(x);
 
-        for (size_t v = 0; v < ARRAY_LEN(variants); v++) {
+        for (size_t v = 0; v < VARIANT_COUNT; v++) {
             add_error(&stats[v], x,
                       relative_error(variants[v].rsqrt(x), exact));
         }
@@ -416,7 +420,7 @@ static void print_summary_row(const char *name,
 static void print_error_summaries(float first, float last)
 {
     const uint32_t count = float_bits(last) - float_bits(first) + 1;
-    struct error_stats stats[ARRAY_LEN(variants)];
+    struct error_stats stats[VARIANT_COUNT];
     char first_text[FLOAT_TEXT_SIZE];
     char last_text[FLOAT_TEXT_SIZE];
 
@@ -433,7 +437,7 @@ static void print_error_summaries(float first, float last)
     measure_errors(first, count, stats);
 
     print_summary_header();
-    for (size_t v = 0; v < ARRAY_LEN(variants); v++) {
+    for (size_t v = 0; v < VARIANT_COUNT; v++) {
         print_summary_row(variants[v].name, &stats[v], count);
     }
 }
@@ -443,7 +447,11 @@ static void print_usage(const char *program)
     char min_text[FLOAT_TEXT_SIZE];
     char max_text[FLOAT_TEXT_SIZE];
 
-    printf("Usage: %s [X... | -r A B | -a | -h]\n", program);
+    printf("Usage: %s [X...]\n"
+           "       %s -r A B\n"
+           "       %s -a\n"
+           "       %s -h\n",
+           program, program, program, program);
     puts("Measure the accuracy of the fast inverse square root.\n"
          "\n"
          "  (no arguments)   compare at sample inputs and summarize the "
@@ -465,7 +473,7 @@ static void print_usage(const char *program)
            "  %s --range 1 2\n",
            program, program);
     puts("\nVariants compared:");
-    for (size_t v = 0; v < ARRAY_LEN(variants); v++) {
+    for (size_t v = 0; v < VARIANT_COUNT; v++) {
         printf("  %-*s  %s\n", NAME_WIDTH, variants[v].name,
                variants[v].description);
     }
@@ -499,8 +507,11 @@ static bool print_given_samples(int count, char **texts)
     for (int i = 0; i < count; i++) {
         float x;
 
-        /* Read first, so that every bad argument is reported. */
-        all_valid = read_input(texts[i], &x) && all_valid;
+        /* Keep going after a failure, so that every bad argument is
+         * reported. */
+        if (!read_input(texts[i], &x)) {
+            all_valid = false;
+        }
     }
     if (!all_valid) {
         return false;
