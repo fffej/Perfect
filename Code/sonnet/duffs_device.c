@@ -87,34 +87,29 @@ static bool check_length(size_t len)
         }
     }
 
+    short actual[BUF_LEN];
+    short expected[BUF_LEN];
+    for (size_t i = 0; i < BUF_LEN; i++)
+        actual[i] = expected[i] = SENTINEL;
+
     /* Distinct values expose misplaced or repeated elements. */
     for (size_t i = 0; i < len; i++)
-        from[i] = (short)i;
+        from[i] = expected[GUARD + i] = (short)i;
 
-    short buf[BUF_LEN];
-    for (size_t i = 0; i < BUF_LEN; i++)
-        buf[i] = SENTINEL;
+    duff_copy(actual + GUARD, from, len);
+    free(from);
 
-    duff_copy(buf + GUARD, from, len);
-
-    bool ok = true;
-    for (size_t i = 0; i < BUF_LEN; i++) {
-        /* Position relative to the start of the destination. */
-        const ptrdiff_t offset = (ptrdiff_t)i - GUARD;
-        const bool in_copy = offset >= 0 && offset < (ptrdiff_t)len;
-        const int expected = in_copy ? from[offset] : SENTINEL;
-
-        if (buf[i] != expected) {
-            /* A negative offset means a write before the destination. */
-            fprintf(stderr, "FAIL: len=%zu, offset=%td: got %d, want %d\n",
-                    len, offset, buf[i], expected);
-            ok = false;
-            break; /* one report per length is enough */
+    for (int i = 0; i < BUF_LEN; i++) {
+        if (actual[i] != expected[i]) {
+            /* The offset is relative to the start of the destination, so a
+             * negative one means a write before it. */
+            fprintf(stderr, "FAIL: len=%zu, offset=%d: got %d, want %d\n",
+                    len, i - GUARD, actual[i], expected[i]);
+            return false; /* one report per length is enough */
         }
     }
 
-    free(from);
-    return ok;
+    return true;
 }
 
 int main(void)
