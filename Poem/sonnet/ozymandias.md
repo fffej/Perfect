@@ -16,7 +16,7 @@
 
 ## The poem
 
-Read it aloud, following the punctuation instead of pausing at the end of every line. Notice where your voice changes. Don’t worry if one part seems tangled; we will come back to it.
+Read it aloud, following the punctuation instead of pausing at the end of every line. Notice where your voice changes. If one part seems tangled, read on. We will come back to it.
 
 I met a traveller from an antique land,\
 Who said—“Two vast and trunkless legs of stone\
@@ -34,6 +34,8 @@ Of that colossal Wreck, boundless and bare\
 The lone and level sands stretch far away.”
 
 <sub>Punctuation and capital letters vary between editions.</sub>
+
+**Saying the name:** to keep the rhythm, try *oz-ee-MAN-dyus*.
 
 ### Words and phrases
 
@@ -59,8 +61,6 @@ The lone and level sands stretch far away.”
 | 12 | *decay* | decayed remains |
 | 13 | *colossal* | gigantic |
 | 14 | *lone* | lonely, empty of other things |
-
-**Saying the name:** to keep the rhythm, try *oz-ee-MAN-dyus*.
 
 ---
 
@@ -239,7 +239,9 @@ The borrowed and mismatched patterns can feel like fragments of older structures
 
 </details>
 
-### Themes
+---
+
+## Themes
 
 Which of these readings do you find strongest? Test each one, and the objection to it, against the text.
 
@@ -256,7 +258,7 @@ Which of these readings do you find strongest? Test each one, and the objection 
 
 **The poet and the contest.** Shelley was a political radical and a fierce critic of monarchy and tyranny. He wrote the poem in late 1817 in a friendly competition with the writer Horace Smith, who produced a sonnet on the same subject. Shelley’s poem first appeared in *The Examiner* on 11 January 1818, under the pen name “Glirastes” (“dormouse-lover”, a playful nod to his pet name for Mary Shelley). It was later collected in *Rosalind and Helen* (1819).
 
-**The king.** Ramesses II ruled Egypt for more than sixty years in the thirteenth century BCE and was a great builder of monuments. The ancient Greek historian Diodorus Siculus recorded an inscription that the poem’s words echo:
+**The king.** Ramesses II ruled Egypt for more than sixty years in the thirteenth century BCE and was a great builder of monuments. The ancient Greek historian Diodorus Siculus recorded an inscription that the poem’s words echo. In one translation it reads:
 
 > “King of Kings am I, Osymandias. If anyone would know how great I am and where I lie, let him surpass one of my works.”
 
