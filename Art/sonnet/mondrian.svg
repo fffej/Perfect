@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="560" height="720" viewBox="-80 -84 560 720" role="group" aria-labelledby="title" aria-describedby="desc">
   <title id="title">Composition with Red, Blue and Yellow, after Mondrian</title>
-  <desc id="desc">A painting in a pale wooden strip frame, hanging on a deep grey gallery wall under a domed brass picture lamp with a beaded pull chain that now and then stirs. As the scene opens, the lamp glows amber and then warms to full light, spreading down over the painting and revealing specks of dust that drift slowly on the air. Once in a while a pale moth flutters in to circle the light, its soft, enlarged shadow following across the wall and painting. A pinned museum label hangs below, above a dark skirting board and a polished oak plank floor that softly mirrors the painting's colours. A crimson rope hooked between two brass posts guards the work. A large red square at the upper right, a smaller blue square at the lower left and a small yellow rectangle at the lower right are divided by black bars on off-white, with a small painted monogram near the foot. Pointing at, tapping or focusing the painting hushes the room around it and sends a glint of light across the varnish, doing the same to the label brings it closer for reading, and doing so to the lamp or its chain switches it off: the chain dips, the filament cools, evening settles over the gallery, and moonlight from an unseen window falls across the wall and floor, picking out drifting dust and the moth, now resting on the wall, catching the edges of the frame, the brass, the label's pins and the rope, and dimming now and then as a cloud passes. Tapping the wall or floor returns the room to rest.</desc>
+  <desc id="desc">A painting in a pale wooden frame on a deep grey gallery wall, lit by a brass picture lamp, with a museum label below, an oak floor and a crimson rope barrier. A large red square sits at the upper right, a smaller blue square at the lower left and a small yellow rectangle at the lower right, divided by black bars on off-white. Dust drifts in the lamplight and now and then a moth visits. Point at, tap or focus the painting to look closely, the label to read it, or the lamp to switch it off and see the gallery by moonlight. Tap the wall or floor to return.</desc>
   <style>
     /* The picture lamp comes up once, like a filament warming: the hood first,
        then the light on the painting, then the dust it catches. Each lit element
@@ -81,7 +81,7 @@
     /* Looking closely: the room recedes from the painting. The short delay
        keeps a passing pointer from making the room flicker. */
     #look, .card, #lamp-switch, .backdrop { outline: none; -webkit-tap-highlight-color: transparent; }
-    .card { cursor: zoom-in; }
+    #look, .card { cursor: zoom-in; }
     #lamp-switch { cursor: pointer; }
     .hush { opacity: 0; transition: opacity 0.9s ease; }
     #look:hover + .hush, #look:focus + .hush { opacity: 1; transition-delay: 0.15s; }
@@ -97,7 +97,7 @@
        the filament cools, the room settles into evening and the moon comes through.
        The chain answers at once; the light waits a moment, so that a passing
        pointer does not plunge the room into darkness. */
-    .dusk { opacity: 0; transition: opacity 0.9s ease; }
+    .dusk, .drain { opacity: 0; transition: opacity 0.9s ease; }
     .moon { opacity: 0; transition: opacity 0.7s ease; }
     /* Now and then a cloud crosses the moon */
     .cloud { animation: cloud 23s ease-in-out 6s infinite; }
@@ -113,6 +113,8 @@
     svg:has(#lamp-switch:hover) .lit, svg:has(#lamp-switch:focus) .lit { opacity: 0; transition-delay: 0.15s; }
     svg:has(#lamp-switch:hover) .ember, svg:has(#lamp-switch:focus) .ember { animation: cooling 1.8s ease-out 0.15s backwards; }
     svg:has(#lamp-switch:hover) .dusk, svg:has(#lamp-switch:focus) .dusk { opacity: 0.5; transition-delay: 0.15s; }
+    /* As eyes adjust to the dark, the colour slowly drains from the room */
+    svg:has(#lamp-switch:hover) .drain, svg:has(#lamp-switch:focus) .drain { opacity: 0.55; transition: opacity 3.6s ease 0.8s; }
     svg:has(#lamp-switch:hover) .moon, svg:has(#lamp-switch:focus) .moon { opacity: 1; transition: opacity 2.4s ease 0.65s; }
     @keyframes cooling {
       from { opacity: 0.9; }
@@ -130,7 +132,8 @@
     @media (prefers-reduced-motion: reduce) {
       .mote, .moth, .wings, .resting, .lit, .ember, .sway, .cloud { animation: none; }
       svg:has(#lamp-switch:hover) .ember, svg:has(#lamp-switch:focus) .ember { animation: none; }
-      .lit, .dusk, .hush, .card, .card-dim, .pull { transition: none; }
+      .lit, .dusk, .drain, .hush, .card, .card-dim, .pull { transition: none; }
+      svg:has(#lamp-switch:hover) .drain, svg:has(#lamp-switch:focus) .drain { transition: none; }
       .moon, svg:has(#lamp-switch:hover) .moon, svg:has(#lamp-switch:focus) .moon { transition: none; }
       .glint { display: none; }
     }
@@ -799,8 +802,14 @@
     </g>
   </g>
 
+  <!-- By night the eye loses colour: this draws it out of everything beneath -->
+  <rect class="drain" x="-80" y="-84" width="560" height="720" fill="#808080" style="mix-blend-mode:saturation" pointer-events="none"/>
   <!-- Evening light for when the picture lamp is off -->
   <rect class="dusk" x="-80" y="-84" width="560" height="720" fill="#0b1020" pointer-events="none"/>
+  <!-- The resting moth's small shadow, cast away from the window -->
+  <g class="moon" pointer-events="none">
+    <use href="#moth-wings" transform="translate(-19 116) rotate(28) scale(1.15)" fill="#04060c" opacity="0.6" filter="url(#moth-blur)"/>
+  </g>
   <!-- Moonlight through an unseen window, its panes slanting across wall and frame -->
   <g class="moon" style="mix-blend-mode:screen" pointer-events="none">
     <g class="cloud">
