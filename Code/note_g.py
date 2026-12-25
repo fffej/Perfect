@@ -86,7 +86,7 @@ def _next_bernoulli(m: int, values: Sequence[Fraction]) -> Fraction:
     """Return the modern B_m given the previous values B_0, ..., B_{m-1}.
 
     Solves sum_{j=0}^{m} C(m+1, j) * B_j = 0 for B_m. Terms with a known-zero
-    B_j are skipped, since they contribute nothing to the sum.
+    B_j are left out of the sum, since they contribute nothing.
 
     >>> _next_bernoulli(1, [Fraction(1)])
     Fraction(-1, 2)
@@ -110,10 +110,10 @@ def _next_bernoulli(m: int, values: Sequence[Fraction]) -> Fraction:
     if _is_known_zero(m):
         return _ZERO
 
-    total = sum(
-        (comb(m + 1, j) * values[j] for j in range(m) if not _is_known_zero(j)),
-        _ZERO,
-    )
+    total = _ZERO
+    for j in range(m):
+        if not _is_known_zero(j):
+            total += comb(m + 1, j) * values[j]
     return -total / (m + 1)
 
 
@@ -287,6 +287,8 @@ def format_rows(
     ...     print(line)
     Ada B_1 = modern B_2 = 1/6  (~0.166667)
     Ada B_2 = modern B_4 = -1/30  (~-0.033333)
+    >>> format_rows([Fraction(1, 6)], 2)
+    ['Ada B_1 = modern B_2 = 1/6  (~0.17)']
     >>> format_rows([])
     []
     """
