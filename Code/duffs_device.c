@@ -1,21 +1,20 @@
 /*
  * Duff's device (Tom Duff, 1983).
  *
- * duff_copy() copies `count` shorts from `from` to `to`, unrolled UNROLL ways.
- * A switch on count % UNROLL jumps into the middle of a do-while loop: the
+ * duff_copy() copies `count` shorts from `from` to `to`, unrolled eight ways.
+ * A switch on count % UNROLL jumps into the middle of a do-while loop. The
  * leftover copies run first, then the loop runs full passes of UNROLL copies.
- * The source and destination ranges must not overlap; `restrict` says so.
+ * The source and destination ranges must not overlap, which `restrict` states.
  *
  * The test copies every length in [0, MAX_LEN] from every source offset in
  * [0, UNROLL) to every destination offset in [0, UNROLL):
  *
  *   - Each destination sits between sentinel words, so any write outside the
- *     destination is caught.
- *   - Source values are all distinct, so a copy from the wrong place cannot
- *     pass.
+ *     destination range is caught.
+ *   - Source values are all distinct, so a copy from the wrong place fails.
  *   - Each source is a separate heap block of exactly soff + n shorts, so any
  *     read past the copied range is out of bounds. Value checks cannot see
- *     overreads; AddressSanitizer can. Build with -fsanitize=address -g.
+ *     overreads, but AddressSanitizer can. Build with -fsanitize=address -g.
  *   - After each copy, the source is checked for modification.
  */
 #include <assert.h>
@@ -41,7 +40,7 @@ enum {
 /* The case labels in duff_copy() are written for exactly UNROLL == 8. */
 static_assert(UNROLL == 8, "duff_copy's case labels assume UNROLL == 8");
 
-/* The sentinel must be above every source value so it can never be
+/* The sentinel must be above every source value, so it can never be
  * mistaken for copied data. */
 static_assert(SENTINEL > SRC_STEP * (SRC_MAX - 1) + SRC_OFFSET,
               "SENTINEL must be above the source range");
@@ -63,7 +62,7 @@ static_assert(SENTINEL > SRC_STEP * (SRC_MAX - 1) + SRC_OFFSET,
 
 static size_t reports_left = MAX_REPORTS;
 
-/* Prints a diagnostic, up to MAX_REPORTS in total. */
+/* Prints a diagnostic to stderr, at most MAX_REPORTS in total. */
 static void PRINTF_LIKE(1, 2) report(const char *fmt, ...)
 {
     if (reports_left == 0)
@@ -76,8 +75,8 @@ static void PRINTF_LIKE(1, 2) report(const char *fmt, ...)
     va_end(ap);
 }
 
-/* Source value i is SRC_STEP * i + SRC_OFFSET. The values are distinct and
- * fit in a short. */
+/* Source value i is SRC_STEP * i + SRC_OFFSET. The values are distinct,
+ * and they fit in a short. */
 static short source_value(size_t i)
 {
     return (short)(SRC_STEP * (int)i + SRC_OFFSET);
@@ -92,8 +91,9 @@ static void duff_copy(short *restrict to, const short *restrict from, size_t cou
 
     const size_t rem = count % UNROLL;
 
-    /* Passes through the loop, counting a partial pass as one. Written this
-     * way rather than (count + UNROLL - 1) / UNROLL so it cannot overflow. */
+    /* Number of passes through the loop, counting a partial pass as one.
+     * Written this way rather than (count + UNROLL - 1) / UNROLL so that it
+     * cannot overflow. */
     size_t passes = count / UNROLL + (rem != 0);
 
     /* Every case falls through on purpose. Entering at case rem performs the
@@ -133,8 +133,9 @@ static bool source_intact(const short *src, size_t n)
     return true;
 }
 
-/* Returns true if buf holds the expected copy of n shorts at head, with
- * SENTINEL everywhere else. The copy is source values soff..soff+n-1. */
+/* Returns true if buf holds the expected copy of n shorts at index head,
+ * with SENTINEL everywhere else. The expected copy is source values
+ * soff .. soff+n-1. */
 static bool destination_ok(const short *buf, size_t head,
                            size_t soff, size_t n, size_t doff)
 {
@@ -159,14 +160,14 @@ static bool destination_ok(const short *buf, size_t head,
     return true;
 }
 
-/* Copies n shorts from source offset soff to destination offset doff and
+/* Copies n shorts from source offset soff to destination offset doff, then
  * checks the result. Returns false and reports the first problem found. */
 static bool check_copy(size_t soff, size_t n, size_t doff)
 {
-    /* The source block ends exactly where the copy's input ends. */
+    /* The heap block ends exactly where the copy's input ends. */
     const size_t src_len = soff + n;
 
-    /* Allocate at least one element so an empty block is never a NULL
+    /* Allocate at least one element, so an empty block is never a NULL
      * pointer. */
     short *src_mem = malloc((src_len ? src_len : 1) * sizeof *src_mem);
     if (src_mem == NULL) {
