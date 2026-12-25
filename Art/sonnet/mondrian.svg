@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="560" height="720" viewBox="-80 -84 560 720" role="img" aria-labelledby="title desc">
   <title id="title">Composition with Red, Blue and Yellow, after Mondrian</title>
-  <desc id="desc">A painting in a pale wooden strip frame, hanging on a deep grey gallery wall under a domed brass picture lamp that throws a soft fan of warm light, with a pinned museum label below, above a dark skirting board and a polished oak plank floor. A large red square at the upper right, a smaller blue square at the lower left and a small yellow rectangle at the lower right are divided by black bars on off-white.</desc>
+  <desc id="desc">A painting in a pale wooden strip frame, hanging on a deep grey gallery wall under a domed brass picture lamp that throws a soft fan of warm light, with a pinned museum label below, above a dark skirting board and a polished oak plank floor. A crimson rope slung between two brass posts guards the work. A large red square at the upper right, a smaller blue square at the lower left and a small yellow rectangle at the lower right are divided by black bars on off-white.</desc>
   <defs>
     <clipPath id="canvas">
       <rect width="400" height="400"/>
@@ -226,6 +226,24 @@
       <stop offset="0.45" stop-color="#c3a153"/>
       <stop offset="1" stop-color="#543f18"/>
     </radialGradient>
+    <!-- Upright brass of the barrier posts, lit from the side facing the painting -->
+    <linearGradient id="pole" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#4d3916"/>
+      <stop offset="0.3" stop-color="#b79a50"/>
+      <stop offset="0.45" stop-color="#fbedbb"/>
+      <stop offset="0.65" stop-color="#a5863c"/>
+      <stop offset="1" stop-color="#3f2e10"/>
+    </linearGradient>
+    <!-- One barrier post, standing on a weighted round foot -->
+    <g id="post">
+      <ellipse cx="0" cy="621" rx="21" ry="5.5" fill="#3f2e10"/>
+      <ellipse cx="0" cy="618" rx="21" ry="5.5" fill="url(#pole)"/>
+      <ellipse cx="0" cy="616" rx="9" ry="2.6" fill="url(#brass)"/>
+      <rect x="-3.8" y="545" width="7.6" height="71" fill="url(#pole)"/>
+      <rect x="-6" y="546" width="12" height="8" rx="1.5" fill="url(#pole)"/>
+      <rect x="-5" y="543" width="10" height="3" rx="1.2" fill="url(#brass)"/>
+      <circle cx="0" cy="537.5" r="6.5" fill="url(#pin)"/>
+    </g>
     <!-- Old varnish, a little warmer toward the edges -->
     <radialGradient id="varnish" cx="0.5" cy="0.5" r="0.72">
       <stop offset="0.45" stop-color="#b89a55" stop-opacity="0"/>
@@ -492,5 +510,28 @@
     <path stroke="#7a7468" stroke-width="0.6" d="M86,498.5 H114"/>
     <text x="86" y="511.5" font-size="11" fill="#3a3731">Original: 1930, oil on canvas, 46 × 46 cm</text>
     <text x="86" y="523.5" font-size="11" fill="#3a3731">Kunsthaus Zürich</text>
+  </g>
+
+  <!-- Rope barrier in the foreground, slung low enough to leave the label clear -->
+  <g pointer-events="none">
+    <!-- Shadows of the feet and rope, and the brass mirrored in the floor -->
+    <g fill="#15100a" opacity="0.5" filter="url(#card-shadow)">
+      <ellipse cx="-33" cy="623" rx="25" ry="5"/>
+      <ellipse cx="439" cy="623" rx="25" ry="5"/>
+    </g>
+    <path fill="none" stroke="#15100a" stroke-width="7" opacity="0.22" filter="url(#card-shadow)" d="M-36,562 Q200,654 436,562"/>
+    <g fill="#e6c97e" opacity="0.28" filter="url(#polish)">
+      <rect x="-40" y="626" width="8" height="12"/>
+      <rect x="432" y="626" width="8" height="12"/>
+    </g>
+    <!-- Twisted velvet rope -->
+    <g fill="none" stroke-linecap="round">
+      <path stroke="#4c0b12" stroke-width="9" d="M-36,550 Q200,642 436,550"/>
+      <path stroke="#8e1c28" stroke-width="6" d="M-36,549 Q200,641 436,549"/>
+      <path stroke="#35060b" stroke-width="7" stroke-opacity="0.35" stroke-dasharray="1.5 5.5" d="M-36,549.5 Q200,641.5 436,549.5"/>
+      <path stroke="#e07a7c" stroke-width="1.2" stroke-opacity="0.7" d="M-36,547 Q200,639 436,547"/>
+    </g>
+    <use href="#post" x="-36"/>
+    <use href="#post" x="436"/>
   </g>
 </svg>
