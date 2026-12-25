@@ -21,7 +21,7 @@ The lone and level sands stretch far away.”
 
 ## In brief
 
-A traveller tells of a broken statue in the desert. Its inscription orders the mighty to look on the king’s works and despair, but around it there is only sand. A monument built to display power has become evidence of its loss.
+A traveller describes a broken statue in the desert. Its inscription orders the mighty to look on the king’s works and despair, but there are no works to see, only sand. A monument built to display power now displays its loss.
 
 ## Words and phrases
 
@@ -30,9 +30,9 @@ A traveller tells of a broken statue in the desert. Its inscription orders the m
 | 1 | *antique* | ancient |
 | 2 | *trunkless* | without a torso |
 | 4 | *visage* | face |
-| 6 | *Tell* | show, bear witness (the frown, lip and sneer are doing the telling) |
+| 6 | *Tell* | show, bear witness (the frown, lip and sneer do the telling) |
 | 6 | *read* | perceived, understood (past tense, rhyming with *fed*) |
-| 7 | *survive* | outlive (*the hand* and *the heart* in line 8 are what is outlived) |
+| 7 | *survive* | outlive (what they outlive is *the hand* and *the heart* of line 8) |
 | 8 | *mocked* | imitated, with a suggestion of “ridiculed” |
 | 8 | *fed* | nourished (the passions) |
 | 10 | *Ozymandias* | a Greek name for the pharaoh Ramesses II, derived from part of his throne name |
@@ -67,7 +67,7 @@ The king meant that rivals should despair of ever equalling his works. Amid the 
 
 ### The last three lines
 
-The barest statement in the poem, “Nothing beside remains,” follows immediately after the grandest. Neither the speaker nor the traveller states a moral. The eye simply moves outward, past the “colossal Wreck”, to sand that seems to have no end.
+One of the barest statements in the poem, “Nothing beside remains,” follows immediately after the grandest. Neither the speaker nor the traveller states a moral. The eye simply moves outward, past the “colossal Wreck”, to sand that seems to have no end.
 
 ## Form and sound
 
@@ -75,7 +75,7 @@ The barest statement in the poem, “Nothing beside remains,” follows immediat
 
 The poem has fourteen lines, mainly in iambic pentameter (five beats to a line, in an unstressed–stressed pattern). Its interlocking rhyme scheme, *ABABACDCEDEFEF*, follows neither the Italian nor the English pattern but recalls both:
 
-- As in many Italian sonnets, there is a turn (or *volta*) at line 9, here from the face to the inscription.
+- As in many Italian sonnets, there is a turn (or *volta*) around line 9, here from the face to the inscription.
 - The alternating rhymes suggest the English form, though there is no closing couplet.
 - Rhymes such as *things* / *Kings* cross the division between the first eight lines and the last six, binding the two together.
 
@@ -126,6 +126,8 @@ Smith’s sonnet appeared in *The Examiner* on 1 February 1818:
 > He meets some fragment huge, and stops to guess\
 > What powerful but unrecorded race\
 > Once dwelt in that annihilated place.
+
+*Saith* means “says”, *naught* “nothing”, and *chace* is an old spelling of “chase”.
 
 ### Two answers to one subject
 
