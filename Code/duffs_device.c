@@ -17,8 +17,9 @@
  *     buffer is caught. Writes outside the buffer are reported by
  *     AddressSanitizer, since the buffer is its own heap block.
  *   - Source reads. The source is its own heap block of exactly soff + n shorts
- *     (at least one). An overread runs past the block, which AddressSanitizer
- *     reports. Value checks cannot see overreads.
+ *     (at least one). An overread runs past the block. AddressSanitizer reports
+ *     it and aborts the run, so a run that finishes under ASan has no overreads.
+ *     Value checks cannot see overreads.
  *   - Source writes. The source is re-checked after the copy, so a write
  *     anywhere in it is caught.
  *
@@ -26,6 +27,8 @@
  *
  * An empty copy reads nothing, so its source pointer is one past the end of
  * its block. Any read through that pointer is out of bounds.
+ *
+ * In this file, "rejected" means the harness reports a failure for a case.
  *
  * Before the real run, seven deliberately broken copies must each be rejected
  * by the harness in exactly the cases where they are wrong, and accepted
