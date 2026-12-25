@@ -307,7 +307,7 @@ def most_common(
 
 
 def write_counts(items: Iterable[tuple[str, int]], stream: TextIO | None) -> None:
-    """Print each word and its count to the stream, as UTF-8 where possible."""
+    """Write each word and its count to the stream, as UTF-8 where possible."""
     # Python sets sys.stdout to None if it was closed before startup.
     if stream is None:
         raise OSError("standard output is closed")
@@ -317,8 +317,7 @@ def write_counts(items: Iterable[tuple[str, int]], stream: TextIO | None) -> Non
     if isinstance(stream, io.TextIOWrapper):
         stream.reconfigure(encoding="utf-8")
 
-    for word, count in items:
-        print(word, count, file=stream)
+    stream.writelines(f"{word} {count}\n" for word, count in items)
     stream.flush()  # report any failure now, not during interpreter shutdown
 
 
