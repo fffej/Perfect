@@ -29,7 +29,8 @@
  *                         (also --range)
  *        ./rsqrt -a       summarize the errors over every supported input,
  *                         which takes much longer (also --all)
- *        ./rsqrt -h       show the usage (also --help)
+ *        ./rsqrt -h       show the usage and describe the variants
+ *                         (also --help)
  * Exit status: 0 on success, 1 if the output could not be written, 2 for
  * invalid arguments.
  */
@@ -138,16 +139,18 @@ static float library_rsqrt(float x)
     return 1.0F / sqrtf(x);
 }
 
-/* The functions to compare. All reports below are driven by this table. */
+/* The functions to compare. All reports, and the list of variants in the
+ * usage, are driven by this table. */
 static const struct variant {
     const char *name;
     rsqrt_fn rsqrt;
+    const char *description;
 } variants[] = {
-    {"guess", guess_rsqrt},
-    {"classic", classic_rsqrt},
-    {"classic2", classic2_rsqrt},
-    {"tuned", tuned_rsqrt},
-    {"sqrtf", library_rsqrt},
+    {"guess", guess_rsqrt, "Quake III first guess, unrefined"},
+    {"classic", classic_rsqrt, "Quake III, one Newton-Raphson step"},
+    {"classic2", classic2_rsqrt, "Quake III, two Newton-Raphson steps"},
+    {"tuned", tuned_rsqrt, "Jan Kadlec's constants, one tuned step"},
+    {"sqrtf", library_rsqrt, "1.0f / sqrtf(x), the accuracy baseline"},
 };
 
 static double reference_rsqrt(float x)
@@ -350,6 +353,11 @@ static void print_usage(FILE *stream, const char *program)
             "(%s to %s),\n"
             "and A must not exceed B.\n",
             format_float(FLT_MIN, min_text), format_float(FLT_MAX, max_text));
+    fputs("Variants compared:\n", stream);
+    for (size_t v = 0; v < ARRAY_LEN(variants); v++) {
+        fprintf(stream, "  %-8s  %s\n",
+                variants[v].name, variants[v].description);
+    }
 }
 
 static bool is_option(const char *arg, const char *short_name,
@@ -378,8 +386,12 @@ static bool print_given_samples(int count, char **texts)
 
     print_sample_header();
     for (int i = 0; i < count; i++) {
-        /* Every text passed the check above, so it converts cleanly. */
-        print_sample(strtof(texts[i], NULL));
+        float x;
+
+        /* This cannot fail, since every text passed the check above. */
+        if (read_input(texts[i], &x)) {
+            print_sample(x);
+        }
     }
 
     return true;
