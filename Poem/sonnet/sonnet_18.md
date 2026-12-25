@@ -27,14 +27,14 @@ When in eternal lines to time thou grow’st:
 
 ## In Brief
 
-You are lovelier and gentler than a summer’s day. Summer is rough, changeable and soon over, and all beauty fades. Yours will not, because this poem will keep it alive for as long as there are people to read it.
+You are lovelier and gentler than a summer’s day. Summer can be rough or scorching, it clouds over, and it is soon gone; every beautiful thing fades. But your summer will not, because this poem will keep you alive for as long as there are people to read it.
 
 ## How the Argument Moves
 
 | Lines | Step | What happens |
 | :--- | :--- | :--- |
 | 1–2 | **The question** | The speaker proposes a comparison and at once finds the beloved superior. |
-| 3–6 | **The case against summer** | Its winds are rough, its stay is short, its sun unreliable. |
+| 3–6 | **The case against summer** | Its winds are rough, its stay is short, its sun too hot or hidden. |
 | 7–8 | **Everything fades** | The complaint widens from summer to all beautiful things. |
 | 9–12 | **The turn** | “But” makes the beloved the exception, beyond the reach of time and Death. |
 | 13–14 | **The promise** | The source of that immortality is made plain: the poem itself. |
@@ -43,6 +43,7 @@ You are lovelier and gentler than a summer’s day. Summer is rough, changeable 
 
 | Line | Word or phrase | Meaning |
 | ---: | :--- | :--- |
+| 1 | *thee* (also *thou*, *thy*) | you, your; the familiar singular forms, which could express intimacy |
 | 2 | *temperate* | mild; also moderate and self-controlled |
 | 3 | *May* | in the calendar England then used, May ran into what is now early June |
 | 4 | *lease*, *date* | a term of tenancy, and how long it lasts |
@@ -55,6 +56,7 @@ You are lovelier and gentler than a summer’s day. Summer is rough, changeable 
 | 11 | *shade* | shadow; the realm of the dead, perhaps echoing the “shadow of death” in Psalm 23 |
 | 12 | *lines* | lines of verse; possibly also lines of descent or the threads of life |
 | 12 | *to time thou grow’st* | you are grafted onto time and become inseparable from it |
+| 14 | *this* | this poem |
 
 ## Things to Notice
 
@@ -85,7 +87,7 @@ Sonnet 18 belongs to the group usually called the “Fair Youth” sonnets (1–
 
 The boast that poetry can outlast death was already old. Horace claimed to have built “a monument more lasting than bronze” (*Odes* 3.30), and Ovid closed the *Metamorphoses* by predicting that he would live on through his fame. Both celebrate their own survival; Shakespeare’s sonnet offers the gift to someone else.
 
-The promise has come true in an odd way. The verse has lasted for centuries, but the beloved, never named and scarcely described, has never been identified for certain. The 1609 edition carries a dedication to a mysterious “Mr. W.H.”, signed with the publisher Thomas Thorpe’s initials. Readers have often proposed Henry Wriothesley, Earl of Southampton, or William Herbert, Earl of Pembroke, as the young man. Neither case is proven. What the poem preserves most vividly may be the act of praising.
+The promise has come true in an odd way. The verse has lasted for centuries, but the beloved, never named and scarcely described, has never been identified for certain. The 1609 edition carries a dedication to a mysterious “Mr. W.H.”, signed with the publisher Thomas Thorpe’s initials. Readers have often proposed Henry Wriothesley, Earl of Southampton, or William Herbert, Earl of Pembroke, as the young man. Neither case is proven. The poem promised life to a person, and what it most vividly preserves may be the act of praising one.
 
 ## Questions to Consider
 
