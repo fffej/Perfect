@@ -91,9 +91,12 @@ static inline float float_from_bits(uint32_t bits)
     return x;
 }
 
-/* A positive float's bit pattern is roughly a scaled and offset log2 of its
- * value. Halving and negating that logarithm, with the magic constant
- * correcting the offset, gives a first guess at 1/sqrt(x). */
+/* Read as an integer, the bit pattern of a positive, normal float x is roughly
+ * 2^23 * (log2(x) + 127). Since log2(1/sqrt(x)) = -log2(x) / 2, the bits of
+ * the result are roughly 1.5 * 127 * 2^23 minus half the bits of x. That
+ * constant is 0x5f400000. The magic numbers used here are somewhat smaller,
+ * to make up for the error in approximating the logarithm by a straight line
+ * between powers of 2. */
 static inline float initial_guess(float x, uint32_t magic)
 {
     return float_from_bits(magic - (float_bits(x) >> 1));
