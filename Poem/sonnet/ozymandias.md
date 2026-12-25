@@ -138,11 +138,11 @@ The grandest claim in the poem is followed at once by its barest statement: “N
 
 ### A restless sonnet
 
-A **sonnet** is a fourteen-line poem. This one is mainly in **iambic pentameter**: five beats to a line, in an unstressed–stressed pattern. The last line is a clear example. Tap the beats as you read it:
+A **sonnet** is a fourteen-line poem. This one is mainly in **iambic pentameter**: five beats to a line, each usually made of an unstressed syllable followed by a stressed one. The last line is a clear example. Tap the beats as you read it:
 
 > the **LONE** | and **LEV** | el **SANDS** | stretch **FAR** | a**WAY**
 
-Its interlocking rhyme scheme (*ABABACDCEDEFEF*) follows neither the Italian (Petrarchan) nor the English (Shakespearean) pattern but recalls both:
+Its **rhyme scheme** (the pattern of line endings, with a new letter for each new rhyme) is *ABABACDCEDEFEF*. This interlocking pattern follows neither the Italian (Petrarchan) nor the English (Shakespearean) form but recalls both:
 
 | Rhyme | Lines | Words |
 |---|---|---|
@@ -191,7 +191,7 @@ Each idea below can be challenged. Test both sides against the text.
 
 Smith’s sonnet appeared in *The Examiner* on 1 February 1818, also under the title “Ozymandias”. As you read, look for the moment where it leaves Shelley’s path.
 
-**Helpful words:** *saith* means “says”; *naught*, “nothing”; *chace* is an old spelling of “chase”; *dwelt* means “lived”; *annihilated*, “completely destroyed”. *Babylon*, a great city of the ancient world, here stands for a vanished centre of power.
+**Helpful words:** *saith* means “says”; *naught*, “nothing”; *thro’*, “through”; *chace* is an old spelling of “chase”; *dwelt* means “lived”; *annihilated*, “completely destroyed”. *Babylon*, a great city of the ancient world, here stands for a vanished centre of power.
 
 > In Egypt’s sandy silence, all alone,\
 > Stands a gigantic Leg, which far off throws\
