@@ -1,6 +1,7 @@
 """Ada Lovelace's Note G (1843): Bernoulli numbers on the Analytical Engine."""
 
 import argparse
+from collections.abc import Sequence
 from fractions import Fraction
 
 
@@ -11,8 +12,12 @@ def note_g(count: int) -> list[Fraction]:
 
     >>> [str(b) for b in note_g(4)]
     ['1/6', '-1/30', '1/42', '-1/30']
-
-    Raises ValueError if `count` is negative.
+    >>> note_g(0)
+    []
+    >>> note_g(-1)
+    Traceback (most recent call last):
+        ...
+    ValueError: count must be non-negative
     """
     if count < 0:
         raise ValueError("count must be non-negative")
@@ -23,12 +28,12 @@ def note_g(count: int) -> list[Fraction]:
     return bernoulli
 
 
-def _next_bernoulli(n: int, earlier: list[Fraction]) -> Fraction:
+def _next_bernoulli(n: int, earlier: Sequence[Fraction]) -> Fraction:
     """Return B(2n-1), given B1, B3, ..., B(2n-3).
 
     Note G uses the relation
 
-        0 = A0 + A1*B1 + A3*B3 + ... + B(2n-1)
+        0 = A0 + A1*B1 + A3*B3 + ... + A(2n-3)*B(2n-3) + B(2n-1)
 
     where
         A0 = -1/2 * (2n-1)/(2n+1)
@@ -64,7 +69,8 @@ def _non_negative_int(text: str) -> int:
     return value
 
 
-def main() -> None:
+def main(argv: Sequence[str] | None = None) -> None:
+    """Print Bernoulli numbers, taking arguments from `argv` or the command line."""
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
         "count",
@@ -74,7 +80,7 @@ def main() -> None:
         help="how many Bernoulli numbers to print (default: %(default)s, "
         "which ends at B7, the one Lovelace's program targets)",
     )
-    args = parser.parse_args()
+    args = parser.parse_args(argv)
 
     for n, value in enumerate(note_g(args.count), start=1):
         print(f"B{2 * n - 1} = {value}")
