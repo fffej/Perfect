@@ -1,10 +1,38 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="400" height="300" viewBox="0 0 400 300">
-  <rect width="400" height="200" fill="#87ceeb"/>
-  <rect y="200" width="400" height="100" fill="#4caf50"/>
-  <circle cx="330" cy="60" r="30" fill="#ffeb3b"/>
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#4fa3d9"/>
+      <stop offset="1" stop-color="#bfe6f5"/>
+    </linearGradient>
+    <linearGradient id="grass" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#6abf4b"/>
+      <stop offset="1" stop-color="#3e8e2f"/>
+    </linearGradient>
+    <radialGradient id="sun" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#fff59d"/>
+      <stop offset="0.6" stop-color="#ffeb3b"/>
+      <stop offset="1" stop-color="#ffeb3b" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="400" height="200" fill="url(#sky)"/>
+  <rect y="200" width="400" height="100" fill="url(#grass)"/>
+
+  <circle cx="330" cy="60" r="50" fill="url(#sun)"/>
+  <circle cx="330" cy="60" r="28" fill="#ffeb3b"/>
+
   <rect x="80" y="140" width="120" height="90" fill="#d2691e"/>
+  <rect x="80" y="140" width="120" height="8" fill="#000" opacity="0.12"/>
   <polygon points="70,140 140,80 210,140" fill="#b22222"/>
-  <rect x="125" y="180" width="30" height="50" fill="#5d4037"/>
-  <rect x="280" y="170" width="20" height="60" fill="#795548"/>
-  <circle cx="290" cy="150" r="40" fill="#2e7d32"/>
+  <polygon points="140,80 210,140 140,140" fill="#000" opacity="0.1"/>
+
+  <rect x="125" y="180" width="30" height="50" rx="3" fill="#5d4037"/>
+  <rect x="88" y="165" width="22" height="22" fill="#cfefff" stroke="#6d4c2a" stroke-width="3"/>
+  <rect x="172" y="165" width="22" height="22" fill="#cfefff" stroke="#6d4c2a" stroke-width="3"/>
+
+  <rect x="278" y="170" width="24" height="60" rx="3" fill="#795548"/>
+  <ellipse cx="290" cy="150" rx="42" ry="40" fill="#2e7d32"/>
+  <ellipse cx="275" cy="140" rx="18" ry="14" fill="#43a047" opacity="0.7"/>
+
+  <ellipse cx="200" cy="278" rx="170" ry="8" fill="#000" opacity="0.12"/>
 </svg>
