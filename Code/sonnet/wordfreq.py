@@ -13,8 +13,9 @@ from collections import Counter
 # Zero-width (non-)joiners occur inside words in Persian and several Indic scripts.
 JOINERS = "\u200c\u200d"
 
-# A soft hyphen only suggests where a line may break, so it never separates words.
-SOFT_HYPHEN = "\u00ad"
+# Invisible characters which never separate words: the soft hyphen, the word joiner
+# and the zero-width no-break space (a byte order mark left over from joining files).
+IGNORED = dict.fromkeys(map(ord, "\u00ad\u2060\ufeff"))
 
 
 @functools.cache
@@ -52,7 +53,7 @@ def count_words(lines):
     pattern = word_pattern()
     counts = Counter()
     for line in lines:
-        line = line.replace(SOFT_HYPHEN, "")
+        line = line.translate(IGNORED)
         # Normalize before and after case folding, as either order alone can miss matches.
         text = unicodedata.normalize("NFD", line).casefold()
         text = unicodedata.normalize("NFC", text)
@@ -65,6 +66,10 @@ def read_counts(path):
     if path != "-":
         with open(path, encoding="utf-8-sig") as f:
             return count_words(f)
+
+    # A replacement stream, such as io.StringIO, is already decoded.
+    if not hasattr(sys.stdin, "buffer"):
+        return count_words(sys.stdin)
 
     # Decode standard input the same way as files, whatever the locale says.
     stdin = io.TextIOWrapper(sys.stdin.buffer, encoding="utf-8-sig")
@@ -87,6 +92,10 @@ def main(argv=None):
     args = parser.parse_args(argv)
 
     try:
+        # Say what is happening, rather than appearing to hang.
+        if args.path == "-" and sys.stdin.isatty():
+            print("Reading from standard input; finish with end-of-file.", file=sys.stderr)
+
         try:
             counts = read_counts(args.path)
         except (OSError, UnicodeError) as e:
