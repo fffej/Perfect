@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import argparse
 import random
+import sys
 from collections.abc import Sequence
 from dataclasses import dataclass
 from typing import Final, Literal, TextIO, TypeVar, cast, get_args
@@ -38,7 +39,7 @@ _MOOD_SET: Final[frozenset[str]] = frozenset(MOODS)
 _SHARED_RNG: Final[random.Random] = random.Random()
 
 
-def _check_type(value: object, kind: type[T], field: str) -> T:
+def _require_type(value: object, kind: type[T], field: str) -> T:
     """Return `value` narrowed to `kind`, or raise TypeError."""
     if not isinstance(value, kind):
         raise TypeError(f"{field} must be {kind.__name__}, got {type(value).__name__}")
@@ -64,7 +65,7 @@ def _require_int(
 
 def _require_name(value: object) -> str:
     """Return `value` if it is a non-blank str."""
-    name = _check_type(value, str, "name")
+    name = _require_type(value, str, "name")
     if not name.strip():
         raise ValueError("name must be a non-empty string")
     return name
@@ -72,7 +73,7 @@ def _require_name(value: object) -> str:
 
 def _require_mood(value: object) -> Mood:
     """Return `value` if it is one of MOODS."""
-    mood = _check_type(value, str, "mood")
+    mood = _require_type(value, str, "mood")
     if mood not in _MOOD_SET:
         raise ValueError(f"mood must be one of {MOODS}, got {mood!r}")
     return cast(Mood, mood)
@@ -82,7 +83,7 @@ def _resolve_rng(rng: random.Random | None) -> random.Random:
     """Return `rng`, or the shared module-level generator if it is None."""
     if rng is None:
         return _SHARED_RNG
-    return _check_type(rng, random.Random, "rng")
+    return _require_type(rng, random.Random, "rng")
 
 
 @dataclass(frozen=True, slots=True)
@@ -157,7 +158,7 @@ def main(
     """
     text = format_moons(make_moons(count, rng))
     if text:
-        print(text, file=out)
+        print(text, file=out or sys.stdout)
 
 
 def _non_negative_int(text: str) -> int:
