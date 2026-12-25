@@ -14,14 +14,14 @@ And bore them, spitting, blistering, back?
 Who bent the ribs to cage that heat?
 Who strung the hocks and hushed the feet?
 And when the heart began to drum,
-What hammer faltered, and fell dumb?
+Whose hammer faltered, and hung dumb?
 
 Who honed the hooks, and sheathed them deep
 In paws that knead the dark in sleep?
 Who plunged thee, screaming, in the stream,
 And drew thee out, all stripe and steam?
 
-When leaves lay black, and ponds lay still,
+When leaves turned black, and ponds grew still,
 And frost came feeling down the hill,
 Did he who knelt where lambs are born
 Hear breathing underneath the thorn?
