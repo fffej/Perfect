@@ -3,14 +3,15 @@
  *
  * Computes 1/sqrt(x) by reinterpreting the bits of a float as an integer to
  * get a rough initial guess, then refining it with one Newton-Raphson step.
- * The worst-case relative error is about 0.175%. The main() routine checks
- * this by testing every positive normal float (about 2^31 values, so expect
- * tens of seconds at -O2).
+ * The worst-case relative error is about 0.175%. main() checks this by
+ * testing every positive normal float (about 2^31 values, so expect tens of
+ * seconds at -O2).
  *
  * Requires C11 and IEEE 754 binary32 floats (checked at compile time).
  *
- * Build: cc -std=c11 -O2 -Wall -Wextra -o rsqrt rsqrt.c -lm
+ * Build: cc -std=c11 -O2 -Wall -Wextra -Wpedantic -o rsqrt rsqrt.c -lm
  */
+#include <assert.h>
 #include <float.h>
 #include <math.h>
 #include <stddef.h>
@@ -19,12 +20,15 @@
 #include <stdlib.h>
 #include <string.h>
 
-_Static_assert(sizeof(float) == sizeof(uint32_t), "float must be 32 bits");
-_Static_assert(FLT_RADIX == 2 && FLT_MANT_DIG == 24 && FLT_MAX_EXP == 128,
-               "float must be IEEE 754 binary32");
+static_assert(sizeof(float) == sizeof(uint32_t), "float must be 32 bits");
+static_assert(FLT_RADIX == 2 && FLT_MANT_DIG == 24 && FLT_MAX_EXP == 128,
+              "float must be IEEE 754 binary32");
 
+/* Original magic constant. Lomont's 0x5f375a86 gives a lower error. */
 #define RSQRT_MAGIC  UINT32_C(0x5f3759df)
-#define MAX_REL_ERR  2.0e-3  /* documented bound, with headroom over ~1.75e-3 */
+
+/* Documented bound, with headroom over the measured worst case of ~1.75e-3. */
+#define MAX_REL_ERR  2.0e-3
 
 static uint32_t float_to_bits(float f)
 {
@@ -103,9 +107,10 @@ int main(void)
     const uint32_t first = float_to_bits(FLT_MIN);
     const uint32_t last  = float_to_bits(FLT_MAX);
 
-    double max_rel      = 0.0;
-    float  worst_x      = 0.0F;
-    float  worst_approx = 0.0F;
+    double   max_rel      = 0.0;
+    float    worst_x      = 0.0F;
+    float    worst_approx = 0.0F;
+    uint64_t tested       = 0;
 
     uint32_t b = first;
     for (;;) {
@@ -113,6 +118,7 @@ int main(void)
         const float  approx = Q_rsqrt(x);
         const double rel    = fabs(rel_error(x, approx));
 
+        tested++;
         if (rel > max_rel) {
             max_rel      = rel;
             worst_x      = x;
@@ -124,8 +130,8 @@ int main(void)
         b++;
     }
 
-    printf("\nmax relative error over all positive normal floats: %.4e (%.4f%%)\n",
-           max_rel, max_rel * 100.0);
+    printf("\ntested %llu positive normal floats\n", (unsigned long long)tested);
+    printf("max relative error: %.4e (%.4f%%)\n", max_rel, max_rel * 100.0);
     printf("worst case: x = %.9g, Q_rsqrt(x) = %.9g, 1/sqrt(x) = %.9g\n",
            (double)worst_x, (double)worst_approx, 1.0 / sqrt((double)worst_x));
 
