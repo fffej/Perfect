@@ -28,8 +28,8 @@
  *
  * Before the real run, seven deliberately broken copies must each be rejected
  * exactly where they are wrong, and accepted everywhere else. This shows that
- * the harness can fail, and that it fails in the right places. In this file,
- * "rejected" means the harness reports a failure for a case.
+ * the harness can fail, and that it fails in the right places. Here, "rejected"
+ * means the harness reports a failure for a case.
  *
  * Build and run:
  *   cc -std=c11 -Wall -Wextra -Werror -g -fsanitize=address,undefined duff_test.c -o duff_test
@@ -95,12 +95,16 @@ static_assert(SRC_OFFSET >= SHRT_MIN && SRC_TOP <= SHRT_MAX,
 static_assert(SENTINEL <= SHRT_MAX && SENTINEL > SRC_TOP,
               "SENTINEL must fit in a short and lie above the source range");
 
-/* CLOBBER must fit in a short and differ from the sentinel, or a clobbered
- * slot would pass the sentinel check. */
+/* CLOBBER must fit in a short, differ from the sentinel, and differ from every
+ * source value. Otherwise a clobbered slot could pass a check that expects a
+ * copied value or the sentinel. */
 static_assert(CLOBBER >= SHRT_MIN && CLOBBER <= SHRT_MAX,
               "CLOBBER must fit in a short");
 static_assert(CLOBBER != SENTINEL,
               "CLOBBER must differ from SENTINEL, or a clobber would go unseen");
+static_assert(CLOBBER < SRC_OFFSET || CLOBBER > SRC_TOP
+              || (CLOBBER - SRC_OFFSET) % SRC_STEP != 0,
+              "CLOBBER must not equal any source value, or a clobber could match");
 
 /* Without the attribute, -Wimplicit-fallthrough may still warn, and -Werror
  * turns that into a build failure. */
@@ -197,7 +201,8 @@ static size_t src_extent_of(const copy_case *c)
 static void duff_copy(short *restrict to, const short *restrict from, size_t count)
 {
     /* A zero count must return early. Otherwise the zero remainder would
-     * enter at case 0 and copy a full UNROLL. */
+     * enter at case 0 and copy a full UNROLL, and the pass counter would
+     * wrap around below. */
     if (count == 0)
         return;
 
@@ -284,9 +289,9 @@ static void write_before_dst(short *restrict to, const short *restrict from, siz
 
 /* Broken copy: changes its own source after copying. The destination is
  * correct, so only the source re-check can catch it. Wrong exactly when
- * count >= 1, since only then is from[0] a copied source short. The source
- * block is allocated non-const, so writing through the cast pointer is
- * defined. */
+ * count >= 1, since only then is from[0] a copied source short. The new value
+ * is not a source value, so the re-check sees it. The source block is
+ * allocated non-const, so writing through the cast pointer is defined. */
 static void write_into_source(short *restrict to, const short *restrict from, size_t count)
 {
     duff_copy(to, from, count);
@@ -335,16 +340,16 @@ static bool rejected_when_partial_after_full(const copy_case *c)
 static bool source_intact(const short *src, size_t alloc, size_t len, char *why)
 {
     for (size_t i = 0; i < alloc; i++) {
-        if (i < len) {
-            const short expected = source_value(i);
-            if (src[i] != expected) {
+        const bool in_source = i < len;
+        const short expected = in_source ? source_value(i) : SENTINEL;
+
+        if (src[i] != expected) {
+            if (in_source)
                 snprintf(why, WHY_LEN, "source[%zu] modified: %hd, expected %hd",
                          i, src[i], expected);
-                return false;
-            }
-        } else if (src[i] != SENTINEL) {
-            snprintf(why, WHY_LEN, "spare source slot modified: %hd, expected sentinel %d",
-                     src[i], SENTINEL);
+            else
+                snprintf(why, WHY_LEN, "spare source slot modified: %hd, expected sentinel %d",
+                         src[i], SENTINEL);
             return false;
         }
     }
