@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="560" height="720" viewBox="-80 -84 560 720" role="group" aria-labelledby="title" aria-describedby="desc">
   <title id="title">Composition with Red, Blue and Yellow, after Mondrian</title>
-  <desc id="desc">A painting in a pale wooden strip frame, hanging on a deep grey gallery wall under a domed brass picture lamp with a beaded pull chain that now and then stirs. As the scene opens, the lamp glows amber and then warms to full light, spreading down over the painting and revealing specks of dust that drift slowly on the air. A pinned museum label hangs below, above a dark skirting board and a polished oak plank floor that softly mirrors the painting's colours. A crimson rope hooked between two brass posts guards the work. A large red square at the upper right, a smaller blue square at the lower left and a small yellow rectangle at the lower right are divided by black bars on off-white, with a small painted monogram near the foot. Pointing at or focusing the painting hushes the room around it and sends a glint of light across the varnish, doing the same to the label brings it closer for reading, and doing so to the lamp or its chain switches it off: the chain dips, the filament cools, evening settles over the gallery, and moonlight from an unseen window falls across the wall and floor, catching the edges of the frame and the brass.</desc>
+  <desc id="desc">A painting in a pale wooden strip frame, hanging on a deep grey gallery wall under a domed brass picture lamp with a beaded pull chain that now and then stirs. As the scene opens, the lamp glows amber and then warms to full light, spreading down over the painting and revealing specks of dust that drift slowly on the air. A pinned museum label hangs below, above a dark skirting board and a polished oak plank floor that softly mirrors the painting's colours. A crimson rope hooked between two brass posts guards the work. A large red square at the upper right, a smaller blue square at the lower left and a small yellow rectangle at the lower right are divided by black bars on off-white, with a small painted monogram near the foot. Pointing at, tapping or focusing the painting hushes the room around it and sends a glint of light across the varnish, doing the same to the label brings it closer for reading, and doing so to the lamp or its chain switches it off: the chain dips, the filament cools, evening settles over the gallery, and moonlight from an unseen window falls across the wall and floor, picking out drifting dust and catching the edges of the frame and the brass. Tapping the wall or floor returns the room to rest.</desc>
   <style>
     /* The picture lamp comes up once, like a filament warming: the hood first,
        then the light on the painting, then the dust it catches. Each lit element
@@ -48,7 +48,7 @@
     }
     /* Looking closely: the room recedes from the painting. The short delay
        keeps a passing pointer from making the room flicker. */
-    #look, .card, #lamp-switch { outline: none; -webkit-tap-highlight-color: transparent; }
+    #look, .card, #lamp-switch, .backdrop { outline: none; -webkit-tap-highlight-color: transparent; }
     .card { cursor: zoom-in; }
     #lamp-switch { cursor: pointer; }
     .hush { opacity: 0; transition: opacity 0.9s ease; }
@@ -323,6 +323,12 @@
       <stop offset="0.45" stop-color="#fff4d6" stop-opacity="0.7"/>
       <stop offset="1" stop-color="#fff4d6" stop-opacity="0"/>
     </radialGradient>
+    <!-- The same speck, seen by moonlight -->
+    <radialGradient id="moon-speck">
+      <stop offset="0" stop-color="#e4ecff" stop-opacity="0.9"/>
+      <stop offset="0.45" stop-color="#b7c8ee" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#b7c8ee" stop-opacity="0"/>
+    </radialGradient>
     <!-- Rounded brass of the lamp hood -->
     <linearGradient id="brass" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0" stop-color="#6e5526"/>
@@ -372,8 +378,9 @@
     </radialGradient>
   </defs>
 
-  <!-- Wall, with the lamp's pool and fan of light and a plaster texture -->
-  <g style="isolation:isolate">
+  <!-- Wall, with the lamp's pool and fan of light and a plaster texture.
+       It can take focus, so that a tap here lets go of whatever was chosen. -->
+  <g class="backdrop" tabindex="-1" style="isolation:isolate">
     <rect x="-80" y="-84" width="560" height="720" fill="url(#wall)"/>
     <rect x="-80" y="-84" width="560" height="720" filter="url(#mottle)" opacity="0.14" style="mix-blend-mode:soft-light"/>
     <ellipse class="lit later" cx="200" cy="80" rx="280" ry="280" fill="url(#lamp)" opacity="0.8"/>
@@ -386,7 +393,7 @@
   </g>
 
   <!-- Painted skirting board and oak plank floor -->
-  <g style="isolation:isolate">
+  <g class="backdrop" tabindex="-1" style="isolation:isolate">
     <rect x="-80" y="566" width="560" height="18" fill="#34322e"/>
     <path stroke="#8b857a" stroke-width="1" d="M-80,566.5 H480"/>
     <path stroke="#1c1b19" stroke-width="1" d="M-80,570.5 H480"/>
@@ -735,6 +742,20 @@
     <g filter="url(#moon-soft)">
       <path transform="translate(-52 44) skewY(24)" fill="#8ea6dc" opacity="0.15" d="M0,0 H58 V92 H0 Z M67,0 H125 V92 H67 Z M0,101 H58 V193 H0 Z M67,101 H125 V193 H67 Z M0,202 H58 V294 H0 Z M67,202 H125 V294 H67 Z"/>
     </g>
+    <!-- A cool reflection lingering in the varnish -->
+    <rect x="28" y="28" width="344" height="344" fill="url(#sheen)" opacity="0.7"/>
+    <!-- Dust that the moon finds within its own shaft of light -->
+    <g fill="url(#moon-speck)">
+      <circle class="mote" cx="-34" cy="88" r="1.2"/>
+      <circle class="mote" cx="-8" cy="142" r="0.9"/>
+      <circle class="mote" cx="31" cy="121" r="1.4"/>
+      <circle class="mote" cx="-23" cy="203" r="1"/>
+      <circle class="mote" cx="46" cy="228" r="0.8"/>
+      <circle class="mote" cx="9" cy="261" r="1.3"/>
+      <circle class="mote" cx="-39" cy="297" r="0.9"/>
+      <circle class="mote" cx="57" cy="312" r="1.1"/>
+      <circle class="mote" cx="22" cy="349" r="0.8"/>
+    </g>
     <!-- The last of the window falls across the polished floor -->
     <path filter="url(#polish)" fill="#8ea6dc" opacity="0.14" d="M-36,592 H18 L48,630 H-14 Z M30,592 H82 L120,630 H62 Z"/>
     <!-- Cool edges on the side of things that faces the window -->
@@ -754,5 +775,7 @@
   <rect class="ember" x="120.6" y="-33" width="158.8" height="2.8" rx="1.4" fill="#ff8a2a" pointer-events="none"/>
 
   <!-- The lamp's unseen switch, taking in the hood and its pull chain -->
-  <rect id="lamp-switch" tabindex="0" role="img" aria-label="Picture lamp: point at or focus it to switch it off" x="118" y="-58" width="164" height="55" rx="8" fill="none" pointer-events="all"/>
+  <rect id="lamp-switch" tabindex="0" role="img" aria-label="Picture lamp: point at, tap or focus it to switch it off" x="118" y="-58" width="164" height="55" rx="8" fill="none" pointer-events="all">
+    <title>Switch off the picture lamp</title>
+  </rect>
 </svg>
