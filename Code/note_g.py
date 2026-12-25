@@ -3,13 +3,13 @@
 Note G is one of the notes Lovelace appended to her 1843 translation of Luigi
 Menabrea's memoir on Charles Babbage's Analytical Engine. It gives a program
 for computing Bernoulli numbers under a subscript convention shifted from the
-modern one: Ada's B_k is the modern B_{2k}. So Ada's B_1 is the modern B_2,
+modern one: Ada's B_k is the modern B_{2k}, so Ada's B_1 is the modern B_2,
 Ada's B_2 is the modern B_4, and so on.
 
 Internally this module uses the modern convention, with B_1 = -1/2. Under it,
-every odd-indexed B_m with m >= 3 is zero, so those values are skipped rather
-than computed. Public functions return values under Ada's subscripts, except
-bernoulli_up_to, which returns the modern table.
+every odd-indexed B_m with m >= 3 is zero, so those terms are skipped rather
+than computed. Public functions return Note G values under Ada's subscripts,
+except bernoulli_up_to, which returns the modern table.
 
 All arithmetic uses exact rational numbers (fractions.Fraction), so results
 have no floating-point error.
@@ -104,10 +104,14 @@ def _next_bernoulli(m: int, values: Sequence[Fraction]) -> Fraction:
     if _is_known_zero(m):
         return _ZERO
 
-    total = _ZERO
-    for j in range(m):
-        if not _is_known_zero(j):
-            total += comb(m + 1, j) * values[j]
+    total = sum(
+        (
+            comb(m + 1, j) * values[j]
+            for j in range(m)
+            if not _is_known_zero(j)
+        ),
+        _ZERO,
+    )
     return -total / (m + 1)
 
 
@@ -158,8 +162,8 @@ def note_g(n: int) -> list[Fraction]:
     """Return the first n Note G values: Ada's B_1, ..., B_n.
 
     These are the modern B_2, B_4, ..., B_{2n}. Each one depends on every
-    lower-indexed value, so the table is built up to B_{2n} and then the
-    even-indexed entries from B_2 onward are kept. Numerators and
+    lower-indexed value, so the modern table is built up to B_{2n} and its
+    even-indexed entries from B_2 onward are returned. Numerators and
     denominators grow quickly with n, so this is practical only for modest n.
 
     >>> [str(b) for b in note_g(3)]
@@ -185,7 +189,8 @@ def note_g(n: int) -> list[Fraction]:
     """
     if n < 0:
         raise ValueError("n must be non-negative")
-    return bernoulli_up_to(_modern_index(n))[2::2]
+    table = bernoulli_up_to(_modern_index(n))
+    return table[2::2]
 
 
 def _format_decimal(value: Fraction, digits: int = DEFAULT_DIGITS) -> str:
