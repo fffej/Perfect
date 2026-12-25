@@ -3,7 +3,7 @@
 At eight I filled it to the line
 and waited in my stocking feet.
 It ticked and muttered, found its whine,
-and shuddered on its base with heat.
+and rocked a little with the heat.
 
 Its breath went climbing up the pane
 and rubbed away the yard, the lane.
@@ -16,7 +16,7 @@ too soon, too hot, I drank it down.
 
 The yard came back in streaks and drops:
 the gate, the bin, next door's one light.
-The kettle, cooling by degrees,
-clicked to itself across the night.
+The kettle, giving up its heat,
+clicked to itself, and then was quiet.
 I'd filled your mug as well. I stood
 and held it till the steaming stopped.
