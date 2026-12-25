@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="400" height="300" viewBox="0 0 400 300" role="img" aria-labelledby="title desc" focusable="false">
   <title id="title">Sunset over layered purple hills</title>
-  <desc id="desc">A setting sun glows above layered purple hills, with soft clouds, flowing ribbons, distant birds, a ringed planet, sparkles, and two floating cards over a golden sky.</desc>
+  <desc id="desc">A sun sinks behind layered purple hills beneath a golden sky, with soft clouds, flowing ribbons, distant birds, a ringed planet, sparkles, and two floating cards.</desc>
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="0.35" y2="1">
       <stop offset="0" stop-color="#fff6cc"/>
@@ -74,6 +74,10 @@
       <stop offset="0" stop-color="#ffffff" stop-opacity="0.45"/>
       <stop offset="0.5" stop-color="#ffffff" stop-opacity="0"/>
     </linearGradient>
+    <linearGradient id="cardEdge" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.6"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0.1"/>
+    </linearGradient>
     <radialGradient id="vignette" cx="0.5" cy="0.45" r="0.75">
       <stop offset="0.6" stop-color="#1e1034" stop-opacity="0"/>
       <stop offset="1" stop-color="#1e1034" stop-opacity="0.3"/>
@@ -97,35 +101,36 @@
     <!-- Sparkles -->
     <use href="#spark" transform="translate(34 150) scale(0.5)" opacity="0.7"/>
     <use href="#spark" transform="translate(128 30) scale(0.4)" opacity="0.6"/>
-    <use href="#spark" transform="translate(372 108) scale(0.6)" opacity="0.65"/>
+    <use href="#spark" transform="translate(372 58) scale(0.6)" opacity="0.65"/>
     <use href="#spark" transform="translate(20 190) scale(0.35)" opacity="0.5"/>
     <use href="#spark" transform="translate(190 22) scale(0.45)" opacity="0.55"/>
     <use href="#spark" transform="translate(214 124) scale(0.3)" opacity="0.45"/>
+    <use href="#spark" transform="translate(96 16) scale(0.25)" opacity="0.4"/>
 
-    <!-- Sun glow, rays, and halo -->
-    <circle cx="300" cy="150" r="140" fill="url(#glow)"/>
-    <path d="M256.7 142.4L181.8 129.2M261.9 128L196.1 90M271.7 116.3L222.9 58.1M285 108.7L259 37.2M300 106L300 30M315 108.7L341 37.2M328.3 116.3L377.1 58.1M338.1 128L403.9 90M343.3 142.4L418.2 129.2"
-          stroke="#fff3b0" stroke-width="2" stroke-linecap="round" opacity="0.16" fill="none"/>
-    <circle cx="300" cy="150" r="50" fill="none" stroke="#fff3b0" stroke-width="1" opacity="0.18"/>
-    <circle cx="300" cy="150" r="38" fill="#fff0c0" opacity="0.28"/>
+    <!-- Sun glow and rays (centered low so the sun is setting) -->
+    <circle cx="300" cy="200" r="140" fill="url(#glow)"/>
+    <path d="M256.7 192.4L181.8 179.2M261.9 178L196.1 140M271.7 166.3L222.9 108.1M285 158.7L259 87.2M300 156L300 80M315 158.7L341 87.2M328.3 166.3L377.1 108.1M338.1 178L403.9 140M343.3 192.4L418.2 179.2"
+          stroke="#fff3b0" stroke-width="2" stroke-linecap="round" opacity="0.18" fill="none"/>
+    <circle cx="300" cy="200" r="50" fill="none" stroke="#fff3b0" stroke-width="1" opacity="0.2"/>
+    <circle cx="300" cy="200" r="38" fill="#fff0c0" opacity="0.3"/>
 
-    <!-- Sun -->
-    <circle cx="300" cy="150" r="30" fill="url(#sun)"/>
-    <ellipse cx="290" cy="138" rx="8" ry="5" fill="#ffffff" opacity="0.3" transform="rotate(-25 290 138)"/>
-
-    <!-- Distant ringed planet -->
-    <circle cx="62" cy="44" r="24" fill="url(#planetHalo)"/>
-    <ellipse cx="62" cy="44" rx="20" ry="5" fill="none" stroke="#e8b0f0" stroke-width="1.2" opacity="0.4" transform="rotate(-14 62 44)"/>
-    <circle cx="62" cy="44" r="10" fill="url(#planetShade)"/>
-    <path d="M42 44A20 5 0 0 0 82 44" fill="none" stroke="#e8b0f0" stroke-width="1.2" opacity="0.6" transform="rotate(-14 62 44)"/>
+    <!-- Sun (partly set behind the far hill) -->
+    <circle cx="300" cy="200" r="30" fill="url(#sun)"/>
+    <ellipse cx="290" cy="188" rx="8" ry="5" fill="#ffffff" opacity="0.3" transform="rotate(-25 290 188)"/>
 
     <!-- Clouds -->
     <g fill="url(#cloud)">
       <ellipse cx="78" cy="78" rx="52" ry="7"/>
       <ellipse cx="106" cy="68" rx="30" ry="6"/>
       <ellipse cx="150" cy="112" rx="60" ry="6"/>
-      <ellipse cx="350" cy="196" rx="54" ry="6"/>
+      <ellipse cx="356" cy="150" rx="50" ry="6"/>
     </g>
+
+    <!-- Distant ringed planet -->
+    <circle cx="62" cy="44" r="24" fill="url(#planetHalo)"/>
+    <ellipse cx="62" cy="44" rx="20" ry="5" fill="none" stroke="#e8b0f0" stroke-width="1.2" opacity="0.4" transform="rotate(-14 62 44)"/>
+    <circle cx="62" cy="44" r="10" fill="url(#planetShade)"/>
+    <path d="M42 44A20 5 0 0 0 82 44" fill="none" stroke="#e8b0f0" stroke-width="1.2" opacity="0.6" transform="rotate(-14 62 44)"/>
 
     <!-- Birds (two depths) -->
     <g fill="none" stroke="#5a3a6e" stroke-linecap="round" stroke-linejoin="round">
@@ -136,12 +141,12 @@
       <path d="M226 62q1.5-1.5 3 0q1.5-1.5 3 0" stroke-width="1" opacity="0.6"/>
     </g>
 
-    <!-- Hills: far -->
-    <path d="M0 226Q70 206 140 222T270 216T400 218L400 300L0 300Z" fill="url(#hillFar)"/>
-    <path d="M0 226Q70 206 140 222T270 216T400 218" fill="none" stroke="#ffe2a8" stroke-width="1" opacity="0.4"/>
-    <!-- Sun reflection on far hill -->
-    <ellipse cx="300" cy="234" rx="70" ry="12" fill="url(#glow)" opacity="0.5"/>
-    <rect x="0" y="200" width="400" height="70" fill="url(#haze)"/>
+    <!-- Hills: far (overlaps the sun) -->
+    <path d="M0 220Q70 202 140 218T270 212T400 214L400 300L0 300Z" fill="url(#hillFar)"/>
+    <path d="M0 220Q70 202 140 218T270 212T400 214" fill="none" stroke="#ffe2a8" stroke-width="1" opacity="0.4"/>
+    <!-- Sunlight catching the far hill -->
+    <ellipse cx="300" cy="226" rx="64" ry="10" fill="url(#glow)" opacity="0.5"/>
+    <rect x="0" y="196" width="400" height="74" fill="url(#haze)"/>
 
     <!-- Hills: mid -->
     <path d="M0 254Q90 232 176 250T320 244T400 246L400 300L0 300Z" fill="url(#hillMid)"/>
@@ -177,10 +182,10 @@
       <rect x="140" y="146" width="84" height="30" rx="7" fill="url(#cardGreen)"/>
       <rect x="226" y="222" width="74" height="28" rx="7" fill="url(#cardBlue)"/>
     </g>
-    <rect x="140.5" y="146.5" width="83" height="29" rx="6.5" fill="none" stroke="#ffffff" stroke-opacity="0.35"/>
-    <rect x="226.5" y="222.5" width="73" height="27" rx="6.5" fill="none" stroke="#ffffff" stroke-opacity="0.35"/>
     <rect x="140" y="146" width="84" height="30" rx="7" fill="url(#cardShine)"/>
     <rect x="226" y="222" width="74" height="28" rx="7" fill="url(#cardShine)"/>
+    <rect x="140.5" y="146.5" width="83" height="29" rx="6.5" fill="none" stroke="url(#cardEdge)"/>
+    <rect x="226.5" y="222.5" width="73" height="27" rx="6.5" fill="none" stroke="url(#cardEdge)"/>
     <g fill="#ffffff">
       <circle cx="154" cy="161" r="5" opacity="0.6"/>
       <rect x="166" y="156" width="46" height="3" rx="1.5" opacity="0.55"/>
