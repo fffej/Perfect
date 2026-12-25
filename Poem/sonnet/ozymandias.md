@@ -116,7 +116,7 @@ The grammar here is famously knotted. Try to work out three things: what is doin
 <details>
 <summary>Untie the knot</summary>
 
-The subject of “Tell” is the frown, lip and sneer. The key to the rest is that *survive* takes an object: the passions outlive the hand and the heart. *Them* in line 8 means the passions too. In plainer order:
+The frown, lip and sneer do the telling. The key to the rest is that *survive* takes an object: the passions outlive the hand and the heart. *Them* in line 8 means the passions too. In plainer order:
 
 > The frown, lip and sneer show that the sculptor understood those passions well. The passions, stamped on lifeless stone, still outlive both the hand that mocked them and the heart that fed them.
 
@@ -167,7 +167,7 @@ Its **rhyme scheme** (the pattern of line endings, with a new letter for each ne
 
 ### Themes
 
-Each idea below can be challenged. Test both sides against the text.
+Each reading below can be challenged. Test both sides against the text.
 
 | Theme | In the poem | One reading | But consider |
 |---|---|---|---|
@@ -190,7 +190,7 @@ The older inscription is proud, but it still imagines a contest that someone mig
 
 </details>
 
-**The statue.** The British Museum’s expected acquisition of a colossal bust of Ramesses II, known as the “Younger Memnon”, was attracting interest at the time. However, the bust did not reach England until 1818, after the poem was written, and Shelley never visited Egypt. The sonnet is a work of imagination, not an eyewitness description.
+**The statue.** When Shelley wrote, the British Museum was expecting a colossal bust of Ramesses II, known as the “Younger Memnon”, and the news was attracting interest. However, the bust did not reach England until 1818, after the poem was written, and Shelley never visited Egypt. The sonnet is a work of imagination, not an eyewitness description.
 
 ---
 
