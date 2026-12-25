@@ -16,9 +16,9 @@ Who strung the hocks and hushed the feet?
 And when the heart began to drum,
 What hammer, hearing it, fell dumb?
 
-Who honed each hook, then sheathed it deep
-Within a paw as soft as sleep?
-Who plunged thee, hissing, in the stream,
+Who honed each hook, and hid it deep
+In paws as innocent as sleep?
+Who quenched thee, hissing, in the stream,
 And drew thee dripping, striped with steam?
 
 When the stars threw down their spears
@@ -33,5 +33,5 @@ While something purred to be let in?
 
 Tyger Tyger, burning bright,
 In the forests of the night:
-Did he who barred the door with care
-Lift the latch, and leave it there?
+What immortal hand, with care,
+Barred the door, and left thee there?
