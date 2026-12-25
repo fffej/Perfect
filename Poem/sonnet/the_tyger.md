@@ -26,10 +26,10 @@ And salted heaven with their tears,
 Did he who knelt where lambs are born
 Hear thee breathing in the corn?
 
-Did he bar the fold that night
-Against thy slow and amber light,
-And count his lambs, and count once more,
-And watch a stripe slide past the door?
+Did he rise and bar the door
+And count his lambs, and count them more
+Than once, and hold the last one tight,
+While amber eyes put out his light?
 
 Tyger Tyger, burning bright,
 In the forests of the night:
