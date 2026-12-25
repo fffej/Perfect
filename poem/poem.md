@@ -8,4 +8,4 @@ and in went the bag, and then the coil
 of steam unspooled to pale-grey light,
 the window still clinging to the night.
 I poured the tea, deep amber, clear,
-cupped it close, and drank the year.
+and cupped it close, and drank the year.
