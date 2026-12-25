@@ -215,7 +215,7 @@ static bool run_case(const copy_case *c)
             src_mem[i] = source_value(i);
 
         for (size_t i = 0; i < BUF_LEN; i++)
-            buf[i] = SENTINEL;
+            buf[i] = (short)SENTINEL;
 
         duff_copy(buf + head, src_mem + c->soff, c->n);
 
@@ -249,7 +249,7 @@ int main(void)
         }
     }
 
-    assert(total == TOTAL_CASES);
+    assert(total == (size_t)TOTAL_CASES);
 
     if (failures == 0) {
         printf("duff_copy: all %zu cases passed "
