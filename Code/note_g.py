@@ -72,7 +72,7 @@ def _modern_index(k: int) -> int:
 
 
 def _is_known_zero(m: int) -> bool:
-    """Return True if the modern B_m is known to be zero without computation.
+    """Return True if the modern B_m is zero without computation.
 
     Every odd index m >= 3 has B_m = 0. B_1 is not zero: under the convention
     used here it is -1/2.
@@ -112,11 +112,7 @@ def _next_bernoulli(m: int, values: Sequence[Fraction]) -> Fraction:
         return _ZERO
 
     total = sum(
-        (
-            comb(m + 1, j) * values[j]
-            for j in range(m)
-            if not _is_known_zero(j)
-        ),
+        (comb(m + 1, j) * values[j] for j in range(m) if not _is_known_zero(j)),
         _ZERO,
     )
     return -total / (m + 1)
@@ -171,7 +167,7 @@ def note_g(n: int) -> list[Fraction]:
     """Return the first n Note G values: Ada's B_1, ..., B_n.
 
     These are the modern B_2, B_4, ..., B_{2n}. Each depends on all lower
-    indexed values, so the modern table is built through B_{2n}. The work and
+    indexed values, so the modern table is built through B_{2n}. The cost and
     the size of the numerators and denominators grow quickly with n, so this
     is practical only for modest n.
 
