@@ -121,16 +121,32 @@ static double relative_error(float approx, float x)
 static void print_sample_header(void)
 {
     printf("Signed relative error at sample inputs:\n");
-    printf("%12s %12s", "x", "exact");
+    printf("%14s %12s", "x", "exact");
     for (size_t v = 0; v < ARRAY_LEN(variants); v++) {
         printf(" %8s error", variants[v].name);
     }
     putchar('\n');
 }
 
+/* Prints an input with at least 6 significant digits, adding more only if
+ * needed to tell it apart from neighboring floats. */
+static void print_input(float x)
+{
+    char text[32];
+
+    for (int digits = FLT_DIG; digits <= FLT_DECIMAL_DIG; digits++) {
+        snprintf(text, sizeof text, "%.*g", digits, x);
+        if (strtof(text, NULL) == x) {
+            break;
+        }
+    }
+    printf("%14s", text);
+}
+
 static void print_sample(float x)
 {
-    printf("%12g %12.6g", x, reference_rsqrt(x));
+    print_input(x);
+    printf(" %12.6g", reference_rsqrt(x));
     for (size_t v = 0; v < ARRAY_LEN(variants); v++) {
         const float approx = variants[v].rsqrt(x);
 
@@ -234,8 +250,9 @@ static void print_usage(FILE *stream, const char *program)
     fprintf(stream,
             "Usage: %s          compare at sample inputs and summarize "
             "the errors\n"
-            "       %s X...     compare at the given inputs only\n",
-            program, program);
+            "       %s X...     compare at the given inputs only\n"
+            "       %s -h       show this usage (also --help)\n",
+            program, program, program);
 }
 
 /* Reports a failed write, such as to a full disk, to the caller. */
