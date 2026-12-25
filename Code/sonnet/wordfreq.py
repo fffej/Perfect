@@ -55,12 +55,15 @@ what counts as a word:
 
 exit status:
   0    success
-  1    reading or writing failed
+  1    reading, counting or writing failed
   2    invalid arguments
   130  interrupted
 """
 
 DEFAULT_TOP = 10
+
+# The conventional exit status after Ctrl-C.
+EXIT_INTERRUPTED = 130
 
 STDIN_PATH = "-"
 
@@ -631,16 +634,19 @@ def run(argv: Sequence[str] | None) -> None:
         # Read the stop words first, to report any problem before the slower counting.
         ignored = collect_ignored(args.ignore, args.stop_words)
         counts = count_words(read_inputs(args.paths))
+        results = most_common(
+            counts,
+            args.top,
+            min_length=args.min_length,
+            min_count=args.min_count,
+            ignored=ignored,
+        )
     except ReadError as error:
         fail(parser, str(error))
+    except MemoryError:
+        # Very varied or endless input can need more memory than is available.
+        fail(parser, "not enough memory to count the words")
 
-    results = most_common(
-        counts,
-        args.top,
-        min_length=args.min_length,
-        min_count=args.min_count,
-        ignored=ignored,
-    )
     total = sum(counts.values()) if args.percent else None
 
     with handle_output_errors(parser):
@@ -658,7 +664,7 @@ def main(argv: Sequence[str] | None = None) -> None:
             flush_output()
         except (OSError, ValueError):
             discard_output()
-        sys.exit(130)  # the conventional status for Ctrl-C, without a traceback
+        sys.exit(EXIT_INTERRUPTED)  # without a traceback
 
 
 if __name__ == "__main__":
