@@ -35,6 +35,15 @@ def _require_int(value: object, field: str) -> int:
     return value
 
 
+def _require_str(value: object, field: str) -> str:
+    """Return `value` if it is a non-empty str, otherwise raise an error."""
+    if not isinstance(value, str):
+        raise TypeError(f"{field} must be a str, got {type(value).__name__}")
+    if not value:
+        raise ValueError(f"{field} must be a non-empty string")
+    return value
+
+
 @dataclass(frozen=True, slots=True)
 class Moon:
     """A named moon with a mood and a size from MIN_SIZE to MAX_SIZE."""
@@ -44,10 +53,7 @@ class Moon:
     size: int
 
     def __post_init__(self) -> None:
-        if not isinstance(self.name, str):
-            raise TypeError(f"name must be a str, got {type(self.name).__name__}")
-        if not self.name:
-            raise ValueError("name must be a non-empty string")
+        _require_str(self.name, "name")
         if self.mood not in MOODS:
             raise ValueError(f"mood must be one of {MOODS}, got {self.mood!r}")
         _require_int(self.size, "size")
