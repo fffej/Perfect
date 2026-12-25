@@ -27,6 +27,7 @@ Use --modern to label them the modern way.
 Requires Python 3.8 or later.
 
     python3 <this file>               # print the first four numbers
+    python3 <this file> 10            # print the first ten
     python3 <this file> --working     # show how each one is found
     python3 <this file> --help        # list the options, with examples
     python3 -m doctest -v <this file> # run the examples in the docstrings
@@ -204,23 +205,20 @@ def _print_working(labels: Sequence[str], earlier: Sequence[Fraction]) -> None:
 
     Show the equation with names. If there are any `earlier` values, then
     show it with those filled in, and again with the known terms added up.
-    A blank line first separates it from earlier output.
 
     >>> _print_working(["B1"], [])
         0 = -1/6 + B1
     >>> _print_working(["B1", "B3"], note_g(1))
-    <BLANKLINE>
         0 = -3/10 + 2*B1 + B3
         0 = -3/10 + 2*(1/6) + B3
         0 = 1/30 + B3
     """
+    steps = [_equation(labels)]
     if earlier:
-        print()
-    print(f"    {_equation(labels)}")
-    if earlier:
-        print(f"    {_equation(labels, earlier)}")
         total = _sum_of_known_terms(len(labels), earlier)
-        print(f"    0 = {total} + {labels[-1]}")
+        steps += [_equation(labels, earlier), f"0 = {total} + {labels[-1]}"]
+    for step in steps:
+        print(f"    {step}")
 
 
 def _non_negative_int(text: str) -> int:
@@ -349,9 +347,8 @@ def main(argv: Sequence[str] | None = None) -> None:
 
     first_index = 2 if args.modern else 1
     indices = range(first_index, first_index + 2 * args.how_many, 2)
-    # Test the count, not the range: the truth value of a range longer than
-    # sys.maxsize raises OverflowError.
-    width = len(f"B{indices[-1]}") if args.how_many else 0
+    # The last label is the longest. (With a count of 0, the width is unused.)
+    width = len(f"B{first_index + 2 * (args.how_many - 1)}")
     labels: list[str] = []
     earlier: list[Fraction] = []
     with _unlimited_int_digits():
@@ -361,6 +358,8 @@ def main(argv: Sequence[str] | None = None) -> None:
             label = f"B{index}"
             labels.append(label)
             if args.working:
+                if earlier:
+                    print()
                 _print_working(labels, earlier)
             print(f"{label:<{width}} = {value}", flush=True)
             earlier.append(value)
