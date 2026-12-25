@@ -3,9 +3,9 @@
 I set the kettle on at eight
 and stood there watching, restless, late.
 It shuddered, sighed, then rose to boil,
-and in went the bag, just as it coiled.
+and in went the bag, and then the coil
 
-The steam unspooled toward the pale-grey light,
-the window still holding on to night.
+of steam unspooled to pale-grey light,
+the window still clinging to the night.
 I poured the tea, deep amber, clear,
-and cupped it close, and drank the year.
+cupped it close, and drank the year.
