@@ -1,6 +1,8 @@
 /*
  * Duff's device (Tom Duff, 1983): a loop unrolled eight times, with a switch
- * that jumps into the middle of it to handle the remainder.
+ * that jumps into the middle of it to handle the remainder. It works because
+ * case labels may appear anywhere inside the body of their switch, including
+ * inside a nested loop.
  *
  * Duff's original wrote every value to a single memory-mapped output register,
  * so `to` was never incremented. This version is a memory-to-memory copy.
@@ -16,7 +18,9 @@
 /* Tell the compiler that falling through to the next case is intentional.
  * An attribute is used where available, since not every compiler recognizes a
  * "fall through" comment. */
-#if defined(__has_attribute)
+#if defined(__STDC_VERSION__) && __STDC_VERSION__ >= 202311L
+#  define FALLTHROUGH [[fallthrough]]
+#elif defined(__has_attribute)
 #  if __has_attribute(fallthrough)
 #    define FALLTHROUGH __attribute__((fallthrough))
 #  endif
@@ -36,9 +40,9 @@ static void duff_copy(short *restrict to, const short *restrict from,
      * overflow. */
     size_t passes = (count - 1) / 8 + 1;
 
-    /* The case labels are inside the do-while: the first pass starts partway
-     * through the body, and every later pass runs all eight copies. A
-     * remainder of 0 means the first pass is a full one too. */
+    /* The first pass enters the loop body partway through, and every later
+     * pass runs all eight copies. A remainder of 0 means the first pass is a
+     * full one too. */
     switch (count % 8) {
     case 0: do { *to++ = *from++; FALLTHROUGH;
     case 7:      *to++ = *from++; FALLTHROUGH;
@@ -56,7 +60,7 @@ enum {
     MAX_LEN = 40,
     GUARD = 8,
     BUF_LEN = GUARD + MAX_LEN + GUARD,
-    SENTINEL = -1
+    SENTINEL = -1 /* must not occur in the source data */
 };
 
 /* Copy `len` elements into the middle of a sentinel-filled buffer, then check
@@ -72,8 +76,8 @@ static bool check_length(const short *from, size_t len)
     duff_copy(buf + GUARD, from, len);
 
     for (size_t i = 0; i < BUF_LEN; i++) {
-        const bool copied = i >= GUARD && i < GUARD + len;
-        const int expected = copied ? from[i - GUARD] : SENTINEL;
+        const bool in_copy = i >= GUARD && i < GUARD + len;
+        const short expected = in_copy ? from[i - GUARD] : SENTINEL;
 
         if (buf[i] != expected) {
             fprintf(stderr,
