@@ -153,9 +153,9 @@ def normalize(text: str) -> str:
     if text.isascii():
         return text.lower()
 
-    text = text.translate(TRANSLATION)
     # Normalize before and after case folding, as either order alone can miss matches.
-    text = unicodedata.normalize("NFD", text).casefold()
+    # Translate after folding, which can itself produce an apostrophe variant.
+    text = unicodedata.normalize("NFD", text).casefold().translate(TRANSLATION)
     return unicodedata.normalize("NFC", text)
 
 
