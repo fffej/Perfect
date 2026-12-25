@@ -21,6 +21,6 @@ still clicked, with long and longer stops.
 
 And yours stood steaming by your chair.
 *Wait,* you would say, and catch my sleeve,
-and blow, and eye me through the steam.
-It's wearing now a skin of cream.
+and blow, and watch me through the steam.
+By now it wears a skin of cream.
 I'm waiting. Look. I didn't leave.
