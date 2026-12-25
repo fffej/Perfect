@@ -27,7 +27,7 @@ When in eternal lines to time thou grow’st:
 
 ## The Argument at a Glance
 
-A summer’s day sounds like high praise, but for this speaker it is not nearly high enough. He makes his case in three quatrains and a couplet, the form of the English (Shakespearean) sonnet.
+A summer’s day sounds like high praise, but for this speaker it is not nearly high enough.
 
 | Lines | Rhyme | Step | In plain English |
 | :--- | :--- | :--- | :--- |
@@ -36,7 +36,7 @@ A summer’s day sounds like high praise, but for this speaker it is not nearly 
 | 9–12 | *EFEF* | **The turn** | But *your* summer will not fade, and Death will never claim you, because you will live in poetry. |
 | 13–14 | *GG* | **The promise** | As long as there are people to read this poem, you will live in it. |
 
-The turn, or *volta*, arrives with “But” at line 9, the place where an Italian (Petrarchan) sonnet typically pivots. The couplet then clinches the case.
+The turn, or *volta*, arrives with “But” at line 9, where an Italian (Petrarchan) sonnet typically pivots. The couplet then clinches the case.
 
 ## Words to Know
 
@@ -48,7 +48,6 @@ The turn, or *volta*, arrives with “But” at line 9, the place where an Itali
 | 4 | *lease*, *date* | a term of tenancy, and when it expires |
 | 5 | *Sometime* | sometimes |
 | 5 | *eye of heaven* | the sun |
-| 6 | *his* | the sun’s (*his* could also mean “its”) |
 | 6 | *complexion* | face or appearance; also temperament, which links back to *temperate* |
 | 7 | *fair from fair* | every beautiful thing (the first *fair*) declines from its beauty (the second) |
 | 8 | *untrimm’d* | stripped of ornament; possibly also suggesting sails left unadjusted to the wind |
@@ -56,15 +55,12 @@ The turn, or *volta*, arrives with “But” at line 9, the place where an Itali
 | 11 | *shade* | shadow; the realm of the dead, perhaps echoing the “shadow of death” in Psalm 23 |
 | 12 | *lines* | lines of verse; possibly also lines of descent or the threads of life |
 | 12 | *to time thou grow’st* | you are grafted onto time and become inseparable from it |
-| 14 | *this* | this poem |
 
 ## Things to Notice
 
 - **A question that answers itself.** The speaker asks whether to make a comparison, shows why it falls short, and builds the poem on it anyway.
 - **Summer changes owners.** It begins as an outside standard. By line 9 it belongs to the beloved: “*thy* eternal summer.”
 - **The language of property.** “Lease,” “date,” “possession” and “ow’st” treat time and beauty as things held on terms. Summer’s lease runs out; the beloved’s never will.
-- **“Fair” lost and kept.** In line 7, every “fair” eventually declines. In line 10, the beloved keeps “that fair” after all.
-- **Sun and shade.** The sun may be too hot or too dim, but the only shade that could truly darken the beloved is Death’s.
 - **Piling up, then pushing back.** “And” opens lines 4, 6 and 7, heaping one loss on another. “But” halts the slide, and a repeated “Nor” holds it off.
 - **From one eye to many.** The changeable “eye of heaven” gives way to the human “eyes” of line 13. The beloved’s survival now rests with readers.
 - **A locking couplet.** “So long” and “this” are each repeated, and every word has just one syllable, so the largest claim is made in the simplest language. Even while celebrating its own power, the poem ends on “thee.”
@@ -81,9 +77,9 @@ This is the underlying pattern, not a script for performance: most readers put l
 
 The paired stresses make the line begin with a buffet, like the wind it describes.
 
-The apostrophes help with the count, keeping “ow’st” and “grow’st” to one syllable and “wander’st” to two. “Temperate,” often said today with two syllables, needs all three in line 2 to fill out the meter, which also helps its last syllable chime with “date.”
+The apostrophes help with the count, keeping “ow’st” and “grow’st” to one syllable and “wander’st” to two. “Temperate,” often said today with two syllables, can be given all three in line 2 to fill out the meter.
 
-**Try it aloud.** Read the poem once stressing every beat, then again as if speaking to someone across a table. Notice where the two readings disagree.
+**Try it aloud.** Read the poem once stressing the meter heavily, then again as if speaking to someone across a table. Notice where the two readings disagree.
 
 ## Context
 
