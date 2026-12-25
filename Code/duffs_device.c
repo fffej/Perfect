@@ -8,12 +8,11 @@
  * ranges must not overlap, which the `restrict` qualifiers promise.
  *
  * The test runs every length in [0, MAX_LEN] from every source offset in
- * [0, UNROLL) to every destination offset in [0, UNROLL). That is
- * UNROLL * (MAX_LEN + 1) * UNROLL cases in all.
+ * [0, UNROLL) to every destination offset in [0, UNROLL): UNROLL * (MAX_LEN + 1)
+ * * UNROLL cases in all.
  *
  *   - The destination lives in a heap buffer with sentinel shorts around it.
- *     Stray writes inside the buffer are caught by value checks. Writes outside
- *     the buffer are caught by AddressSanitizer.
+ *     Stray writes inside the buffer are caught by value checks.
  *   - Source values are all distinct, so a copy from the wrong place fails.
  *   - Each source is its own heap block of exactly soff + n shorts, so any
  *     overread is out of bounds. Value checks cannot see overreads, but
@@ -70,8 +69,10 @@ static_assert(SRC_OFFSET >= SHRT_MIN && SRC_TOP <= SHRT_MAX,
 static_assert(SENTINEL <= SHRT_MAX && SENTINEL > SRC_TOP,
               "SENTINEL must fit in a short and lie above the source range");
 
-/* Source values never equal zero, so a stray zero write is always detectable. */
-static_assert(SRC_STEP * 0 + SRC_OFFSET != 0 || SRC_STEP * 1 + SRC_OFFSET != 0,
+/* No source value may be zero, so a zero-filled buffer can never pass as copied
+ * data. Zero is a source value only if it lies in the range and is hit exactly
+ * by a step: SRC_OFFSET + SRC_STEP * i == 0 for some i. */
+static_assert(SRC_OFFSET > 0 || SRC_TOP < 0 || (-SRC_OFFSET) % SRC_STEP != 0,
               "source values must not include zero");
 
 #if defined(__has_attribute)
@@ -88,6 +89,8 @@ static_assert(SRC_STEP * 0 + SRC_OFFSET != 0 || SRC_STEP * 1 + SRC_OFFSET != 0,
 #else
 #  define PRINTF_LIKE(f, a)
 #endif
+
+#define ARRAY_LEN(a) (sizeof(a) / sizeof((a)[0]))
 
 /* One test case: copy n shorts from source offset soff to destination offset doff. */
 typedef struct {
@@ -386,7 +389,7 @@ int main(void)
     /* Self-checks: each broken copy must be rejected in exactly the cases where
      * it is wrong, and accepted everywhere else. Diagnostics stay off because
      * rejection is expected. */
-    for (size_t m = 0; m < sizeof mutants / sizeof mutants[0]; m++) {
+    for (size_t m = 0; m < ARRAY_LEN(mutants); m++) {
         diag_state quiet = { .enabled = false };
         const suite_result check =
             run_suite(mutants[m].copy, mutants[m].should_reject, &quiet);
