@@ -8,7 +8,7 @@
  * ranges must not overlap, which the `restrict` qualifiers promise.
  *
  * The test runs every length in [0, MAX_LEN] from every source offset in
- * [0, UNROLL) to every destination offset in [0, UNROLL), which is
+ * [0, UNROLL) to every destination offset in [0, UNROLL). That is
  * UNROLL * (MAX_LEN + 1) * UNROLL cases in all.
  *
  *   - The destination lives in a heap buffer with sentinel shorts around it.
@@ -54,7 +54,7 @@ enum {
     SENTINEL    = 12345
 };
 
-/* The case labels in duff_copy() are written out for exactly UNROLL == 8. */
+/* duff_copy()'s case labels are written out for exactly UNROLL == 8. */
 static_assert(UNROLL == 8, "duff_copy's case labels are written for UNROLL == 8");
 
 /* Lengths of at least two full passes must be tested, so the loop body runs
@@ -74,9 +74,8 @@ static_assert(SENTINEL <= SHRT_MAX && SENTINEL > SRC_TOP,
               "SENTINEL must fit in a short and lie above the source range");
 
 /* No source value may be zero, so a zero-filled buffer can never pass as copied
- * data. Zero is a source value exactly when the range [SRC_OFFSET, SRC_TOP]
- * contains 0 and 0 lies on the step, that is, when -SRC_OFFSET is a multiple of
- * SRC_STEP. */
+ * data. Zero is a source value exactly when 0 lies in [SRC_OFFSET, SRC_TOP] and
+ * -SRC_OFFSET is a multiple of SRC_STEP. */
 static_assert(!(SRC_OFFSET <= 0 && SRC_TOP >= 0 && (-SRC_OFFSET) % SRC_STEP == 0),
               "source values must not include zero");
 
@@ -376,6 +375,7 @@ static suite_result run_suite(copy_fn copy, reject_pred should_reject, diag_stat
     }
 
     assert(total == (size_t)TOTAL_CASES);
+    (void)total;  /* keeps -Werror builds with NDEBUG happy */
 
     if (d->enabled && d->dropped > 0)
         fprintf(stderr, "(%zu further diagnostics not shown)\n", d->dropped);
