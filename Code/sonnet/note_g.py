@@ -255,11 +255,13 @@ def _build_parser() -> argparse.ArgumentParser:
         help="how many Bernoulli numbers to print (default: %(default)s)",
     )
     parser.add_argument(
+        "-m",
         "--modern",
         action="store_true",
         help="label the results B2, B4, B6, ... as is usual today",
     )
     parser.add_argument(
+        "-w",
         "--working",
         action="store_true",
         help="before each result, show the equation that determines it",
@@ -293,6 +295,12 @@ def main(argv: Sequence[str] | None = None) -> None:
     B2 = 1/6
         0 = -3/10 + 2*B2 + B4
     B4 = -1/30
+
+    Both options have short forms, which can be combined:
+
+    >>> main(["-mw", "1"])
+        0 = -1/6 + B2
+    B2 = 1/6
     >>> main(["0"])
 
     The equals signs line up when the labels differ in length:
