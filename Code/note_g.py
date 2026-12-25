@@ -3,10 +3,10 @@
 Note G is one of the notes Lovelace appended to her translation of Luigi
 Menabrea's memoir on Charles Babbage's Analytical Engine. It gives a program
 for computing Bernoulli numbers under a subscript convention shifted from the
-modern one: Note G's B_k is the modern B_{2k}. So Ada's B_1 is the modern B_2,
+modern one: Ada's B_k is the modern B_{2k}. So Ada's B_1 is the modern B_2,
 Ada's B_2 is the modern B_4, and so on.
 
-This module uses the convention B_1 = -1/2. Under it, every odd-indexed modern
+This module uses the modern convention B_1 = -1/2. Under it, every odd-indexed
 value B_m with m >= 3 is zero, so those values are skipped rather than computed.
 
 All arithmetic uses exact rational numbers (fractions.Fraction), so results
@@ -49,6 +49,17 @@ DEFAULT_DIGITS: Final = 6
 
 _ZERO: Final = Fraction(0)
 _ONE: Final = Fraction(1)
+
+
+def _modern_index(k: int) -> int:
+    """Return the modern subscript for Ada's subscript k.
+
+    Ada's B_k is the modern B_{2k}.
+
+    >>> [_modern_index(k) for k in range(1, 4)]
+    [2, 4, 6]
+    """
+    return 2 * k
 
 
 def _is_known_zero(m: int) -> bool:
@@ -115,6 +126,8 @@ def bernoulli_up_to(m_max: int) -> list[Fraction]:
     ['1', '-1/2', '1/6']
     >>> [str(b) for b in bernoulli_up_to(0)]
     ['1']
+    >>> bernoulli_up_to(6)[6] == Fraction(1, 42)
+    True
     >>> [str(b) for b in bernoulli_up_to(7)][3::2]
     ['0', '0', '0']
     >>> b = bernoulli_up_to(8)
@@ -140,10 +153,10 @@ def bernoulli_up_to(m_max: int) -> list[Fraction]:
 def note_g(n: int) -> list[Fraction]:
     """Return the first n Note G values: Ada's B_1, ..., B_n.
 
-    Ada's B_k is the modern B_{2k}, so this returns modern B_2, B_4, ..., B_{2n}.
-    Each value depends on all lower indices, so this computes B_0 through
-    B_{2n} and keeps the even-indexed values from B_2 onward. Numerators and
-    denominators grow quickly with n, so this is practical only for modest n.
+    These are the modern B_2, B_4, ..., B_{2n}. Each value depends on all
+    lower indices, so this computes every B_0 through B_{2n} and keeps the
+    even-indexed values from B_2 onward. Numerators and denominators grow
+    quickly with n, so this is practical only for modest n.
 
     >>> [str(b) for b in note_g(3)]
     ['1/6', '-1/30', '1/42']
@@ -166,7 +179,7 @@ def note_g(n: int) -> list[Fraction]:
     """
     if n < 0:
         raise ValueError("n must be non-negative")
-    return bernoulli_up_to(2 * n)[2::2]
+    return bernoulli_up_to(_modern_index(n))[2::2]
 
 
 def _format_decimal(value: Fraction, digits: int = DEFAULT_DIGITS) -> str:
@@ -223,7 +236,7 @@ def _format_decimal(value: Fraction, digits: int = DEFAULT_DIGITS) -> str:
 def format_row(k: int, value: Fraction) -> str:
     """Format the k-th Note G value with both Ada's and the modern subscript.
 
-    k is 1-based and is also Ada's subscript: Ada's B_k is the modern B_{2k}.
+    k is 1-based and is also Ada's subscript.
 
     >>> print(format_row(1, Fraction(1, 6)))
     Ada B_1 = standard B_2 = 1/6  (~0.166667)
@@ -238,7 +251,7 @@ def format_row(k: int, value: Fraction) -> str:
         raise ValueError("k must be at least 1")
 
     return (
-        f"Ada B_{k} = standard B_{2 * k} = {value}"
+        f"Ada B_{k} = standard B_{_modern_index(k)} = {value}"
         f"  (~{_format_decimal(value)})"
     )
 
