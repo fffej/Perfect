@@ -10,7 +10,7 @@ prints the results as exact fractions.
 
 Lovelace's B1, B3, B5, ... are the numbers now usually called B2, B4, B6, ...
 This program uses her labels unless you ask for modern ones with --modern.
-Her table computes B7, the fourth number in the sequence.
+Her table computes B7 (today's B8), the fourth number in the sequence.
 
 Usage (requires Python 3.8 or later, and only the standard library):
 
@@ -42,8 +42,8 @@ B1 = 1/6
 B3 = -1/30
 
 To see one of these numbers at work, add up the fourth powers of the whole
-numbers from 1 to n. This can be done one term at a time, or with a short
-formula:
+numbers from 1 to n. This can be done one term at a time, or all at once with
+the formula
 
     n**5/5 + n**4/2 + n**3/3 + B3*n
 
@@ -423,7 +423,7 @@ def main(argv: Sequence[str] | None = None) -> None:
             labels.append(label)
             values.append(value)
             if args.working:
-                if len(values) > 1:
+                if index > first_index:
                     print()
                 _print_working(labels, values)
             print(f"{label:<{width}} = {value}", flush=True)
