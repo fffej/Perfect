@@ -18,9 +18,14 @@ from typing import NoReturn, TextIO
 # Zero-width (non-)joiners occur inside words in Persian and several Indic scripts.
 JOINERS = "\u200c\u200d"
 
-# Invisible characters which never separate words: the soft hyphen, the word joiner
-# and the zero-width no-break space (a byte order mark left over from joining files).
-IGNORED = dict.fromkeys(map(ord, "\u00ad\u2060\ufeff"))
+# Applied to non-ASCII text before counting.
+TRANSLATION = str.maketrans(
+    # Typographic, modifier letter and full-width apostrophes all mean the same thing.
+    dict.fromkeys("\u2019\u02bc\uff07", "'")
+    # Invisible characters which never separate words: the soft hyphen, the word joiner
+    # and the zero-width no-break space (a byte order mark left over from joining files).
+    | dict.fromkeys("\u00ad\u2060\ufeff")
+)
 
 
 class ReadError(Exception):
@@ -53,10 +58,10 @@ def normalize(text: str) -> str:
     if text.isascii():
         return text.lower()
 
-    text = text.translate(IGNORED)
+    text = text.translate(TRANSLATION)
     # Normalize before and after case folding, as either order alone can miss matches.
     text = unicodedata.normalize("NFD", text).casefold()
-    return unicodedata.normalize("NFC", text).replace("’", "'")
+    return unicodedata.normalize("NFC", text)
 
 
 def count_words(lines: Iterable[str]) -> Counter[str]:
