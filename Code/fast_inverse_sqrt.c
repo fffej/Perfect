@@ -68,14 +68,14 @@ static_assert(NORMAL_COUNT == UINT64_C(2130706432), "unexpected normal count");
 #define PROGRESS_SHIFT 24
 #define PROGRESS_MASK  ((UINT64_C(1) << PROGRESS_SHIFT) - 1)
 
-static uint32_t float_to_bits(float f)
+static inline uint32_t float_to_bits(float f)
 {
     uint32_t u;
     memcpy(&u, &f, sizeof u);
     return u;
 }
 
-static float bits_to_float(uint32_t u)
+static inline float bits_to_float(uint32_t u)
 {
     float f;
     memcpy(&f, &u, sizeof f);
@@ -132,8 +132,8 @@ static bool check(bool ok, const char *msg)
 }
 
 /*
- * Verifies the documented special-case behavior. Reports every failure.
- * Each check() runs before the && so that all failures are reported.
+ * Verifies the documented special-case behavior. Reports every failure:
+ * check() runs before the && so it is always evaluated.
  */
 static bool check_special_cases(void)
 {
@@ -174,6 +174,8 @@ typedef struct {
     uint32_t worst_bits;   /* bit pattern of the finite input with the largest |error| */
     double   worst_rel;    /* signed relative error at worst_bits                      */
     double   max_abs_rel;  /* |worst_rel|                                              */
+    double   max_pos_rel;  /* largest (most positive) signed error seen                */
+    double   min_neg_rel;  /* most negative signed error seen                          */
     uint64_t nonfinite;    /* number of inputs whose error was NaN or infinite         */
 } SweepResult;
 
@@ -184,7 +186,14 @@ typedef struct {
  */
 static SweepResult sweep(void)
 {
-    SweepResult r = { FIRST_NORMAL_BITS, 0.0, 0.0, 0 };
+    SweepResult r = {
+        .worst_bits  = FIRST_NORMAL_BITS,
+        .worst_rel   = 0.0,
+        .max_abs_rel = 0.0,
+        .max_pos_rel = 0.0,
+        .min_neg_rel = 0.0,
+        .nonfinite   = 0,
+    };
 
     fputs("sweeping", stderr);
 
@@ -194,15 +203,22 @@ static SweepResult sweep(void)
         const double   rel  = rel_error(x, Q_rsqrt(x));
 
         /*
-         * A NaN or infinite error compares unpredictably against the maximum,
-         * so count those inputs separately rather than letting them skip it.
+         * A NaN or infinite error compares unpredictably against the extremes,
+         * so count those inputs separately rather than letting them skip the
+         * comparisons.
          */
         if (!isfinite(rel)) {
             r.nonfinite++;
-        } else if (fabs(rel) > r.max_abs_rel) {
-            r.max_abs_rel = fabs(rel);
-            r.worst_rel   = rel;
-            r.worst_bits  = bits;
+        } else {
+            if (rel > r.max_pos_rel)
+                r.max_pos_rel = rel;
+            if (rel < r.min_neg_rel)
+                r.min_neg_rel = rel;
+            if (fabs(rel) > r.max_abs_rel) {
+                r.max_abs_rel = fabs(rel);
+                r.worst_rel   = rel;
+                r.worst_bits  = bits;
+            }
         }
 
         if ((i & PROGRESS_MASK) == 0)
@@ -236,6 +252,8 @@ int main(void)
     printf("\ntested %" PRIu64 " positive normal floats\n", NORMAL_COUNT);
     printf("max relative error: %.4e (%.4f%%), signed at worst point: %+.4e\n",
            r.max_abs_rel, r.max_abs_rel * 100.0, r.worst_rel);
+    printf("signed error range: [%+.4e, %+.4e]\n",
+           r.min_neg_rel, r.max_pos_rel);
     printf("worst case: x = %.9g (bits 0x%08" PRIx32 "), "
            "Q_rsqrt(x) = %.9g, 1/sqrt(x) = %.9g\n",
            (double)worst_x, r.worst_bits,
