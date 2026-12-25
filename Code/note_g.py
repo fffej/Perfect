@@ -120,10 +120,10 @@ def _next_bernoulli(m: int, values: Sequence[Fraction]) -> Fraction:
 
 @functools.lru_cache(maxsize=32)
 def _modern_table(m_max: int) -> tuple[Fraction, ...]:
-    """Return the modern [B_0, ..., B_m_max] as a cached tuple.
+    """Return the modern (B_0, ..., B_m_max) as a cached tuple.
 
-    Fractions are immutable, so caching the tuple is safe. Callers receive
-    copies from bernoulli_up_to.
+    Fractions are immutable, so caching the tuple is safe. bernoulli_up_to
+    returns a fresh list, so callers cannot alter the cache.
     """
     values: list[Fraction] = [_ONE]  # B_0
     for m in range(1, m_max + 1):
@@ -175,10 +175,10 @@ def bernoulli_up_to(m_max: int) -> list[Fraction]:
 def note_g(n: int) -> list[Fraction]:
     """Return the first n Note G values: Ada's B_1, ..., B_n.
 
-    These are the modern B_2, B_4, ..., B_{2n}. Each depends on all lower
-    indexed values, so the modern table is built through B_{2n}. Cost and the
-    size of the numerators and denominators grow quickly with n, so this is
-    practical only for modest n.
+    These are the modern B_2, B_4, ..., B_{2n}. Each modern value depends on
+    all lower-indexed values, so the modern table is built through B_{2n}.
+    Cost and the size of the numerators and denominators grow quickly with n,
+    so this is practical only for modest n.
 
     >>> [str(b) for b in note_g(3)]
     ['1/6', '-1/30', '1/42']
@@ -270,6 +270,8 @@ def format_row(k: int, value: Fraction, digits: int = DEFAULT_DIGITS) -> str:
     Ada B_2 = modern B_4 = -1/30  (~-0.033333)
     >>> print(format_row(2, Fraction(-1, 30), 3))
     Ada B_2 = modern B_4 = -1/30  (~-0.033)
+    >>> print(format_row(1, Fraction(-1, 10**9)))
+    Ada B_1 = modern B_2 = -1/1000000000  (~0.000000)
     >>> format_row(0, Fraction(1))
     Traceback (most recent call last):
     ...
