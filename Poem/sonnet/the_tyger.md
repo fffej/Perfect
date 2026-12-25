@@ -9,7 +9,7 @@ Could frame thy fearful symmetry?
 In what deeps, what starless skies,
 Smouldered first thy lantern eyes?
 Who on wings of smoke would rise,
-Cupping flame to such a size?
+Cupping flame of such a size?
 
 And what shoulder, & what art,
 Could twist the sinews of thy heart?
@@ -24,7 +24,7 @@ Clenched its terrors, white and strong?
 When the stars threw down their spears
 And salted heaven with their tears,
 Did he smile, or turn his face?
-Could one forge make wrath and grace?
+Did one forge cast both wrath and grace?
 
 Tyger Tyger, burning bright,
 In the forests of the night:
