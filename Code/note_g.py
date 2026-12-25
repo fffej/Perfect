@@ -8,7 +8,8 @@ Ada's B_2 is the modern B_4, and so on.
 
 Internally this module uses the modern convention, with B_1 = -1/2. Under it,
 every odd-indexed B_m with m >= 3 is zero, so those values are skipped rather
-than computed. Public functions return values under Ada's subscripts.
+than computed. Public functions return values under Ada's subscripts, except
+bernoulli_up_to, which returns the modern table.
 
 All arithmetic uses exact rational numbers (fractions.Fraction), so results
 have no floating-point error.
@@ -79,7 +80,7 @@ def _next_bernoulli(m: int, values: Sequence[Fraction]) -> Fraction:
     """Return the modern B_m given the previous values B_0, ..., B_{m-1}.
 
     Solves sum_{j=0}^{m} C(m+1, j) * B_j = 0 for B_m. Terms whose B_j is
-    known to be zero are skipped; they would contribute nothing anyway.
+    known to be zero are skipped, since they contribute nothing.
 
     >>> _next_bernoulli(1, [Fraction(1)])
     Fraction(-1, 2)
@@ -161,9 +162,9 @@ def note_g(n: int) -> list[Fraction]:
     """Return the first n Note G values: Ada's B_1, ..., B_n.
 
     These are the modern B_2, B_4, ..., B_{2n}. Computing B_{2n} requires
-    every lower-indexed value, so this builds the full table up to B_{2n} and
-    keeps the even-indexed entries from B_2 onward. Numerators and
-    denominators grow quickly with n, so this is practical only for modest n.
+    every lower-indexed value, so this builds the table up to B_{2n} and
+    keeps the entries from B_2 onward. Numerators and denominators grow
+    quickly with n, so this is practical only for modest n.
 
     >>> [str(b) for b in note_g(3)]
     ['1/6', '-1/30', '1/42']
@@ -174,6 +175,8 @@ def note_g(n: int) -> list[Fraction]:
     >>> note_g(5)[-1] == Fraction(5, 66)
     True
     >>> note_g(6)[-1] == Fraction(-691, 2730)
+    True
+    >>> note_g(7)[-1] == Fraction(7, 6)
     True
     >>> len(note_g(10))
     10
