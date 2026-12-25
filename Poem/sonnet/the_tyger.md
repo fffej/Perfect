@@ -7,7 +7,7 @@ What immortal hand or eye
 Could frame thy fearful symmetry?
 
 Under what root, what drownèd stone,
-Lay banked thine eyes, and burned alone?
+Lay banked thine eyes, and breathed alone?
 Who reached bare-armed into the black
 And bore them, spitting, blistering, back?
 
@@ -34,4 +34,4 @@ While something purred to be let in?
 Tyger Tyger, burning bright,
 In the forests of the night:
 What immortal heart could bear
-To turn the key, and leave thee there?
+To shape thee, and then bar thee there?
