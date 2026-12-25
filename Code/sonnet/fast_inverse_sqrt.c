@@ -62,9 +62,6 @@
 /* Width of the variant names in the reports; no name may be longer. */
 #define NAME_WIDTH 8
 
-/* Lines up each sample error, plus its percent sign, under "<name> error". */
-#define SAMPLE_ERROR_WIDTH (NAME_WIDTH + (int)sizeof " error" - 2)
-
 /* Measurements over at least this many floats report their progress. */
 #define PROGRESS_THRESHOLD (UINT32_C(1) << 28)
 
@@ -255,10 +252,10 @@ static void print_variants(void)
 
 static void print_sample_header(void)
 {
-    puts("Signed relative error at each input:");
-    printf("%14s %12s", "x", "exact");
+    puts("Signed relative error in percent at each input:");
+    printf("%14s %11s", "x", "exact");
     for (size_t v = 0; v < VARIANT_COUNT; v++) {
-        printf(" %*s error", NAME_WIDTH, variants[v].name);
+        printf(" %*s", NAME_WIDTH, variants[v].name);
     }
     putchar('\n');
 }
@@ -268,12 +265,13 @@ static void print_sample(float x)
     const double exact = reference_rsqrt(x);
     char text[FLOAT_TEXT_SIZE];
 
-    printf("%14s %12.6g", format_float(x, text), exact);
+    printf("%14s %11.6g", format_float(x, text), exact);
     for (size_t v = 0; v < VARIANT_COUNT; v++) {
         const float approx = variants[v].rsqrt(x);
 
-        /* %g keeps very small errors from being shown as zero. */
-        printf(" %+*.4g%%", SAMPLE_ERROR_WIDTH,
+        /* %g keeps very small errors from being shown as zero. Two digits
+         * keep the table within 80 columns. */
+        printf(" %+*.2g", NAME_WIDTH,
                100.0 * relative_error(approx, exact));
     }
     putchar('\n');
@@ -402,7 +400,7 @@ static void measure_errors(float first, uint32_t count,
 
 static void print_summary_header(void)
 {
-    printf("%-*s %12s %6s %14s %12s %12s %12s %12s\n",
+    printf("%-*s %9s %4s %14s %9s %9s %9s %9s\n",
            NAME_WIDTH, "variant", "worst", "bits", "worst at x", "mean",
            "RMS", "lowest", "highest");
 }
@@ -413,8 +411,7 @@ static void print_summary_row(const char *name,
 {
     char worst_text[FLOAT_TEXT_SIZE];
 
-    printf("%-*s %11.4g%% %6.1f %14s %11.4g%% %11.4g%% "
-           "%+11.4g%% %+11.4g%%\n",
+    printf("%-*s %9.4g %4.1f %14s %9.3g %9.3g %+9.3g %+9.3g\n",
            NAME_WIDTH, name, 100.0 * stats->worst, -log2(stats->worst),
            format_float(stats->worst_x, worst_text),
            100.0 * stats->total / count,
@@ -435,7 +432,7 @@ static void print_error_summaries(float first, float last)
     char first_text[FLOAT_TEXT_SIZE];
     char last_text[FLOAT_TEXT_SIZE];
 
-    printf("Relative error over every float from %s to %s "
+    printf("Relative error in percent over every float from %s to %s\n"
            "(%" PRIu32 " in total):\n",
            format_float(first, first_text), format_float(last, last_text),
            count);
@@ -474,9 +471,9 @@ static void print_usage(void)
          "  -a, --all        summarize the errors over all 2.1 billion "
          "inputs (slow)\n"
          "  -h, --help       show this usage, ignoring other arguments\n");
-    printf("Each X, A and B must be a positive, normal, finite float "
-           "(%s to %s),\n"
-           "written in decimal or hexadecimal, and A must not exceed B.\n",
+    printf("Each X, A and B must be a positive, normal, finite float\n"
+           "(%s to %s), written in decimal or hexadecimal,\n"
+           "and A must not exceed B.\n",
            format_float(FLT_MIN, min_text), format_float(FLT_MAX, max_text));
     printf("\nExamples:\n"
            "  %s 2 10 0x1p-4\n"
@@ -484,13 +481,16 @@ static void print_usage(void)
            program_name, program_name);
     print_variants();
     puts("\n"
-         "Errors are relative to 1/sqrt(x) computed in double precision. A "
-         "positive\n"
-         "signed error means the result is too large. The bits column is\n"
-         "-log2 of the worst error, or inf if no error was measured. The "
-         "mean column\n"
-         "averages error magnitudes, and RMS is the root mean square error.\n"
-         "Long measurements report their progress on standard error.\n");
+         "Errors are relative to 1/sqrt(x) computed in double precision, and "
+         "shown in\n"
+         "percent. A positive signed error means the result is too large. The "
+         "bits\n"
+         "column is -log2 of the worst error as a fraction, or inf if no "
+         "error was\n"
+         "measured. The mean column averages error magnitudes, and RMS is the "
+         "root mean\n"
+         "square error. Long measurements report their progress on standard "
+         "error.\n");
     printf("Exit status: %d on success, %d if the output could not be written "
            "or the\n"
            "float format is unsupported, %d for invalid arguments.\n",
