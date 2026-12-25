@@ -175,6 +175,8 @@ def _format_decimal(value: Fraction, digits: int = DEFAULT_DIGITS) -> str:
     introduces no floating-point error. A result that rounds to zero is
     never printed with a minus sign.
 
+    >>> _format_decimal(Fraction(0))
+    '0.000000'
     >>> _format_decimal(Fraction(-1, 30))
     '-0.033333'
     >>> _format_decimal(Fraction(1, 6))
@@ -287,6 +289,11 @@ def main(argv: Sequence[str] | None = None) -> None:
     Ada B_1 = standard B_2 = 1/6  (~0.166667)
     Ada B_3 = standard B_4 = -1/30  (~-0.033333)
     Ada B_5 = standard B_6 = 1/42  (~0.023810)
+    >>> main([])
+    Ada B_1 = standard B_2 = 1/6  (~0.166667)
+    Ada B_3 = standard B_4 = -1/30  (~-0.033333)
+    Ada B_5 = standard B_6 = 1/42  (~0.023810)
+    Ada B_7 = standard B_8 = -1/30  (~-0.033333)
     >>> main(["0"])
     """
     parser = argparse.ArgumentParser(
