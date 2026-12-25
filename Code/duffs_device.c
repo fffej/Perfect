@@ -1,10 +1,11 @@
 /*
  * Duff's device (Tom Duff, 1983) and an exhaustive test for it.
  *
- * duff_copy() copies `count` shorts from `from` to `to`, unrolled eight ways.
+ * duff_copy() copies `count` shorts from `from` to `to`, unrolled UNROLL ways.
  * A switch on count % UNROLL jumps into the middle of a do-while loop. The
- * first pass copies the remainder, and every later pass copies a full UNROLL.
- * The source and destination ranges must not overlap; `restrict` promises this.
+ * first pass copies the remainder (or a full UNROLL if the remainder is zero),
+ * and every later pass copies a full UNROLL. The source and destination ranges
+ * must not overlap; `restrict` promises this.
  *
  * The test runs every length in [0, MAX_LEN], from every source offset in
  * [0, UNROLL), to every destination offset in [0, UNROLL). That is
@@ -32,18 +33,18 @@
 #include <stdlib.h>
 
 enum {
-    UNROLL       = 8,
-    MAX_LEN      = 40,                       /* largest count tested */
-    GUARD        = 8,                        /* sentinel words on each side of dst */
-    MAX_HEAD     = GUARD + UNROLL - 1,       /* largest index of dst[0] within buf */
-    BUF_LEN      = MAX_HEAD + MAX_LEN + GUARD,
-    SRC_MAX      = UNROLL - 1 + MAX_LEN,     /* upper bound on soff + n; all source indices are below it */
-    MAX_REPORTS  = 20,                       /* diagnostics printed at most */
+    UNROLL      = 8,
+    MAX_LEN     = 40,                          /* largest count tested */
+    GUARD       = 8,                           /* sentinel words on each side of dst */
+    MAX_HEAD    = GUARD + UNROLL - 1,          /* largest index of dst[0] within buf */
+    BUF_LEN     = MAX_HEAD + MAX_LEN + GUARD,  /* holds the largest head + count + guard */
+    SRC_MAX     = UNROLL - 1 + MAX_LEN,        /* upper bound on soff + n */
+    MAX_REPORTS = 20,                          /* diagnostics printed at most */
 
-    SRC_STEP     = 3,                        /* source value i is SRC_STEP * i + SRC_OFFSET */
-    SRC_OFFSET   = -50,
-    SRC_TOP      = SRC_STEP * (SRC_MAX - 1) + SRC_OFFSET,  /* largest source value any copy can read */
-    SENTINEL     = 12345
+    SRC_STEP    = 3,                           /* source value i is SRC_STEP * i + SRC_OFFSET */
+    SRC_OFFSET  = -50,
+    SRC_TOP     = SRC_STEP * (SRC_MAX - 1) + SRC_OFFSET,  /* largest source value */
+    SENTINEL    = 12345
 };
 
 /* The case labels in duff_copy() are written out for exactly UNROLL == 8. */
@@ -110,14 +111,13 @@ static short source_value(size_t i)
 
 /* Copies count shorts from `from` to `to`.
  *
- * A count that is a multiple of UNROLL enters at case 0, so the first pass
- * copies a full UNROLL. Otherwise the switch enters at case rem, so the first
- * pass copies rem shorts. Every later pass copies a full UNROLL. The
+ * The switch enters the loop at case count % UNROLL, so the first pass copies
+ * the remainder. When the remainder is zero it enters at case 0, so the first
+ * pass copies a full UNROLL. Every later pass copies a full UNROLL. The
  * fall-throughs are intentional. */
 static void duff_copy(short *restrict to, const short *restrict from, size_t count)
 {
-    /* Zero is handled first. Otherwise the do-while body would run once, and
-     * the pass counter would wrap around. */
+    /* Zero is handled first. Otherwise the do-while body would run once. */
     if (count == 0)
         return;
 
@@ -154,9 +154,10 @@ static void duff_copy(short *restrict to, const short *restrict from, size_t cou
 static bool source_intact(const short *src, size_t n, const copy_case *c)
 {
     for (size_t i = 0; i < n; i++) {
-        if (src[i] != source_value(i)) {
+        const short expected = source_value(i);
+        if (src[i] != expected) {
             report_case(c, "source[%zu] was modified: %hd, expected %hd\n",
-                        i, src[i], source_value(i));
+                        i, src[i], expected);
             return false;
         }
     }
@@ -188,9 +189,9 @@ static bool destination_ok(const short *buf, size_t head, const copy_case *c)
 }
 
 /* Runs one copy, then checks the destination and the source. Both checks
- * always run, so a single case can report a problem in each. Returns true
- * only if both pass. */
-static bool check_copy(const copy_case *c)
+ * always run, so one case can report a problem in each. Returns true only if
+ * both pass. */
+static bool run_case(const copy_case *c)
 {
     /* The source block ends exactly where the copy's input ends. */
     const size_t src_len = c->soff + c->n;
@@ -215,6 +216,7 @@ static bool check_copy(const copy_case *c)
 
         duff_copy(buf + head, src_mem + c->soff, c->n);
 
+        /* Both checks run unconditionally so that each failure is reported. */
         const bool dst_ok = destination_ok(buf, head, c);
         const bool src_ok = source_intact(src_mem, src_len, c);
         ok = dst_ok && src_ok;
@@ -238,7 +240,7 @@ int main(void)
             for (size_t doff = 0; doff < UNROLL; doff++) {
                 const copy_case c = { .soff = soff, .n = n, .doff = doff };
                 total++;
-                if (!check_copy(&c))
+                if (!run_case(&c))
                     failures++;
             }
         }
