@@ -52,8 +52,8 @@ def bernoulli_up_to(m_max: int) -> list[Fraction]:
         B_m = -(sum_{j<m} C(m+1, j) * B_j) / (m + 1).
 
     At m = 1 this reads 1 + 2*B_1 = 0, so it forces B_1 = -1/2. That is the
-    sign convention used here. The odd-indexed values B_3, B_5, ... come out
-    as exactly zero from the same recurrence, so no special case is needed.
+    sign convention used here. Every odd index m >= 3 is exactly zero, so those
+    terms are skipped in the sums and set to zero directly.
 
     >>> [str(b) for b in bernoulli_up_to(4)]
     ['1', '-1/2', '1/6', '0', '-1/30']
@@ -77,8 +77,12 @@ def bernoulli_up_to(m_max: int) -> list[Fraction]:
 
     b: list[Fraction] = [Fraction(1)]  # B_0
     for m in range(1, m_max + 1):
+        if m >= 3 and m % 2 == 1:
+            b.append(Fraction(0))  # odd index >= 3: known to vanish
+            continue
+        # Only B_0, B_1, and even-indexed terms can be nonzero.
         total = sum(
-            (comb(m + 1, j) * b[j] for j in range(m)),
+            (comb(m + 1, j) * b[j] for j in range(m) if j < 2 or j % 2 == 0),
             Fraction(0),
         )
         b.append(-total / (m + 1))
