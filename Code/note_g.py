@@ -37,7 +37,7 @@ from __future__ import annotations
 import argparse
 from collections.abc import Iterable, Sequence
 from fractions import Fraction
-from math import comb
+from math import comb, floor
 from typing import Final
 
 __all__ = [
@@ -57,6 +57,7 @@ DEFAULT_DIGITS: Final = 6
 
 _ZERO: Final = Fraction(0)
 _ONE: Final = Fraction(1)
+_HALF: Final = Fraction(1, 2)
 
 
 def _modern_index(k: int) -> int:
@@ -71,10 +72,10 @@ def _modern_index(k: int) -> int:
 
 
 def _is_known_zero(m: int) -> bool:
-    """Return True if the modern B_m is known to be zero.
+    """Return True if the modern B_m is known to be zero without computation.
 
     Every odd index m >= 3 has B_m = 0. B_1 is not zero: under the convention
-    used here it is -1/2, so it is computed like any other value.
+    used here it is -1/2.
 
     >>> [_is_known_zero(m) for m in range(8)]
     [False, False, False, True, False, True, False, True]
@@ -83,10 +84,10 @@ def _is_known_zero(m: int) -> bool:
 
 
 def _next_bernoulli(m: int, values: Sequence[Fraction]) -> Fraction:
-    """Return the modern B_m given the previous values B_0, ..., B_{m-1}.
+    """Return the modern B_m from the previous values B_0, ..., B_{m-1}.
 
-    Solves sum_{j=0}^{m} C(m+1, j) * B_j = 0 for B_m. Terms with a known-zero
-    B_j are left out of the sum, since they contribute nothing.
+    Solves sum_{j=0}^{m} C(m+1, j) * B_j = 0 for B_m, using C(m+1, m) = m + 1.
+    Known-zero terms are omitted from the sum.
 
     >>> _next_bernoulli(1, [Fraction(1)])
     Fraction(-1, 2)
@@ -110,10 +111,14 @@ def _next_bernoulli(m: int, values: Sequence[Fraction]) -> Fraction:
     if _is_known_zero(m):
         return _ZERO
 
-    total = _ZERO
-    for j in range(m):
-        if not _is_known_zero(j):
-            total += comb(m + 1, j) * values[j]
+    total = sum(
+        (
+            comb(m + 1, j) * values[j]
+            for j in range(m)
+            if not _is_known_zero(j)
+        ),
+        _ZERO,
+    )
     return -total / (m + 1)
 
 
@@ -166,9 +171,9 @@ def note_g(n: int) -> list[Fraction]:
     """Return the first n Note G values: Ada's B_1, ..., B_n.
 
     These are the modern B_2, B_4, ..., B_{2n}. Each depends on all lower
-    indexed values, so the modern table is built through B_{2n}. Work and the
-    size of the numerators and denominators grow quickly with n, so this is
-    practical only for modest n.
+    indexed values, so the modern table is built through B_{2n}. The work and
+    the size of the numerators and denominators grow quickly with n, so this
+    is practical only for modest n.
 
     >>> [str(b) for b in note_g(3)]
     ['1/6', '-1/30', '1/42']
@@ -203,9 +208,9 @@ def note_g(n: int) -> list[Fraction]:
 def _format_decimal(value: Fraction, digits: int = DEFAULT_DIGITS) -> str:
     """Return value as a decimal string rounded to `digits` places.
 
-    Ties round away from zero. Rounding uses integer arithmetic only, so it
-    introduces no floating-point error. A value that rounds to zero is never
-    printed with a minus sign.
+    Ties round away from zero. Rounding is exact, since it uses Fraction
+    arithmetic and no floats. A value that rounds to zero is never printed
+    with a minus sign.
 
     >>> _format_decimal(Fraction(0))
     '0.000000'
@@ -239,12 +244,7 @@ def _format_decimal(value: Fraction, digits: int = DEFAULT_DIGITS) -> str:
 
     scale = 10**digits
     magnitude = abs(value)
-
-    # floor(|value| * scale + 1/2), computed exactly as an integer quotient.
-    rounded = (
-        2 * magnitude.numerator * scale + magnitude.denominator
-    ) // (2 * magnitude.denominator)
-
+    rounded = floor(magnitude * scale + _HALF)
     int_part, frac_part = divmod(rounded, scale)
     sign = "-" if value < 0 and rounded else ""
     return f"{sign}{int_part}.{frac_part:0{digits}d}"
