@@ -130,12 +130,17 @@ def unicode_word_pattern() -> re.Pattern[str]:
     code_points = itertools.chain(range(0x20000), range(0xE0100, 0xE01F0))
     marks = "".join(filter(is_mark, map(chr, code_points)))
 
+    # Any marks, each run followed by any letters and digits.
+    marked = rf"[{marks}]+[^\W_]*"
+
     # A letter or digit, then any more letters, digits and marks. Underscores are separators.
     # Matching whole runs avoids trying each alternative for every character.
-    segment = rf"[^\W_]+(?:[{marks}]+[^\W_]*)*"
+    segment = rf"[^\W_]+(?:{marked})*"
 
     # Segments may be linked by a single internal apostrophe or joiner (e.g. "don't").
-    return re.compile(rf"{segment}(?:['{JOINERS}]{segment})*")
+    # A mark may directly follow a joiner, as in the Bengali "ra, joiner, virama, ya".
+    link = rf"'{segment}|[{JOINERS}](?:{segment}|(?:{marked})+)"
+    return re.compile(rf"{segment}(?:{link})*")
 
 
 def normalize(text: str) -> str:
