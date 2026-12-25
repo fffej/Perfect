@@ -28,14 +28,14 @@ called B2, B4, B6, ... Use --modern to label them the modern way. The other
 modern Bernoulli numbers (B0, B1 and the odd-numbered ones, which are zero from
 B3 onwards) are not printed.
 
-Requires Python 3.8 or later. To print the first seven numbers, to label them
-the modern way, to show the equation that gives each one, or to run the
-examples in the docstrings:
+Requires Python 3.8 or later. Some ways to run it:
 
-    python3 <this file> 7
-    python3 <this file> --modern 7
-    python3 <this file> --working
-    python3 -m doctest -v <this file>
+    python3 <this file>               # the first four numbers
+    python3 <this file> 7             # the first seven
+    python3 <this file> --modern 7    # the same seven, labelled B2 to B14
+    python3 <this file> --working     # show the equation that gives each one
+    python3 <this file> --help        # list the options
+    python3 -m doctest -v <this file> # run the examples in the docstrings
 """
 
 from __future__ import annotations
@@ -176,6 +176,9 @@ def _coefficients(n: int) -> Iterator[Fraction]:
 def _equation(labels: Sequence[str]) -> str:
     """Write out the relation that determines the last number in `labels`.
 
+    `labels` names every number up to and including that one, so it must
+    not be empty.
+
     >>> _equation(["B1", "B3", "B5", "B7"])
     '0 = -7/18 + 4*B1 + 14*B3 + (28/3)*B5 + B7'
     """
@@ -292,6 +295,14 @@ def main(argv: Sequence[str] | None = None) -> None:
     B1 = 1/6
         0 = -3/10 + 2*B1 + B3
     B3 = -1/30
+
+    The equations use the same labels as the results:
+
+    >>> main(["--modern", "--working", "2"])
+        0 = -1/6 + B2
+    B2 = 1/6
+        0 = -3/10 + 2*B2 + B4
+    B4 = -1/30
     >>> main(["0"])
 
     The equals signs line up when the labels differ in length:
