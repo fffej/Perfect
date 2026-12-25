@@ -9,8 +9,8 @@ Its breath went climbing up the pane
 and rubbed out gate and bin and lane.
 I drowned two bags and watched them bleed
 from amber into harness brown,
-then, with a thumb that didn't need
-my eyes, I turned your chip away,
+then, with a thumb that had no need
+of eyes, I turned your chip away,
 and while the glass was blind and grey,
 not waiting, gulped my own mug down.
 
@@ -22,5 +22,5 @@ still clicked, with long and longer stops.
 I set yours down beside your chair.
 *Wait,* you would say, and catch my sleeve,
 and blow, and eye me through the steam.
-The steam has gone. A skin, like cream.
+It's cold. A skin has dulled the gleam.
 I'm waiting. Look. I didn't leave.
