@@ -6,9 +6,9 @@ In the forests of the night;
 What immortal hand or eye
 Could frame thy fearful symmetry?
 
-In what deeps, what starless skies,
+Under what seas, what starless skies,
 Smouldered first thy furnace eyes?
-Who went down where no bird sings,
+Who stooped down where no bird sings,
 Cupped the coal, and scorched his wings?
 
 Who bent the ribs to cage that heat?
@@ -16,8 +16,8 @@ Who strung the hocks and hushed the feet?
 And when thy heart began to drum,
 What hammer, hearing it, fell dumb?
 
-Who whet the claw, and hid it deep
-Within a paw as soft as sleep?
+Who whet the claw, and bade it keep
+Sheathed in a paw as soft as sleep?
 Who drew thee, hissing, from the stream,
 Barred by the tongs and robed in steam?
 
