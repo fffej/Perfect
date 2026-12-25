@@ -386,12 +386,8 @@ static bool print_given_samples(int count, char **texts)
 
     print_sample_header();
     for (int i = 0; i < count; i++) {
-        float x;
-
-        /* This cannot fail, since every text passed the check above. */
-        if (read_input(texts[i], &x)) {
-            print_sample(x);
-        }
+        /* Every text passed the check above, so it can be converted directly. */
+        print_sample(strtof(texts[i], NULL));
     }
 
     return true;
