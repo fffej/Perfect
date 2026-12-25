@@ -26,8 +26,10 @@
  * For illustration only: on modern hardware, 1.0f / sqrtf(x) or a dedicated
  * reciprocal square root estimate instruction is usually the better choice.
  *
- * Build: cc -std=c11 -O2 -ffp-contract=off -Wall -Wextra -Wpedantic \
- *           rsqrt.c -o rsqrt -lm
+ * Build (one line, so that it can be copied into a shell as it is):
+ *
+ * cc -std=c11 -O2 -ffp-contract=off -Wall -Wextra -Wpedantic rsqrt.c -o rsqrt -lm
+ *
  * Usage: ./rsqrt --help
  */
 #include <float.h>
