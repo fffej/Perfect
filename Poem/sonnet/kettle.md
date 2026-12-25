@@ -2,7 +2,7 @@
 
 I filled it late, and past the line,
 and waited in my stocking feet.
-It ticked, it muttered, rose to whine,
+It ticked, it muttered, found its whine,
 and shuddered on its ring of heat.
 
 Its breath went climbing up the pane
