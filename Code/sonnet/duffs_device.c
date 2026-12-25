@@ -46,8 +46,10 @@ enum { UNROLL = 8 };
 static void duff_copy(short *restrict to, const short *restrict from,
                       size_t count)
 {
+    /* Without this check, `count - 1` below would wrap around, and the loop
+     * would run far past the ends of both regions. */
     if (count == 0)
-        return; /* otherwise case 0 would copy eight elements */
+        return;
 
     assert(to != NULL && from != NULL);
 
