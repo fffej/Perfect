@@ -1,9 +1,8 @@
 /* The fast inverse square root trick made famous by Quake III Arena.
- * Approximates 1/sqrt(x) for positive, normal, finite floats.
- * Zero, negative, subnormal, infinite and NaN inputs are not supported by the
- * approximations.
- * Assumes float is an IEEE 754 binary32 value with the same byte order as
- * uint32_t.
+ * Approximates 1/sqrt(x) for positive, normal, finite floats. The
+ * approximations do not support zero, negative, subnormal, infinite or NaN
+ * inputs. Assumes float is an IEEE 754 binary32 value with the same byte order
+ * as uint32_t.
  *
  * Four variants of the trick are compared:
  *   guess     the Quake III first guess alone, to show what refinement adds
@@ -20,7 +19,7 @@
  * measured. The last digits can vary with the compiler and its options, for
  * example if it uses fused multiply-add.
  *
- * For illustration: on modern hardware, 1.0f / sqrtf(x) or a dedicated
+ * For illustration only: on modern hardware, 1.0f / sqrtf(x) or a dedicated
  * reciprocal square root estimate instruction is usually the better choice.
  *
  * Build: cc -std=c11 -O2 -Wall -Wextra rsqrt.c -o rsqrt -lm
@@ -51,6 +50,11 @@
 
 /* The magic number of the original first guess. */
 #define QUAKE_MAGIC UINT32_C(0x5f3759df)
+
+/* The magic number and step coefficients of the tuned variant. */
+#define TUNED_MAGIC UINT32_C(0x5f1ffff9)
+#define TUNED_SCALE 0.703952253F
+#define TUNED_OFFSET 2.38924456F
 
 _Static_assert(sizeof(float) == sizeof(uint32_t), "float must be 32 bits");
 _Static_assert(FLT_RADIX == 2 && FLT_MANT_DIG == 24 &&
@@ -98,35 +102,35 @@ static inline float newton_step(float x, float y)
 }
 
 /* The original first guess, without any refinement. */
-static inline float guess_rsqrt(float x)
+static float guess_rsqrt(float x)
 {
     return initial_guess(x, QUAKE_MAGIC);
 }
 
 /* The original: a first guess followed by one Newton-Raphson step. */
-static inline float classic_rsqrt(float x)
+static float classic_rsqrt(float x)
 {
     return newton_step(x, guess_rsqrt(x));
 }
 
 /* A second step roughly squares the relative error, until float rounding
  * starts to matter. */
-static inline float classic2_rsqrt(float x)
+static float classic2_rsqrt(float x)
 {
     return newton_step(x, classic_rsqrt(x));
 }
 
 /* Same structure as the original, but the magic number and the coefficients
  * of the refinement step are tuned together to reduce the worst-case error. */
-static inline float tuned_rsqrt(float x)
+static float tuned_rsqrt(float x)
 {
-    const float y = initial_guess(x, UINT32_C(0x5f1ffff9));
+    const float y = initial_guess(x, TUNED_MAGIC);
 
-    return y * (0.703952253F * (2.38924456F - x * y * y));
+    return y * (TUNED_SCALE * (TUNED_OFFSET - x * y * y));
 }
 
 /* The baseline: a square root and a division in single precision. */
-static inline float library_rsqrt(float x)
+static float library_rsqrt(float x)
 {
     return 1.0F / sqrtf(x);
 }
@@ -148,8 +152,7 @@ static double reference_rsqrt(float x)
     return 1.0 / sqrt((double)x);
 }
 
-/* Signed error of an approximation relative to the exact value, as given by
- * the double-precision reference. */
+/* Signed error of an approximation relative to the reference value. */
 static double relative_error(float approx, double exact)
 {
     return ((double)approx - exact) / exact;
@@ -157,7 +160,7 @@ static double relative_error(float approx, double exact)
 
 static void print_sample_header(void)
 {
-    printf("Signed relative error at sample inputs:\n");
+    puts("Signed relative error at sample inputs:");
     printf("%14s %12s", "x", "exact");
     for (size_t v = 0; v < ARRAY_LEN(variants); v++) {
         printf(" %8s error", variants[v].name);
