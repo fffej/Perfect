@@ -2,11 +2,11 @@
   <title id="print-title">The Great Wave off Kanagawa, after Hokusai</title>
   <desc id="print-desc">A towering wave with claws of foam curls over three rowing boats, with Mount Fuji small in the distance.</desc>
   <style>
-    /* A slow swell: the great wave gathers and its claws reach, the boats ride it, the clouds slide and the spray falls */
+    /* A slow swell: the great wave gathers and its claws reach, its foam streams, the boats pitch and row, the clouds slide and the spray falls */
     @media (prefers-reduced-motion: no-preference) {
       .surge { animation: surge 6s ease-in-out -1s infinite; transform-origin: 0px 280px; }
       .grasp { animation: grasp 6s ease-in-out -0.4s infinite; transform-origin: 140px 90px; }
-      .bob { animation: bob 6s ease-in-out infinite; }
+      .bob { animation: bob 6s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
       .bob-near { animation-delay: -1.5s; }
       .bob-far { animation-delay: -3.5s; }
       .heave { animation: heave 6s ease-in-out -2.5s infinite; }
@@ -16,10 +16,18 @@
       .fall-late { animation-delay: -4.5s; }
       .sail { animation: sail 24s ease-in-out infinite; }
       .splash { animation: splash 3s ease-in-out infinite; }
+      .row { animation: row 3s ease-in-out infinite; }
+      .stream { animation: stream 1.8s linear infinite; }
+      .stream-face { animation: stream-face 1.5s linear infinite; }
+      .glint { animation: glint 6s ease-in-out infinite; }
     }
+    .glint { stroke-dasharray: 26 400; stroke-dashoffset: 26; }
     @keyframes surge { 50% { transform: scale(1.012, 1.018); } }
     @keyframes grasp { 50% { transform: rotate(0.9deg); } }
-    @keyframes bob { 50% { transform: translate(0, 2.2px); } }
+    @keyframes bob {
+      0%, 100% { transform: translate(0, 0) rotate(-0.7deg); }
+      50% { transform: translate(0, 2.2px) rotate(0.7deg); }
+    }
     @keyframes heave { 50% { transform: translate(0, 1.6px); } }
     @keyframes drift { 50% { transform: translate(2px, 3px); opacity: 0.65; } }
     @keyframes fall {
@@ -29,6 +37,10 @@
     }
     @keyframes sail { 50% { transform: translate(-7px, 0); } }
     @keyframes splash { 50% { opacity: 0.35; } }
+    @keyframes row { 50% { transform: translate(-1.8px, -1.2px); } }
+    @keyframes stream { to { stroke-dashoffset: -7.1; } }
+    @keyframes stream-face { to { stroke-dashoffset: -5.6; } }
+    @keyframes glint { to { stroke-dashoffset: -400; } }
   </style>
   <defs>
     <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
@@ -236,7 +248,7 @@
             <path d="M97,247 C84,208 85,166 105,133"/>
             <path d="M140,210 C185,240 270,239 370,224"/>
           </g>
-          <g stroke="#f7f1df" stroke-width="1.6" stroke-dasharray="0.1 7">
+          <g class="stream" stroke="#f7f1df" stroke-width="1.6" stroke-dasharray="0.1 7">
             <path d="M8,178 C24,116 66,70 130,54"/>
             <path d="M24,240 C32,170 60,116 110,82"/>
             <path d="M66,246 C62,194 76,148 100,120"/>
@@ -246,8 +258,9 @@
           <!-- Light catching the inner face of the curl -->
           <path d="M147,79 C113,105 116,160 158,195 C198,229 270,232 330,218" stroke="#8fb4cf" stroke-width="4.5" opacity="0.75"/>
           <path d="M149,83 C119,108 122,157 161,190 C200,222 268,226 326,213" stroke="#f7f1df" stroke-width="0.8" opacity="0.6"/>
+          <path class="glint" d="M147,79 C113,105 116,160 158,195 C198,229 270,232 330,218" stroke="#f7f1df" stroke-width="1.8" opacity="0.7"/>
           <!-- Churned foam where the face of the wave meets the sea -->
-          <path d="M145,187 C190,232 270,236 345,218" stroke="#f7f1df" stroke-width="2.6" stroke-dasharray="0.1 5.5" opacity="0.85"/>
+          <path class="stream-face" d="M145,187 C190,232 270,236 345,218" stroke="#f7f1df" stroke-width="2.6" stroke-dasharray="0.1 5.5" opacity="0.85"/>
           <path d="M160,204 C200,237 262,240 315,232" stroke="#f7f1df" stroke-width="1.3" stroke-dasharray="0.1 8" opacity="0.7"/>
         </g>
         <!-- Foam flecks scattered down the back of the wave -->
@@ -332,7 +345,7 @@
         <circle cx="220" cy="106" r="0.7"/><circle cx="195" cy="88" r="0.7"/><circle cx="282" cy="112" r="0.7"/>
         <circle cx="292" cy="141" r="0.6"/><circle cx="181" cy="112" r="0.6"/><circle cx="244" cy="163" r="0.5"/>
         <circle cx="196" cy="24" r="0.8"/><circle cx="161" cy="10" r="0.7"/><circle cx="186" cy="13" r="1"/>
-        <circle cx="221" dy="0" cy="19" r="0.6"/><circle cx="244" cy="35" r="0.7"/>
+        <circle cx="221" cy="19" r="0.6"/><circle cx="244" cy="35" r="0.7"/>
       </g>
       <!-- Loose flecks shaken from the lip -->
       <g class="fall">
@@ -356,6 +369,7 @@
       <use href="#rower" transform="translate(200,239) rotate(-18) scale(0.85)"/>
       <!-- Near side of the hull -->
       <path d="M108,227 C134,249 174,253 215,237 L211,246 C174,266 130,261 112,238 Z" fill="#bd965f"/>
+      <path d="M114,238 C133,258 173,262 209,245" fill="none" stroke="#6b4a26" stroke-width="3" stroke-linecap="round" opacity="0.35"/>
       <path d="M110,232 C136,254 176,257 214,240" fill="none" stroke="#4a321c" stroke-width="0.8"/>
       <path d="M108,227 C134,249 174,253 215,237" fill="none" stroke="#e6c994" stroke-width="1.6"/>
     </g>
@@ -374,12 +388,15 @@
       <use href="#rower-duck" transform="translate(357,231) rotate(-27)"/>
       <!-- Near side of the hull -->
       <path d="M224,230 C253,254 320,261 389,219 L384,232 C330,272 258,268 230,244 Z" fill="#d1ab72"/>
+      <path d="M232,244 C262,265 326,267 382,232" fill="none" stroke="#6b4a26" stroke-width="3.5" stroke-linecap="round" opacity="0.35"/>
       <path d="M224,230 C253,254 320,261 389,219" fill="none" stroke="#ecd3a0" stroke-width="2.4"/>
       <path d="M228,237 C262,260 325,260 387,224" fill="none" stroke="#4a321c" stroke-width="0.9"/>
       <path d="M235,246 C270,265 326,263 378,233" fill="none" stroke="#8a6638" stroke-width="0.6"/>
       <!-- Oars biting into the sea -->
-      <path d="M253,241 L239,268 M271,246 L259,274 M289,247 L279,275 M307,246 L299,274 M325,243 L320,270" fill="none" stroke="#8a6638" stroke-width="1.3" stroke-linecap="round"/>
-      <path d="M243.2,259.9 L239,268 M262.6,265.6 L259,274 M282,266.6 L279,275 M301.4,265.6 L299,274 M321.5,261.9 L320,270" fill="none" stroke="#8a6638" stroke-width="2.8" stroke-linecap="round"/>
+      <g class="row" fill="none" stroke="#8a6638" stroke-linecap="round">
+        <path d="M253,241 L239,268 M271,246 L259,274 M289,247 L279,275 M307,246 L299,274 M325,243 L320,270" stroke-width="1.3"/>
+        <path d="M243.2,259.9 L239,268 M262.6,265.6 L259,274 M282,266.6 L279,275 M301.4,265.6 L299,274 M321.5,261.9 L320,270" stroke-width="2.8"/>
+      </g>
       <!-- Splashes where the blades enter -->
       <g class="splash">
         <path d="M234,267 q4,-4 9,0 M254,273 q4,-4 9,0 M274,274 q4,-4 9,0 M294,273 q4,-4 9,0 M315,269 q4,-4 9,0" fill="none" stroke="#f7f1df" stroke-width="1.2" stroke-linecap="round"/>
@@ -416,7 +433,7 @@
         <use href="#claw-long" transform="translate(234,258) rotate(12) scale(0.28)"/>
         <use href="#claw" transform="translate(377,246) rotate(-30) scale(0.34)"/>
         <path d="M0,270 C50,254 90,274 140,268 C190,262 220,279 280,274 C330,269 360,263 400,266" fill="none" stroke="#8fb4cf" stroke-width="1.8"/>
-        <path d="M6,262 C34,254 52,246 70,236 M150,262 C172,268 196,262 214,258 M270,266 C300,274 340,266 376,252" fill="none" stroke="#f7f1df" stroke-width="1.8" stroke-linecap="round" stroke-dasharray="0.1 6"/>
+        <path class="stream" d="M6,262 C34,254 52,246 70,236 M150,262 C172,268 196,262 214,258 M270,266 C300,274 340,266 376,252" fill="none" stroke="#f7f1df" stroke-width="1.8" stroke-linecap="round" stroke-dasharray="0.1 7"/>
       </g>
     </g>
 
