@@ -126,11 +126,22 @@ def _bernoulli_numbers() -> Iterator[Fraction]:
     """
     earlier: list[Fraction] = []  # B1, B3, ..., B(2n-3)
     for n in count(1):
-        terms = (a * b for a, b in zip(_coefficients(n), earlier))
         # B(2n-1) has a coefficient of 1, so it is what balances the sum.
-        value = -sum(terms, _constant_term(n))
+        value = -_sum_of_known_terms(n, earlier)
         earlier.append(value)
         yield value
+
+
+def _sum_of_known_terms(n: int, earlier: Sequence[Fraction]) -> Fraction:
+    """Return A0 + A1*B1 + ... + A(2n-3)*B(2n-3).
+
+    `earlier` holds B1, B3, ..., B(2n-3).
+
+    >>> str(_sum_of_known_terms(4, note_g(3)))
+    '1/30'
+    """
+    terms = (a * b for a, b in zip(_coefficients(n), earlier))
+    return sum(terms, _constant_term(n))
 
 
 def _constant_term(n: int) -> Fraction:
@@ -189,10 +200,11 @@ def _equation(labels: Sequence[str], known: Sequence[Fraction] = ()) -> str:
 
 
 def _print_working(labels: Sequence[str], earlier: Sequence[Fraction]) -> None:
-    """Show the equation for the last number in `labels`.
+    """Show the steps that lead to the last number in `labels`.
 
-    Show it with names and then, if there are any `earlier` values, with
-    those filled in. A blank line first separates it from earlier output.
+    Show the equation with names. If there are any `earlier` values, then
+    show it with those filled in, and again with the known terms added up.
+    A blank line first separates it from earlier output.
 
     >>> _print_working(["B1"], [])
         0 = -1/6 + B1
@@ -200,12 +212,15 @@ def _print_working(labels: Sequence[str], earlier: Sequence[Fraction]) -> None:
     <BLANKLINE>
         0 = -3/10 + 2*B1 + B3
         0 = -3/10 + 2*(1/6) + B3
+        0 = 1/30 + B3
     """
     if earlier:
         print()
     print(f"    {_equation(labels)}")
     if earlier:
         print(f"    {_equation(labels, earlier)}")
+        total = _sum_of_known_terms(len(labels), earlier)
+        print(f"    0 = {total} + {labels[-1]}")
 
 
 def _non_negative_int(text: str) -> int:
@@ -290,8 +305,9 @@ def _build_parser() -> argparse.ArgumentParser:
         "--working",
         action="store_true",
         help=(
-            "before each result, show the equation that determines it, "
-            "first with names and then with any earlier values filled in"
+            "before each result, show the steps that lead to it: the "
+            "equation with names, then with any earlier values filled in "
+            "and added up"
         ),
     )
     return parser
@@ -316,6 +332,7 @@ def main(argv: Sequence[str] | None = None) -> None:
     <BLANKLINE>
         0 = -3/10 + 2*B2 + B4
         0 = -3/10 + 2*(1/6) + B4
+        0 = 1/30 + B4
     B4 = -1/30
     >>> main(["0"])
 
