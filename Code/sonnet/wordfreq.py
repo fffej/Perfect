@@ -320,16 +320,8 @@ def describe_source(path: str) -> str:
     return path if path and path.isprintable() else repr(path)
 
 
-def describe_error(error: Exception) -> str:
-    """Explain an error briefly, without the error number or file name."""
-    # Windows reports an attempt to open a directory as "Permission denied".
-    if isinstance(error, PermissionError) and error.filename is not None:
-        if os.path.isdir(error.filename):
-            return "Is a directory"
-
-    if not isinstance(error, UnicodeDecodeError):
-        return getattr(error, "strerror", None) or str(error)
-
+def describe_decode_error(error: UnicodeDecodeError) -> str:
+    """Explain why an input could not be decoded."""
     # Some tools write UTF-16 or UTF-32, usually starting with a byte order mark.
     # Decoding such a file fails within its first three bytes.
     if error.start <= 2:
@@ -339,6 +331,19 @@ def describe_error(error: Exception) -> str:
 
     # The codec's byte position is relative to an internal buffer, so omit it.
     return "not valid UTF-8 text"
+
+
+def describe_error(error: Exception) -> str:
+    """Explain an error briefly, without the error number or file name."""
+    if isinstance(error, UnicodeDecodeError):
+        return describe_decode_error(error)
+
+    # Windows reports an attempt to open a directory as "Permission denied".
+    if isinstance(error, PermissionError) and error.filename is not None:
+        if os.path.isdir(error.filename):
+            return "Is a directory"
+
+    return getattr(error, "strerror", None) or str(error)
 
 
 def read_inputs(paths: Iterable[str]) -> Iterator[str]:
