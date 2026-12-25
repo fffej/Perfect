@@ -39,7 +39,10 @@ _SHARED_RNG: Final[random.Random] = random.Random()
 
 
 def _check_type(value: object, kind: type[T], field: str) -> T:
-    """Return `value` narrowed to `kind`, or raise TypeError (bools are not ints)."""
+    """Return `value` narrowed to `kind`, or raise TypeError.
+
+    Booleans are rejected for int fields, since bool is a subclass of int.
+    """
     if not isinstance(value, kind) or (kind is int and isinstance(value, bool)):
         raise TypeError(f"{field} must be {kind.__name__}, got {type(value).__name__}")
     return value
@@ -85,7 +88,7 @@ def _resolve_rng(rng: random.Random | None) -> random.Random:
 
 @dataclass(frozen=True, slots=True)
 class Moon:
-    """A named moon with a mood and a size from MIN_SIZE to MAX_SIZE."""
+    """An immutable moon with a name, a mood, and a size from MIN_SIZE to MAX_SIZE."""
 
     name: str
     mood: Mood
@@ -154,9 +157,8 @@ def main(
     Writes nothing when `count` is 0.
     """
     moons = make_moons(count, rng)
-    if not moons:
-        return
-    print(format_moons(moons), file=out)
+    if moons:
+        print(format_moons(moons), file=out)
 
 
 def _non_negative_int(text: str) -> int:
