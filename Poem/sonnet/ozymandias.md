@@ -32,7 +32,7 @@ The lone and level sands stretch far away.”
 <details>
 <summary>Check your answer</summary>
 
-There are three speaking voices: the **speaker** (line 1), the **traveller** (from line 2 to the end) and the **king**, through his inscription (lines 10–11). The traveller takes over again at line 12. You might also argue that the sculptor “speaks” silently through the face.
+There are three speaking voices: the **speaker** (the “I” of line 1, who need not be Shelley himself), the **traveller** (from line 2 to the end) and the **king**, through his inscription (lines 10–11). The traveller takes over again at line 12. You might also argue that the sculptor “speaks” silently through the face.
 
 </details>
 
@@ -78,6 +78,14 @@ The view closes in from the legs to the face, moves to the inscription, then pul
 | 9–11 | The boast | The inscription lets the king speak for himself. |
 | 12–14 | The desert | The view opens out to the empty sands. |
 
+### Voices within voices
+
+The king’s words reach us along a chain:
+
+**king’s inscription → traveller → speaker → reader**
+
+Even our picture of the king’s face comes by way of the sculptor. The once-mighty ruler reaches us only at several removes.
+
 ---
 
 ## Looking closer
@@ -119,10 +127,6 @@ Its interlocking rhyme scheme (*ABABACDCEDEFEF*) follows neither the Italian (Pe
 - The alternating rhymes suggest the English form, though there is no closing couplet.
 - The rhyme *things* / *Kings* crosses the division between the first eight lines and the last six, binding the two together and pairing royalty with lifeless objects.
 - Some rhymes are only approximate, such as *stone* / *frown* and *appear* / *despair*.
-
-### Voices within voices
-
-The speaker reports the words of a traveller, who in turn quotes the inscription. Even our picture of the king’s face comes by way of the sculptor. The once-mighty ruler reaches us only at several removes.
 
 ### Sound and rhythm
 
@@ -169,7 +173,7 @@ Smith’s sonnet appeared in *The Examiner* on 1 February 1818, also under the t
 > What powerful but unrecorded race\
 > Once dwelt in that annihilated place.
 
-*Saith* means “says”, *naught* “nothing”, and *chace* is an old spelling of “chase”. *Babylon*, a great city of the ancient world, here stands for any vanished centre of power.
+*Saith* means “says”, *naught* “nothing”, and *annihilated* “completely destroyed”; *chace* is an old spelling of “chase”. *Babylon*, a great city of the ancient world, here stands for any vanished centre of power.
 
 ### Two answers to one subject
 
@@ -207,6 +211,19 @@ Smith carries the lesson forward to his readers’ own city. Shelley leaves us i
 6. Who or what holds the most power by the end of the poem: the ruler, the sculptor, the poet or time? Use a quotation to defend your choice.
 7. Which warning do you find more effective, Smith’s direct one or Shelley’s implied one? Why?
 
+<details>
+<summary>Stuck? Try these hints</summary>
+
+1. Weigh “well those passions read” against “mocked”. Is the sculptor admiring, critical or simply accurate?
+2. Consider whether distance makes the king seem mysterious, small or both.
+3. Compare the short statement in line 12 with the sentence that follows it.
+4. Think about what you already know by the time you hear the king’s boast.
+5. Ask whether the irony could work without any view of what surrounds the pedestal.
+6. Consider which of your candidates still has an effect on a reader today.
+7. Decide whether you prefer to be told a connection or to discover it.
+
+</details>
+
 ### Writing about the poem
 
 A strong paragraph makes a claim, quotes briefly and explains how particular words support the claim. Compare these openings:
@@ -218,7 +235,18 @@ Here is the stronger opening developed into a paragraph:
 
 > Shelley lets the setting defeat the king without any need for comment. The inscription’s capitalised “Works” promises something magnificent, but it is answered by the blunt statement that “Nothing beside remains.” The word “Nothing” cancels the promise at once, and its stressed first syllable makes the denial hard to miss. The full stop after “remains” then leaves a pause in the middle of line 12, as though there were simply nothing more to show.
 
-**Your turn:** find the claim, the evidence and the explanation in this example. Then write a paragraph of your own about the sculptor, using no more than two short quotations. If you need a way in, try one of these:
+**Your turn:** find the claim, the evidence and the explanation in this example.
+
+<details>
+<summary>Check your answer</summary>
+
+- **Claim:** the first sentence.
+- **Evidence:** “Works” and “Nothing beside remains.”
+- **Explanation:** how the capital letter, the word “Nothing”, its stress and the full stop shape the effect.
+
+</details>
+
+Then write a paragraph of your own about the sculptor, using no more than two short quotations. If you need a way in, try one of these:
 
 - “Shelley presents the sculptor as more perceptive than his ruler because …”
 - “The word ‘mocked’ suggests that …”
