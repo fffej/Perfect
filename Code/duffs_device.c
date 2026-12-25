@@ -42,18 +42,24 @@
 enum {
     UNROLL      = 8,
     MAX_LEN     = 40,                               /* largest count tested */
-    GUARD       = 8,                                /* minimum sentinel shorts before dst[0] */
+
+    /* Sentinel shorts kept before dst[0] and after the copy area. */
+    GUARD       = 8,
     MAX_HEAD    = GUARD + UNROLL - 1,               /* largest index of dst[0] within buf */
     SRC_LIMIT   = UNROLL - 1 + MAX_LEN,             /* source indices are below this */
-    /* Furthest index written is MAX_HEAD + MAX_LEN (dst[count] when count is
-     * MAX_LEN), so the trailing guard starts one slot after that. */
-    BUF_LEN     = MAX_HEAD + MAX_LEN + 1 + GUARD,   /* guard, copy area, trailing guard */
+
+    /* The furthest index written is dst[MAX_LEN] at MAX_HEAD + MAX_LEN, so the
+     * trailing guard starts one slot after that. */
+    BUF_LEN     = MAX_HEAD + MAX_LEN + 1 + GUARD,
+
     MAX_REPORTS = 20,                               /* mismatches printed per suite */
     WHY_LEN     = 128,                              /* room for one failure description */
 
-    SRC_STEP    = 3,                                /* source value i = SRC_STEP * i + SRC_OFFSET */
+    /* Source value i is SRC_STEP * i + SRC_OFFSET. */
+    SRC_STEP    = 3,
     SRC_OFFSET  = -50,
-    SRC_TOP     = SRC_STEP * (SRC_LIMIT - 1) + SRC_OFFSET,  /* largest source value */
+    SRC_TOP     = SRC_STEP * (SRC_LIMIT - 1) + SRC_OFFSET,
+
     SENTINEL    = 12345,                            /* marks untouched destination and spare slots */
     CLOBBER     = 0                                 /* value written by the out-of-bounds mutants */
 };
@@ -129,7 +135,7 @@ typedef void (*copy_fn)(short *restrict to, const short *restrict from, size_t c
 /* Says whether the harness must reject a case. */
 typedef bool (*reject_pred)(const copy_case *c);
 
-/* A broken copy routine, paired with the predicate that says where it is wrong. */
+/* A copy routine, paired with the predicate that says where it must be rejected. */
 typedef struct {
     const char *name;
     copy_fn copy;
@@ -257,8 +263,9 @@ static void write_before_dst(short *restrict to, const short *restrict from, siz
 
 /* Broken copy: changes its own source after copying. The destination is
  * correct, so only the source re-check can catch it. Wrong exactly when
- * count >= 1, since only then is from[0] a copied source short. The write
- * casts away const, which is legal because the block is not defined const. */
+ * count >= 1, since only then is from[0] a copied source short. The source
+ * block is allocated non-const, so writing through the cast pointer is
+ * defined. */
 static void write_into_source(short *restrict to, const short *restrict from, size_t count)
 {
     duff_copy(to, from, count);
@@ -476,18 +483,18 @@ int main(void)
     /* Self-checks: each broken copy must be rejected in exactly the cases where
      * it is wrong, and accepted everywhere else. */
     for (size_t m = 0; m < ARRAY_LEN(mutants); m++) {
-        const suite_result check =
+        const suite_result self_check =
             run_suite(mutants[m].name, mutants[m].copy, mutants[m].should_reject);
 
-        if (check.mismatches != 0) {
+        if (self_check.mismatches != 0) {
             fprintf(stderr,
                     "harness self-check failed: %s was accepted or rejected wrongly in %zu cases\n",
-                    mutants[m].name, check.mismatches);
+                    mutants[m].name, self_check.mismatches);
             return EXIT_FAILURE;
         }
 
         printf("harness self-check: %s rejected in exactly the %zu cases where it is wrong\n",
-               mutants[m].name, check.rejected);
+               mutants[m].name, self_check.rejected);
     }
 
     const suite_result real = run_suite("duff_copy", duff_copy, never_rejected);
