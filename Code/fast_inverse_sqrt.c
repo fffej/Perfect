@@ -14,10 +14,12 @@
  * float (2,130,706,432 values; typically tens of seconds).
  *
  * Requirements:
- *   - C11 and IEEE 754 binary32 floats. The layout is checked at compile
- *     time and at run time.
- *   - Do not build with -ffast-math. It assumes no NaNs or infinities, which
- *     breaks the special-case checks. The build is rejected if it is enabled.
+ *   - C11 and IEEE 754 binary32 floats with FLT_EVAL_METHOD == 0. The
+ *     constant layout is checked at compile time where possible and at run
+ *     time for the bit encoding.
+ *   - Do not build with -ffast-math or -ffinite-math-only. Both assume no
+ *     NaNs or infinities, which breaks the special-case checks. The build is
+ *     rejected if either is enabled.
  *
  * Build:   cc -std=c11 -O2 -Wall -Wextra -Wpedantic -o rsqrt rsqrt.c -lm
  * Compare: cc ... -DRSQRT_MAGIC=0x5f375a86 ...
@@ -38,9 +40,15 @@
 #error "Do not compile this program with -ffast-math"
 #endif
 
+#if defined(__FINITE_MATH_ONLY__)
+#error "Do not compile this program with -ffinite-math-only"
+#endif
+
 static_assert(sizeof(float) == sizeof(uint32_t), "float must be 32 bits");
 static_assert(FLT_RADIX == 2 && FLT_MANT_DIG == 24 && FLT_MAX_EXP == 128,
               "float must be IEEE 754 binary32");
+static_assert(FLT_EVAL_METHOD == 0,
+              "float arithmetic must not use extended precision");
 
 /* Magic constant for the initial guess. Override with -DRSQRT_MAGIC=... */
 #ifndef RSQRT_MAGIC
@@ -176,7 +184,9 @@ static SweepResult sweep(void)
     SweepResult r = { FIRST_NORMAL_BITS, 0.0, 0.0, 0 };
 
     fputs("sweeping", stderr);
-    for (uint32_t b = FIRST_NORMAL_BITS; ; b++) {
+
+    uint32_t b = FIRST_NORMAL_BITS;
+    do {
         const float  x   = bits_to_float(b);
         const double rel = rel_error(x, Q_rsqrt(x));
 
@@ -194,9 +204,8 @@ static SweepResult sweep(void)
 
         if ((b & PROGRESS_MASK) == 0)
             fputc('.', stderr);
-        if (b == LAST_NORMAL_BITS)
-            break;
-    }
+    } while (b++ != LAST_NORMAL_BITS);
+
     fputc('\n', stderr);
 
     return r;
