@@ -11,10 +11,13 @@ follows the same mathematical method, but not the table step by step.
 
 By default the output uses Lovelace's numbering: her B1, B3, B5, ... are the
 numbers now usually called B2, B4, B6, ... Use --modern to label them the
-modern way. Results are exact fractions.
+modern way. (In modern numbering, the odd-numbered values after B1 are all
+zero, and neither scheme lists them here.) Results are exact fractions.
 
-Requires Python 3.8 or later. To run the examples in the docstrings:
+Requires Python 3.8 or later. To print the first seven numbers, or to run the
+examples in the docstrings:
 
+    python3 <this file> 7
     python3 -m doctest -v <this file>
 """
 
@@ -58,8 +61,8 @@ def note_g(how_many: int) -> list[Fraction]:
         ...
     ValueError: how_many must be non-negative, not -1
 
-    The results agree with the usual modern recurrence, which includes the
-    odd-numbered Bernoulli numbers that Lovelace's method skips:
+    The results agree with the usual modern recurrence, which also produces
+    the odd-numbered Bernoulli numbers:
 
     >>> from math import comb
     >>> modern = [Fraction(1)]
@@ -68,6 +71,8 @@ def note_g(how_many: int) -> list[Fraction]:
     ...     modern.append(-total / (m + 1))
     >>> note_g(20) == modern[2::2]
     True
+    >>> any(modern[3::2])
+    False
     """
     if how_many < 0:
         raise ValueError(f"how_many must be non-negative, not {how_many}")
