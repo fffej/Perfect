@@ -18,11 +18,11 @@ What hammer, hearing it, fell dumb?
 
 Who honed each hook, then sheathed it deep
 Inside a paw as soft as sleep?
-Who plunged thee, hissing, in the stream,
-And drew thee, striped and smoking, from the steam?
+Who quenched thee, hissing, in the stream,
+And drew thee, striped with smoke and steam?
 
 When the stars threw down their spears
-And salted all the fields with tears,
+And salted all the earth with tears,
 Did he who knelt where lambs are born
 Hear thee breathing in the corn?
 
@@ -35,4 +35,4 @@ Tyger Tyger, burning bright,
 In the forests of the night:
 What immortal hand or eye,
 Having loosed thee, dares to lie
-Down in the dark, and shut an eye?
+Down in the dark, and close an eye?
