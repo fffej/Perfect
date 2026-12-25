@@ -2,18 +2,21 @@
  * Duff's device (Tom Duff, 1983).
  *
  * duff_copy() copies `count` shorts from `from` to `to`, unrolled UNROLL ways.
- * A switch on count % UNROLL jumps into the middle of a do-while loop. The
+ * A switch on count % UNROLL jumps into the middle of a do-while loop: the
  * leftover copies run first, then the loop runs full passes of UNROLL copies.
- * The source and destination ranges must not overlap; `restrict` tells the
- * compiler so.
+ * The source and destination ranges must not overlap; `restrict` says so.
  *
  * The test copies every length in [0, MAX_LEN] from every source offset in
- * [0, UNROLL) to every destination offset in [0, UNROLL). Each destination is
- * surrounded by sentinel words, so any write outside the destination is
- * caught. Source values are all distinct, so a copy from the wrong place
- * cannot pass. After each copy the test also checks that the source was not
- * modified. Overreads of the source are not visible to value checks; run the
- * test under AddressSanitizer to catch them.
+ * [0, UNROLL) to every destination offset in [0, UNROLL):
+ *
+ *   - Each destination sits between sentinel words, so any write outside the
+ *     destination is caught.
+ *   - Source values are all distinct, so a copy from the wrong place cannot
+ *     pass.
+ *   - Each source is a separate heap block of exactly soff + n shorts, so any
+ *     read past the copied range is out of bounds. Value checks cannot see
+ *     overreads; AddressSanitizer can. Build with -fsanitize=address -g.
+ *   - After each copy, the source is checked for modification.
  */
 #include <assert.h>
 #include <stdarg.h>
@@ -27,7 +30,7 @@ enum {
     MAX_LEN     = 40,
     GUARD       = 8,                                /* sentinel words on each side */
     BUF_LEN     = GUARD + UNROLL + MAX_LEN + GUARD, /* room for every dst offset */
-    SRC_LEN     = UNROLL + MAX_LEN,                 /* room for every src offset */
+    SRC_MAX     = (UNROLL - 1) + MAX_LEN,           /* longest source block */
     MAX_REPORTS = 20,                               /* diagnostics printed at most */
 
     SRC_STEP    = 3,
@@ -40,7 +43,7 @@ static_assert(UNROLL == 8, "duff_copy's case labels assume UNROLL == 8");
 
 /* The sentinel must be above every source value so it can never be
  * mistaken for copied data. */
-static_assert(SENTINEL > SRC_STEP * (SRC_LEN - 1) + SRC_OFFSET,
+static_assert(SENTINEL > SRC_STEP * (SRC_MAX - 1) + SRC_OFFSET,
               "SENTINEL must be above the source range");
 
 #if defined(__has_attribute)
@@ -52,10 +55,16 @@ static_assert(SENTINEL > SRC_STEP * (SRC_LEN - 1) + SRC_OFFSET,
 #  define FALL_THROUGH ((void)0)
 #endif
 
+#if defined(__GNUC__) || defined(__clang__)
+#  define PRINTF_LIKE(f, a) __attribute__((format(printf, f, a)))
+#else
+#  define PRINTF_LIKE(f, a)
+#endif
+
 static size_t reports_left = MAX_REPORTS;
 
 /* Prints a diagnostic, up to MAX_REPORTS in total. */
-static void report(const char *fmt, ...)
+static void PRINTF_LIKE(1, 2) report(const char *fmt, ...)
 {
     if (reports_left == 0)
         return;
@@ -88,8 +97,7 @@ static void duff_copy(short *restrict to, const short *restrict from, size_t cou
     size_t passes = count / UNROLL + (rem != 0);
 
     /* Every case falls through on purpose. Entering at case rem performs the
-     * rem leftover copies. The first pass then ends, and the remaining passes
-     * each perform UNROLL copies. */
+     * rem leftover copies. Each remaining pass performs UNROLL copies. */
     switch (rem) {
     case 0:
         do {
@@ -112,35 +120,24 @@ static void duff_copy(short *restrict to, const short *restrict from, size_t cou
     }
 }
 
-/* Returns true if the source buffer still holds its original values. */
-static bool source_intact(const short *src_buf)
+/* Returns true if src[0..n) still holds its original values. */
+static bool source_intact(const short *src, size_t n)
 {
-    for (size_t i = 0; i < SRC_LEN; i++) {
-        if (src_buf[i] != source_value(i)) {
+    for (size_t i = 0; i < n; i++) {
+        if (src[i] != source_value(i)) {
             report("source[%zu] was modified: %hd, expected %hd\n",
-                   i, src_buf[i], source_value(i));
+                   i, src[i], source_value(i));
             return false;
         }
     }
     return true;
 }
 
-/* Copies n shorts from src_buf + soff to the destination at doff, inside a
- * buffer guarded on both sides by SENTINEL. Varying soff and doff varies the
- * alignment of source and destination. Reports the first problem found and
- * returns false on failure. */
-static bool check_copy(const short *src_buf, size_t soff, size_t n, size_t doff)
+/* Returns true if buf holds the expected copy of n shorts at head, with
+ * SENTINEL everywhere else. The copy is source values soff..soff+n-1. */
+static bool destination_ok(const short *buf, size_t head,
+                           size_t soff, size_t n, size_t doff)
 {
-    short buf[BUF_LEN];
-    const size_t head = GUARD + doff;   /* index of dst[0] within buf */
-    short *dst = buf + head;
-    const short *src = src_buf + soff;
-
-    for (size_t i = 0; i < BUF_LEN; i++)
-        buf[i] = SENTINEL;
-
-    duff_copy(dst, src, n);
-
     for (size_t i = 0; i < BUF_LEN; i++) {
         if (i >= head && i < head + n) {
             const size_t k = i - head;
@@ -159,18 +156,49 @@ static bool check_copy(const short *src_buf, size_t soff, size_t n, size_t doff)
             return false;
         }
     }
+    return true;
+}
 
-    return source_intact(src_buf);
+/* Copies n shorts from source offset soff to destination offset doff and
+ * checks the result. Returns false and reports the first problem found. */
+static bool check_copy(size_t soff, size_t n, size_t doff)
+{
+    /* The source block ends exactly where the copy's input ends. */
+    const size_t src_len = soff + n;
+
+    /* Allocate at least one element so an empty block is never a NULL
+     * pointer. */
+    short *src_mem = malloc((src_len ? src_len : 1) * sizeof *src_mem);
+    if (src_mem == NULL) {
+        report("out of memory\n");
+        return false;
+    }
+
+    for (size_t i = 0; i < src_len; i++)
+        src_mem[i] = source_value(i);
+
+    const short *src = src_mem + soff;
+
+    short buf[BUF_LEN];
+    const size_t head = GUARD + doff;   /* index of dst[0] within buf */
+    short *dst = buf + head;
+
+    for (size_t i = 0; i < BUF_LEN; i++)
+        buf[i] = SENTINEL;
+
+    duff_copy(dst, src, n);
+
+    bool ok = destination_ok(buf, head, soff, n, doff)
+           && source_intact(src_mem, src_len);
+
+    free(src_mem);
+    return ok;
 }
 
 int main(void)
 {
-    short src_buf[SRC_LEN];
     size_t failures = 0;
     size_t total = 0;
-
-    for (size_t i = 0; i < SRC_LEN; i++)
-        src_buf[i] = source_value(i);
 
     /* Every length at every source and destination offset. Each length gets
      * all UNROLL remainders with several passes, and alignment varies on
@@ -179,7 +207,7 @@ int main(void)
         for (size_t n = 0; n <= MAX_LEN; n++) {
             for (size_t doff = 0; doff < UNROLL; doff++) {
                 total++;
-                if (!check_copy(src_buf, soff, n, doff))
+                if (!check_copy(soff, n, doff))
                     failures++;
             }
         }
