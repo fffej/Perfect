@@ -16,9 +16,9 @@
  *     slot must still hold SENTINEL, so a stray write inside the buffer is
  *     caught. Writes outside the buffer are reported by AddressSanitizer.
  *   - Source reads. The source is its own heap block of exactly soff + n shorts
- *     (at least one). An overread runs past the block, which AddressSanitizer
- *     reports and aborts on, so a run that finishes under ASan has no
- *     overreads. Value checks cannot see overreads.
+ *     (at least one). AddressSanitizer reports and aborts on any read past the
+ *     block, so a run that finishes under ASan has no overreads. Value checks
+ *     cannot see overreads, so the harness refuses to run without ASan.
  *   - Source writes. The source is re-checked after the copy, so a write
  *     anywhere in it is caught.
  *
@@ -28,8 +28,7 @@
  *
  * Before the real run, seven deliberately broken copies must each be rejected
  * exactly where they are wrong, and accepted everywhere else. This shows that
- * the harness can fail, and that it fails in the right places. A "rejection"
- * means the harness reports a failure for a case.
+ * the harness can fail, and that it fails in the right places.
  *
  * Build and run:
  *   cc -std=c11 -Wall -Wextra -Werror -g -fsanitize=address,undefined duff_test.c -o duff_test
@@ -117,8 +116,7 @@ static_assert(CLOBBER < SRC_OFFSET || CLOBBER > SRC_TOP
 #  define FALL_THROUGH ((void)0)
 #endif
 
-/* Detects AddressSanitizer, so main() can warn when source overreads would go
- * undetected. */
+/* Detects AddressSanitizer, so main() can refuse to run without it. */
 #if defined(__SANITIZE_ADDRESS__)
 #  define HAVE_ASAN 1
 #elif defined(__has_feature)
@@ -518,9 +516,13 @@ int main(void)
         { "write_into_source",            write_into_source,            rejected_when_data_copied      },
     };
 
-    if (!HAVE_ASAN)
-        fprintf(stderr, "warning: built without AddressSanitizer; "
-                        "source overreads will not be detected\n");
+    /* Without AddressSanitizer, source overreads go unseen, so a pass would
+     * prove less than it claims. Refuse to run rather than report a false pass. */
+    if (!HAVE_ASAN) {
+        fprintf(stderr, "error: build with -fsanitize=address; without it, "
+                        "source overreads go undetected and a pass means nothing\n");
+        return EXIT_FAILURE;
+    }
 
     /* A harness that cannot tell broken copies apart says nothing about
      * duff_copy, so the real run is skipped if any self-check fails. */
