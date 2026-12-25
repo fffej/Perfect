@@ -70,7 +70,7 @@ The king addresses the “Mighty” directly, yet others now decide how he is he
 | 1 | *antique* | ancient |
 | 2 | *trunkless* | without a torso |
 | 4 | *visage* | face |
-| 6 | *Tell* | show |
+| 6 | *Tell* | show, make clear |
 | 6 | *read* | understood (past tense, said “red” and rhyming with *fed*) |
 | 7 | *yet* | still |
 | 7 | *survive* | continue to exist; here also *outlive* |
@@ -86,6 +86,7 @@ The king addresses the “Mighty” directly, yet others now decide how he is he
 | 12 | *Round* | around |
 | 12 | *decay* | the decayed remains |
 | 13 | *colossal* | gigantic (a *colossus* is a huge statue) |
+| 13 | *boundless* | without any limit |
 | 14 | *lone and level* | empty and flat |
 
 ### How the poem moves
@@ -166,15 +167,15 @@ The poem’s **rhyme scheme** (the pattern of line endings, with a new letter fo
 | E | 9, 11, 13 | *appear, despair, bare* |
 | F | 12, 14 | *decay, away* |
 
-- As in an Italian sonnet, there is a turn (or ***volta***) around line 9, where the first eight lines (the **octave**) give way to the last six (the **sestet**). Here the poem moves from the face to the inscription. The turn is gentle, since the same sentence carries on across it.
+- As in an Italian sonnet, there is a turn (or ***volta***, a shift in direction) around line 9, where the first eight lines (the **octave**) give way to the last six (the **sestet**). Here the poem moves from the face to the inscription. The turn is gentle, since the same sentence carries on across it.
 - The alternating rhymes suggest the English form, though there is no closing couplet.
 - The rhyme *things* / *Kings* crosses the division between octave and sestet, binding the two together and pairing royalty with lifeless objects.
 - Some rhymes are only approximate, such as *stone* / *frown* and *appear* / *despair*.
 
 ### Sound and rhythm
 
-- **Stressed openings:** several lines disturb the expected beat by starting on a stressed syllable: “**Stand** in the desert,” “**Look** on my Works,” “**Noth**ing beside remains.”
-- **Harsh consonants:** the hard *c* sounds of “cold command” give the king’s expression a cutting edge.
+- **Stressed openings:** several lines disturb the expected beat by starting on a stressed syllable: “**Stand** in the desert” (line 3), “**Look** on my Works” (line 11), “**Noth**ing beside remains” (line 12).
+- **Harsh consonants:** the hard *c* sounds of “cold command” (line 5) give the king’s expression a cutting edge.
 - **A sudden stop:** the full stop after “Nothing beside remains” creates a strong pause within line 12 (a ***caesura***), puncturing the boast.
 - **A long release:** the final sentence then flows across the line endings (***enjambment***), while the **alliteration** (repeated opening sounds) of “boundless and bare” and “lone and level” helps to draw out an unbroken expanse.
 
@@ -203,7 +204,7 @@ The older inscription is proud, but it still imagines a contest that someone mig
 
 </details>
 
-**The statue.** When Shelley wrote, there was public interest in the British Museum’s expected arrival: a colossal bust of Ramesses II, known as the “Younger Memnon”. However, the bust did not reach England until 1818, after the poem was written, and Shelley never visited Egypt. The sonnet is a work of imagination, not an eyewitness description.
+**The statue.** When Shelley wrote, there was public interest in a colossal bust of Ramesses II, known as the “Younger Memnon”, which the British Museum was expecting. However, the bust did not reach England until 1818, after the poem was written, and Shelley never visited Egypt. The sonnet is a work of imagination, not an eyewitness description.
 
 ---
 
