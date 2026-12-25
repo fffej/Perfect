@@ -33,20 +33,21 @@ Should I compare you to a summer’s day? You are lovelier and gentler than that
 
 | Line | Word or phrase | Meaning |
 | ---: | :--- | :--- |
-| 1 | *thee* | you (as are *thou*; *thy* means “your”) |
+| 1 | *thee* | you (as is *thou*; *thy* means “your”) |
 | 2 | *temperate* | mild; also even-tempered and self-controlled |
 | 3 | *darling* | dearly loved, precious |
-| 3 | *May* | under the calendar then used in England, May ran into what is now June |
+| 3 | *May* | in the calendar then used in England, May ran into what is now June |
 | 4 | *lease* | allotted term |
 | 4 | *date* | duration, especially the fixed term of a lease |
 | 5 | *Sometime* | sometimes |
 | 5 | *eye of heaven* | the sun |
+| 6 | *his* | the sun’s; also the usual word then for “its” |
 | 6 | *complexion* | face, appearance; also temperament |
-| 7 | *fair from fair* | every beautiful thing (*fair*) declines from its beauty (*fair*) |
+| 7 | *fair from fair* | every beautiful thing (the first *fair*) declines from its beauty (the second) |
 | 8 | *untrimm’d* | stripped of ornament; possibly also a nautical image of untrimmed sails |
 | 10 | *fair* | beauty |
 | 10 | *ow’st* | own, possess |
-| 11 | *shade* | shadow, evoking the realm of the dead |
+| 11 | *shade* | shadow; the realm of the dead, perhaps echoing the “shadow of death” in Psalm 23 |
 | 12 | *lines* | lines of verse; possibly also lines of descent or the threads of life |
 | 12 | *to time thou grow’st* | you become grafted onto time, inseparable from it |
 | 14 | *this* | this poem |
@@ -58,14 +59,14 @@ Should I compare you to a summer’s day? You are lovelier and gentler than that
 | 1–4 | **The comparison fails** | The speaker proposes a likeness and at once finds it inadequate: summer is too rough and too brief. |
 | 5–8 | **Everything fades** | The complaint widens from summer to all beautiful things, undone by accident or by the course of nature. |
 | 9–12 | **The turn** | “But” makes the beloved an exception, whose beauty will not fade and whom Death cannot claim. |
-| 13–14 | **The promise** | The couplet explains how: the poem will keep the beloved alive. |
+| 13–14 | **The promise** | The couplet makes the source of this immortality plain: the poem will keep the beloved alive. |
 
 ## Things to Notice
 
 - **A transformed image.** Summer begins as an outside standard of comparison. By line 9 it is something the beloved owns: “*thy* eternal summer.”
 - **A rule and its exception.** Line 7 says that *every* “fair” declines. Line 10 picks up the same word to insist that this one will not.
 - **The language of property.** “Lease,” “date,” “possession,” and “ow’st” treat beauty as something held for a term. Summer’s lease is short, but the beloved’s has no end.
-- **Excess and balance.** Summer is “*too* short” and sometimes “*too* hot.” The beloved is “temperate.”
+- **Excess and balance.** Summer’s lease is “all *too* short,” and the sun is sometimes “*too* hot.” The beloved is “temperate.”
 - **Repetition.** “Nor … Nor” builds the defiance of lines 10–11, while “So long … So long” and “this … this” give the couplet its certainty.
 - **Plain words.** Every word in the couplet has just one syllable. The poem’s largest claim is made in its simplest language.
 - **The last word.** A poem that boasts of its own power still ends on “thee.”
