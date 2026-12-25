@@ -140,7 +140,7 @@ The grammar here is famously knotted. Take it one step at a time:
 <summary>Untie the knot</summary>
 
 1. The frown, lip and sneer do the telling.
-2. The passions outlive the hand and the heart. (*Them* in line 8 means the passions, and is also understood after *fed*: the heart fed them.)
+2. The passions outlive the hand and the heart. *Them* in line 8 means the passions. It also belongs, unspoken, after *fed*: “the heart that fed [them]”.
 3. The hand is the sculptor’s. The heart is usually taken to be the king’s, nourishing his own pride and scorn.
 
 In plainer order:
@@ -334,7 +334,7 @@ Smith carries the lesson forward to his readers’ own city. Shelley leaves us i
 
 </details>
 
-**Compare the boasts:** Smith’s king speaks of “The wonders of my hand”. Shelley’s cries “Look on my Works, ye Mighty, and despair!” How does each king come across?
+**Compare the boasts:** Smith’s king speaks of “The wonders of my hand”. Shelley’s king cries “Look on my Works, ye Mighty, and despair!” How does each come across?
 
 <details>
 <summary>One way to answer</summary>
@@ -406,7 +406,7 @@ Evidence and explanation can overlap: the second sentence already begins to expl
 <details>
 <summary>Compare with one possible challenge</summary>
 
-“The setting does not wholly defeat the king, since the passions behind his ‘sneer of cold command’ still ‘survive’ for others to see, long after his other works have vanished.”
+“The setting does not wholly defeat the king, since the passions behind his ‘sneer of cold command’ still ‘survive’ for others to see, long after his ‘Works’ have vanished.”
 
 One possible reply: what survives is not the picture of himself that the king wanted. His power has gone, and the sneer now shows how well someone else saw through him.
 
