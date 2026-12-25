@@ -24,7 +24,7 @@
 #include <stdlib.h>
 
 /* Mark intentional fallthrough, using an attribute where one is available. */
-#if defined(__STDC_VERSION__) && __STDC_VERSION__ >= 202311L
+#if __STDC_VERSION__ >= 202311L
 #  define FALLTHROUGH [[fallthrough]]
 #elif defined(__has_attribute)
 #  if __has_attribute(fallthrough)
@@ -47,7 +47,7 @@ static void duff_copy(short *restrict to, const short *restrict from,
 
     assert(to != NULL && from != NULL);
 
-    /* Divide by 8, rounding up. The usual (count + 7) / 8 could overflow. */
+    /* Divide by 8, rounding up. The usual (count + 7) / 8 could wrap around. */
     size_t passes = (count - 1) / 8 + 1;
 
     /* The switch chooses where the first pass begins. Later passes jump back to
