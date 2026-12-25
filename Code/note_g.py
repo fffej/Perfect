@@ -104,14 +104,10 @@ def _next_bernoulli(m: int, values: Sequence[Fraction]) -> Fraction:
     if _is_known_zero(m):
         return _ZERO
 
-    total = sum(
-        (
-            comb(m + 1, j) * values[j]
-            for j in range(m)
-            if not _is_known_zero(j)
-        ),
-        _ZERO,
-    )
+    total = _ZERO
+    for j in range(m):
+        if not _is_known_zero(j):
+            total += comb(m + 1, j) * values[j]
     return -total / (m + 1)
 
 
@@ -161,10 +157,10 @@ def bernoulli_up_to(m_max: int) -> list[Fraction]:
 def note_g(n: int) -> list[Fraction]:
     """Return the first n Note G values: Ada's B_1, ..., B_n.
 
-    These are the modern B_2, B_4, ..., B_{2n}. Computing B_{2n} requires
-    every lower-indexed value, so this builds the table up to B_{2n} and
-    keeps the entries from B_2 onward. Numerators and denominators grow
-    quickly with n, so this is practical only for modest n.
+    These are the modern B_2, B_4, ..., B_{2n}. Each one depends on every
+    lower-indexed value, so the table is built up to B_{2n} and then the
+    even-indexed entries from B_2 onward are kept. Numerators and
+    denominators grow quickly with n, so this is practical only for modest n.
 
     >>> [str(b) for b in note_g(3)]
     ['1/6', '-1/30', '1/42']
@@ -243,15 +239,18 @@ def _format_decimal(value: Fraction, digits: int = DEFAULT_DIGITS) -> str:
     return f"{sign}{int_part}.{frac_part:0{digits}d}"
 
 
-def format_row(k: int, value: Fraction) -> str:
+def format_row(k: int, value: Fraction, digits: int = DEFAULT_DIGITS) -> str:
     """Format the k-th Note G value with both Ada's and the modern subscript.
 
-    k is 1-based and is also Ada's subscript.
+    k is 1-based and is also Ada's subscript. The decimal approximation is
+    rounded to `digits` places.
 
     >>> print(format_row(1, Fraction(1, 6)))
     Ada B_1 = modern B_2 = 1/6  (~0.166667)
     >>> print(format_row(2, Fraction(-1, 30)))
     Ada B_2 = modern B_4 = -1/30  (~-0.033333)
+    >>> print(format_row(2, Fraction(-1, 30), 3))
+    Ada B_2 = modern B_4 = -1/30  (~-0.033)
     >>> format_row(0, Fraction(1))
     Traceback (most recent call last):
     ...
@@ -262,11 +261,13 @@ def format_row(k: int, value: Fraction) -> str:
 
     return (
         f"Ada B_{k} = modern B_{_modern_index(k)} = {value}"
-        f"  (~{_format_decimal(value)})"
+        f"  (~{_format_decimal(value, digits)})"
     )
 
 
-def format_rows(values: Iterable[Fraction]) -> list[str]:
+def format_rows(
+    values: Iterable[Fraction], digits: int = DEFAULT_DIGITS
+) -> list[str]:
     """Format Note G values, numbering them from k=1.
 
     >>> format_rows([Fraction(1, 6)])
@@ -278,7 +279,10 @@ def format_rows(values: Iterable[Fraction]) -> list[str]:
     >>> format_rows([])
     []
     """
-    return [format_row(k, value) for k, value in enumerate(values, start=1)]
+    return [
+        format_row(k, value, digits)
+        for k, value in enumerate(values, start=1)
+    ]
 
 
 def non_negative_int(text: str) -> int:
