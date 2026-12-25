@@ -43,7 +43,7 @@
       <path d="M0,6 Q6,2 12,6 T24,6" fill="none" stroke="#9cc3e0" stroke-width="0.8" opacity="0.22"/>
     </pattern>
     <filter id="grain" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
-      <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="7" stitchTiles="stitch" result="noise"/>
+      <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" seed="7" stitchTiles="stitch" result="noise"/>
       <feColorMatrix in="noise" type="saturate" values="0"/>
     </filter>
     <path id="wave" d="M0,280 L0,120 C30,76 88,28 150,22 C196,18 226,50 228,92 C230,118 216,132 202,128 C188,124 182,110 188,98 C194,86 180,76 168,86 C156,98 160,122 172,138 C184,164 216,180 254,176 C304,170 352,152 400,150 L400,280 Z"/>
@@ -60,10 +60,11 @@
   <rect y="167" width="400" height="1.5" fill="#2d5878" opacity="0.5"/>
   <rect y="172" width="400" height="30" fill="url(#ripples)"/>
 
-  <!-- Mount Fuji with snow cap and shaded flank -->
+  <!-- Mount Fuji: shaded flank, snow cap, ridge line -->
   <path d="M246,178 Q292,122 320,104 Q332,116 340,122 Q366,140 404,178 Z" fill="url(#fuji)" opacity="0.92"/>
   <path d="M320,104 Q310,140 302,178 L334,178 Q332,140 340,122 Q332,116 320,104 Z" fill="#4d729a" opacity="0.3"/>
   <path d="M300,136 L312,124 L320,104 L330,118 L340,126 L352,136 Q330,130 316,138 Q306,132 300,136 Z" fill="#ffffff" opacity="0.95"/>
+  <path d="M320,104 Q324,130 318,146" fill="none" stroke="#e4eef5" stroke-width="0.6" opacity="0.5"/>
 
   <!-- Main wave body, textures clipped to the silhouette -->
   <use href="#wave" fill="url(#sea)"/>
@@ -71,7 +72,13 @@
     <rect width="400" height="280" fill="url(#hatch)"/>
     <rect width="400" height="280" fill="url(#curl)"/>
     <rect width="400" height="280" fill="url(#hollow)"/>
+    <!-- Inner curl contours -->
+    <g fill="none" stroke="#0a1d30" stroke-width="0.9" opacity="0.28" stroke-linecap="round">
+      <path d="M60,118 C84,92 118,62 152,52 C180,46 196,64 198,92"/>
+      <path d="M80,140 C104,116 132,98 162,94 C180,92 190,104 188,118"/>
+    </g>
   </g>
+
   <!-- Woodblock keyline -->
   <use href="#wave" fill="none" stroke="#0a1d30" stroke-width="1" stroke-linejoin="round" opacity="0.5"/>
 
@@ -82,6 +89,7 @@
     <path d="M18,166 C54,150 84,156 112,144"/>
     <path d="M292,198 C318,188 346,192 380,180"/>
     <path d="M120,150 C140,142 156,146 166,158"/>
+    <path d="M10,186 C44,176 70,180 96,172" opacity="0.14"/>
     <path d="M300,250 C330,240 360,244 392,236" opacity="0.14"/>
   </g>
 
@@ -91,11 +99,11 @@
 
   <!-- Clawed foam fingers along the curl -->
   <g fill="url(#foam)" stroke="#dcebf5" stroke-width="0.6" stroke-linejoin="round">
-    <path d="M206,58 C226,66 238,94 230,124 C228,102 218,86 198,76 Z"/>
-    <path d="M194,84 C214,96 222,120 214,142 C211,124 200,108 184,102 Z"/>
-    <path d="M180,106 C196,118 200,136 192,152 C189,138 178,126 166,124 Z"/>
-    <path d="M164,126 C176,138 178,152 170,164 C167,154 158,144 150,142 Z"/>
-    <path d="M152,150 C160,158 162,168 157,174 C155,167 150,162 144,160 Z" opacity="0.9"/>
+    <path d="M206,58 C226,66 238,94 230,124 L226,112 C222,96 216,84 198,76 Z"/>
+    <path d="M194,84 C214,96 222,120 214,142 L208,128 C204,112 196,104 184,102 Z"/>
+    <path d="M180,106 C196,118 200,136 192,152 L186,140 C182,128 174,122 166,124 Z"/>
+    <path d="M164,126 C176,138 178,152 170,164 L166,154 C162,146 156,142 150,142 Z"/>
+    <path d="M152,150 C160,158 162,168 157,174 L154,167 C152,162 148,160 144,160 Z" opacity="0.9"/>
   </g>
 
   <!-- Spray and droplets -->
@@ -141,7 +149,7 @@
     <path d="M250,268 C290,260 330,274 372,264"/>
   </g>
 
-  <!-- Oar resting on boat B -->
+  <!-- Oar resting across boat B -->
   <path d="M292,224 L346,248" fill="none" stroke="#c9a26b" stroke-width="2.5" stroke-linecap="round"/>
   <path d="M342,242 L354,256 L348,262 L336,250 Z" fill="#c9a26b"/>
 
