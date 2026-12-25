@@ -32,7 +32,8 @@ static void duff_copy(short *restrict to, const short *restrict from,
     if (count == 0)
         return; /* otherwise case 0 would copy eight elements */
 
-    /* Number of passes, rounded up. Cannot overflow, since count > 0. */
+    /* Number of passes, rounded up. Unlike (count + 7) / 8, this cannot
+     * overflow. */
     size_t passes = (count - 1) / 8 + 1;
 
     /* The case labels are inside the do-while: the first pass starts partway
@@ -51,24 +52,28 @@ static void duff_copy(short *restrict to, const short *restrict from,
     }
 }
 
-enum { MAX_LEN = 40, GUARD = 8, SENTINEL = -1 };
+enum {
+    MAX_LEN = 40,
+    GUARD = 8,
+    BUF_LEN = GUARD + MAX_LEN + GUARD,
+    SENTINEL = -1
+};
 
 /* Copy `len` elements into the middle of a sentinel-filled buffer, then check
  * that they arrived and that the guard regions on both sides are untouched.
  * `len` must not exceed MAX_LEN. */
 static bool check_length(const short *from, size_t len)
 {
-    short buf[GUARD + MAX_LEN + GUARD];
-    const size_t capacity = sizeof buf / sizeof buf[0];
+    short buf[BUF_LEN];
 
-    for (size_t i = 0; i < capacity; i++)
+    for (size_t i = 0; i < BUF_LEN; i++)
         buf[i] = SENTINEL;
 
     duff_copy(buf + GUARD, from, len);
 
-    for (size_t i = 0; i < capacity; i++) {
+    for (size_t i = 0; i < BUF_LEN; i++) {
         const bool copied = i >= GUARD && i < GUARD + len;
-        const short expected = copied ? from[i - GUARD] : SENTINEL;
+        const int expected = copied ? from[i - GUARD] : SENTINEL;
 
         if (buf[i] != expected) {
             fprintf(stderr,
