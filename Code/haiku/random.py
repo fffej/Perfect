@@ -13,6 +13,7 @@ __all__ = [
     "DEFAULT_COUNT",
     "MAX_SIZE",
     "MIN_SIZE",
+    "MOODS",
     "Moon",
     "Mood",
     "format_moons",
@@ -25,7 +26,7 @@ Mood = Literal["shy", "loud", "sleepy", "suspicious", "hopeful"]
 
 STARTS: Final[tuple[str, ...]] = ("Vel", "Or", "Ka", "Mun", "Ith", "Bo")
 ENDS: Final[tuple[str, ...]] = ("ara", "ix", "o", "une", "eth", "py")
-MOODS: Final[tuple[Mood, ...]] = cast(tuple[Mood, ...], get_args(Mood))
+MOODS: Final[tuple[Mood, ...]] = get_args(Mood)
 MIN_SIZE: Final[int] = 1
 MAX_SIZE: Final[int] = 9
 DEFAULT_COUNT: Final[int] = 5
@@ -100,7 +101,7 @@ class Moon:
         """Return a two-line description with the size bar centered under the title."""
         title = self.title
         bar = f"({BAR_CHAR * self.size})"
-        indent = " " * ((len(title) - len(bar)) // 2)
+        indent = " " * max(0, (len(title) - len(bar)) // 2)
         return f"{title}\n{indent}{bar}"
 
 
