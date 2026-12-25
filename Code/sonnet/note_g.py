@@ -21,6 +21,7 @@ from __future__ import annotations
 
 import argparse
 import os
+import signal
 import sys
 from collections.abc import Iterator, Sequence
 from contextlib import contextmanager
@@ -88,12 +89,10 @@ def _bernoulli_numbers() -> Iterator[Fraction]:
         # giving (2n+1)/(2n-1) instead of (2n-1)/(2n+1). This is often
         # called the first published computer bug. It is corrected here.
         a0 = Fraction(-(2 * n - 1), 2 * (2 * n + 1))
+        terms = (a * b for a, b in zip(_coefficients(n), earlier))
 
         # B(2n-1) has a coefficient of 1, so it is what balances the sum.
-        value = -sum(
-            (a * b for a, b in zip(_coefficients(n), earlier)),
-            start=a0,
-        )
+        value = -sum(terms, start=a0)
         earlier.append(value)
         yield value
 
@@ -245,7 +244,9 @@ def _run() -> int:
             if sys.stdout is not None:
                 sys.stdout.flush()
     except KeyboardInterrupt:
-        return 130  # Stop quietly if a long run is interrupted.
+        # Stop quietly if a long run is interrupted, returning the status
+        # that shells conventionally report for this signal.
+        return 128 + signal.SIGINT
     except BrokenPipeError:
         # The reader (such as `head`) has closed the pipe. Point stdout at
         # devnull so that the final flush on exit doesn't fail as well.
