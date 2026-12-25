@@ -1,5 +1,32 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 400 300">
-  <title>The Starry Night, after Van Gogh</title>
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 400 300" role="img" aria-labelledby="title desc">
+  <title id="title">The Starry Night, after Van Gogh</title>
+  <desc id="desc">A swirling night sky with glowing stars and a crescent moon above blue hills, a lamplit village and a tall dark cypress.</desc>
+  <style>
+    @media (prefers-reduced-motion: no-preference) {
+      .f10 { animation: f10 2.4s linear infinite; }
+      .f15 { animation: f15 2.6s linear infinite; }
+      .f17 { animation: f17 3.2s linear infinite; }
+      .f19 { animation: f19 2.8s linear infinite; }
+      .f21 { animation: f21 4.2s linear infinite; }
+      .f22 { animation: f22 4s linear infinite; }
+      .f25 { animation: f25 3.4s linear infinite; }
+      .spin { animation: spin 36s linear infinite; }
+      .counter { animation: spin 52s linear infinite reverse; }
+      .pulse { animation: pulse 4.5s ease-in-out infinite alternate; }
+      .flicker { animation: flicker 2.7s ease-in-out infinite alternate; }
+      .moon-spin { transform-origin: 350px 50px; }
+    }
+    @keyframes f10 { to { stroke-dashoffset: -10; } }
+    @keyframes f15 { to { stroke-dashoffset: -15; } }
+    @keyframes f17 { to { stroke-dashoffset: -17; } }
+    @keyframes f19 { to { stroke-dashoffset: -19; } }
+    @keyframes f21 { to { stroke-dashoffset: -21; } }
+    @keyframes f22 { to { stroke-dashoffset: -22; } }
+    @keyframes f25 { to { stroke-dashoffset: -25; } }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    @keyframes pulse { from { opacity: 0.72; } to { opacity: 1; } }
+    @keyframes flicker { from { opacity: 0.82; } to { opacity: 1; } }
+  </style>
   <defs>
     <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0" stop-color="#080d33"/>
@@ -26,24 +53,32 @@
 
     <!-- Golden star -->
     <g id="star" fill="none" stroke-linecap="round">
-      <circle r="27" fill="url(#glow)"/>
-      <circle r="26.5" stroke="#8fbbd8" stroke-width="1.2" stroke-dasharray="2 8" opacity="0.65"/>
-      <circle r="23" stroke="#4f82c4" stroke-width="2" stroke-dasharray="5 6" opacity="0.7"/>
-      <circle r="19" stroke="#7fb0d6" stroke-width="2.2" stroke-dasharray="7 4" opacity="0.8"/>
-      <circle r="15.5" stroke="#c2dccf" stroke-width="2" stroke-dasharray="5 3.5" opacity="0.9"/>
-      <circle r="12" stroke="#e9e99a" stroke-width="2.6" stroke-dasharray="6 2.5"/>
-      <circle r="8.3" stroke="#f7d046" stroke-width="3" stroke-dasharray="4 2"/>
+      <circle class="pulse" r="28" fill="url(#glow)"/>
+      <g class="counter">
+        <circle r="26.5" stroke="#8fbbd8" stroke-width="1.2" stroke-dasharray="2 8" opacity="0.65"/>
+        <circle r="23" stroke="#4f82c4" stroke-width="2" stroke-dasharray="5 6" opacity="0.7"/>
+        <circle r="19" stroke="#7fb0d6" stroke-width="2.2" stroke-dasharray="7 4" opacity="0.8"/>
+      </g>
+      <g class="spin">
+        <circle r="15.5" stroke="#c2dccf" stroke-width="2" stroke-dasharray="5 3.5" opacity="0.9"/>
+        <circle r="12" stroke="#e9e99a" stroke-width="2.6" stroke-dasharray="6 2.5"/>
+        <circle r="8.3" stroke="#f7d046" stroke-width="3" stroke-dasharray="4 2"/>
+      </g>
       <circle r="5" fill="#fff0a0"/>
       <circle cx="-1" cy="-1" r="2.5" fill="#fffdf0"/>
     </g>
     <!-- Cooler, whiter star -->
     <g id="star-pale" fill="none" stroke-linecap="round">
-      <circle r="25" fill="url(#pale-glow)"/>
-      <circle r="24.5" stroke="#7ba7d6" stroke-width="1.2" stroke-dasharray="2 7" opacity="0.6"/>
-      <circle r="21" stroke="#5d91c8" stroke-width="2" stroke-dasharray="6 5" opacity="0.75"/>
-      <circle r="16.5" stroke="#a9cbd9" stroke-width="2.2" stroke-dasharray="4 4"/>
-      <circle r="12" stroke="#e4f0e6" stroke-width="2.6" stroke-dasharray="7 3"/>
-      <circle r="8" stroke="#eeeb9c" stroke-width="2.8" stroke-dasharray="3.5 2"/>
+      <circle class="pulse" r="26" fill="url(#pale-glow)"/>
+      <g class="counter">
+        <circle r="24.5" stroke="#7ba7d6" stroke-width="1.2" stroke-dasharray="2 7" opacity="0.6"/>
+        <circle r="21" stroke="#5d91c8" stroke-width="2" stroke-dasharray="6 5" opacity="0.75"/>
+        <circle r="16.5" stroke="#a9cbd9" stroke-width="2.2" stroke-dasharray="4 4"/>
+      </g>
+      <g class="spin">
+        <circle r="12" stroke="#e4f0e6" stroke-width="2.6" stroke-dasharray="7 3"/>
+        <circle r="8" stroke="#eeeb9c" stroke-width="2.8" stroke-dasharray="3.5 2"/>
+      </g>
       <circle r="4.5" fill="#fff7c4"/>
       <circle cx="-1" cy="-1" r="2" fill="#ffffff"/>
     </g>
@@ -120,7 +155,7 @@
 
       <!-- Sky currents -->
       <g fill="none" stroke-linecap="round">
-        <g stroke="#2c4c9c" stroke-width="4" stroke-dasharray="14 5">
+        <g class="f19" stroke="#2c4c9c" stroke-width="4" stroke-dasharray="14 5">
           <use href="#upper"/>
           <use href="#upper" y="18"/>
           <use href="#upper" y="46"/>
@@ -138,7 +173,7 @@
           <use href="#middle" x="-5" y="21"/>
           <use href="#middle" x="11" y="62"/>
         </g>
-        <g stroke="#5c86c6" stroke-width="2.4" stroke-dasharray="9 6">
+        <g class="f15" stroke="#5c86c6" stroke-width="2.4" stroke-dasharray="9 6">
           <use href="#upper" y="7"/>
           <use href="#upper" y="31"/>
           <use href="#upper" y="57"/>
@@ -147,19 +182,19 @@
           <use href="#middle" y="55"/>
           <use href="#low" y="-11"/>
         </g>
-        <g stroke="#8fbbd8" stroke-width="3" stroke-dasharray="10 5">
+        <g class="f15" stroke="#8fbbd8" stroke-width="3" stroke-dasharray="10 5">
           <use href="#low"/>
           <use href="#low" y="13"/>
           <use href="#low" y="27" opacity="0.7"/>
         </g>
-        <g stroke="#cfe2df" stroke-width="1.4" stroke-dasharray="6 11" opacity="0.75">
+        <g class="f17" stroke="#cfe2df" stroke-width="1.4" stroke-dasharray="6 11" opacity="0.75">
           <use href="#upper" y="23"/>
           <use href="#middle" y="6"/>
           <use href="#middle" y="35"/>
           <use href="#low" y="6"/>
           <use href="#low" y="20"/>
         </g>
-        <g stroke="#79a58e" stroke-width="1.8" stroke-dasharray="4 17" opacity="0.8">
+        <g class="f21" stroke="#79a58e" stroke-width="1.8" stroke-dasharray="4 17" opacity="0.8">
           <use href="#upper" x="3" y="51"/>
           <use href="#middle" x="8" y="20"/>
           <use href="#middle" x="-6" y="49"/>
@@ -174,12 +209,12 @@
           <use href="#eddy"/>
           <use href="#tail"/>
         </g>
-        <g stroke="#4a7ac0" stroke-width="12" stroke-dasharray="22 3">
+        <g class="f25" stroke="#4a7ac0" stroke-width="12" stroke-dasharray="22 3">
           <use href="#swirl"/>
           <use href="#eddy"/>
           <use href="#tail"/>
         </g>
-        <g stroke="#7ba7d6" stroke-width="2.8" stroke-dasharray="15 4">
+        <g class="f19" stroke="#7ba7d6" stroke-width="2.8" stroke-dasharray="15 4">
           <use href="#swirl" y="-5"/>
           <use href="#swirl" y="5"/>
           <use href="#eddy" y="-5"/>
@@ -187,23 +222,23 @@
           <use href="#tail" y="-6"/>
           <use href="#tail" y="5"/>
         </g>
-        <g stroke="#a9cbd9" stroke-width="1.8" stroke-dasharray="7 8">
+        <g class="f15" stroke="#a9cbd9" stroke-width="1.8" stroke-dasharray="7 8">
           <use href="#swirl" x="4" y="2"/>
           <use href="#swirl" x="-4" y="-2"/>
           <use href="#eddy" x="4" y="1"/>
           <use href="#eddy" x="-4" y="-1"/>
         </g>
-        <g stroke="#e4f0e6" stroke-width="2.6" stroke-dasharray="11 6">
+        <g class="f17" stroke="#e4f0e6" stroke-width="2.6" stroke-dasharray="11 6">
           <use href="#swirl"/>
           <use href="#eddy"/>
           <use href="#tail"/>
         </g>
-        <g stroke="#eeeb9c" stroke-width="1.4" stroke-dasharray="5 12">
+        <g class="f17" stroke="#eeeb9c" stroke-width="1.4" stroke-dasharray="5 12">
           <use href="#swirl" x="2" y="-2"/>
           <use href="#eddy" x="-2" y="2"/>
           <use href="#tail" y="-2"/>
         </g>
-        <g stroke="#1d3a86" stroke-width="1.8" stroke-dasharray="13 9">
+        <g class="f22" stroke="#1d3a86" stroke-width="1.8" stroke-dasharray="13 9">
           <use href="#swirl" y="9"/>
           <use href="#eddy" y="9"/>
           <use href="#tail" y="11"/>
@@ -226,20 +261,25 @@
       <circle cx="126" cy="172" r="7.5" fill="#fffbe2"/>
 
       <!-- Crescent moon -->
-      <circle cx="350" cy="50" r="64" fill="url(#glow)"/>
+      <circle class="pulse" cx="350" cy="50" r="66" fill="url(#glow)"/>
       <g fill="none" stroke-linecap="round">
-        <circle cx="350" cy="50" r="59" stroke="#7ba7d6" stroke-width="1.6" stroke-dasharray="3 9" opacity="0.65"/>
-        <circle cx="350" cy="50" r="53" stroke="#5687c4" stroke-width="2" stroke-dasharray="6 8" opacity="0.7"/>
-        <circle cx="350" cy="50" r="47" stroke="#8cb6cf" stroke-width="2.4" stroke-dasharray="9 6" opacity="0.8"/>
-        <circle cx="350" cy="50" r="41" stroke="#c4d79a" stroke-width="2.8" stroke-dasharray="8 5"/>
-        <circle cx="350" cy="50" r="35" stroke="#f0e27a" stroke-width="4" stroke-dasharray="11 4"/>
-        <circle cx="350" cy="50" r="29" stroke="#f7c838" stroke-width="4.5" stroke-dasharray="8 3"/>
-        <circle cx="350" cy="50" r="23" stroke="#f9da55" stroke-width="5" stroke-dasharray="6 2"/>
+        <g class="counter moon-spin">
+          <circle cx="350" cy="50" r="59" stroke="#7ba7d6" stroke-width="1.6" stroke-dasharray="3 9" opacity="0.65"/>
+          <circle cx="350" cy="50" r="53" stroke="#5687c4" stroke-width="2" stroke-dasharray="6 8" opacity="0.7"/>
+          <circle cx="350" cy="50" r="47" stroke="#8cb6cf" stroke-width="2.4" stroke-dasharray="9 6" opacity="0.8"/>
+        </g>
+        <g class="spin moon-spin">
+          <circle cx="350" cy="50" r="41" stroke="#c4d79a" stroke-width="2.8" stroke-dasharray="8 5"/>
+          <circle cx="350" cy="50" r="35" stroke="#f0e27a" stroke-width="4" stroke-dasharray="11 4"/>
+          <circle cx="350" cy="50" r="29" stroke="#f7c838" stroke-width="4.5" stroke-dasharray="8 3"/>
+          <circle cx="350" cy="50" r="23" stroke="#f9da55" stroke-width="5" stroke-dasharray="6 2"/>
+        </g>
       </g>
       <path d="M347,28 A23,23 0 1 1 330,61 C352,68 366,45 347,28 Z" fill="#ffae22"/>
       <g fill="none" stroke-linecap="round">
         <path d="M358,33 C375,48 367,69 343,69" stroke="#ffe36a" stroke-width="4"/>
         <path d="M361,43 C365,55 358,62 347,63" stroke="#f08a1c" stroke-width="2" stroke-dasharray="5 3"/>
+        <path d="M352,31 C368,40 371,58 360,66" stroke="#fff6b8" stroke-width="1.4" stroke-dasharray="7 3"/>
       </g>
 
       <!-- Mountains, climbing toward the right -->
@@ -275,12 +315,15 @@
         <path fill="#2a4573" d="M149,252 V245 H161 V252 Z M188,240 V234 H198 V240 Z M272,247 V239 H286 V247 Z M341,237 V231 H351 V237 Z M376,250 V242 H390 V250 Z"/>
         <path fill="#4a6fa8" d="M147,246 L155,239 L163,246 Z M186,235 L193,229 L200,235 Z M270,240 L279,233 L288,240 Z M339,232 L346,226 L353,232 Z M374,243 L383,236 L392,243 Z"/>
       </g>
-      <path fill="#ffd34d" d="M153,247 h3 v3 h-3 Z M192,236 h2 v3 h-2 Z M277,241 h3 v4 h-3 Z M345,233 h2 v3 h-2 Z M381,244 h3 v3 h-3 Z"/>
+      <path class="flicker" fill="#ffd34d" d="M153,247 h3 v3 h-3 Z M192,236 h2 v3 h-2 Z M277,241 h3 v4 h-3 Z M345,233 h2 v3 h-2 Z M381,244 h3 v3 h-3 Z"/>
 
       <!-- Village glow -->
       <ellipse cx="190" cy="270" rx="36" ry="22" fill="url(#lamp)"/>
       <ellipse cx="290" cy="273" rx="44" ry="22" fill="url(#lamp)"/>
       <ellipse cx="362" cy="272" rx="36" ry="20" fill="url(#lamp)"/>
+
+      <!-- Chimney smoke, drifting with the wind -->
+      <path class="f10" fill="none" stroke="#a9c4dc" stroke-width="1.8" stroke-linecap="round" stroke-dasharray="6 4" opacity="0.55" d="M195.5,242 C193,235 204,235 202,228 S211,222 215,217 M297.5,244 C295,237 306,236 304,230 S314,225 319,220 M345.5,237 C343,230 354,230 352,224 S361,218 366,214"/>
 
       <!-- Chimneys, tucked behind the roofs -->
       <path fill="#162750" stroke="#0a1430" stroke-width="1" d="M193,243 h5 v12 h-5 Z M295,245 h5 v12 h-5 Z M343,238 h5 v13 h-5 Z"/>
@@ -307,9 +350,9 @@
       <path d="M237,169 L232,219 M165,259 L185,242 M259,263 L285,247 M317,257 L336,239 M137,268 L150,256 M355,269 L373,256" fill="none" stroke="#8fb3dc" stroke-width="1.3" stroke-linecap="round"/>
 
       <!-- Windows and the light they spill -->
-      <path fill="#ffd34d" stroke="#e8861e" stroke-width="1" d="M145,272 h5 v6 h-5 Z M174,264 h7 v8 h-7 Z M189,264 h7 v8 h-7 Z M211,271 h6 v7 h-6 Z M229,264 h5 v9 h-5 Z M245,264 h5 v9 h-5 Z M236,229 h4 v7 h-4 Z M270,269 h7 v7 h-7 Z M291,269 h7 v7 h-7 Z M326,263 h7 v8 h-7 Z M341,263 h6 v8 h-6 Z M370,274 h6 v6 h-6 Z"/>
+      <path class="flicker" fill="#ffd34d" stroke="#e8861e" stroke-width="1" d="M145,272 h5 v6 h-5 Z M174,264 h7 v8 h-7 Z M189,264 h7 v8 h-7 Z M211,271 h6 v7 h-6 Z M229,264 h5 v9 h-5 Z M245,264 h5 v9 h-5 Z M236,229 h4 v7 h-4 Z M270,269 h7 v7 h-7 Z M291,269 h7 v7 h-7 Z M326,263 h7 v8 h-7 Z M341,263 h6 v8 h-6 Z M370,274 h6 v6 h-6 Z"/>
       <path fill="none" stroke="#8a5a1e" stroke-width="0.8" d="M177.5,264 v8 M192.5,264 v8 M273.5,269 v7 M294.5,269 v7 M329.5,263 v8"/>
-      <path fill="none" stroke="#e9a93a" stroke-width="1.5" stroke-linecap="round" opacity="0.7" d="M173,286 h9 M189,287 h8 M269,289 h10 M290,289 h9 M325,288 h9 M229,287 h6"/>
+      <path class="flicker" fill="none" stroke="#e9a93a" stroke-width="1.5" stroke-linecap="round" opacity="0.7" d="M173,286 h9 M189,287 h8 M269,289 h10 M290,289 h9 M325,288 h9 M229,287 h6"/>
 
       <!-- Olive trees -->
       <path d="M-10,310 L-10,272 Q15,252 35,270 Q60,250 95,268 Q110,252 128,270 Q142,276 158,280 Q180,272 200,286 Q230,276 255,288 Q290,274 320,288 Q350,276 372,286 Q388,268 410,272 L410,310 Z" fill="#112927"/>
@@ -317,6 +360,7 @@
         <path stroke="#3d6b52" stroke-width="3" d="M100,273 Q112,258 126,274 M135,286 Q147,274 160,287 M172,287 Q188,276 200,292 M208,290 Q230,278 250,293 M262,291 Q286,277 304,292 M312,292 Q332,281 346,293 M354,289 Q368,277 380,290 M386,279 Q396,270 406,279"/>
         <path stroke="#2a5247" stroke-width="3.5" d="M105,285 Q135,270 160,297 T215,299 T270,301 T325,298 T405,292"/>
         <path stroke="#6d8a5a" stroke-width="1.5" d="M118,279 Q135,274 150,290 M180,295 Q195,285 212,298 M280,296 Q295,284 310,299 M360,297 Q378,283 398,291"/>
+        <path stroke="#7fa3a0" stroke-width="1" d="M140,282 Q149,277 156,284 M222,290 Q233,283 244,292 M330,291 Q338,286 345,294 M388,281 Q396,275 403,282"/>
       </g>
 
       <!-- Cypress -->
