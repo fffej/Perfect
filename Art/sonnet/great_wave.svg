@@ -22,6 +22,7 @@
       .stream { animation: stream 1.8s linear infinite; }
       .stream-face { animation: stream-face 1.5s linear infinite; }
       .glint { animation: glint 6s ease-in-out infinite; }
+      .shimmer { animation: splash 4s ease-in-out -2s infinite; }
     }
     .glint { stroke-dasharray: 26 400; stroke-dashoffset: 26; }
     @keyframes surge { 50% { transform: scale(1.012, 1.018); } }
@@ -85,6 +86,11 @@
       <stop offset="0" stop-color="#061a30" stop-opacity="0.85"/>
       <stop offset="1" stop-color="#061a30" stop-opacity="0"/>
     </radialGradient>
+    <!-- Light showing through the thin water at the top of the wave -->
+    <radialGradient id="glass">
+      <stop offset="0" stop-color="#5fb0ad" stop-opacity="0.65"/>
+      <stop offset="1" stop-color="#5fb0ad" stop-opacity="0"/>
+    </radialGradient>
     <!-- Browning at the edges of old paper -->
     <radialGradient id="age" cx="0.5" cy="0.5" r="0.72">
       <stop offset="0.62" stop-color="#8a6430" stop-opacity="0"/>
@@ -92,9 +98,10 @@
     </radialGradient>
     <!-- Prussian blue -->
     <linearGradient id="deep" x1="0" y1="0" x2="0.3" y2="1">
-      <stop offset="0" stop-color="#2c6aa0"/>
-      <stop offset="0.45" stop-color="#1a4675"/>
-      <stop offset="1" stop-color="#0a203b"/>
+      <stop offset="0" stop-color="#2f74a8"/>
+      <stop offset="0.4" stop-color="#1b4a7c"/>
+      <stop offset="0.75" stop-color="#113256"/>
+      <stop offset="1" stop-color="#081b34"/>
     </linearGradient>
     <linearGradient id="swell" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0" stop-color="#3a719b"/>
@@ -143,7 +150,7 @@
     </filter>
     <!-- A claw of foam: several hooked fingers, each ending in a droplet -->
     <g id="claw">
-      <path d="M-10,3 C-8,-7 4,-11 12,-4 C17,1 18,8 15,14 C14,8 12,5 9,4 C11,8 10,12 7,15 C7,9 5,6 2,5 C3,8 2,11 -1,12 C-1,7 -4,4 -10,3 Z" fill="#f7f1df" stroke="#173a63" stroke-width="0.8" stroke-linejoin="round"/>
+      <path d="M-10,3 C-8,-7 4,-11 12,-4 C17,1 18,8 15,14 C14,8 12,5 9,4 C11,8 10,12 7,15 C7,9 5,6 2,5 C3,8 2,11 -1,12 C-1,7 -4,4 -10,3 Z" fill="url(#foam)" stroke="#173a63" stroke-width="0.8" stroke-linejoin="round"/>
       <path d="M-4,-2 C2,-6 9,-3 12,3" fill="none" stroke="#8fb4cf" stroke-width="0.9" stroke-linecap="round"/>
       <!-- Smaller hooks sprouting from the larger ones -->
       <g fill="#f7f1df" stroke="#173a63" stroke-width="0.5" stroke-linejoin="round">
@@ -157,7 +164,7 @@
     </g>
     <!-- A second, longer-fingered claw, so the foam does not repeat itself -->
     <g id="claw-long">
-      <path d="M-10,2 C-7,-7 3,-10 11,-6 C18,-3 22,4 20,13 C18,7 16,4 12,3 C15,8 14,13 11,18 C11,11 9,7 5,5 C6,9 4,12 1,14 C2,9 0,5 -3,3 C-5,2 -8,1 -10,2 Z" fill="#f7f1df" stroke="#173a63" stroke-width="0.8" stroke-linejoin="round"/>
+      <path d="M-10,2 C-7,-7 3,-10 11,-6 C18,-3 22,4 20,13 C18,7 16,4 12,3 C15,8 14,13 11,18 C11,11 9,7 5,5 C6,9 4,12 1,14 C2,9 0,5 -3,3 C-5,2 -8,1 -10,2 Z" fill="url(#foam)" stroke="#173a63" stroke-width="0.8" stroke-linejoin="round"/>
       <path d="M-3,-3 C4,-6 12,-2 16,4 M-1,0 C3,-1 6,1 8,3" fill="none" stroke="#8fb4cf" stroke-width="0.8" stroke-linecap="round"/>
       <g fill="#f7f1df" stroke="#173a63" stroke-width="0.4">
         <circle cx="21" cy="17" r="1.1"/><circle cx="12" cy="22" r="0.9"/><circle cx="2" cy="18" r="0.7"/><circle cx="24" cy="8" r="0.6"/>
@@ -203,7 +210,7 @@
     <path d="M178,227 C213,216 236,199 251,176 Q253,173.5 256,175 Q259,173 261,176 C276,199 303,217 344,227 Z" fill="url(#fuji)" stroke="#10243d" stroke-width="0.6"/>
     <path d="M240,191 L251,176 Q253,173.5 256,175 Q259,173 261,176 L273,192 L267,189 L265,197 L260,188 L256,198 L252,189 L247,195 L246,188 Z" fill="#fbf7ea"/>
     <path d="M259,177 L273,192 L267,189 L265,197 L262,187 Z" fill="#cfd8da"/>
-    <path d="M247,195 L242,204 M256,198 L255,209 M265,197 L271,206" stroke="#e8e4d6" stroke-width="0.7" stroke-linecap="round" opacity="0.7"/>
+    <path d="M247,195 L242,204 M256,198 L255,209 M265,197 L271,206 M240,191 L233,199 M273,192 L280,200" stroke="#e8e4d6" stroke-width="0.7" stroke-linecap="round" opacity="0.7"/>
     <path d="M250,200 C240,209 228,216 214,221 M262,201 C274,212 290,219 310,223" fill="none" stroke="#10243d" stroke-width="0.6" stroke-linecap="round" opacity="0.45"/>
     <!-- Pale light along the windward slope -->
     <path d="M190,223 C216,213 233,200 242,189" fill="none" stroke="#b9d0dc" stroke-width="0.7" stroke-linecap="round" opacity="0.6"/>
@@ -260,6 +267,7 @@
             <path d="M104,246 C90,212 89,170 107,138"/>
             <path d="M128,222 C178,262 270,256 400,236"/>
           </g>
+          <ellipse cx="160" cy="54" rx="84" ry="40" fill="url(#glass)" stroke="none"/>
           <g stroke="#4f87b0" stroke-width="3">
             <path d="M6,218 C14,142 56,86 122,62"/>
             <path d="M38,250 C38,184 60,128 106,96"/>
@@ -483,6 +491,8 @@
           <path d="M140,267 C124,252 112,238 104,224"/>
           <path d="M160,268 C142,262 130,252 120,240"/>
         </g>
+        <!-- Broken reflections of the near hull in the water -->
+        <path class="shimmer" d="M252,277 h14 M276,275 h22 M308,276 h9 M326,272 h19 M352,266 h12 M370,260 h10" fill="none" stroke="#d1ab72" stroke-width="1.1" stroke-linecap="round" opacity="0.45"/>
         <use href="#swell-foam" transform="translate(0,3.5)" fill="#061a30" opacity="0.45"/>
         <use href="#swell-foam" fill="url(#foam)" stroke="#173a63" stroke-width="0.8" stroke-linejoin="round"/>
         <path d="M64,229 C75,223 84,213 94,208 C105,213 112,222 120,229" fill="none" stroke="#8fb4cf" stroke-width="1.1" stroke-linecap="round"/>
