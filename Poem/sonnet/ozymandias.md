@@ -44,10 +44,11 @@ The lone and level sands stretch far away.”
 | 6 | *read* | understood (past tense, said “red”) |
 | 7 | *yet* | still |
 | 7 | *survive* | continue to exist; also *outlive* |
+| 7 | *stamped* | pressed or carved into |
 | 8 | *mocked* | imitated or copied; also ridiculed |
 | 8 | *fed* | nourished |
 | 9 | *pedestal* | the base on which a statue stands |
-| 10 | *Ozymandias* | a Greek name for the pharaoh Ramesses II (often said *oz-ee-MAN-dee-us*, with the last two syllables run together here to fit the rhythm) |
+| 10 | *Ozymandias* | a Greek form of a royal name of the pharaoh Ramesses II (to keep the rhythm, say *oz-ee-MAN-dyus*) |
 | 11 | *ye Mighty* | you powerful people, especially rulers |
 | 12 | *Nothing beside* | nothing else |
 | 12 | *decay* | decayed remains |
@@ -64,7 +65,7 @@ The lone and level sands stretch far away.”
 <details>
 <summary>Check your sketch</summary>
 
-Two legs still stand in the desert, with no torso above them. Near them lies the face, shattered and half sunk in the sand. The pedestal and its inscription also survive.
+Two legs still stand in the desert, with no torso above them. Near them lies the face, shattered and half sunk in the sand. The pedestal and its inscription also survive. Around them there is only sand.
 
 </details>
 
@@ -119,11 +120,15 @@ The grammar here is famously knotted. Take it one step at a time:
 <details>
 <summary>Untie the knot</summary>
 
-The frown, lip and sneer do the telling. Read *survive* as “outlive”, and line 8 supplies what is outlived: the hand and the heart. *Them* means the passions. In plainer order:
+1. The frown, lip and sneer do the telling.
+2. The passions outlive the hand and the heart. (*Them* in line 8 means the passions.)
+3. The hand is the sculptor’s. The heart is usually taken to be the king’s, nourishing his own pride and scorn.
+
+In plainer order:
 
 > The frown, lip and sneer show that the sculptor understood those passions well. The passions, stamped on lifeless stone, have outlived both the hand that mocked them and the heart that fed them.
 
-The hand is the sculptor’s. The heart is usually taken to be the king’s, nourishing his own pride and scorn. Both men are gone, but the sneer remains.
+Both men are gone, but the sneer remains.
 
 “Mocked” matters here: in faithfully copying his ruler, the sculptor may also have been ridiculing him. The king may have ordered an image of command and received a portrait of arrogance.
 
@@ -136,13 +141,13 @@ The hand is the sculptor’s. The heart is usually taken to be the king’s, nou
 <details>
 <summary>One way to answer</summary>
 
-The king means that rivals should despair of ever equalling his works. Among the ruins, the words suggest that the rivals’ own works will fare no better. The inscription has not changed, but its surroundings have reversed its force.
+The king means that rivals should despair of ever equalling his works, so a reader might lean on “my Works”. Among the ruins, the weight may shift to “despair”: the rivals’ own works will fare no better. The inscription has not changed, but its surroundings have reversed its force.
 
 </details>
 
 ### The last three lines
 
-The grandest claim in the poem is followed at once by its barest statement: “Nothing beside remains.” Read to the end of the poem. Where do you stop, and where are you carried on?
+The grandest claim in the poem is followed at once by its barest statement: “Nothing beside remains.” Read from there to the end. Where do you stop, and where are you carried on?
 
 <details>
 <summary>One way to answer</summary>
@@ -195,7 +200,7 @@ The scheme is *ABABACDCEDEFEF*:
 | E | 9, 11, 13 | *appear, despair, bare* |
 | F | 12, 14 | *decay, away* |
 
-*Stone* / *frown* and *appear* / *despair* are approximate rhymes.
+*Stone* / *frown* is an approximate rhyme, as is *appear* with *despair* and *bare*.
 
 </details>
 
