@@ -17,7 +17,7 @@ too soon, too hot, I drank mine down.
 The yard came back in streaks and drops:
 the gate, the bin, next door's one light.
 The kettle, talked out for the night,
-still clicked behind me, down to stops.
+just clicked, with longer, longer stops.
 The other mug was yours. I stood
 and held it till the heat was good
 and gone.
