@@ -23,6 +23,7 @@
 #include <stddef.h>
 #include <stdint.h>
 #include <stdio.h>
+#include <stdlib.h>
 #include <string.h>
 
 #define ARRAY_LEN(a) (sizeof (a) / sizeof (a)[0])
@@ -30,6 +31,8 @@
 _Static_assert(sizeof(float) == sizeof(uint32_t), "float must be 32 bits");
 _Static_assert(FLT_RADIX == 2 && FLT_MANT_DIG == 24 && FLT_MAX_EXP == 128,
                "float must be IEEE 754 binary32");
+
+typedef float (*rsqrt_fn)(float);
 
 /* A positive float's bit pattern is roughly a scaled and offset log2 of its
  * value. Halving and negating that logarithm, with the magic constant
@@ -47,9 +50,10 @@ static inline float initial_guess(float x, uint32_t magic)
     return y;
 }
 
-/* The original: a first guess followed by one Newton-Raphson step. In exact
- * arithmetic this step never yields more than 1/sqrt(x), whatever positive
- * guess it starts from, so the errors lean to one side. */
+/* The original: a first guess followed by one Newton-Raphson step on
+ * f(y) = 1/(y*y) - x. In exact arithmetic this step never yields more than
+ * 1/sqrt(x), whatever positive guess it starts from, so the errors lean to
+ * one side. */
 static inline float classic_rsqrt(float x)
 {
     const float y = initial_guess(x, UINT32_C(0x5f3759df));
@@ -75,7 +79,7 @@ static inline float library_rsqrt(float x)
 /* The functions to compare. Both reports below are driven by this table. */
 static const struct variant {
     const char *name;
-    float (*rsqrt)(float);
+    rsqrt_fn rsqrt;
 } variants[] = {
     {"classic", classic_rsqrt},
     {"tuned", tuned_rsqrt},
@@ -99,6 +103,7 @@ static void print_samples(void)
 {
     static const float inputs[] = {0.01F, 0.25F, 1.0F, 2.0F, 4.0F, 100.0F};
 
+    printf("Signed relative error at sample inputs:\n");
     printf("%8s %12s", "x", "exact");
     for (size_t v = 0; v < ARRAY_LEN(variants); v++) {
         printf(" %8s error", variants[v].name);
@@ -133,7 +138,7 @@ struct error_stats {
  *
  * The mean gives each float equal weight. Floats are twice as dense in [1, 2)
  * as in [2, 4), so this differs from a mean over evenly spaced values of x. */
-static struct error_stats measure_errors(float (*rsqrt)(float))
+static struct error_stats measure_errors(rsqrt_fn rsqrt)
 {
     struct error_stats stats = {
         .lowest = INFINITY,
@@ -184,5 +189,11 @@ int main(void)
     print_samples();
     print_error_summaries();
 
-    return 0;
+    /* Report a failed write, such as to a full disk, to the caller. */
+    if (fflush(stdout) == EOF || ferror(stdout)) {
+        perror("stdout");
+        return EXIT_FAILURE;
+    }
+
+    return EXIT_SUCCESS;
 }
