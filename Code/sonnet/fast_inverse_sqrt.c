@@ -115,7 +115,11 @@ static double relative_error(float approx, float x)
 
 static void print_samples(void)
 {
-    static const float inputs[] = {0.01F, 0.25F, 1.0F, 2.0F, 4.0F, 100.0F};
+    /* Spread over many orders of magnitude, to show that the accuracy does
+     * not depend on the size of the input. */
+    static const float inputs[] = {
+        1e-20F, 0.01F, 0.5F, 1.0F, 2.0F, 100.0F, 1e20F
+    };
 
     printf("Signed relative error at sample inputs:\n");
     printf("%8s %12s", "x", "exact");
@@ -127,7 +131,7 @@ static void print_samples(void)
     for (size_t i = 0; i < ARRAY_LEN(inputs); i++) {
         const float x = inputs[i];
 
-        printf("%8g %12.6f", x, reference_rsqrt(x));
+        printf("%8g %12.6g", x, reference_rsqrt(x));
         for (size_t v = 0; v < ARRAY_LEN(variants); v++) {
             const float approx = variants[v].rsqrt(x);
 
