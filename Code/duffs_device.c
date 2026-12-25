@@ -3,16 +3,16 @@
  *
  * duff_copy() copies `count` shorts from `from` to `to`, unrolled UNROLL ways.
  * A switch on count % UNROLL jumps into the middle of a do-while loop. The
- * first pass copies the remainder (or a full UNROLL if the remainder is zero),
- * and every later pass copies a full UNROLL. The source and destination ranges
- * must not overlap; `restrict` promises this.
+ * first pass copies the remainder (or a full UNROLL when the remainder is
+ * zero), and every later pass copies a full UNROLL. The source and destination
+ * ranges must not overlap; `restrict` promises this.
  *
  * The test runs every length in [0, MAX_LEN], from every source offset in
  * [0, UNROLL), to every destination offset in [0, UNROLL). That is
  * UNROLL * (MAX_LEN + 1) * UNROLL cases.
  *
- *   - The destination lives in a heap buffer surrounded by sentinel words. Any
- *     write outside the destination range but inside the buffer is caught by
+ *   - The destination lives in a heap buffer surrounded by sentinel words.
+ *     Writes outside the destination range but inside the buffer are caught by
  *     value checks. Writes outside the buffer are caught by AddressSanitizer.
  *   - Source values are all distinct, so a copy from the wrong place fails.
  *   - Each source is its own heap block of exactly soff + n shorts, so any
@@ -169,8 +169,10 @@ static bool source_intact(const short *src, size_t n, const copy_case *c)
  * values at indices c->soff .. c->soff + c->n - 1. */
 static bool destination_ok(const short *buf, size_t head, const copy_case *c)
 {
+    const size_t end = head + c->n;
+
     for (size_t i = 0; i < BUF_LEN; i++) {
-        if (i >= head && i < head + c->n) {
+        if (i >= head && i < end) {
             const size_t k = i - head;
             const short expected = source_value(c->soff + k);
             if (buf[i] != expected) {
