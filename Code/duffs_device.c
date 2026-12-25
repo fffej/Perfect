@@ -3,7 +3,7 @@
  *
  * duff_copy(to, from, count) copies `count` shorts, unrolled UNROLL ways. A
  * switch on count % UNROLL jumps into the middle of a do-while loop. The first
- * pass copies the remainder (or a full UNROLL if the remainder is zero). Every
+ * pass copies the remainder, or a full UNROLL if the remainder is zero. Every
  * later pass copies a full UNROLL. `to` and `from` must not overlap, as the
  * `restrict` qualifiers promise.
  *
@@ -202,7 +202,7 @@ static void duff_copy(short *restrict to, const short *restrict from, size_t cou
 {
     /* A zero count must return early. Otherwise the zero remainder would
      * enter at case 0 and copy a full UNROLL, and the pass counter would
-     * wrap around below. */
+     * wrap to SIZE_MAX. */
     if (count == 0)
         return;
 
@@ -287,10 +287,10 @@ static void write_before_dst(short *restrict to, const short *restrict from, siz
     to[-1] = CLOBBER;
 }
 
-/* Mutant: changes its own source after copying. The destination is correct, so
- * only the source re-check can catch it. Wrong exactly when count >= 1, since
- * only then is from[0] a copied source short. The new value is not a source
- * value (it is off the source progression mod SRC_STEP), so the re-check sees
+/* Mutant: changes its first copied source short after copying. The destination
+ * is correct, so only the source re-check can catch it. Wrong exactly when
+ * count >= 1, since only then does from[0] point at a copied source short. The
+ * new value differs from the expected one at that index, so the re-check sees
  * it. The source block is allocated non-const, so writing through the cast
  * pointer is defined. */
 static void write_into_source(short *restrict to, const short *restrict from, size_t count)
@@ -510,6 +510,14 @@ static size_t run_self_checks(const mutant *mutants, size_t count)
 
 int main(void)
 {
+    /* Without AddressSanitizer, source overreads go unseen, so a pass would
+     * prove less than it claims. Refuse to run rather than report a false pass. */
+    if (!HAVE_ASAN) {
+        fprintf(stderr, "error: build with -fsanitize=address; without it, "
+                        "source overreads go undetected and a pass means nothing\n");
+        return EXIT_FAILURE;
+    }
+
     static const mutant mutants[] = {
         { "drop_last_short",              drop_last_short,              rejected_when_data_copied      },
         { "drop_partial_pass",            drop_partial_pass,            rejected_when_remainder        },
@@ -519,14 +527,6 @@ int main(void)
         { "write_before_dst",             write_before_dst,             always_rejected                },
         { "write_into_source",            write_into_source,            rejected_when_data_copied      },
     };
-
-    /* Without AddressSanitizer, source overreads go unseen, so a pass would
-     * prove less than it claims. Refuse to run rather than report a false pass. */
-    if (!HAVE_ASAN) {
-        fprintf(stderr, "error: build with -fsanitize=address; without it, "
-                        "source overreads go undetected and a pass means nothing\n");
-        return EXIT_FAILURE;
-    }
 
     /* A harness that cannot tell broken copies apart says nothing about
      * duff_copy, so the real run is skipped if any self-check fails. */
