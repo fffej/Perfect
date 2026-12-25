@@ -21,6 +21,14 @@ Lovelace's B1, B3, B5, ... are the numbers now usually called B2, B4, B6, ...
 This program uses her labels unless you ask for --modern ones. Her table
 computes B7, the fourth number printed here.
 
+Running the program with no arguments does the same as this:
+
+>>> main([])
+B1 = 1/6
+B3 = -1/30
+B5 = 1/42
+B7 = -1/30
+
 Running `python3 <this file> --working 2` does the same as this:
 
 >>> main(["--working", "2"])
@@ -101,7 +109,8 @@ def note_g(how_many: int) -> list[Fraction]:
     True
 
     Their denominators also obey the von Staudt-Clausen theorem. The one for
-    modern B(m) is the product of the primes p for which p-1 divides m:
+    modern B(m), with m even, is the product of the primes p for which p-1
+    divides m:
 
     >>> primes = [p for p in range(2, 42) if all(p % d for d in range(2, p))]
     >>> all(
@@ -354,12 +363,6 @@ def main(argv: Sequence[str] | None = None) -> None:
     """Print Bernoulli numbers, taking arguments from `argv` or the command line.
 
     Each number is printed as soon as it has been computed.
-
-    >>> main([])
-    B1 = 1/6
-    B3 = -1/30
-    B5 = 1/42
-    B7 = -1/30
 
     With the working shown, a blank line separates one number from the next.
     The short options can be combined:
