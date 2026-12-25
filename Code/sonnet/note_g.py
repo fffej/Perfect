@@ -1,3 +1,4 @@
+#!/usr/bin/env python3
 """Ada Lovelace's Note G (1843): Bernoulli numbers on the Analytical Engine."""
 
 from __future__ import annotations
@@ -41,8 +42,10 @@ def _bernoulli_numbers() -> Iterator[Fraction]:
 
         A0 = -1/2 * (2n-1)/(2n+1)
 
-    and the other coefficients come from `_coefficients`. Fractions keep the
-    results exact, with no floating-point rounding.
+    and the other coefficients come from `_coefficients`. For example, when
+    n = 2 the relation is 0 = -3/10 + 2*(1/6) + B3, so B3 = -1/30.
+
+    Fractions keep the results exact, with no floating-point rounding.
     """
     earlier: list[Fraction] = []
     for n in count(1):
@@ -55,8 +58,8 @@ def _bernoulli_numbers() -> Iterator[Fraction]:
 
         # B(2n-1) has a coefficient of 1, so it is what balances the sum.
         value = -sum(known_terms, start=a0)
-        yield value
         earlier.append(value)
+        yield value
 
 
 def _coefficients(n: int) -> Iterator[Fraction]:
@@ -126,11 +129,14 @@ def main(argv: Sequence[str] | None = None) -> None:
 
     Each number is printed as soon as it has been computed.
 
-    >>> main(["4"])
+    >>> main([])
     B1 = 1/6
     B3 = -1/30
     B5 = 1/42
     B7 = -1/30
+    >>> main(["2"])
+    B1 = 1/6
+    B3 = -1/30
     >>> main(["0"])
     """
     parser = argparse.ArgumentParser(description=__doc__)
