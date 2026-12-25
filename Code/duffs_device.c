@@ -41,10 +41,10 @@
 enum {
     UNROLL      = 8,
     MAX_LEN     = 40,                               /* largest count tested */
-    GUARD       = 8,                                /* sentinel shorts before dst[0], at minimum */
+    GUARD       = 8,                                /* minimum sentinel shorts before dst[0] */
     MAX_HEAD    = GUARD + UNROLL - 1,               /* largest index of dst[0] within buf */
     SRC_LIMIT   = UNROLL - 1 + MAX_LEN,             /* source indices are below this */
-    BUF_LEN     = MAX_HEAD + MAX_LEN + GUARD,       /* leading guard, copy, trailing guard */
+    BUF_LEN     = MAX_HEAD + MAX_LEN + GUARD,       /* guard, copy area, trailing guard */
     MAX_REPORTS = 20,                               /* mismatches printed per suite */
     WHY_LEN     = 128,                              /* room for one failure description */
 
@@ -175,7 +175,7 @@ static void duff_copy(short *restrict to, const short *restrict from, size_t cou
 
     /* Number of passes, counting a partial pass as one. Computed this way
      * rather than as (count + UNROLL - 1) / UNROLL, which can overflow. */
-    size_t passes = count / UNROLL + (rem != 0);
+    size_t passes = count / UNROLL + (rem ? 1 : 0);
 
     switch (rem) {
     case 0:
