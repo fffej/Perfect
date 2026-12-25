@@ -237,16 +237,28 @@ def main(argv: Sequence[str] | None = None) -> None:
     B2 = 1/6
     B4 = -1/30
     >>> main(["0"])
+
+    The equals signs line up when the labels differ in length:
+
+    >>> main(["6"])
+    B1  = 1/6
+    B3  = -1/30
+    B5  = 1/42
+    B7  = -1/30
+    B9  = 5/66
+    B11 = -691/2730
     """
     args = _build_parser().parse_args(argv)
 
     first_index = 2 if args.modern else 1
     indices = range(first_index, first_index + 2 * args.how_many, 2)
+    # Pad every index to the width of the largest one.
+    width = len(str(indices[-1])) if indices else 0
     with _unlimited_int_digits():
         # The finite range goes first so that zip stops without computing
         # one number too many.
         for index, value in zip(indices, _bernoulli_numbers()):
-            print(f"B{index} = {value}", flush=True)
+            print(f"B{index:<{width}} = {value}", flush=True)
 
 
 def _run() -> int:
