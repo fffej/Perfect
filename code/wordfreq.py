@@ -2,7 +2,7 @@ import re
 import sys
 from collections import Counter
 
-WORD_PATTERN = re.compile(r"[^\W_]+(?:'[^\W_]+)*")
+WORD_PATTERN = re.compile(r"[a-z0-9]+(?:'[a-z0-9]+)*")
 TOP_N = 10
 
 
@@ -18,11 +18,14 @@ def main():
     if len(sys.argv) != 2:
         sys.exit(f"usage: {sys.argv[0]} FILE")
 
-    with open(sys.argv[1], encoding="utf-8", errors="replace") as f:
-        counts = count_words(f.read())
+    try:
+        with open(sys.argv[1], encoding="utf-8", errors="replace") as f:
+            counts = count_words(f.read())
+    except OSError as e:
+        sys.exit(f"error: {e}")
 
     for word, count in top_words(counts, TOP_N):
-        print(word, count)
+        print(f"{word} {count}")
 
 
 if __name__ == "__main__":
