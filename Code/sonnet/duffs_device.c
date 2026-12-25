@@ -1,6 +1,6 @@
 /*
- * Duff's device (Tom Duff, 1983) unrolls a loop and uses a switch to jump into
- * the middle of it, handling the remainder without a second loop. This is legal
+ * Duff's device (Tom Duff, 1983) is an unrolled loop with a switch that jumps
+ * into the middle of it, so the remainder needs no second loop. This is legal
  * because a case label may appear inside a statement nested within its switch,
  * including the body of a loop.
  *
@@ -84,11 +84,6 @@ static bool check_length(size_t len)
 {
     assert(len <= MAX_LEN);
 
-    short actual[BUF_LEN];
-    short expected[BUF_LEN];
-    for (size_t i = 0; i < BUF_LEN; i++)
-        actual[i] = expected[i] = SENTINEL;
-
     /* An exact-size allocation lets a sanitizer catch out-of-bounds reads.
      * An empty copy has no source data, so `source` stays null, which also
      * checks that duff_copy does not use it. */
@@ -100,6 +95,11 @@ static bool check_length(size_t len)
             return false;
         }
     }
+
+    short actual[BUF_LEN];
+    short expected[BUF_LEN];
+    for (size_t i = 0; i < BUF_LEN; i++)
+        actual[i] = expected[i] = SENTINEL;
 
     /* Distinct values expose misplaced or repeated elements. */
     for (size_t i = 0; i < len; i++)
