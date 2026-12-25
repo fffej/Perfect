@@ -52,6 +52,8 @@ static_assert(FLT_RADIX == 2 && FLT_MANT_DIG == 24 && FLT_MAX_EXP == 128,
 static_assert(FLT_EVAL_METHOD == 0,
               "float arithmetic must not use extended precision");
 
+#define ARRAY_SIZE(a) (sizeof(a) / sizeof((a)[0]))
+
 /* Magic constant for the initial guess. Override with -DRSQRT_MAGIC=... */
 #ifndef RSQRT_MAGIC
 #define RSQRT_MAGIC UINT32_C(0x5f3759df)
@@ -141,12 +143,12 @@ static bool check_special_cases(void)
 {
     bool ok = true;
 
-    ok &= expect(isnan(Q_rsqrt(NAN)),        "Q_rsqrt(NaN) is not NaN");
-    ok &= expect(isnan(Q_rsqrt(-1.0F)),      "Q_rsqrt(-1) is not NaN");
-    ok &= expect(isnan(Q_rsqrt(-INFINITY)),  "Q_rsqrt(-inf) is not NaN");
-    ok &= expect(Q_rsqrt(0.0F) == INFINITY,  "Q_rsqrt(+0) is not +inf");
-    ok &= expect(Q_rsqrt(-0.0F) == INFINITY, "Q_rsqrt(-0) is not +inf");
-    ok &= expect(Q_rsqrt(INFINITY) == 0.0F,  "Q_rsqrt(+inf) is not 0");
+    ok = expect(isnan(Q_rsqrt(NAN)),        "Q_rsqrt(NaN) is not NaN")        && ok;
+    ok = expect(isnan(Q_rsqrt(-1.0F)),      "Q_rsqrt(-1) is not NaN")         && ok;
+    ok = expect(isnan(Q_rsqrt(-INFINITY)),  "Q_rsqrt(-inf) is not NaN")       && ok;
+    ok = expect(Q_rsqrt(0.0F) == INFINITY,  "Q_rsqrt(+0) is not +inf")        && ok;
+    ok = expect(Q_rsqrt(-0.0F) == INFINITY, "Q_rsqrt(-0) is not +inf")        && ok;
+    ok = expect(Q_rsqrt(INFINITY) == 0.0F,  "Q_rsqrt(+inf) is not 0")         && ok;
 
     return ok;
 }
@@ -157,11 +159,10 @@ static void print_samples(void)
     static const float samples[] = {
         0.01F, 0.25F, 1.0F, 2.0F, 4.0F, 100.0F, 1.0e6F
     };
-    const size_t n = sizeof samples / sizeof samples[0];
 
     printf("%12s %14s %14s %12s\n",
            "x", "Q_rsqrt(x)", "1/sqrt(x)", "rel. error");
-    for (size_t k = 0; k < n; k++) {
+    for (size_t k = 0; k < ARRAY_SIZE(samples); k++) {
         const float  x      = samples[k];
         const double approx = Q_rsqrt(x);
         const double exact  = exact_rsqrt((double)x);
