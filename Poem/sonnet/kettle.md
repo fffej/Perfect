@@ -10,6 +10,6 @@ and rubbed away the yard, the rain.
 I drowned the teabag, watched it bleed
 from amber into saddle brown,
 then laced my fingers round the mug,
-that stout, warm, chipped, familiar mug,
-with nowhere I would rather be,
-and drank the morning slowly down.
+the squat one with the chipped blue lip,
+with nowhere else I'd rather be,
+and drank the morning, sip by sip.
