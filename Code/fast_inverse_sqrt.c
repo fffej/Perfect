@@ -4,11 +4,12 @@
  * Computes 1/sqrt(x) by reinterpreting the bits of a float as an integer to
  * get a rough initial guess, then refining it with one Newton-Raphson step.
  * The worst-case relative error is about 0.175%. main() verifies this by
- * testing every positive normal float (about 2^31 values, so expect a few
- * seconds of runtime).
+ * testing every positive normal float (about 2^31 values, so expect tens of
+ * seconds at -O2).
  *
  * Requires C11 and IEEE 754 binary32 floats (checked at compile time).
- * Link with -lm.
+ *
+ * Build: cc -std=c11 -O2 -Wall -Wextra -o rsqrt rsqrt.c -lm
  */
 #include <float.h>
 #include <math.h>
@@ -22,8 +23,8 @@ _Static_assert(sizeof(float) == sizeof(uint32_t), "float must be 32 bits");
 _Static_assert(FLT_RADIX == 2 && FLT_MANT_DIG == 24 && FLT_MAX_EXP == 128,
                "float must be IEEE 754 binary32");
 
-#define RSQRT_MAGIC 0x5f3759dfU
-#define MAX_REL_ERR 2.0e-3  /* documented bound, with headroom over ~1.75e-3 */
+#define RSQRT_MAGIC  UINT32_C(0x5f3759df)
+#define MAX_REL_ERR  2.0e-3   /* documented bound, with headroom over ~1.75e-3 */
 
 static uint32_t float_to_bits(float f)
 {
@@ -60,12 +61,13 @@ static float Q_rsqrt(float x)
         return 0.0F;
 
     const float half = 0.5F * x;
-    uint32_t i = RSQRT_MAGIC - (float_to_bits(x) >> 1);  /* magic initial guess */
-    float y = bits_to_float(i);
+    const uint32_t i = RSQRT_MAGIC - (float_to_bits(x) >> 1);  /* magic initial guess */
+    const float y = bits_to_float(i);
 
-    return y * (1.5F - half * y * y);                    /* one Newton-Raphson step */
+    return y * (1.5F - half * y * y);                          /* one Newton-Raphson step */
 }
 
+/* Signed relative error of approx against the exact value, computed in double. */
 static double rel_error(float x, float approx)
 {
     const double exact = 1.0 / sqrt((double)x);
@@ -91,31 +93,35 @@ int main(void)
 
     /*
      * Exhaustive sweep over all positive normal floats. Their bit patterns
-     * are contiguous from FLT_MIN to FLT_MAX, so iterating over the bits
+     * are contiguous from FLT_MIN to FLT_MAX, so stepping through the bits
      * visits each one exactly once. Subnormals, infinity, and NaN are
      * excluded.
      *
-     * The loop bound is inclusive, so it must not be a uint32_t that could
-     * wrap. FLT_MAX's bit pattern is below 0xFFFFFFFF, so b <= last is safe
-     * here, but the loop is kept as-is for clarity.
+     * The loop breaks after testing `last` rather than using `b <= last`,
+     * so it cannot wrap even if `last` were ever 0xFFFFFFFF.
      */
     const uint32_t first = float_to_bits(FLT_MIN);
     const uint32_t last  = float_to_bits(FLT_MAX);
 
-    double max_rel = 0.0;
-    float  worst_x = 0.0F;
+    double max_rel      = 0.0;
+    float  worst_x      = 0.0F;
     float  worst_approx = 0.0F;
 
-    for (uint32_t b = first; b <= last; b++) {
+    uint32_t b = first;
+    for (;;) {
         const float  x      = bits_to_float(b);
         const float  approx = Q_rsqrt(x);
         const double rel    = fabs(rel_error(x, approx));
 
         if (rel > max_rel) {
-            max_rel    = rel;
-            worst_x    = x;
+            max_rel      = rel;
+            worst_x      = x;
             worst_approx = approx;
         }
+
+        if (b == last)
+            break;
+        b++;
     }
 
     printf("\nmax relative error over all positive normal floats: %.4e (%.4f%%)\n",
