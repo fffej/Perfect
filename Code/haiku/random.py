@@ -44,8 +44,10 @@ class Moon:
     size: int
 
     def __post_init__(self) -> None:
-        if not isinstance(self.name, str) or not self.name:
-            raise ValueError(f"name must be a non-empty string, got {self.name!r}")
+        if not isinstance(self.name, str):
+            raise TypeError(f"name must be a str, got {type(self.name).__name__}")
+        if not self.name:
+            raise ValueError("name must be a non-empty string")
         if self.mood not in MOODS:
             raise ValueError(f"mood must be one of {MOODS}, got {self.mood!r}")
         _require_int(self.size, "size")
@@ -86,9 +88,9 @@ def format_moons(moons: Sequence[Moon]) -> str:
 
 def main(count: int = DEFAULT_COUNT, rng: random.Random | None = None) -> None:
     """Print `count` random moons, separated by blank lines."""
-    text = format_moons(make_moons(count, rng))
-    if text:
-        print(text)
+    moons = make_moons(count, rng)
+    if moons:
+        print(format_moons(moons))
 
 
 def _non_negative_int(value: str) -> int:
@@ -122,12 +124,13 @@ def _build_parser() -> argparse.ArgumentParser:
     return parser
 
 
-def _cli(argv: Sequence[str] | None = None) -> None:
-    """Parse command-line arguments and print the requested moons."""
+def _cli(argv: Sequence[str] | None = None) -> int:
+    """Parse command-line arguments, print the requested moons, and return an exit status."""
     args = _build_parser().parse_args(argv)
     # random.Random(None) seeds from OS entropy, so no branch is needed.
     main(args.count, random.Random(args.seed))
+    return 0
 
 
 if __name__ == "__main__":
-    _cli()
+    raise SystemExit(_cli())
