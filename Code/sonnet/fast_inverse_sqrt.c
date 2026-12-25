@@ -16,8 +16,9 @@
  *
  * Errors are relative. Signed errors are positive when the result is too large
  * and negative when it is too small. The summaries also express the worst error
- * as a number of accurate bits, -log2(worst). The last digits can vary with
- * the compiler and its options, for example if it uses fused multiply-add.
+ * as a number of accurate bits, -log2(worst), shown as inf if no error was
+ * measured. The last digits can vary with the compiler and its options, for
+ * example if it uses fused multiply-add.
  *
  * For illustration: on modern hardware, 1.0f / sqrtf(x) or a dedicated
  * reciprocal square root estimate instruction is usually the better choice.
@@ -49,7 +50,8 @@
 #define EXIT_USAGE 2
 
 _Static_assert(sizeof(float) == sizeof(uint32_t), "float must be 32 bits");
-_Static_assert(FLT_RADIX == 2 && FLT_MANT_DIG == 24 && FLT_MAX_EXP == 128,
+_Static_assert(FLT_RADIX == 2 && FLT_MANT_DIG == 24 &&
+               FLT_MIN_EXP == -125 && FLT_MAX_EXP == 128,
                "float must be IEEE 754 binary32");
 
 typedef float (*rsqrt_fn)(float);
@@ -230,13 +232,20 @@ static bool looks_like_option(const char *text)
     return text[0] == '-' && end == text;
 }
 
-static void report_bad_input(const char *text)
+/* Like parse_input, but also describes the problem with a rejected string. */
+static bool read_input(const char *text, float *x)
 {
+    if (parse_input(text, x)) {
+        return true;
+    }
+
     const char *problem = looks_like_option(text)
         ? "unknown or misused option"
         : "not a positive, normal, finite float";
 
     fprintf(stderr, "%s: '%s'\n", problem, text);
+
+    return false;
 }
 
 struct error_stats {
@@ -354,8 +363,7 @@ static bool print_given_samples(int count, char **texts)
     for (int i = 0; i < count; i++) {
         float unused;
 
-        if (!parse_input(texts[i], &unused)) {
-            report_bad_input(texts[i]);
+        if (!read_input(texts[i], &unused)) {
             all_valid = false;
         }
     }
@@ -365,8 +373,11 @@ static bool print_given_samples(int count, char **texts)
 
     print_sample_header();
     for (int i = 0; i < count; i++) {
-        /* Safe to convert directly: every input was checked above. */
-        print_sample(strtof(texts[i], NULL));
+        float x = 0.0F;
+
+        /* Cannot fail: every input was checked above. */
+        (void)parse_input(texts[i], &x);
+        print_sample(x);
     }
 
     return true;
@@ -378,15 +389,10 @@ static bool print_given_range(const char *first_text, const char *last_text)
 {
     float first = 0.0F;
     float last = 0.0F;
-    const bool first_valid = parse_input(first_text, &first);
-    const bool last_valid = parse_input(last_text, &last);
+    /* Read both before returning, so that every bad bound is reported. */
+    const bool first_valid = read_input(first_text, &first);
+    const bool last_valid = read_input(last_text, &last);
 
-    if (!first_valid) {
-        report_bad_input(first_text);
-    }
-    if (!last_valid) {
-        report_bad_input(last_text);
-    }
     if (!first_valid || !last_valid) {
         return false;
     }
@@ -399,6 +405,16 @@ static bool print_given_range(const char *first_text, const char *last_text)
     print_error_summaries(first, last);
 
     return true;
+}
+
+static void print_default_report(void)
+{
+    print_default_samples();
+    putchar('\n');
+    /* For the approximations, the relative error repeats each time x is
+     * multiplied by 4 (apart from rounding effects at the extremes), so the
+     * floats in [1, 4) cover the whole pattern. */
+    print_error_summaries(1.0F, nextafterf(4.0F, 0.0F));
 }
 
 /* Reports a failed write, such as to a full disk, to the caller. */
@@ -415,28 +431,23 @@ static int finish_output(void)
 int main(int argc, char **argv)
 {
     const char *program = argc > 0 ? argv[0] : "rsqrt";
+    bool valid = true;
 
-    if (argc == 2 && is_option(argv[1], "-h", "--help")) {
+    if (argc <= 1) {
+        print_default_report();
+    } else if (argc == 2 && is_option(argv[1], "-h", "--help")) {
         print_usage(stdout, program);
     } else if (argc == 2 && is_option(argv[1], "-a", "--all")) {
         print_error_summaries(FLT_MIN, FLT_MAX);
     } else if (argc == 4 && is_option(argv[1], "-r", "--range")) {
-        if (!print_given_range(argv[2], argv[3])) {
-            print_usage(stderr, program);
-            return EXIT_USAGE;
-        }
-    } else if (argc > 1) {
-        if (!print_given_samples(argc - 1, argv + 1)) {
-            print_usage(stderr, program);
-            return EXIT_USAGE;
-        }
+        valid = print_given_range(argv[2], argv[3]);
     } else {
-        print_default_samples();
-        putchar('\n');
-        /* For the approximations, the relative error repeats each time x is
-         * multiplied by 4 (apart from rounding effects at the extremes), so
-         * the floats in [1, 4) cover the whole pattern. */
-        print_error_summaries(1.0F, nextafterf(4.0F, 0.0F));
+        valid = print_given_samples(argc - 1, argv + 1);
+    }
+
+    if (!valid) {
+        print_usage(stderr, program);
+        return EXIT_USAGE;
     }
 
     return finish_output();
