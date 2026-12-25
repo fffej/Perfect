@@ -6,13 +6,13 @@ In the forests of the night;
 What immortal hand or eye
 Could frame thy fearful symmetry?
 
-Under what root, what sunless stone,
+Beneath what root, what sunless stone,
 Lay banked thine eyes before they shone?
 Who reached bare-armed into the black
 And bore them, spitting, blistering, back?
 
-Who bent those ribs to cage their heat?
-Who strung the hocks and hushed the feet?
+Who bent thy ribs to cage that heat?
+Who strung the hock and hushed the feet?
 And when thy heart began to drum,
 Whose hammer faltered, and fell dumb?
 
@@ -28,7 +28,7 @@ Hear breathing underneath the thorn?
 
 And did he rise, and bar the door,
 And count his lambs, and count once more,
-And hold the least beneath his chin
+And fold the least beneath his chin
 While something mewed to be let in?
 
 Tyger Tyger, burning bright,
