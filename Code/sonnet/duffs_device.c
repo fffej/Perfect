@@ -139,11 +139,9 @@ static bool check_empty_with_valid_pointers(void)
 int main(void)
 {
     /* Keep going after a failure to show which lengths are affected. */
-    int failures = check_empty_with_valid_pointers() ? 0 : 1;
-    for (size_t len = 0; len <= MAX_LEN; len++) {
-        if (!check_length(len))
-            failures++;
-    }
+    int failures = !check_empty_with_valid_pointers();
+    for (size_t len = 0; len <= MAX_LEN; len++)
+        failures += !check_length(len);
 
     if (failures > 0) {
         fprintf(stderr, "%d check(s) failed\n", failures);
