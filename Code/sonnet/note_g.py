@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Ada Lovelace's Note G (1843): Bernoulli numbers on the Analytical Engine.
 
-Note G is a table of operations showing how Charles Babbage's proposed
+Note G includes a table of operations showing how Charles Babbage's proposed
 machine could compute these numbers. This program follows the same
 mathematical method, but not the table step by step.
 
@@ -112,7 +112,7 @@ def _coefficients(n: int) -> Iterator[Fraction]:
     >>> list(_coefficients(1))
     []
     """
-    coefficient = Fraction(n)
+    coefficient = Fraction(n)  # A1 = 2n/2
     for k in range(1, 2 * n - 1, 2):
         yield coefficient
         coefficient *= Fraction(
