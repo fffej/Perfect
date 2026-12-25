@@ -1,18 +1,18 @@
 """Bernoulli numbers from Ada Lovelace's Note G (1843), computed exactly.
 
 Note G is one of the notes Lovelace appended to her 1843 translation of Luigi
-Menabrea's memoir on Charles Babbage's Analytical Engine. It describes a
-program for computing Bernoulli numbers under a subscript convention shifted
-from the modern one: Ada's B_k is the modern B_{2k}. So Ada's B_1 is the modern
-B_2, Ada's B_2 is the modern B_4, and so on.
+Menabrea's memoir on Charles Babbage's Analytical Engine. It gives a program
+for computing Bernoulli numbers under a subscript convention shifted from the
+modern one: Ada's B_k is the modern B_{2k}. So Ada's B_1 is the modern B_2,
+Ada's B_2 is the modern B_4, and so on.
 
 This module does not simulate the engine. It computes the values that Note G's
 program produces, using the standard recurrence.
 
 Internally the module uses the modern convention, with B_1 = -1/2. Under it,
 every odd-indexed B_m with m >= 3 is zero, so those terms are skipped rather
-than computed. Public functions return Note G values under Ada's subscripts,
-except bernoulli_up_to, which returns the modern table.
+than computed. The public functions return Note G values under Ada's
+subscripts, except bernoulli_up_to, which returns the modern table.
 
 All arithmetic uses exact rational numbers (fractions.Fraction), so results
 have no floating-point error.
@@ -295,7 +295,7 @@ def format_rows(
     ]
 
 
-def _int_at_least(text: str, minimum: int) -> int:
+def _bounded_int(text: str, minimum: int) -> int:
     """Parse an integer from text and require it to be at least minimum."""
     try:
         value = int(text)
@@ -325,7 +325,7 @@ def non_negative_int(text: str) -> int:
     ...
     argparse.ArgumentTypeError: not an integer: 'x'
     """
-    return _int_at_least(text, 0)
+    return _bounded_int(text, 0)
 
 
 def positive_int(text: str) -> int:
@@ -338,7 +338,7 @@ def positive_int(text: str) -> int:
     ...
     argparse.ArgumentTypeError: must be at least 1, got 0
     """
-    return _int_at_least(text, 1)
+    return _bounded_int(text, 1)
 
 
 def _build_parser() -> argparse.ArgumentParser:
