@@ -291,17 +291,21 @@ static bool is_help_option(const char *arg)
 
 /* Compares the variants at the inputs given as text. Every input is checked
  * before anything is printed, to avoid a partial report. Returns false, after
- * describing the first bad input, if any of them is unsupported. */
+ * describing all the bad inputs, if any of them is unsupported. */
 static bool print_given_samples(int count, char **texts)
 {
     float x = 0.0F;
+    bool all_valid = true;
 
     for (int i = 0; i < count; i++) {
         if (!parse_input(texts[i], &x)) {
             fprintf(stderr, "not a positive, normal, finite float: '%s'\n",
                     texts[i]);
-            return false;
+            all_valid = false;
         }
+    }
+    if (!all_valid) {
+        return false;
     }
 
     print_sample_header();
