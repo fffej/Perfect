@@ -1,5 +1,5 @@
 /*
- * Duff's device (Tom Duff, 1983) and an exhaustive test of it.
+ * Duff's device (Tom Duff, 1983), with an exhaustive test of it.
  *
  * duff_copy() copies `count` shorts from `from` to `to`, unrolled UNROLL ways.
  * A switch on count % UNROLL jumps into the middle of a do-while loop. The
@@ -11,14 +11,16 @@
  * [0, UNROLL) to every destination offset in [0, UNROLL), for a total of
  * UNROLL * (MAX_LEN + 1) * UNROLL cases.
  *
- *   - The destination lives in a heap buffer surrounded by sentinel words.
- *     Writes outside the destination range but inside the buffer are caught by
- *     value checks. Writes outside the buffer are caught by AddressSanitizer.
+ *   - The destination lives in a heap buffer surrounded by sentinel shorts.
+ *     Writes outside the destination but inside the buffer are caught by value
+ *     checks. Writes outside the buffer are caught by AddressSanitizer.
  *   - Source values are all distinct, so a copy from the wrong place fails.
- *   - Each source is its own heap block of exactly soff + n shorts, so any read
- *     past the copied range is out of bounds. Value checks cannot see overreads,
- *     but AddressSanitizer can.
+ *   - Each source is its own heap block of exactly soff + n shorts, so any
+ *     overread is out of bounds. Value checks cannot see overreads, but
+ *     AddressSanitizer can.
  *   - After each copy, the whole source block is checked for modification.
+ *   - Before the real test, a deliberately broken copy runs through the same
+ *     harness. The test fails if the harness does not reject it.
  *
  * The test uses assert() for internal consistency checks, so do not define
  * NDEBUG when building it.
@@ -40,9 +42,9 @@ enum {
     MAX_LEN     = 40,                          /* largest count tested */
     GUARD       = 8,                           /* sentinel shorts on each side of dst */
     MAX_HEAD    = GUARD + UNROLL - 1,          /* largest index of dst[0] within buf */
-    BUF_LEN     = MAX_HEAD + MAX_LEN + GUARD,  /* fits the largest head + count + guard */
+    BUF_LEN     = MAX_HEAD + MAX_LEN + GUARD,  /* holds the largest head + count + guard */
     SRC_MAX     = UNROLL - 1 + MAX_LEN,        /* upper bound on soff + n */
-    MAX_REPORTS = 20,                          /* diagnostics printed at most */
+    MAX_REPORTS = 20,                          /* diagnostics printed per suite */
     TOTAL_CASES = UNROLL * (MAX_LEN + 1) * UNROLL,
 
     SRC_STEP    = 3,                           /* source value i is SRC_STEP * i + SRC_OFFSET */
@@ -52,7 +54,7 @@ enum {
 };
 
 /* The case labels in duff_copy() are written out for exactly UNROLL == 8. */
-static_assert(UNROLL == 8, "duff_copy's case labels assume UNROLL == 8");
+static_assert(UNROLL == 8, "duff_copy's case labels are written for UNROLL == 8");
 
 /* Source values must be distinct, so the step must be positive. */
 static_assert(SRC_STEP > 0, "source values must be distinct");
@@ -88,13 +90,20 @@ typedef struct {
     size_t doff;
 } copy_case;
 
-static size_t diagnostics_left = MAX_REPORTS;
-static size_t diagnostics_dropped = 0;
+/* A copy routine under test. */
+typedef void (*copy_fn)(short *restrict to, const short *restrict from, size_t count);
 
-/* Prints a diagnostic for one case to stderr, at most MAX_REPORTS in total.
+static size_t diagnostics_left;
+static size_t diagnostics_dropped;
+static bool diagnostics_enabled;
+
+/* Prints a diagnostic for one case to stderr, at most MAX_REPORTS per suite.
  * Later diagnostics are counted so the summary can mention them. */
 static void PRINTF_LIKE(2, 3) report_case(const copy_case *c, const char *fmt, ...)
 {
+    if (!diagnostics_enabled)
+        return;
+
     if (diagnostics_left == 0) {
         diagnostics_dropped++;
         return;
@@ -119,9 +128,9 @@ static short source_value(size_t i)
 
 /* Copies count shorts from `from` to `to`.
  *
- * The switch enters the loop at case count % UNROLL, so the first pass copies
- * the remainder. When the remainder is zero it enters at case 0, so the first
- * pass copies a full UNROLL. Every later pass copies a full UNROLL.
+ * The switch jumps to case count % UNROLL, so the first pass copies the
+ * remainder. If the remainder is zero, it jumps to case 0, so the first pass
+ * copies a full UNROLL. Every later pass copies a full UNROLL.
  *
  * The fall-throughs are intentional. The case labels sit inside the do-while
  * body, which is why they are not indented like ordinary switch cases. */
@@ -133,9 +142,8 @@ static void duff_copy(short *restrict to, const short *restrict from, size_t cou
 
     const size_t rem = count % UNROLL;
 
-    /* Number of passes through the loop, counting a partial pass as one.
-     * Computed this way rather than as (count + UNROLL - 1) / UNROLL so that
-     * it cannot overflow. */
+    /* Passes through the loop, counting a partial pass as one. Computed this
+     * way rather than as (count + UNROLL - 1) / UNROLL, which can overflow. */
     size_t passes = count / UNROLL + (rem != 0);
 
     switch (rem) {
@@ -158,6 +166,14 @@ static void duff_copy(short *restrict to, const short *restrict from, size_t cou
             *to++ = *from++;
         } while (--passes > 0);
     }
+}
+
+/* A deliberately wrong copy that drops the last short. The harness must
+ * reject every case that copies data. */
+static void drop_last_short(short *restrict to, const short *restrict from, size_t count)
+{
+    if (count > 0)
+        duff_copy(to, from, count - 1);
 }
 
 /* Returns true if src[0..n) still holds its original values. */
@@ -203,7 +219,7 @@ static bool destination_ok(const short *buf, size_t head, const copy_case *c)
 /* Runs one copy, then checks the destination and the source. Both checks
  * always run, so one case can report a problem in each. Returns true only if
  * both pass. */
-static bool run_case(const copy_case *c)
+static bool run_case(const copy_case *c, copy_fn copy)
 {
     /* The source block ends exactly where the copy's input ends. */
     const size_t src_len = c->soff + c->n;
@@ -211,8 +227,8 @@ static bool run_case(const copy_case *c)
     /* Index of dst[0] within buf. */
     const size_t head = GUARD + c->doff;
 
-    /* Allocate at least one element. malloc(0) may return NULL, which would
-     * be mistaken for an allocation failure. */
+    /* malloc(0) may return NULL, which would look like an allocation failure,
+     * so always request at least one element. */
     short *src_mem = malloc((src_len ? src_len : 1) * sizeof *src_mem);
     short *buf = malloc(BUF_LEN * sizeof *buf);
     bool ok = false;
@@ -224,11 +240,12 @@ static bool run_case(const copy_case *c)
             src_mem[i] = source_value(i);
 
         for (size_t i = 0; i < BUF_LEN; i++)
-            buf[i] = SENTINEL;
+            buf[i] = (short)SENTINEL;
 
-        duff_copy(buf + head, src_mem + c->soff, c->n);
+        copy(buf + head, src_mem + c->soff, c->n);
 
-        /* Both checks run unconditionally so that each failure is reported. */
+        /* Both checks run unconditionally, so one case can report both kinds
+         * of failure. */
         const bool dst_ok = destination_ok(buf, head, c);
         const bool src_ok = source_intact(src_mem, src_len, c);
         ok = dst_ok && src_ok;
@@ -239,10 +256,16 @@ static bool run_case(const copy_case *c)
     return ok;
 }
 
-int main(void)
+/* Runs every case through copy and returns the number of failing cases.
+ * Diagnostics go to stderr only when report is true. */
+static size_t run_suite(copy_fn copy, bool report)
 {
     size_t failures = 0;
     size_t total = 0;
+
+    diagnostics_enabled = report;
+    diagnostics_left = MAX_REPORTS;
+    diagnostics_dropped = 0;
 
     /* Every length at every source and destination offset. Each length covers
      * all UNROLL remainders over several passes, and alignment varies on
@@ -252,7 +275,7 @@ int main(void)
             for (size_t doff = 0; doff < UNROLL; doff++) {
                 const copy_case c = { .soff = soff, .n = n, .doff = doff };
                 total++;
-                if (!run_case(&c))
+                if (!run_case(&c, copy))
                     failures++;
             }
         }
@@ -260,15 +283,39 @@ int main(void)
 
     assert(total == (size_t)TOTAL_CASES);
 
+    if (report && diagnostics_dropped > 0)
+        fprintf(stderr, "(%zu further diagnostics not shown)\n", diagnostics_dropped);
+
+    return failures;
+}
+
+int main(void)
+{
+    /* Self-check: the harness must reject drop_last_short. It is wrong for
+     * every count > 0 and correct for count == 0, so the expected number of
+     * rejections is exact. */
+    const size_t expected_rejections = (size_t)UNROLL * MAX_LEN * UNROLL;
+    const size_t rejected = run_suite(drop_last_short, false);
+
+    if (rejected != expected_rejections) {
+        fprintf(stderr,
+                "harness self-check failed: broken copy rejected in %zu cases, expected %zu\n",
+                rejected, expected_rejections);
+        return EXIT_FAILURE;
+    }
+
+    const size_t failures = run_suite(duff_copy, true);
+
     if (failures == 0) {
+        printf("harness self-check: broken copy rejected in all %zu cases that copy data\n",
+               expected_rejections);
         printf("duff_copy: all %zu cases passed "
                "(source offsets 0..%d, sizes 0..%d, destination offsets 0..%d)\n",
-               total, UNROLL - 1, MAX_LEN, UNROLL - 1);
+               (size_t)TOTAL_CASES, UNROLL - 1, MAX_LEN, UNROLL - 1);
         return EXIT_SUCCESS;
     }
 
-    fprintf(stderr, "duff_copy: %zu of %zu cases failed\n", failures, total);
-    if (diagnostics_dropped > 0)
-        fprintf(stderr, "(%zu further diagnostics not shown)\n", diagnostics_dropped);
+    fprintf(stderr, "duff_copy: %zu of %zu cases failed\n",
+            failures, (size_t)TOTAL_CASES);
     return EXIT_FAILURE;
 }
