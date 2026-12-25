@@ -98,17 +98,23 @@ JOINERS = "\u200c\u200d"
 # Typographic, modifier letter and full-width apostrophes all mean the same thing.
 APOSTROPHE_VARIANTS = "\u2019\u02bc\uff07"
 
+# Variation selectors only choose how the preceding character is drawn.
+VARIATION_SELECTORS = "\u180b\u180c\u180d\u180f" + "".join(
+    map(chr, itertools.chain(range(0xFE00, 0xFE10), range(0xE0100, 0xE01F0)))
+)
+
 # Characters which never separate words or change their meaning. Most are
 # invisible: the soft hyphen, the combining grapheme joiner, the word joiner, the
 # invisible mathematical operators, the zero-width no-break space (a byte order
 # mark left over from joining files) and the directional and other format
 # controls, such as those found in text mixing Arabic or Hebrew with Latin.
-# The exception is the Arabic tatweel, which only stretches a word to justify it.
+# Variation selectors are also ignored, as is the Arabic tatweel, which only
+# stretches a word to justify it.
 IGNORABLE = (
     "\u00ad\u034f\u2060\u2061\u2062\u2063\u2064\ufeff\u061c\u200e\u200f"
     "\u202a\u202b\u202c\u202d\u202e\u2066\u2067\u2068\u2069"
     "\u206a\u206b\u206c\u206d\u206e\u206f"
-    "\u0640"
+    "\u0640" + VARIATION_SELECTORS
 )
 
 # Applied to non-ASCII text before counting.
@@ -133,9 +139,8 @@ def is_mark(char: str) -> bool:
 def unicode_word_pattern() -> re.Pattern[str]:
     """Build the regular expression matching any word, on first use only."""
     # Combining marks are part of a word, but \w leaves them out.
-    # Scan the basic and supplementary multilingual planes, plus the variation selectors.
-    code_points = itertools.chain(range(0x20000), range(0xE0100, 0xE01F0))
-    marks = "".join(filter(is_mark, map(chr, code_points)))
+    # Scan the basic and supplementary multilingual planes.
+    marks = "".join(filter(is_mark, map(chr, range(0x20000))))
 
     # Any marks, each run followed by any letters and digits.
     marked = rf"[{marks}]+[^\W_]*"
