@@ -1,6 +1,15 @@
 #!/usr/bin/env python3
 """Ada Lovelace's Note G (1843): Bernoulli numbers on the Analytical Engine.
 
+Usage (requires Python 3.8 or later, and only the standard library):
+
+    python3 <this file>               # print the first four numbers
+    python3 <this file> 10            # print the first ten
+    python3 <this file> --modern      # label them B2, B4, B6, B8
+    python3 <this file> --working     # show how each one is found
+    python3 <this file> --help        # list the options, with examples
+    python3 -m doctest -v <this file> # check the examples in the docstrings
+
 Bernoulli numbers are a sequence of fractions that appears throughout
 mathematics, for example in formulas for sums of powers. In Note G, Lovelace
 set out a table showing how Charles Babbage's Analytical Engine, which was
@@ -12,16 +21,7 @@ Lovelace's B1, B3, B5, ... are the numbers now usually called B2, B4, B6, ...
 This program uses her labels unless you ask for --modern ones. Her table
 computes B7, the fourth number printed here.
 
-Requires Python 3.8 or later, and nothing outside the standard library.
-
-    python3 <this file>               # print the first four numbers
-    python3 <this file> 10            # print the first ten
-    python3 <this file> --modern      # label them B2, B4, B6, B8
-    python3 <this file> --working     # show how each one is found
-    python3 <this file> --help        # list the options, with examples
-    python3 -m doctest -v <this file> # run the examples in the docstrings
-
-For example, `python3 <this file> --working 2` does the same as this:
+Running `python3 <this file> --working 2` does the same as this:
 
 >>> main(["--working", "2"])
     0 = -1/6 + B1
@@ -32,8 +32,9 @@ B1 = 1/6
     0 = 1/30 + B3
 B3 = -1/30
 
-To see one of these numbers at work, take the fourth powers of the whole
-numbers from 1 to n. They can be added one at a time, or with a short formula:
+To see one of these numbers at work, add up the fourth powers of the whole
+numbers from 1 to n. This can be done one term at a time, or with a short
+formula:
 
     n**5/5 + n**4/2 + n**3/3 + B3*n
 
@@ -315,6 +316,7 @@ def _build_parser() -> argparse.ArgumentParser:
             "  %(prog)s 7           print B1 through B13\n"
             "  %(prog)s --modern 7  print the same values as B2 through B14\n"
             "  %(prog)s --working   also show how each one is found\n"
+            "  %(prog)s -mw 2       show the working with modern labels\n"
             "\n"
             "Each number takes more work than the one before. Press Ctrl-C\n"
             "to stop a long run."
