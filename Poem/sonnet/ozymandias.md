@@ -2,7 +2,7 @@
 
 *Percy Bysshe Shelley (1792–1822)*
 
-**In this guide:** [The poem](#the-poem) · [Understanding the poem](#understanding-the-poem) · [Looking closer](#looking-closer) · [Background](#background) · [A companion poem](#a-companion-poem) · [Your response](#your-response)
+**In this guide:** [The poem](#the-poem) · [Understanding the poem](#understanding-the-poem) · [Looking closer](#looking-closer) · [Background](#background) · [A companion poem](#a-companion-poem) · [Discussion](#questions-for-discussion) · [Writing](#writing-about-the-poem) · [Creative task](#try-it-yourself)
 
 **The big question:** what lasts, and who decides how we are remembered?
 
@@ -36,7 +36,7 @@ The lone and level sands stretch far away.”
 <details>
 <summary>Check your answer</summary>
 
-Two legs still stand. The face lies near them, broken and half sunk in the sand. The pedestal, with its inscription, also survives. No torso (the “trunk”) is mentioned.
+Two legs still stand in the desert. The face lies near them, shattered and half sunk in the sand. The pedestal, with its inscription, also survives. There is no torso (the “trunk”).
 
 </details>
 
@@ -55,7 +55,7 @@ So the king’s words reach us along a chain:
 
 **inscription → traveller → speaker → reader**
 
-The once-mighty ruler reaches us only at several removes. He claims to address the “Mighty” directly, yet others now decide how he is heard. You might also argue that the sculptor “speaks” silently through the face.
+He claims to address the “Mighty” directly, yet others now decide how he is heard. You might also argue that the sculptor “speaks” silently through the face.
 
 </details>
 
@@ -70,10 +70,10 @@ The once-mighty ruler reaches us only at several removes. He claims to address t
 | 1 | *antique* | ancient |
 | 2 | *trunkless* | without a torso |
 | 4 | *visage* | face |
-| 6 | *Tell* | show (the frown, lip and sneer do the telling) |
+| 6 | *Tell* | show (the subject is the frown, lip and sneer) |
 | 6 | *read* | understood (past tense, pronounced “red”) |
 | 7 | *yet* | still |
-| 7 | *survive* | outlive (see [lines 6–8](#untangling-lines-68) below) |
+| 7 | *survive* | outlive (see [Untangling lines 6–8](#untangling-lines-68)) |
 | 7 | *stamped* | pressed or imprinted |
 | 8 | *mocked* | imitated, with a suggestion of “ridiculed” |
 | 8 | *fed* | nourished (the passions) |
@@ -88,7 +88,7 @@ The once-mighty ruler reaches us only at several removes. He claims to address t
 
 ### How the poem moves
 
-Before opening the table, try summing up the poem in one sentence. Then trace where your eye is led.
+Before opening the table, sum up the poem in one sentence. Then trace where your eye is led.
 
 <details>
 <summary>Follow the movement</summary>
@@ -115,7 +115,9 @@ The grammar is famously knotted. The key is that *survive* here takes an object:
 
 > The frown, lip and sneer show that the sculptor read those passions well. The passions, stamped on lifeless stone, still outlive both the hand that mocked them and the heart that fed them.
 
-The hand is the sculptor’s. The heart is usually taken to be the king’s, feeding his own pride and scorn. Both men are gone, but the sneer remains. “Mocked” matters here: in faithfully copying his ruler, the sculptor may also have been exposing him. The king may have ordered an image of command and received a portrait of arrogance.
+The hand is the sculptor’s. The heart is usually taken to be the king’s, feeding his own pride and scorn. Both men are gone, but the sneer remains.
+
+“Mocked” matters here: in faithfully copying his ruler, the sculptor may also have been exposing him. The king may have ordered an image of command and received a portrait of arrogance.
 
 ### The irony of line 11
 
@@ -129,7 +131,7 @@ The grandest claim in the poem is followed at once by its barest statement: “N
 
 ### A restless sonnet
 
-A **sonnet** is a fourteen-line poem. This one is mainly in **iambic pentameter**: five beats to a line, in an unstressed–stressed pattern. The last line is a clear example:
+A **sonnet** is a fourteen-line poem. This one is mainly in **iambic pentameter**: five beats to a line, in an unstressed–stressed pattern. The last line is a clear example. Tap the beats as you read it:
 
 > the **LONE** | and **LEV** | el **SANDS** | stretch **FAR** | a**WAY**
 
@@ -168,17 +170,19 @@ Its interlocking rhyme scheme (*ABABACDCEDEFEF*) follows neither the Italian (Pe
 
 ## Background
 
-Shelley was a political radical and a fierce critic of monarchy and tyranny. He wrote the poem in late 1817 in a friendly competition with the writer Horace Smith, who produced a sonnet on the same subject. Shelley’s poem first appeared in *The Examiner* on 11 January 1818, under the pen name “Glirastes” (“dormouse-lover”, a playful nod to his pet name for Mary Shelley). It was later collected in *Rosalind and Helen* (1819).
+**The poet and the contest.** Shelley was a political radical and a fierce critic of monarchy and tyranny. He wrote the poem in late 1817 in a friendly competition with the writer Horace Smith, who produced a sonnet on the same subject. Shelley’s poem first appeared in *The Examiner* on 11 January 1818, under the pen name “Glirastes” (“dormouse-lover”, a playful nod to his pet name for Mary Shelley). It was later collected in *Rosalind and Helen* (1819).
 
-The king behind the name, Ramesses II, ruled Egypt for more than sixty years in the thirteenth century BCE and was a great builder of monuments. The inscription in the poem echoes one recorded by the ancient Greek historian Diodorus Siculus: “King of Kings am I, Osymandias. If anyone would know how great I am and where I lie, let him surpass one of my works.” Shelley keeps the royal title and the challenge, but replaces the invitation to surpass the king with a command to despair.
+**The king.** Ramesses II ruled Egypt for more than sixty years in the thirteenth century BCE and was a great builder of monuments. The inscription in the poem echoes one recorded by the ancient Greek historian Diodorus Siculus: “King of Kings am I, Osymandias. If anyone would know how great I am and where I lie, let him surpass one of my works.” Shelley keeps the royal title and the challenge, but replaces the invitation to surpass the king with a command to despair.
 
-The British Museum’s expected acquisition of a colossal bust of Ramesses II, known as the “Younger Memnon”, was also attracting interest at the time. The bust did not reach England until 1818, after the poem was written, and Shelley never visited Egypt. The sonnet is a work of imagination, not an eyewitness description.
+**The statue.** The British Museum’s expected acquisition of a colossal bust of Ramesses II, known as the “Younger Memnon”, was attracting interest at the time. However, the bust did not reach England until 1818, after the poem was written, and Shelley never visited Egypt. The sonnet is a work of imagination, not an eyewitness description.
 
 ---
 
 ## A companion poem
 
 Smith’s sonnet appeared in *The Examiner* on 1 February 1818, also under the title “Ozymandias”. As you read, look for the moment where it leaves Shelley’s path.
+
+**Helpful words:** *saith* means “says”; *naught*, “nothing”; *chace* is an old spelling of “chase”; *annihilated* means “completely destroyed”. *Babylon*, a great city of the ancient world, here stands for a vanished centre of power.
 
 > In Egypt’s sandy silence, all alone,\
 > Stands a gigantic Leg, which far off throws\
@@ -195,8 +199,6 @@ Smith’s sonnet appeared in *The Examiner* on 1 February 1818, also under the t
 > He meets some fragment huge, and stops to guess\
 > What powerful but unrecorded race\
 > Once dwelt in that annihilated place.
-
-*Saith* means “says”, *naught* “nothing”, and *annihilated* “completely destroyed”; *chace* is an old spelling of “chase”. *Babylon*, a great city of the ancient world, here stands for any vanished centre of power.
 
 ### Two answers to one subject
 
@@ -265,9 +267,9 @@ A strong paragraph makes a claim, quotes briefly and explains how particular wor
 
 Here is the stronger opening developed into a paragraph:
 
-> Shelley lets the setting defeat the king without any need for comment. The inscription’s capitalised “Works” promises something magnificent, but it is answered by the blunt statement that “Nothing beside remains.” The word “Nothing” cancels the promise at once, and its stressed first syllable makes the denial hard to miss. The full stop after “remains” then leaves a pause in the middle of line 12, as though there were simply nothing more to show.
+> Shelley lets the setting defeat the king without any need for comment. The inscription’s capitalised “Works” promises something magnificent, but it is answered by the blunt statement that “Nothing beside remains.” The word “Nothing” cancels the promise at once, and its stressed first syllable makes the denial hard to miss. The full stop after “remains” then leaves a pause in the middle of line 12, as though there were simply nothing more to show. No one has to tell us that the king was wrong, because the empty space has already done so.
 
-**Your turn:** find the claim, the evidence and the explanation in this example.
+**Your turn:** find the claim, the evidence, the explanation and the conclusion in this example.
 
 <details>
 <summary>Check your answer</summary>
@@ -275,6 +277,7 @@ Here is the stronger opening developed into a paragraph:
 - **Claim:** the first sentence.
 - **Evidence:** “Works” and “Nothing beside remains.”
 - **Explanation:** how the capital letter, the word “Nothing”, its stress and the full stop shape the effect.
+- **Conclusion:** the last sentence, which links the details back to the claim.
 
 </details>
 
@@ -288,6 +291,7 @@ Then write a paragraph of your own about the sculptor, using no more than two sh
 - Does the first sentence make a claim that someone could disagree with?
 - Is each quotation exact and worked into your own sentence?
 - Do you explain what particular words do, not just what they mean?
+- Does your last sentence return to your claim?
 
 ### Try it yourself
 
