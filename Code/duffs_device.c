@@ -5,30 +5,29 @@
  * A switch on count % UNROLL jumps into the middle of a do-while loop. The
  * first pass copies the remainder, or a full UNROLL when the remainder is
  * zero. Every later pass copies a full UNROLL. The source and destination
- * ranges must not overlap, which the `restrict` qualifiers promise.
+ * ranges must not overlap, as the `restrict` qualifiers promise.
  *
  * The test runs every length in [0, MAX_LEN] from every source offset in
- * [0, UNROLL) to every destination offset in [0, UNROLL). That is
- * UNROLL * (MAX_LEN + 1) * UNROLL cases in all.
+ * [0, UNROLL) to every destination offset in [0, UNROLL), which is TOTAL_CASES
+ * cases in all.
  *
- *   - The destination lives in a heap buffer with sentinel shorts around it.
+ *   - The destination lives in a heap buffer surrounded by sentinel shorts.
  *     Stray writes inside the buffer are caught by value checks.
  *   - Source values are all distinct, so a copy from the wrong place fails.
  *   - Each source is its own heap block of exactly soff + n shorts, so any
  *     overread is out of bounds. Value checks cannot see overreads, but
  *     AddressSanitizer can.
- *   - After each copy, the whole source block is checked for modification.
+ *   - After each copy, the source is checked for modification.
  *   - Before the real run, deliberately broken copies must each be rejected in
- *     exactly the cases where they are wrong, and accepted in every other case.
+ *     exactly the cases where they are wrong, and accepted everywhere else.
  *     This shows that the harness can fail, and that it fails in the right
  *     places.
- *
- * The test uses assert() for internal consistency checks, so do not define
- * NDEBUG when building it.
  *
  * Build and run:
  *   cc -std=c11 -Wall -Wextra -Werror -g -fsanitize=address,undefined duff_test.c -o duff_test
  *   ./duff_test
+ *
+ * Do not define NDEBUG. The bounds check in source_value() relies on assert().
  */
 #include <assert.h>
 #include <limits.h>
@@ -73,10 +72,9 @@ static_assert(SRC_OFFSET >= SHRT_MIN && SRC_TOP <= SHRT_MAX,
 static_assert(SENTINEL <= SHRT_MAX && SENTINEL > SRC_TOP,
               "SENTINEL must fit in a short and lie above the source range");
 
-/* No source value may be zero, so a zero-filled buffer can never pass as copied
- * data. Zero is a source value exactly when -SRC_OFFSET is a multiple of
- * SRC_STEP, the index that gives it is non-negative, and that index is below
- * SRC_MAX. */
+/* A zero-filled buffer must never pass as copied data, so no source value may
+ * be zero. A source value is zero exactly when -SRC_OFFSET is a non-negative
+ * multiple of SRC_STEP whose quotient is an index below SRC_MAX. */
 static_assert(!(SRC_OFFSET <= 0 &&
                 (-SRC_OFFSET) % SRC_STEP == 0 &&
                 (-SRC_OFFSET) / SRC_STEP < SRC_MAX),
@@ -395,8 +393,12 @@ static suite_result run_suite(copy_fn copy, reject_pred should_reject, diag_stat
         }
     }
 
-    assert(total == (size_t)TOTAL_CASES);
-    (void)total;  /* keeps -Werror builds with NDEBUG happy */
+    /* Checked explicitly, not with assert(), so it holds even under NDEBUG. */
+    if (total != (size_t)TOTAL_CASES) {
+        fprintf(stderr, "internal error: ran %zu cases, expected %zu\n",
+                total, (size_t)TOTAL_CASES);
+        exit(EXIT_FAILURE);
+    }
 
     if (d->enabled && d->dropped > 0)
         fprintf(stderr, "(%zu further diagnostics not shown)\n", d->dropped);
@@ -407,11 +409,11 @@ static suite_result run_suite(copy_fn copy, reject_pred should_reject, diag_stat
 int main(void)
 {
     static const mutant mutants[] = {
-        { "drop_last_short",             drop_last_short,             rejected_when_data_copied },
-        { "zero_remainder_drops_one",    zero_remainder_drops_one,    rejected_when_full_passes },
+        { "drop_last_short",              drop_last_short,              rejected_when_data_copied },
+        { "zero_remainder_drops_one",     zero_remainder_drops_one,     rejected_when_full_passes },
         { "partial_after_full_drops_one", partial_after_full_drops_one, rejected_when_partial_after_full },
-        { "write_past_end",              write_past_end,              always_rejected },
-        { "write_before_dst",            write_before_dst,            always_rejected },
+        { "write_past_end",               write_past_end,               always_rejected },
+        { "write_before_dst",             write_before_dst,             always_rejected },
     };
 
     /* Self-checks: each broken copy must be rejected in exactly the cases where
