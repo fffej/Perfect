@@ -35,6 +35,37 @@ _MOOD_SET: Final[frozenset[str]] = frozenset(MOODS)
 _SHARED_RNG: Final[random.Random] = random.Random()
 
 
+def _check_int(
+    value: object, field: str, low: int | None = None, high: int | None = None
+) -> int:
+    """Return `value` if it is an int (not a bool) within the optional bounds."""
+    if isinstance(value, bool) or not isinstance(value, int):
+        raise TypeError(f"{field} must be an int, got {type(value).__name__}")
+    if low is not None and value < low:
+        raise ValueError(f"{field} must be at least {low}, got {value}")
+    if high is not None and value > high:
+        raise ValueError(f"{field} must be at most {high}, got {value}")
+    return value
+
+
+def _check_name(value: object) -> str:
+    """Return `value` if it is a non-empty str, otherwise raise an error."""
+    if not isinstance(value, str):
+        raise TypeError(f"name must be a str, got {type(value).__name__}")
+    if not value:
+        raise ValueError("name must be a non-empty string")
+    return value
+
+
+def _check_mood(value: object) -> Mood:
+    """Return `value` if it is one of MOODS, otherwise raise an error."""
+    if not isinstance(value, str):
+        raise TypeError(f"mood must be a str, got {type(value).__name__}")
+    if value not in _MOOD_SET:
+        raise ValueError(f"mood must be one of {MOODS}, got {value!r}")
+    return cast(Mood, value)
+
+
 def _resolve_rng(rng: random.Random | None) -> random.Random:
     """Return `rng`, or the shared module-level generator if it is None."""
     if rng is None:
@@ -42,47 +73,6 @@ def _resolve_rng(rng: random.Random | None) -> random.Random:
     if not isinstance(rng, random.Random):
         raise TypeError(f"rng must be a random.Random, got {type(rng).__name__}")
     return rng
-
-
-def _require_int(value: object, field: str) -> int:
-    """Return `value` if it is an int (and not a bool), otherwise raise TypeError."""
-    if isinstance(value, bool) or not isinstance(value, int):
-        raise TypeError(f"{field} must be an int, got {type(value).__name__}")
-    return value
-
-
-def _require_in_range(value: object, field: str, low: int, high: int) -> int:
-    """Return `value` if it is an int within [low, high], otherwise raise an error."""
-    number = _require_int(value, field)
-    if not low <= number <= high:
-        raise ValueError(f"{field} must be between {low} and {high}, got {number}")
-    return number
-
-
-def _require_non_negative(value: object, field: str) -> int:
-    """Return `value` if it is a non-negative int, otherwise raise an error."""
-    number = _require_int(value, field)
-    if number < 0:
-        raise ValueError(f"{field} must be non-negative, got {number}")
-    return number
-
-
-def _require_non_empty_str(value: object, field: str) -> str:
-    """Return `value` if it is a non-empty str, otherwise raise an error."""
-    if not isinstance(value, str):
-        raise TypeError(f"{field} must be a str, got {type(value).__name__}")
-    if not value:
-        raise ValueError(f"{field} must be a non-empty string")
-    return value
-
-
-def _require_mood(value: object) -> Mood:
-    """Return `value` if it is one of MOODS, otherwise raise an error."""
-    if not isinstance(value, str):
-        raise TypeError(f"mood must be a str, got {type(value).__name__}")
-    if value not in _MOOD_SET:
-        raise ValueError(f"mood must be one of {MOODS}, got {value!r}")
-    return cast(Mood, value)
 
 
 @dataclass(frozen=True, slots=True)
@@ -94,9 +84,9 @@ class Moon:
     size: int
 
     def __post_init__(self) -> None:
-        _require_non_empty_str(self.name, "name")
-        _require_mood(self.mood)
-        _require_in_range(self.size, "size", MIN_SIZE, MAX_SIZE)
+        _check_name(self.name)
+        _check_mood(self.mood)
+        _check_int(self.size, "size", MIN_SIZE, MAX_SIZE)
 
     @property
     def title(self) -> str:
@@ -129,7 +119,7 @@ def make_moon(rng: random.Random | None = None) -> Moon:
 
 def make_moons(count: int, rng: random.Random | None = None) -> list[Moon]:
     """Return a list of `count` randomly generated Moons."""
-    number = _require_non_negative(count, "count")
+    number = _check_int(count, "count", low=0)
     rng = _resolve_rng(rng)
     return [make_moon(rng) for _ in range(number)]
 
@@ -146,12 +136,12 @@ def main(count: int = DEFAULT_COUNT, rng: random.Random | None = None) -> None:
         print(format_moons(moons))
 
 
-def _non_negative_int(value: str) -> int:
+def _non_negative_int(text: str) -> int:
     """Parse a command-line argument as a non-negative integer."""
     try:
-        number = int(value)
+        number = int(text)
     except ValueError:
-        raise argparse.ArgumentTypeError(f"invalid int value: {value!r}") from None
+        raise argparse.ArgumentTypeError(f"invalid int value: {text!r}") from None
     if number < 0:
         raise argparse.ArgumentTypeError(f"must be non-negative, got {number}")
     return number
