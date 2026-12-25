@@ -27,7 +27,7 @@
  *   failure if it exceeds MAX_REL_ERR.
  */
 
-#include <assert.h>   /* provides the static_assert macro in C11 */
+#include <assert.h>   /* static_assert (C11) */
 #include <float.h>
 #include <inttypes.h>
 #include <math.h>
@@ -139,7 +139,7 @@ static bool check(bool cond, const char *msg)
     return cond;
 }
 
-/* Verifies the documented special-case behavior. */
+/* Verifies the documented special-case behavior and subnormal sanity. */
 static bool check_special_cases(void)
 {
     bool ok = true;
@@ -150,6 +150,11 @@ static bool check_special_cases(void)
     ok &= check(Q_rsqrt(0.0F) == INFINITY,  "Q_rsqrt(+0) is not +inf");
     ok &= check(Q_rsqrt(-0.0F) == INFINITY, "Q_rsqrt(-0) is not +inf");
     ok &= check(Q_rsqrt(INFINITY) == 0.0F,  "Q_rsqrt(+inf) is not 0");
+
+    /* Subnormals are outside the verified range but should not blow up. */
+    const float tiny = FLT_TRUE_MIN;
+    ok &= check(isfinite(Q_rsqrt(tiny)) && Q_rsqrt(tiny) > 0.0F,
+                "Q_rsqrt(smallest subnormal) is not a positive finite value");
 
     return ok;
 }
@@ -163,6 +168,7 @@ static void print_samples(void)
 
     printf("%12s %14s %14s %12s\n",
            "x", "Q_rsqrt(x)", "1/sqrt(x)", "rel. error");
+
     for (size_t k = 0; k < ARRAY_SIZE(samples); k++) {
         const float  x      = samples[k];
         const double approx = (double)Q_rsqrt(x);
@@ -187,16 +193,18 @@ typedef struct {
 /*
  * Exhaustive sweep over all positive normal floats. Their bit patterns are
  * contiguous from FIRST_NORMAL_BITS to LAST_NORMAL_BITS, so each is visited
- * exactly once. The loop condition is checked before the increment, so the
- * increment after LAST_NORMAL_BITS produces 0x7F800000 (infinity), which
- * fits in uint32_t and cannot wrap.
+ * exactly once. The loop bound is inclusive and the increment past
+ * LAST_NORMAL_BITS produces 0x7F800000 (+infinity), which fits in uint32_t,
+ * so the counter never wraps.
  */
 static SweepResult sweep(void)
 {
     SweepResult r = {
-        .worst_x  = FLT_MIN,   /* placeholder; overwritten by any finite error */
-        .min_rel  = INFINITY,
-        .max_rel  = -INFINITY,
+        .worst_x      = NAN,
+        .worst_approx = NAN,
+        .worst_rel    = NAN,
+        .min_rel      = INFINITY,
+        .max_rel      = -INFINITY,
     };
 
     fputs("sweeping", stderr);
@@ -209,8 +217,8 @@ static SweepResult sweep(void)
         r.count++;
 
         /*
-         * A NaN or infinite error would compare unpredictably against the
-         * extremes, so count such inputs separately instead.
+         * NaN or infinite errors would compare unpredictably against the
+         * extremes, so count them separately.
          */
         if (!isfinite(rel)) {
             r.nonfinite++;
