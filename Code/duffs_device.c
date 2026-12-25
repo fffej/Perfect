@@ -16,8 +16,8 @@
  *   - Each source is a separate heap block of exactly soff + n shorts, so an
  *     overread of a non-empty source is out of bounds. Value checks cannot see
  *     overreads; AddressSanitizer can. An empty source gets one spare short,
- *     because malloc(0) may return NULL. Overreads of an empty source are
- *     therefore not detectable.
+ *     because malloc(0) may return NULL, so overreads of an empty source are
+ *     not detectable.
  *   - The source is checked for modification after each copy.
  *   - Before the real run, deliberately broken copies (mutants) must each be
  *     rejected in exactly the cases where they are wrong, and accepted
@@ -78,8 +78,8 @@ static_assert(SRC_OFFSET >= SHRT_MIN && SRC_TOP <= SHRT_MAX,
 static_assert(SENTINEL <= SHRT_MAX && SENTINEL > SRC_TOP,
               "SENTINEL must fit in a short and lie above the source range");
 
-/* CLOBBER must fit in a short, differ from the sentinel, and lie in a residue
- * class modulo SRC_STEP that no source value occupies. Every source value is
+/* CLOBBER must fit in a short, differ from the sentinel, and lie outside the
+ * residue class of the source values (modulo SRC_STEP). Every source value is
  * congruent to SRC_OFFSET modulo SRC_STEP, so a clobber from any other class
  * can never be mistaken for copied data. The double modulo keeps the result
  * non-negative when CLOBBER is below SRC_OFFSET. */
@@ -169,15 +169,16 @@ static size_t head_of(const copy_case *c)
  * body, which is why they are not indented like ordinary switch cases. */
 static void duff_copy(short *restrict to, const short *restrict from, size_t count)
 {
-    /* A zero count must return early. Otherwise the do-while would run once
-     * and --passes would wrap around. */
+    /* A zero count must return early. Otherwise the zero remainder would
+     * enter at case 0 and copy a full UNROLL. */
     if (count == 0)
         return;
 
     const size_t rem = count % UNROLL;
 
-    /* Passes through the loop, counting a partial pass as one. Written this
-     * way rather than as (count + UNROLL - 1) / UNROLL, which can overflow. */
+    /* Number of passes through the loop, counting a partial pass as one.
+     * Computed this way rather than as (count + UNROLL - 1) / UNROLL, which
+     * can overflow. */
     size_t passes = count / UNROLL + (rem != 0);
 
     switch (rem) {
@@ -336,8 +337,7 @@ static bool run_case(const copy_case *c, copy_fn copy, char *why)
     const size_t src_len = c->soff + c->n;
 
     /* malloc(0) may return NULL, which would look like an allocation failure,
-     * so an empty source gets one spare short. Overreads of an empty source
-     * are not detectable. */
+     * so an empty source gets one spare short. */
     const size_t src_alloc = src_len ? src_len : 1;
 
     short *src_mem = malloc(src_alloc * sizeof *src_mem);
