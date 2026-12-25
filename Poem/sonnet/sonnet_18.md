@@ -35,7 +35,7 @@ Should I compare you to a summer’s day? You are lovelier and gentler than that
 | ---: | :--- | :--- |
 | 1 | *thee* (also *thou*, *thy*) | familiar forms of “you” and “your,” which could express intimacy |
 | 2 | *temperate* | mild; also self-controlled |
-| 3 | *May* | in the calendar England then used, May ran into what is now early June |
+| 3 | *May* | under the calendar England then used, May ran into what is now early June |
 | 4 | *lease*, *date* | a term of tenancy, and when it expires |
 | 5 | *Sometime* | sometimes |
 | 5 | *eye of heaven* | the sun |
@@ -51,7 +51,7 @@ Should I compare you to a summer’s day? You are lovelier and gentler than that
 
 ## The Shape of the Argument
 
-This is an English (Shakespearean) sonnet: three quatrains and a closing couplet, each with its own job.
+This is an English (Shakespearean) sonnet: three quatrains and a couplet, each with its own job.
 
 | Lines | Rhyme | Step | What happens |
 | :--- | :--- | :--- | :--- |
@@ -66,6 +66,7 @@ The turn (or *volta*) falls at line 9, where an Italian (Petrarchan) sonnet typi
 
 - **A question that answers itself.** The speaker asks whether to make a comparison, shows why it falls short, and builds the poem on it anyway.
 - **Summer changes owners.** It begins as an outside standard. By line 9 it belongs to the beloved: “*thy* eternal summer.”
+- **A living world.** The sun has an eye and a complexion, and Death can brag. The forces that threaten beauty are imagined almost as people.
 - **The language of property.** “Lease,” “date,” “possession” and “ow’st” treat beauty as something held for a term. Summer’s lease runs out; the beloved’s never does.
 - **Piling up, then pushing back.** “And” opens lines 4, 6 and 7, heaping one loss on another. “But” halts the slide, and a repeated “Nor” holds it off.
 - **Two kinds of “eternal.”** The beloved’s “eternal summer” (line 9) depends on the poet’s “eternal lines” (line 12).
@@ -74,7 +75,7 @@ The turn (or *volta*) falls at line 9, where an Italian (Petrarchan) sonnet typi
 
 ## Hearing the Meter
 
-The meter is iambic pentameter: five two-syllable feet per line, each typically stressed on the second syllable (shown in bold).
+The meter is iambic pentameter: five feet per line, each typically an unstressed syllable followed by a stressed one (shown in bold).
 
 > Shall **I** | com**pare** | thee **to** | a **sum** | mer’s **day**?
 
