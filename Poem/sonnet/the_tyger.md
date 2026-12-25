@@ -7,9 +7,9 @@ What immortal hand or eye
 Could frame thy fearful symmetry?
 
 Under what seas, what starless skies,
-Smouldered first thy furnace eyes?
+Lay smouldering thy furnace eyes?
 Who reached bare-handed through the black,
-And bore that coal, and burned, nor drew back?
+And burned, and would not give them back?
 
 Who bent the ribs to cage such heat?
 Who strung the hocks and hushed the feet?
