@@ -7,7 +7,7 @@ modern one: Ada's B_k is the modern B_{2k}. So Ada's B_1 is the modern B_2,
 Ada's B_2 is the modern B_4, and so on.
 
 This module does not simulate the engine. It computes the values that Note G's
-program produces, using the standard recurrence.
+program is designed to produce, using the standard recurrence.
 
 Internally the module uses the modern convention, with B_1 = -1/2. Under it,
 every odd-indexed B_m with m >= 3 is zero, so those terms are skipped rather
