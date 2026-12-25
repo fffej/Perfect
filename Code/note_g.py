@@ -104,14 +104,10 @@ def _next_bernoulli(m: int, values: Sequence[Fraction]) -> Fraction:
     if _is_known_zero(m):
         return _ZERO
 
-    total = sum(
-        (
-            comb(m + 1, j) * values[j]
-            for j in range(m)
-            if not _is_known_zero(j)
-        ),
-        _ZERO,
-    )
+    total = _ZERO
+    for j in range(m):
+        if not _is_known_zero(j):
+            total += comb(m + 1, j) * values[j]
     return -total / (m + 1)
 
 
@@ -132,6 +128,8 @@ def bernoulli_up_to(m_max: int) -> list[Fraction]:
     ['1', '-1/2', '1/6', '0', '-1/30']
     >>> [str(b) for b in bernoulli_up_to(2)]
     ['1', '-1/2', '1/6']
+    >>> [str(b) for b in bernoulli_up_to(1)]
+    ['1', '-1/2']
     >>> [str(b) for b in bernoulli_up_to(0)]
     ['1']
     >>> bernoulli_up_to(6)[6] == Fraction(1, 42)
@@ -161,13 +159,15 @@ def bernoulli_up_to(m_max: int) -> list[Fraction]:
 def note_g(n: int) -> list[Fraction]:
     """Return the first n Note G values: Ada's B_1, ..., B_n.
 
-    These are the modern B_2, B_4, ..., B_{2n}. Each one depends on every
-    lower-indexed value, so the modern table is built up to B_{2n} and its
+    These are the modern B_2, B_4, ..., B_{2n}. Each depends on every
+    lower-indexed value, so the modern table is built through B_{2n} and its
     even-indexed entries from B_2 onward are returned. Numerators and
     denominators grow quickly with n, so this is practical only for modest n.
 
     >>> [str(b) for b in note_g(3)]
     ['1/6', '-1/30', '1/42']
+    >>> [str(b) for b in note_g(4)]
+    ['1/6', '-1/30', '1/42', '-1/30']
     >>> note_g(1)
     [Fraction(1, 6)]
     >>> note_g(2)[1] == Fraction(-1, 30)
@@ -332,7 +332,7 @@ def _build_parser() -> argparse.ArgumentParser:
         type=non_negative_int,
         default=DEFAULT_COUNT,
         metavar="N",
-        help="how many values to print (default: %(default)s)",
+        help="how many Note G values to print (default: %(default)s)",
     )
     return parser
 
