@@ -20,6 +20,9 @@
  *     but AddressSanitizer can.
  *   - After each copy, the whole source block is checked for modification.
  *
+ * The test uses assert() for internal consistency checks, so do not define
+ * NDEBUG when building it.
+ *
  * Build and run:
  *   cc -std=c11 -Wall -Wextra -Werror -g -fsanitize=address,undefined duff_test.c -o duff_test
  *   ./duff_test
@@ -35,9 +38,9 @@
 enum {
     UNROLL      = 8,
     MAX_LEN     = 40,                          /* largest count tested */
-    GUARD       = 8,                           /* sentinel words on each side of dst */
+    GUARD       = 8,                           /* sentinel shorts on each side of dst */
     MAX_HEAD    = GUARD + UNROLL - 1,          /* largest index of dst[0] within buf */
-    BUF_LEN     = MAX_HEAD + MAX_LEN + GUARD,  /* holds the largest head + count + guard */
+    BUF_LEN     = MAX_HEAD + MAX_LEN + GUARD,  /* fits the largest head + count + guard */
     SRC_MAX     = UNROLL - 1 + MAX_LEN,        /* upper bound on soff + n */
     MAX_REPORTS = 20,                          /* diagnostics printed at most */
     TOTAL_CASES = UNROLL * (MAX_LEN + 1) * UNROLL,
@@ -89,7 +92,7 @@ static size_t diagnostics_left = MAX_REPORTS;
 static size_t diagnostics_dropped = 0;
 
 /* Prints a diagnostic for one case to stderr, at most MAX_REPORTS in total.
- * Diagnostics beyond that are counted so the summary can mention them. */
+ * Later diagnostics are counted so the summary can mention them. */
 static void PRINTF_LIKE(2, 3) report_case(const copy_case *c, const char *fmt, ...)
 {
     if (diagnostics_left == 0) {
@@ -118,8 +121,10 @@ static short source_value(size_t i)
  *
  * The switch enters the loop at case count % UNROLL, so the first pass copies
  * the remainder. When the remainder is zero it enters at case 0, so the first
- * pass copies a full UNROLL. Every later pass copies a full UNROLL. The
- * fall-throughs are intentional. */
+ * pass copies a full UNROLL. Every later pass copies a full UNROLL.
+ *
+ * The fall-throughs are intentional. The case labels sit inside the do-while
+ * body, which is why they are not indented like ordinary switch cases. */
 static void duff_copy(short *restrict to, const short *restrict from, size_t count)
 {
     /* Zero is handled first. Otherwise the do-while body would run once. */
