@@ -157,6 +157,15 @@ def open_input(path: str) -> Iterator[Iterable[str]]:
         stdin.detach()  # leave sys.stdin open
 
 
+def describe_source(path: str) -> str:
+    """Name an input for use in an error message."""
+    if path == STDIN_PATH:
+        return "standard input"
+    # Quote a path which is empty, or has characters such as newlines or terminal
+    # escape codes, so that it is visible and can't garble the message.
+    return path if path and path.isprintable() else repr(path)
+
+
 def describe_error(error: Exception) -> str:
     """Explain an error briefly, without the error number or file name."""
     return getattr(error, "strerror", None) or str(error)
@@ -165,8 +174,6 @@ def describe_error(error: Exception) -> str:
 def read_lines(paths: Iterable[str]) -> Iterator[str]:
     """Yield the lines of each input in turn, raising ReadError if one fails."""
     for path in paths:
-        # Quote an empty path, which would otherwise be invisible in a message.
-        source = "standard input" if path == STDIN_PATH else path or repr(path)
         try:
             with open_input(path) as lines:
                 # Not "yield from", which could close a replacement standard input.
@@ -174,10 +181,14 @@ def read_lines(paths: Iterable[str]) -> Iterator[str]:
                     yield line
         except UnicodeError as e:
             # The codec's byte position is relative to an internal buffer, so omit it.
-            raise ReadError(f"cannot read {source}: not valid UTF-8 text") from e
+            raise ReadError(
+                f"cannot read {describe_source(path)}: not valid UTF-8 text"
+            ) from e
         except (OSError, ValueError) as e:
             # ValueError covers paths which open() rejects, such as those with a null.
-            raise ReadError(f"cannot read {source}: {describe_error(e)}") from e
+            raise ReadError(
+                f"cannot read {describe_source(path)}: {describe_error(e)}"
+            ) from e
 
 
 def most_common(
