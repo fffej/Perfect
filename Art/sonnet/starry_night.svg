@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 400 300" role="img" aria-labelledby="title desc">
   <title id="title">The Starry Night, after Van Gogh</title>
-  <desc id="desc">A swirling night sky of radiant stars, a crescent moon, the Milky Way and shooting stars, above moonlit snowy peaks and layered blue mountains. In the valley, a river runs under a stone bridge to a lamplit village with a church steeple, while paper lanterns rise, a windmill turns and sheep sleep on the hills. A heron, a rowboat, two villagers with a lantern and a painter at his easel share the night, and an owl blinks from a tall cypress swaying in the wind.</desc>
+  <desc id="desc">A swirling night sky of radiant stars, a crescent moon, the Milky Way and shooting stars, above moonlit snowy peaks and layered blue mountains. In the valley, a river runs under a stone bridge to a lamplit village with a church steeple, while paper lanterns rise, a windmill turns, wind ripples the meadows and sheep sleep on the hills. A heron, a rowboat, two villagers with a lantern and a painter at his easel share the night, and an owl blinks from a tall cypress that flickers like a dark green flame.</desc>
   <style>
     @media (prefers-reduced-motion: no-preference) {
       .f10 { animation: f10 2.4s linear infinite; }
@@ -10,6 +10,9 @@
       .f21 { animation: f21 4.2s linear infinite; }
       .f22 { animation: f22 4s linear infinite; }
       .f25 { animation: f25 3.4s linear infinite; }
+      .lick { animation: f22 8s linear infinite; }
+      .lick-b { animation: f15 7s linear infinite; }
+      .gust { animation: f8 3.6s linear infinite; }
       .glint { animation: glint 9s linear infinite; }
       .spin { animation: spin 36s linear infinite; }
       .counter { animation: spin 52s linear infinite reverse; }
@@ -41,6 +44,7 @@
       .stroll { animation: stroll 48s linear -20s infinite; }
       .step { animation: step 0.9s ease-in-out infinite alternate; }
     }
+    @keyframes f8 { to { stroke-dashoffset: -8; } }
     @keyframes f10 { to { stroke-dashoffset: -10; } }
     @keyframes f15 { to { stroke-dashoffset: -15; } }
     @keyframes f17 { to { stroke-dashoffset: -17; } }
@@ -460,6 +464,12 @@
           <use href="#eddy" x="-2" y="2"/>
           <use href="#tail" y="-2"/>
         </g>
+        <!-- Ridges of white paint catching the light -->
+        <g class="f25" stroke="#ffffff" stroke-width="0.8" stroke-dasharray="4 21" opacity="0.9">
+          <use href="#swirl" y="-1.2"/>
+          <use href="#eddy" y="-1.2"/>
+          <use href="#tail" y="-1.2"/>
+        </g>
         <g class="f22" stroke="#1d3a86" stroke-width="1.8" stroke-dasharray="13 9">
           <use href="#swirl" y="9"/>
           <use href="#eddy" y="9"/>
@@ -608,6 +618,8 @@
         <!-- Moonlight catching the crests -->
         <path stroke="#d6e6c8" stroke-width="1.1" opacity="0.8" d="M278,162 Q290,151 305,155 M340,143 Q354,131 372,134 Q386,136 394,146 M92,173 Q108,171 126,183"/>
       </g>
+      <!-- A first dusting of snow on the nearer summits -->
+      <path fill="#b4d0da" opacity="0.7" d="M349,139 Q359,131 370,132 Q384,133 394,145 L386,142 L382,147 L375,139 L369,144 L363,138 L357,143 L355,137 Z M286,159 Q295,151 304,153 Q314,155 322,159 L314,158 L309,163 L303,157 L297,163 L293,156 Z"/>
       <!-- Mist settling in the valley -->
       <ellipse cx="190" cy="211" rx="120" ry="13" fill="url(#mist)"/>
       <path d="M-10,234 C80,192 150,230 220,214 C290,198 340,180 410,192 L410,310 L-10,310 Z" fill="url(#near-hill)"/>
@@ -616,8 +628,8 @@
         <path stroke="#3f7468" d="M-10,250 C80,213 150,248 220,232 S340,202 410,214"/>
         <path stroke="#2c5560" d="M-10,260 C80,228 150,260 220,243 S340,219 410,230"/>
       </g>
-      <!-- Dabs of moonlight across the meadows -->
-      <g fill="none" stroke-linecap="round" stroke-width="1.1" stroke-dasharray="2 6" opacity="0.7">
+      <!-- Dabs of moonlight rippling across the meadows with the wind -->
+      <g class="gust" fill="none" stroke-linecap="round" stroke-width="1.1" stroke-dasharray="2 6" opacity="0.7">
         <path stroke="#b9d8b8" d="M120,229 C160,240 190,228 220,226 S340,193 410,205"/>
         <path stroke="#79a58e" d="M116,240 C160,249 190,238 220,237 S340,209 410,221"/>
         <path stroke="#5f8f86" d="M112,253 C160,260 190,250 220,249 S340,226 410,238"/>
@@ -958,11 +970,12 @@
         <use href="#cypress-shape" fill="#09160e" stroke="#09160e" stroke-width="2" stroke-linejoin="round"/>
         <!-- Flickering tongues that break up its outline -->
         <path fill="none" stroke="#0c1c12" stroke-width="3" stroke-linecap="round" d="M62,88 Q52,78 60,62 M50,132 Q38,122 46,108 M40,186 Q28,174 36,160 M30,234 Q17,222 24,208 M86,86 Q96,76 90,64 M94,136 Q106,126 100,112 M110,178 Q122,168 116,154 M114,228 Q126,216 118,204"/>
+        <!-- Brushwork that licks slowly upward like a dark flame -->
         <g clip-path="url(#cypress-clip)" fill="none" stroke-linecap="round">
-          <path stroke="#2f5a3a" stroke-width="3.5" stroke-dasharray="18 4" d="M55,305 C36,262 74,245 58,215 C46,195 76,180 63,155 C56,135 80,120 68,95 C63,75 80,55 75,15 M82,305 C102,265 66,250 85,225 C99,205 64,190 78,168 C89,150 64,135 77,112 C86,96 74,80 76,50 M32,305 C20,275 55,265 42,240 C32,222 55,212 45,195 M100,305 C112,280 80,265 96,242 C112,222 90,205 104,185 C114,170 100,155 106,135"/>
+          <path class="lick" stroke="#2f5a3a" stroke-width="3.5" stroke-dasharray="18 4" d="M55,305 C36,262 74,245 58,215 C46,195 76,180 63,155 C56,135 80,120 68,95 C63,75 80,55 75,15 M82,305 C102,265 66,250 85,225 C99,205 64,190 78,168 C89,150 64,135 77,112 C86,96 74,80 76,50 M32,305 C20,275 55,265 42,240 C32,222 55,212 45,195 M100,305 C112,280 80,265 96,242 C112,222 90,205 104,185 C114,170 100,155 106,135"/>
           <path stroke="#7a5a2a" stroke-width="2" stroke-dasharray="10 6" d="M68,300 C56,262 84,240 68,220 C60,205 76,195 68,180 C60,165 76,150 68,135 M42,295 C34,275 52,268 46,248 M94,292 C100,270 84,262 92,246"/>
-          <path stroke="#1d432a" stroke-width="3" stroke-dasharray="12 3" d="M45,290 C68,260 30,240 56,215 C70,195 42,185 54,165 M98,295 C78,270 112,250 90,232 C74,215 104,200 84,182 C70,170 96,150 80,135 M60,150 C50,130 75,120 62,105 M76,110 C92,90 70,75 75,40"/>
-          <path stroke="#4c7446" stroke-width="1.3" stroke-dasharray="7 8" d="M50,285 C45,265 68,255 55,235 M76,260 C88,240 68,228 80,205 M58,180 C50,160 72,150 64,130 M82,160 C92,140 70,128 80,105 M70,80 C66,65 75,55 74,30"/>
+          <path class="lick-b" stroke="#1d432a" stroke-width="3" stroke-dasharray="12 3" d="M45,290 C68,260 30,240 56,215 C70,195 42,185 54,165 M98,295 C78,270 112,250 90,232 C74,215 104,200 84,182 C70,170 96,150 80,135 M60,150 C50,130 75,120 62,105 M76,110 C92,90 70,75 75,40"/>
+          <path class="lick-b" stroke="#4c7446" stroke-width="1.3" stroke-dasharray="7 8" d="M50,285 C45,265 68,255 55,235 M76,260 C88,240 68,228 80,205 M58,180 C50,160 72,150 64,130 M82,160 C92,140 70,128 80,105 M70,80 C66,65 75,55 74,30"/>
           <!-- Night-blue reflections deep in the foliage -->
           <path stroke="#34477a" stroke-width="1.6" stroke-dasharray="6 9" d="M38,300 C30,278 52,262 40,246 M62,270 C74,250 52,236 66,214 M48,220 C40,204 62,190 52,172 M74,190 C86,172 62,158 74,138 M64,120 C58,102 76,92 70,72"/>
           <!-- Cool moonlit edge -->
@@ -985,7 +998,7 @@
       <!-- Shorter companion spire -->
       <g class="sway-small">
         <path fill="#07120c" d="M-2,310 C0,272 20,262 16,232 C12,212 28,198 26,178 C28,166 33,160 33,144 C38,166 46,178 40,196 C54,214 38,232 50,250 C62,272 48,288 60,310 Z"/>
-        <path fill="none" stroke="#294d33" stroke-width="2" stroke-linecap="round" stroke-dasharray="10 4" d="M14,305 C8,275 34,262 26,235 C20,215 40,200 32,165 M38,305 C50,280 26,265 38,240 C46,222 28,210 34,190"/>
+        <path class="lick" fill="none" stroke="#294d33" stroke-width="2" stroke-linecap="round" stroke-dasharray="18 4" d="M14,305 C8,275 34,262 26,235 C20,215 40,200 32,165 M38,305 C50,280 26,265 38,240 C46,222 28,210 34,190"/>
       </g>
     </g>
 
