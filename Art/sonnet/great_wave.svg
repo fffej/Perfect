@@ -1,8 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="800" height="560" viewBox="0 0 400 280" role="img" aria-labelledby="print-title print-desc">
   <title id="print-title">The Great Wave off Kanagawa, after Hokusai</title>
-  <desc id="print-desc">A towering wave with flickering claws of foam curls over three rowing boats, flinging spray as it breaks into churning surf at its foot, with snow-capped Mount Fuji small in the distance, one flank in shadow, against a dark sky where a red sun lifts out of the haze and lays a broken path of light on the sea, beneath banks of pale cloud and drifting mist, while a small flight of plovers crosses the sky.</desc>
+  <desc id="print-desc">A towering wave with flickering claws of foam curls over three rowing boats, flinging spray as it breaks into churning surf at its foot, with snow-capped Mount Fuji small in the distance, one flank in shadow, against a dark sky where the last stars fade and a red sun lifts out of the haze and lays a broken path of light on the sea, beneath banks of pale cloud and drifting mist, while a small flight of plovers crosses the sky.</desc>
   <style>
-    /* A slow swell: the great wave gathers and its claws reach and flicker, spray bursts from the lip at the height of each surge, the boats pitch and row, the sun lifts, the clouds, mist and plovers slide */
+    /* A slow swell: the great wave gathers and its claws reach and flicker, spray bursts from the lip at the height of each surge, the boats pitch and row, the sun lifts, the stars twinkle, the clouds, mist and plovers slide */
     @media (prefers-reduced-motion: no-preference) {
       .surge { animation: surge 6s ease-in-out -1s infinite; transform-origin: 0px 280px; }
       .grasp { animation: grasp 6s ease-in-out -0.4s infinite; transform-origin: 140px 90px; }
@@ -32,6 +32,8 @@
       .stream-face { animation: stream-face 1.5s linear infinite; }
       .glint { animation: glint 6s ease-in-out infinite; }
       .shimmer { animation: splash 4s ease-in-out -2s infinite; }
+      .twinkle { animation: splash 5s ease-in-out infinite; }
+      .twinkle-late { animation-delay: -2.3s; }
       .veil { animation: veil 6s ease-in-out -1s infinite; }
       .dawn { animation: splash 16s ease-in-out infinite; }
       .sunrise { animation: sunrise 32s ease-in-out infinite; }
@@ -81,8 +83,8 @@
     </linearGradient>
     <!-- Bokashi: the graded band of ink along the top of the print -->
     <linearGradient id="bokashi" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#1f3650" stop-opacity="0.82"/>
-      <stop offset="0.45" stop-color="#344a60" stop-opacity="0.32"/>
+      <stop offset="0" stop-color="#1f3650" stop-opacity="0.9"/>
+      <stop offset="0.45" stop-color="#344a60" stop-opacity="0.34"/>
       <stop offset="1" stop-color="#3d4c59" stop-opacity="0"/>
     </linearGradient>
     <!-- Storm darkness gathered behind Fuji, so the snow cap stands out -->
@@ -291,11 +293,27 @@
     </g>
     <!-- A plover on the wing -->
     <path id="plover" d="M-5,-1.5 Q-2,-2.5 0,0.4 Q2,-2.5 5,-1.5 Q2.2,-1 0.7,1.4 L0,2.2 L-0.7,1.4 Q-2.2,-1 -5,-1.5 Z"/>
+    <!-- A four-pointed morning star -->
+    <path id="star" d="M0,-2 Q0.25,-0.25 2,0 Q0.25,0.25 0,2 Q-0.25,0.25 -2,0 Q-0.25,-0.25 0,-2 Z"/>
   </defs>
   <g clip-path="url(#frame)">
     <rect width="400" height="280" fill="url(#sky)"/>
     <rect width="400" height="230" filter="url(#woodgrain)" opacity="0.4"/>
     <rect width="400" height="72" fill="url(#bokashi)"/>
+    <!-- The last stars, fading before the sunrise -->
+    <g fill="#fbf7ea">
+      <g class="twinkle">
+        <use href="#star" transform="translate(268,13)"/>
+        <use href="#star" transform="translate(332,21) scale(0.65)"/>
+        <use href="#star" transform="translate(381,11) scale(0.85)"/>
+        <circle cx="301" cy="9" r="0.5"/><circle cx="356" cy="28" r="0.45"/>
+      </g>
+      <g class="twinkle twinkle-late">
+        <use href="#star" transform="translate(296,24) scale(0.55)"/>
+        <use href="#star" transform="translate(354,9) scale(0.7)"/>
+        <circle cx="253" cy="27" r="0.45"/><circle cx="317" cy="12" r="0.5"/><circle cx="388" cy="27" r="0.4"/>
+      </g>
+    </g>
     <ellipse cx="300" cy="140" rx="180" ry="42" fill="url(#blush)"/>
     <!-- Rose-tinted streaks low in the dawn -->
     <g class="kasumi" fill="url(#rose)">
@@ -347,6 +365,8 @@
     <path d="M259,177 L273,192 L267,189 L265,197 L262,187 Z" fill="#cfd8da"/>
     <!-- Rosy first light on the sunward face of the snow -->
     <path class="dawn" d="M240,191 L251,176 Q253,173.5 256,175 L252,189 L247,195 L246,188 Z" fill="#e9a983" opacity="0.55"/>
+    <!-- Gullies cut into the snow below the summit -->
+    <path d="M253.5,176 L250,184 M256,176 L256.5,186 M258.5,177 L263,184" fill="none" stroke="#8ea6b8" stroke-width="0.5" stroke-linecap="round"/>
     <path d="M247,195 L242,204 M256,198 L255,209 M265,197 L271,206 M240,191 L233,199 M273,192 L280,200" stroke="#e8e4d6" stroke-width="0.7" stroke-linecap="round" opacity="0.7"/>
     <path d="M250,200 C240,209 228,216 214,221 M262,201 C274,212 290,219 310,223" fill="none" stroke="#10243d" stroke-width="0.6" stroke-linecap="round" opacity="0.45"/>
     <!-- Pale light along the windward slope -->
@@ -616,7 +636,7 @@
       </g>
     </g>
     <!-- Spray, drifting down toward Fuji like snow -->
-    <g fill="#fbf7ea" stroke="#6f86a0" stroke-width="0.4">
+    <g fill="#fbf7ea" stroke="#6f86a0" stroke-width="0.4" stroke-opacity="0.7">
       <g class="drift">
         <circle cx="243" cy="60" r="2.3"/><circle cx="252" cy="80" r="1.8"/><circle cx="240" cy="112" r="2.6"/>
         <circle cx="226" cy="121" r="1.6"/><circle cx="250" cy="100" r="1.3"/><circle cx="228" cy="35" r="1.8"/>
