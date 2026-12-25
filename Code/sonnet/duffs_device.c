@@ -12,7 +12,7 @@
  * status on failure. To also check for invalid memory accesses and undefined
  * behavior, build with GCC or Clang like this:
  *
- *   cc -std=c99 -Wall -Wextra -g -fsanitize=address,undefined duff.c
+ *   cc -std=c99 -Wall -Wextra -Wpedantic -g -fsanitize=address,undefined duff.c
  */
 #include <stdbool.h>
 #include <stddef.h>
@@ -101,6 +101,7 @@ int main(void)
 {
     short from[MAX_LEN];
 
+    /* Every value is distinct, so misplaced or repeated elements show up. */
     for (size_t i = 0; i < MAX_LEN; i++)
         from[i] = (short)i;
 
