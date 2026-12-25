@@ -140,7 +140,8 @@ def describe_error(error: Exception) -> str:
 def read_lines(paths: Iterable[str]) -> Iterator[str]:
     """Yield the lines of each input in turn, raising ReadError if one fails."""
     for path in paths:
-        source = "standard input" if path == STDIN_PATH else path
+        # Quote an empty path, which would otherwise be invisible in a message.
+        source = "standard input" if path == STDIN_PATH else path or repr(path)
         try:
             with open_input(path) as lines:
                 # Not "yield from", which could close a replacement standard input.
@@ -283,8 +284,11 @@ def parse_arguments(
     arguments = sys.argv[1:] if argv is None else list(argv)
     # Intermixed parsing allows options between paths, as in "a.txt -n 5 b.txt".
     # Some Python versions mishandle "--" that way, or leave the paths out of the
-    # help text, so parse normally in those cases.
-    plain = any(argument in ("--", "-h", "--help") for argument in arguments)
+    # help text, so parse normally in those cases. Matching prefixes also catches
+    # abbreviations such as "--he".
+    plain = any(
+        argument == "--" or argument.startswith(("-h", "--h")) for argument in arguments
+    )
     parse = parser.parse_args if plain else parser.parse_intermixed_args
     try:
         return parse(arguments)
