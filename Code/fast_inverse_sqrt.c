@@ -27,6 +27,7 @@
  *   failure if it exceeds MAX_REL_ERR.
  */
 
+#include <assert.h>
 #include <float.h>
 #include <inttypes.h>
 #include <math.h>
@@ -186,8 +187,9 @@ typedef struct {
 /*
  * Exhaustive sweep over all positive normal floats. Their bit patterns are
  * contiguous from FIRST_NORMAL_BITS to LAST_NORMAL_BITS, so each is visited
- * exactly once. The loop bound LAST_NORMAL_BITS + 1 fits in uint32_t, so the
- * increment cannot overflow.
+ * exactly once. The loop runs through LAST_NORMAL_BITS inclusive; the
+ * increment after the final iteration produces 0x7F800000 (infinity), which
+ * is still representable in uint32_t, so the loop cannot wrap.
  */
 static SweepResult sweep(void)
 {
@@ -264,8 +266,7 @@ int main(void)
 
     ok &= check(r.count == NORMAL_COUNT, "did not visit every normal float");
 
-    ok &= check(r.nonfinite == 0,
-                "some inputs produced NaN or infinity");
+    ok &= check(r.nonfinite == 0, "some inputs produced NaN or infinity");
     if (r.nonfinite != 0)
         fprintf(stderr, "      %" PRIu64 " inputs affected\n", r.nonfinite);
 
