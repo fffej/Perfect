@@ -180,8 +180,9 @@ static double relative_error(float approx, double exact)
     return ((double)approx - exact) / exact;
 }
 
-/* Writes a float with at least 6 significant digits, adding more only if
- * needed to tell it apart from neighboring floats. Returns text. */
+/* Writes a float with FLT_DIG significant digits, adding more only if needed
+ * to tell it apart from neighboring floats. As usual for %g, trailing zeros
+ * are dropped. Returns text. */
 static const char *format_float(float x, char text[FLOAT_TEXT_SIZE])
 {
     for (int digits = FLT_DIG; digits <= FLT_DECIMAL_DIG; digits++) {
@@ -390,6 +391,8 @@ static void print_usage(const char *program)
          "\n"
          "  (no arguments)   compare at sample inputs and summarize the "
          "errors\n"
+         "                   over every float from 1 up to, but not "
+         "including, 4\n"
          "  X...             compare at the given inputs only\n"
          "  -r, --range A B  summarize the errors over every float from "
          "A to B\n"
