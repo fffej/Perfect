@@ -425,7 +425,9 @@ static void print_default_report(void)
 static int finish_output(void)
 {
     if (fflush(stdout) == EOF || ferror(stdout)) {
-        perror("stdout");
+        /* The failure may have happened in an earlier write, in which case
+         * errno can no longer be trusted to describe it. */
+        fputs("error writing to standard output\n", stderr);
         return EXIT_FAILURE;
     }
 
