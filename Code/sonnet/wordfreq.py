@@ -20,6 +20,30 @@ from typing import NoReturn, TextIO
 # Kept separate from the docstring, which "python -OO" removes.
 DESCRIPTION = "Print the most common words in text files."
 
+# Shown below the options in the help text, with these line breaks.
+EPILOG = """\
+examples:
+  %(prog)s book.txt
+  %(prog)s -n 20 -i the -i and chapter1.txt chapter2.txt
+  cat notes.txt | %(prog)s
+
+output:
+  Each line is a word, a space and its count, most frequent first.
+  Words with equal counts are listed in code point order.
+
+what counts as a word:
+  Words are runs of letters and digits, which may contain apostrophes.
+  Hyphens and underscores separate words. Case is ignored.
+  Text written without spaces between words, such as Chinese, Japanese
+  or Thai, is not split into individual words.
+
+exit status:
+  0    success
+  1    reading or writing failed
+  2    invalid arguments
+  130  interrupted
+"""
+
 STDIN_PATH = "-"
 
 # Matches the words in normalized ASCII text, without the cost of the Unicode pattern.
@@ -239,16 +263,8 @@ def build_parser() -> argparse.ArgumentParser:
     """Describe the command line interface."""
     parser = argparse.ArgumentParser(
         description=DESCRIPTION,
-        epilog=(
-            "Each output line is a word, a space and its count, most frequent first. "
-            "Words are runs of letters and digits, which may contain apostrophes. "
-            "Hyphens and underscores separate words. Case is ignored. "
-            "Text written without spaces between words, such as Chinese, Japanese "
-            "or Thai, is not split into individual words. "
-            "Words with equal counts are listed in code point order. "
-            "The exit status is 0 on success, 1 if reading or writing fails, "
-            "2 for invalid arguments and 130 if interrupted."
-        ),
+        epilog=EPILOG,
+        formatter_class=argparse.RawDescriptionHelpFormatter,
     )
     parser.add_argument(
         "paths",
