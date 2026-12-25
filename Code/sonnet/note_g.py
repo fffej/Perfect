@@ -21,10 +21,11 @@ numbers now usually called B2, B4, B6, ... Use --modern to label them the
 modern way. The other modern Bernoulli numbers (B0, B1 and the odd-numbered
 ones, which are zero from B3 onwards) are not printed.
 
-Requires Python 3.8 or later. To print the first seven numbers, or to run the
-examples in the docstrings:
+Requires Python 3.8 or later. To print the first seven numbers, to label them
+the modern way, or to run the examples in the docstrings:
 
     python3 <this file> 7
+    python3 <this file> --modern 7
     python3 -m doctest -v <this file>
 """
 
@@ -56,6 +57,7 @@ def note_g(how_many: int) -> list[Fraction]:
     """Return the first `how_many` Bernoulli numbers in Note G's sequence.
 
     These are Lovelace's B1, B3, B5, ..., or the modern B2, B4, B6, ...
+    They are exact fractions, with no rounding.
 
     Raise ValueError if `how_many` is negative.
 
