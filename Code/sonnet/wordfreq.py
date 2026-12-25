@@ -54,6 +54,15 @@ STDIN_PATH = "-"
 # UTF-8, skipping the byte order mark which some editors add.
 INPUT_ENCODING = "utf-8-sig"
 
+# Byte order marks of encodings which are not supported. UTF-32 comes first,
+# because its little-endian mark begins with the UTF-16 one.
+UNSUPPORTED_MARKS = (
+    (codecs.BOM_UTF32_LE, "UTF-32"),
+    (codecs.BOM_UTF32_BE, "UTF-32"),
+    (codecs.BOM_UTF16_LE, "UTF-16"),
+    (codecs.BOM_UTF16_BE, "UTF-16"),
+)
+
 # Matches the words in normalized ASCII text, without the cost of the Unicode pattern.
 ASCII_WORD = re.compile(r"[a-z0-9]+(?:'[a-z0-9]+)*")
 
@@ -196,10 +205,14 @@ def describe_source(path: str) -> str:
 def describe_error(error: Exception) -> str:
     """Explain an error briefly, without the error number or file name."""
     if isinstance(error, UnicodeDecodeError):
-        # Some tools write UTF-16, which usually starts with a byte order mark.
-        utf16_marks = (codecs.BOM_UTF16_LE, codecs.BOM_UTF16_BE)
-        if error.start == 0 and error.object.startswith(utf16_marks):
-            return "it looks like UTF-16 text; save it as UTF-8 and try again"
+        # Some tools write UTF-16 or UTF-32, usually starting with a byte order mark.
+        # Decoding such a file fails within its first three bytes.
+        if error.start <= 2:
+            for mark, encoding in UNSUPPORTED_MARKS:
+                if error.object.startswith(mark):
+                    return (
+                        f"it looks like {encoding} text; save it as UTF-8 and try again"
+                    )
         # The codec's byte position is relative to an internal buffer, so omit it.
         return "not valid UTF-8 text"
     return getattr(error, "strerror", None) or str(error)
