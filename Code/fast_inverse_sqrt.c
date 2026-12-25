@@ -172,13 +172,13 @@ static void print_samples(void)
 }
 
 typedef struct {
-    float    worst_x;      /* finite input with the largest |relative error|  */
-    float    worst_approx; /* Q_rsqrt(worst_x)                                */
-    double   worst_rel;    /* signed relative error at worst_x                */
-    double   max_abs_rel;  /* |worst_rel|                                     */
-    double   min_rel;      /* most negative signed error seen                 */
-    double   max_rel;      /* most positive signed error seen                 */
-    uint64_t nonfinite;    /* inputs whose error was NaN or infinite          */
+    float    worst_x;      /* finite input with the largest |relative error| */
+    float    worst_approx; /* Q_rsqrt(worst_x)                               */
+    double   worst_rel;    /* signed relative error at worst_x               */
+    double   max_abs_rel;  /* |worst_rel|                                    */
+    double   min_rel;      /* most negative signed error seen                */
+    double   max_rel;      /* most positive signed error seen                */
+    uint64_t nonfinite;    /* inputs whose error was NaN or infinite         */
 } SweepResult;
 
 /*
@@ -218,9 +218,9 @@ static SweepResult sweep(void)
             if (rel > r.max_rel)
                 r.max_rel = rel;
             if (fabs(rel) > r.max_abs_rel) {
-                r.max_abs_rel = fabs(rel);
-                r.worst_rel   = rel;
-                r.worst_x     = x;
+                r.max_abs_rel  = fabs(rel);
+                r.worst_rel    = rel;
+                r.worst_x      = x;
                 r.worst_approx = approx;
             }
         }
