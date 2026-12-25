@@ -132,6 +132,12 @@
       <stop offset="0.5" stop-color="#fff6e0" stop-opacity="0"/>
       <stop offset="1" stop-color="#000" stop-opacity="0.08"/>
     </linearGradient>
+    <!-- Paint pooled a shade deeper toward the edges of each colour plane -->
+    <radialGradient id="glaze" cx="0.42" cy="0.38" r="0.75">
+      <stop offset="0" stop-color="#fff2d0" stop-opacity="0.08"/>
+      <stop offset="0.5" stop-color="#fff2d0" stop-opacity="0"/>
+      <stop offset="1" stop-color="#2a0c00" stop-opacity="0.14"/>
+    </radialGradient>
     <!-- The picture lamp's light falling off toward the foot of the painting -->
     <linearGradient id="falloff" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0.35" stop-color="#3a3020" stop-opacity="0"/>
@@ -277,6 +283,11 @@
       <path fill="#d9291a" d="M93,0 H400 V303 H93 Z"/>
       <path fill="#164a91" d="M0,303 H93 V400 H0 Z"/>
       <path fill="#f2c80f" d="M373,355 H400 V400 H373 Z"/>
+      <g fill="url(#glaze)">
+        <rect x="93" y="0" width="307" height="303"/>
+        <rect x="0" y="303" width="93" height="97"/>
+        <rect x="373" y="355" width="27" height="45"/>
+      </g>
       <!-- Uneven density of the paint -->
       <rect width="400" height="400" filter="url(#mottle)" opacity="0.16" style="mix-blend-mode:soft-light" pointer-events="none"/>
       <!-- Brush direction changes from plane to plane; the joins sit under the bars -->
@@ -296,6 +307,8 @@
       <rect x="93" width="307" height="303" filter="url(#cracks)" opacity="0.08" pointer-events="none"/>
       <!-- Grid, standing very slightly proud of the colour planes -->
       <g filter="url(#hand)">
+        <!-- A soft build-up of paint where each plane meets the black -->
+        <use href="#bars" fill="none" stroke="#3a2a10" stroke-width="2.6" opacity="0.1"/>
         <use href="#bars" x="-0.7" y="-0.7" fill="#fff" opacity="0.3"/>
         <use href="#bars" x="0.9" y="0.9" fill="#000" opacity="0.22"/>
         <use href="#bars" fill="#121211"/>
@@ -359,20 +372,20 @@
   <rect x="142" y="-28.6" width="116" height="1.8" rx="0.9" fill="#fff7df"/>
   <ellipse cx="200" cy="-26" rx="66" ry="4" fill="url(#lamp)"/>
 
-  <!-- Gallery label, held by two small brass pins -->
-  <rect x="116" y="440" width="170" height="52" fill="#15130f" opacity="0.3" filter="url(#card-shadow)"/>
-  <rect x="114" y="436" width="171" height="51" fill="#15130f" opacity="0.34" filter="url(#contact)"/>
-  <rect x="113" y="434" width="172" height="52" rx="0.8" fill="#f1efe8"/>
-  <rect x="113" y="434" width="172" height="52" rx="0.8" fill="url(#light)"/>
+  <!-- Gallery label, centred under the painting and held by two small brass pins -->
+  <rect x="96" y="436" width="212" height="64" fill="#15130f" opacity="0.3" filter="url(#card-shadow)"/>
+  <rect x="93" y="432" width="216" height="63" fill="#15130f" opacity="0.34" filter="url(#contact)"/>
+  <rect x="92" y="430" width="216" height="64" rx="0.8" fill="#f1efe8"/>
+  <rect x="92" y="430" width="216" height="64" rx="0.8" fill="url(#light)"/>
   <g fill="url(#brass)">
-    <circle cx="118" cy="439" r="1.7"/>
-    <circle cx="280" cy="439" r="1.7"/>
+    <circle cx="98" cy="436" r="1.9"/>
+    <circle cx="302" cy="436" r="1.9"/>
   </g>
-  <g font-family="Helvetica Neue, Helvetica, Arial, sans-serif" text-anchor="middle">
-    <text x="199" y="448.5" font-size="7.2" font-weight="bold" font-style="italic" fill="#24221e" textLength="146" lengthAdjust="spacingAndGlyphs">Composition with Red, Blue and Yellow</text>
-    <text x="199" y="459.5" font-size="6.4" fill="#4b4842">after Piet Mondrian (1872–1944)</text>
-    <path stroke="#8a8478" stroke-width="0.5" d="M187,464.5 H211"/>
-    <text x="199" y="473" font-size="5.6" fill="#625e56">Original: 1930, oil on canvas, 46 × 46 cm</text>
-    <text x="199" y="480.5" font-size="5.6" fill="#625e56">Kunsthaus Zürich</text>
+  <g font-family="Helvetica Neue, Helvetica, Arial, sans-serif" text-anchor="middle" text-rendering="geometricPrecision">
+    <text x="200" y="445.5" font-size="9" font-weight="bold" font-style="italic" fill="#24221e" textLength="184" lengthAdjust="spacingAndGlyphs">Composition with Red, Blue and Yellow</text>
+    <text x="200" y="457.5" font-size="8" fill="#3f3c36">after Piet Mondrian (1872–1944)</text>
+    <path stroke="#8a8478" stroke-width="0.6" d="M186,463.5 H214"/>
+    <text x="200" y="475" font-size="7" fill="#57534b">Original: 1930, oil on canvas, 46 × 46 cm</text>
+    <text x="200" y="485" font-size="7" fill="#57534b">Kunsthaus Zürich</text>
   </g>
 </svg>
