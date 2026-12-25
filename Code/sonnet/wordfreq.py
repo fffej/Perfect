@@ -13,6 +13,7 @@ import sys
 import unicodedata
 from collections import Counter
 from collections.abc import Iterable, Mapping, Sequence
+from typing import NoReturn
 
 # Zero-width (non-)joiners occur inside words in Persian and several Indic scripts.
 JOINERS = "\u200c\u200d"
@@ -94,6 +95,11 @@ def read_counts(path: str) -> Counter[str]:
         stdin.detach()  # leave sys.stdin open
 
 
+def describe_error(error: Exception) -> str:
+    """Explain an error briefly, without the error number or file name."""
+    return getattr(error, "strerror", None) or str(error)
+
+
 def count_paths(paths: Iterable[str]) -> Counter[str]:
     """Count the words in all the inputs together."""
     counts: Counter[str] = Counter()
@@ -105,7 +111,7 @@ def count_paths(paths: Iterable[str]) -> Counter[str]:
             # The codec's byte position is relative to an internal buffer, so omit it.
             raise ReadError(f"cannot read {source}: not valid UTF-8 text") from e
         except OSError as e:
-            raise ReadError(f"cannot read {source}: {e.strerror or e}") from e
+            raise ReadError(f"cannot read {source}: {describe_error(e)}") from e
     return counts
 
 
@@ -179,30 +185,38 @@ def build_parser() -> argparse.ArgumentParser:
     return parser
 
 
-def main(argv: Sequence[str] | None = None) -> None:
-    """Run the command line interface, using sys.argv if argv is None."""
+def fail(parser: argparse.ArgumentParser, message: str) -> NoReturn:
+    """Report a failure without the usage text, and exit with status 1."""
+    parser.exit(1, f"{parser.prog}: error: {message}\n")
+
+
+def run(argv: Sequence[str] | None) -> None:
+    """Parse the arguments, count the words and print the results."""
     parser = build_parser()
     args = parser.parse_args(argv)
 
-    # The command was valid, so report failures from here on without the usage text.
     try:
-        try:
-            items = most_common(count_paths(args.paths), args.top)
-        except ReadError as e:
-            parser.exit(1, f"{parser.prog}: error: {e}\n")
+        counts = count_paths(args.paths)
+    except ReadError as e:
+        fail(parser, str(e))
 
-        try:
-            write_counts(items)
-        except BrokenPipeError:
-            # The reader (e.g. "head") stopped early. Discard the rest quietly.
-            discard_output()
-        except (OSError, ValueError) as e:
-            # For example, the disk is full or the stream has been closed.
-            discard_output()
-            reason = getattr(e, "strerror", None) or e
-            parser.exit(1, f"{parser.prog}: error: cannot write output: {reason}\n")
+    try:
+        write_counts(most_common(counts, args.top))
+    except BrokenPipeError:
+        # The reader (e.g. "head") stopped early. Discard the rest quietly.
+        discard_output()
+    except (OSError, ValueError) as e:
+        # For example, the disk is full or the stream has been closed.
+        discard_output()
+        fail(parser, f"cannot write output: {describe_error(e)}")
+
+
+def main(argv: Sequence[str] | None = None) -> None:
+    """Run the command line interface, using sys.argv if argv is None."""
+    try:
+        run(argv)
     except KeyboardInterrupt:
-        sys.exit(130)
+        sys.exit(130)  # the conventional status for Ctrl-C, without a traceback
 
 
 if __name__ == "__main__":
