@@ -59,6 +59,9 @@
 /* The magic number of the original first guess. */
 #define QUAKE_MAGIC UINT32_C(0x5f3759df)
 
+/* The magic number proposed by Chris Lomont as an improvement. */
+#define LOMONT_MAGIC UINT32_C(0x5f375a86)
+
 /* The magic number and step coefficients of the tuned variant. */
 #define TUNED_MAGIC UINT32_C(0x5f1ffff9)
 #define TUNED_SCALE 0.703952253F
@@ -138,6 +141,14 @@ static float classic_rsqrt(float x)
     return newton_step(x, guess_rsqrt(x));
 }
 
+/* The original with only the magic number changed. After one step, its worst
+ * error is just slightly smaller, which shows that there is little to gain
+ * from the magic number alone. */
+static float lomont_rsqrt(float x)
+{
+    return newton_step(x, initial_guess(x, LOMONT_MAGIC));
+}
+
 /* A second step roughly squares the relative error, until float rounding
  * starts to matter. */
 static float classic2_rsqrt(float x)
@@ -170,6 +181,7 @@ static const struct variant {
 } variants[] = {
     {"guess", guess_rsqrt, "Quake III first guess, unrefined"},
     {"classic", classic_rsqrt, "Quake III, one Newton-Raphson step"},
+    {"lomont", lomont_rsqrt, "Chris Lomont's magic number, one step"},
     {"classic2", classic2_rsqrt, "Quake III, two Newton-Raphson steps"},
     {"tuned", tuned_rsqrt, "Jan Kadlec's constants, one tuned step"},
     {"sqrtf", library_rsqrt, "1.0f / sqrtf(x), the accuracy baseline"},
