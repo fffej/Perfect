@@ -325,9 +325,9 @@ static bool read_input(const char *text, float *x)
 struct error_stats {
     double lowest;        /* most negative signed error */
     double highest;       /* most positive signed error */
-    double worst;         /* largest error magnitude */
     double total;         /* sum of error magnitudes */
     double total_squared; /* sum of squared errors */
+    double worst;         /* largest error magnitude */
     float worst_x;        /* first input with the largest magnitude */
 };
 
@@ -505,15 +505,12 @@ static bool is_option(const char *arg, const char *short_name,
 static bool print_given_samples(int count, char **texts)
 {
     bool all_valid = true;
+    float x = 0.0F;
 
     for (int i = 0; i < count; i++) {
-        float x;
-
-        /* Keep going after a failure, so that every bad argument is
-         * reported. */
-        if (!read_input(texts[i], &x)) {
-            all_valid = false;
-        }
+        /* The order of the operands ensures that every input is read, so that
+         * every bad argument is reported. */
+        all_valid = read_input(texts[i], &x) && all_valid;
     }
     if (!all_valid) {
         return false;
@@ -522,11 +519,9 @@ static bool print_given_samples(int count, char **texts)
     print_sample_header();
     /* Stop early if the output fails; the caller reports the failure. */
     for (int i = 0; i < count && !ferror(stdout); i++) {
-        float x;
-
-        if (parse_input(texts[i], &x) == NULL) {
-            print_sample(x);
-        }
+        /* This cannot fail, since every input was checked above. */
+        (void)parse_input(texts[i], &x);
+        print_sample(x);
     }
 
     return true;
