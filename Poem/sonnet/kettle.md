@@ -9,7 +9,7 @@ Its breath went climbing up the pane
 and rubbed out gate and bin and lane.
 I drowned two bags and watched them bleed
 from amber into harness brown.
-My thumb, that has no need to read,
+My thumb, that goes where habits lead,
 had found your chip and turned it round,
 and while the window hid the town,
 too hot to taste, I gulped mine down.
@@ -21,6 +21,6 @@ still clicked, with longer, longer stops.
 
 I set yours down beside your chair.
 *Wait,* you would say, and catch my sleeve,
-and blow, and watch me through the steam.
+and blow, and eye me through the steam.
 A skin has closed across the cream.
 I'm waiting. Look. I didn't leave.
