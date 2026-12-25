@@ -41,7 +41,9 @@ output:
   Each line is a word, a space and its count, most frequent first.
   With --percent, another space and the word's share of all words follow.
   That share is of every word read, including those left out of the results.
+  It is rounded to one decimal place, so a rare word can show as 0.0%%.
   Words with equal counts are listed in code point order.
+  Nothing is printed if there are no words to show.
   The output is UTF-8 text.
 
 what counts as a word:
@@ -50,6 +52,7 @@ what counts as a word:
   word count towards --min-length, so "don't" has five characters.
   Hyphens, underscores and other punctuation separate words, so "3.14"
   counts as "3" and "14". Case is ignored.
+  Different forms of a word, such as "cat" and "cats", are counted separately.
   Text written without spaces between words, such as Chinese, Japanese
   or Thai, is not split into individual words.
   Stop word files are split into words by these same rules, so an entry
