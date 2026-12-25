@@ -9,7 +9,8 @@
  *
  * Errors are relative to 1/sqrt(x) computed in double precision. The last
  * digits can vary with the compiler and its options, for example if it uses
- * fused multiply-add.
+ * fused multiply-add. Do not build with -ffast-math, which lets the compiler
+ * assume that there are no infinities or NaNs.
  *
  * For illustration only: on modern hardware, 1.0f / sqrtf(x) or a dedicated
  * reciprocal square root estimate instruction is usually the better choice.
@@ -26,6 +27,11 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+
+/* Input validation and the error statistics rely on infinities and NaNs. */
+#ifdef __FAST_MATH__
+#error "build without -ffast-math"
+#endif
 
 #define ARRAY_LEN(a) (sizeof (a) / sizeof (a)[0])
 
