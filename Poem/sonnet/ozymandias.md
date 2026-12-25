@@ -12,7 +12,7 @@
 
 ## The poem
 
-**First reading:** read it aloud, following the punctuation instead of pausing at the end of every line. Notice where your voice changes. (*Ozymandias* is often said *oz-ee-MAN-dee-us*.)
+**First reading:** read it aloud, following the punctuation instead of pausing at the end of every line. Notice where your voice changes. (*Ozymandias* is often said *oz-ee-MAN-dee-us*. If a word puzzles you, see [Words and phrases](#words-and-phrases).)
 
 I met a traveller from an antique land,\
 Who said—“Two vast and trunkless legs of stone\
@@ -51,7 +51,7 @@ There are three speaking voices:
 - the **traveller**, who takes over in line 2 and continues to the end
 - the **king**, quoted by the traveller in lines 10–11
 
-So the king’s words reach us along a chain:
+The punctuation shows the layers: double quotation marks for the traveller, and single marks inside them for the king. His words reach us along a chain:
 
 **inscription → traveller → speaker → reader**
 
@@ -73,8 +73,10 @@ The king addresses the “Mighty” directly, yet others now decide how he is he
 | 6 | *Tell* | show |
 | 6 | *read* | understood (past tense, said “red” and rhyming with *fed*) |
 | 7 | *yet* | still |
+| 7 | *survive* | continue to exist; here also *outlive* |
 | 7 | *stamped* | pressed or imprinted |
 | 8 | *mocked* | imitated or copied; also ridiculed |
+| 8 | *fed* | nourished |
 | 9 | *pedestal* | the base on which a statue stands |
 | 10 | *Ozymandias* | a Greek name for the pharaoh Ramesses II, derived from part of his throne name |
 | 10 | *King of Kings* | the supreme ruler, above all other kings |
