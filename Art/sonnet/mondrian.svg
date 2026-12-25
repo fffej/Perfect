@@ -144,9 +144,9 @@
     <!-- A broad, faint band of reflected light across the varnish -->
     <linearGradient id="sheen" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="400" y2="300">
       <stop offset="0.12" stop-color="#fff" stop-opacity="0"/>
-      <stop offset="0.3" stop-color="#fff" stop-opacity="0.07"/>
-      <stop offset="0.42" stop-color="#fff" stop-opacity="0.015"/>
-      <stop offset="0.5" stop-color="#fff" stop-opacity="0.04"/>
+      <stop offset="0.3" stop-color="#fff" stop-opacity="0.05"/>
+      <stop offset="0.42" stop-color="#fff" stop-opacity="0.008"/>
+      <stop offset="0.5" stop-color="#fff" stop-opacity="0.025"/>
       <stop offset="0.64" stop-color="#fff" stop-opacity="0"/>
     </linearGradient>
     <!-- The picture lamp's light falling off toward the foot of the painting -->
@@ -162,14 +162,14 @@
     </linearGradient>
     <!-- Deep warm-grey gallery wall, so the pale frame and whites stand out -->
     <radialGradient id="wall" gradientUnits="userSpaceOnUse" cx="200" cy="100" r="460">
-      <stop offset="0" stop-color="#a39d92"/>
-      <stop offset="0.5" stop-color="#716d66"/>
-      <stop offset="1" stop-color="#302e2d"/>
+      <stop offset="0" stop-color="#9e988d"/>
+      <stop offset="0.5" stop-color="#6a6660"/>
+      <stop offset="1" stop-color="#2a2928"/>
     </radialGradient>
     <!-- Corners of the room falling into shade -->
     <radialGradient id="vignette" gradientUnits="userSpaceOnUse" cx="200" cy="200" r="430">
       <stop offset="0.55" stop-color="#0d0c0b" stop-opacity="0"/>
-      <stop offset="1" stop-color="#0d0c0b" stop-opacity="0.38"/>
+      <stop offset="1" stop-color="#0d0c0b" stop-opacity="0.42"/>
     </radialGradient>
     <!-- Warm pool thrown by the picture lamp -->
     <radialGradient id="lamp">
@@ -222,13 +222,13 @@
     <rect x="-80" y="-84" width="560" height="640" filter="url(#grain)" opacity="0.2" style="mix-blend-mode:soft-light"/>
   </g>
   <!-- Shadows of the hung frame: broad, directional and contact -->
-  <rect x="14" y="36" width="372" height="388" fill="#15130f" opacity="0.34" filter="url(#ambient)"/>
-  <rect x="5" y="16" width="394" height="398" fill="#15130f" opacity="0.4" filter="url(#cast)"/>
-  <rect x="3" y="5" width="401" height="401" fill="#15130f" opacity="0.44" filter="url(#contact)"/>
+  <rect x="14" y="38" width="372" height="390" fill="#15130f" opacity="0.38" filter="url(#ambient)"/>
+  <rect x="6" y="18" width="394" height="400" fill="#15130f" opacity="0.44" filter="url(#cast)"/>
+  <rect x="3" y="6" width="402" height="402" fill="#15130f" opacity="0.48" filter="url(#contact)"/>
 
   <!-- Depth of the frame: its outer right side and underside -->
-  <path fill="#aaa595" d="M400,0 L404,4 V404 L400,400 Z"/>
-  <path fill="#868173" d="M0,400 H400 L404,404 H4 Z"/>
+  <path fill="#aaa595" d="M400,0 L405,5 V405 L400,400 Z"/>
+  <path fill="#827d6f" d="M0,400 H400 L405,405 H5 Z"/>
 
   <!-- Strip frame, set back behind the canvas as Mondrian often mounted his work -->
   <g style="isolation:isolate">
@@ -236,7 +236,7 @@
     <path fill="#ece9df" d="M0,0 H400 L392,8 H8 V392 L0,400 Z"/>
     <path fill="#b9b4a6" d="M400,0 V400 H0 L8,392 H392 V8 Z"/>
     <rect x="8" y="8" width="384" height="384" fill="#d3cfc3"/>
-    <g opacity="0.22" style="mix-blend-mode:multiply">
+    <g opacity="0.26" style="mix-blend-mode:multiply">
       <g clip-path="url(#rails)">
         <rect width="400" height="400" filter="url(#wood-across)"/>
       </g>
@@ -254,42 +254,42 @@
     </g>
     <!-- Faint colour thrown back onto the pale wood by the painted edges -->
     <g clip-path="url(#frame-flat)">
-      <g opacity="0.2" filter="url(#bounce)">
-        <rect x="372" y="34" width="10" height="244" fill="#d9291a"/>
-        <rect x="372" y="338" width="10" height="34" fill="#f2c80f"/>
-        <rect x="34" y="372" width="68" height="10" fill="#164a91"/>
+      <g opacity="0.26" filter="url(#bounce)">
+        <rect x="374" y="34" width="10" height="244" fill="#d9291a"/>
+        <rect x="374" y="340" width="10" height="34" fill="#f2c80f"/>
+        <rect x="34" y="374" width="68" height="10" fill="#164a91"/>
       </g>
     </g>
-    <path fill="none" stroke="#6f6859" stroke-opacity="0.3" stroke-width="0.7" d="M0,0 L28,28 M400,0 L372,28 M0,400 L28,372 M400,400 L372,372"/>
+    <path fill="none" stroke="#6f6859" stroke-opacity="0.38" stroke-width="0.7" d="M0,0 L28,28 M400,0 L372,28 M0,400 L28,372 M400,400 L372,372"/>
     <rect width="400" height="400" fill="url(#light)"/>
     <!-- Crisp arrises on the outer edge of the frame -->
     <path fill="none" stroke="#fffdf4" stroke-opacity="0.8" stroke-width="0.8" d="M0.4,399.6 V0.4 H399.6"/>
     <path fill="none" stroke="#5f594c" stroke-opacity="0.45" stroke-width="0.8" d="M399.6,0.4 V399.6 H0.4"/>
   </g>
-  <rect x="32" y="40" width="343" height="343" fill="#2b271e" opacity="0.32" filter="url(#shadow)"/>
-  <rect x="29" y="31" width="345" height="345" fill="#2b271e" opacity="0.32" filter="url(#contact)"/>
+  <rect x="34" y="44" width="343" height="343" fill="#2b271e" opacity="0.36" filter="url(#shadow)"/>
+  <rect x="30" y="33" width="346" height="346" fill="#2b271e" opacity="0.36" filter="url(#contact)"/>
 
   <!-- Sides of the stretcher, with the paint carried round the edges -->
-  <path fill="#bcb8aa" d="M372,28 L375,31 V375 L372,372 Z"/>
-  <path fill="#a7a294" d="M28,372 H372 L375,375 H31 Z"/>
-  <path fill="#ae2416" d="M372,28 L375,31 V285.6 L372,282.6 Z"/>
-  <path fill="#c19f0d" d="M372,333.3 L375,336.3 V375 L372,372 Z"/>
-  <path fill="#0e0e0d" d="M372,282.6 L375,285.6 V297.6 L372,294.6 Z M372,325.6 L375,328.6 V344 L372,341 Z"/>
-  <path fill="#0f3161" d="M28,372 H103.7 L106.7,375 H31 Z"/>
-  <path fill="#a98b0b" d="M353.1,372 H372 L375,375 H356.1 Z"/>
-  <path fill="#0b0b0a" d="M103.7,372 H112.3 L115.3,375 H106.7 Z M344.5,372 H353.1 L356.1,375 H347.5 Z"/>
+  <path fill="#bcb8aa" d="M372,28 L377,33 V377 L372,372 Z"/>
+  <path fill="#a7a294" d="M28,372 H372 L377,377 H33 Z"/>
+  <path fill="#ae2416" d="M372,28 L377,33 V287.6 L372,282.6 Z"/>
+  <path fill="#c19f0d" d="M372,333.3 L377,338.3 V377 L372,372 Z"/>
+  <path fill="#0e0e0d" d="M372,282.6 L377,287.6 V299.6 L372,294.6 Z M372,325.6 L377,330.6 V346 L372,341 Z"/>
+  <path fill="#0f3161" d="M28,372 H103.7 L108.7,377 H33 Z"/>
+  <path fill="#a98b0b" d="M353.1,372 H372 L377,377 H358.1 Z"/>
+  <path fill="#0b0b0a" d="M103.7,372 H112.3 L117.3,377 H108.7 Z M344.5,372 H353.1 L358.1,377 H349.5 Z"/>
   <!-- Tack heads holding the canvas to the stretcher -->
   <g fill="#4a4235" opacity="0.7">
-    <circle cx="373.5" cy="62" r="0.8"/>
-    <circle cx="373.5" cy="131" r="0.8"/>
-    <circle cx="373.5" cy="199" r="0.8"/>
-    <circle cx="373.5" cy="268" r="0.8"/>
-    <circle cx="373.5" cy="355" r="0.8"/>
-    <circle cx="65" cy="373.5" r="0.8"/>
-    <circle cx="133" cy="373.5" r="0.8"/>
-    <circle cx="201" cy="373.5" r="0.8"/>
-    <circle cx="269" cy="373.5" r="0.8"/>
-    <circle cx="335" cy="373.5" r="0.8"/>
+    <circle cx="374.5" cy="63" r="0.9"/>
+    <circle cx="374.5" cy="132" r="0.9"/>
+    <circle cx="374.5" cy="200" r="0.9"/>
+    <circle cx="374.5" cy="269" r="0.9"/>
+    <circle cx="374.5" cy="356" r="0.9"/>
+    <circle cx="66" cy="374.5" r="0.9"/>
+    <circle cx="134" cy="374.5" r="0.9"/>
+    <circle cx="202" cy="374.5" r="0.9"/>
+    <circle cx="270" cy="374.5" r="0.9"/>
+    <circle cx="336" cy="374.5" r="0.9"/>
   </g>
 
   <!-- The painting, drawn on a 400-unit square and fitted into the frame -->
@@ -297,13 +297,13 @@
     <g clip-path="url(#canvas)" style="isolation:isolate">
       <!-- Off-white ground, with slightly different whites in each plane -->
       <rect width="400" height="400" fill="#eeede5"/>
-      <path fill="#e5e7e2" d="M0,0 H93 V133 H0 Z"/>
-      <path fill="#f2efe4" d="M93,303 H373 V400 H93 Z"/>
+      <path fill="#e4e7e3" d="M0,0 H93 V133 H0 Z"/>
+      <path fill="#f2efe3" d="M93,303 H373 V400 H93 Z"/>
       <path fill="#ebeae1" d="M0,133 H93 V303 H0 Z"/>
       <!-- Colour planes: edges run under the bars to avoid seams -->
-      <path fill="#dd2a18" d="M93,0 H400 V303 H93 Z"/>
-      <path fill="#154b97" d="M0,303 H93 V400 H0 Z"/>
-      <path fill="#f6cb0c" d="M373,355 H400 V400 H373 Z"/>
+      <path fill="#db2414" d="M93,0 H400 V303 H93 Z"/>
+      <path fill="#124590" d="M0,303 H93 V400 H0 Z"/>
+      <path fill="#f6c908" d="M373,355 H400 V400 H373 Z"/>
       <g fill="url(#glaze)">
         <rect x="93" y="0" width="307" height="303"/>
         <rect x="0" y="303" width="93" height="97"/>
@@ -332,7 +332,7 @@
         <use href="#bars" fill="none" stroke="#3a2a10" stroke-width="2.6" opacity="0.1"/>
         <use href="#bars" x="-0.7" y="-0.7" fill="#fff" opacity="0.3"/>
         <use href="#bars" x="0.9" y="0.9" fill="#000" opacity="0.22"/>
-        <use href="#bars" fill="#121211"/>
+        <use href="#bars" fill="#0f0f0e"/>
         <!-- A faint sheen on the brush ridges of the black paint -->
         <g pointer-events="none" opacity="0.09" style="mix-blend-mode:screen">
           <g clip-path="url(#upright-bars)">
@@ -353,8 +353,8 @@
       </g>
     </g>
     <!-- Edges of the stretched canvas catching the light -->
-    <path fill="none" stroke="#fff" stroke-opacity="0.55" stroke-width="1.2" d="M0.6,399.4 V0.6 H399.4"/>
-    <path fill="none" stroke="#000" stroke-opacity="0.28" stroke-width="1.2" d="M399.4,0.6 V399.4 H0.6"/>
+    <path fill="none" stroke="#fff" stroke-opacity="0.6" stroke-width="1.2" d="M0.6,399.4 V0.6 H399.4"/>
+    <path fill="none" stroke="#000" stroke-opacity="0.3" stroke-width="1.2" d="M399.4,0.6 V399.4 H0.6"/>
   </g>
 
   <!-- Lamplight washing down over the picture, dimming toward the foot -->
@@ -362,7 +362,7 @@
     <ellipse cx="200" cy="0" rx="260" ry="270" fill="url(#lamp)"/>
   </g>
   <g clip-path="url(#canvas)" style="mix-blend-mode:screen" pointer-events="none">
-    <ellipse cx="200" cy="0" rx="220" ry="150" fill="url(#lamp)" opacity="0.14"/>
+    <ellipse cx="200" cy="0" rx="220" ry="150" fill="url(#lamp)" opacity="0.09"/>
   </g>
   <rect width="400" height="400" fill="url(#falloff)" style="mix-blend-mode:multiply" pointer-events="none"/>
   <!-- The top edge of the frame, nearest the lamp, catches the most light -->
@@ -383,7 +383,7 @@
     <rect x="222.6" y="-3.5" width="11.4" height="3.5" rx="1.2"/>
   </g>
   <!-- Warm glow from the open underside -->
-  <rect x="140" y="-30" width="120" height="7" rx="3.5" fill="#ffe3a3" opacity="0.75" filter="url(#glow)"/>
+  <rect x="140" y="-30" width="120" height="7" rx="3.5" fill="#ffe3a3" opacity="0.85" filter="url(#glow)"/>
   <!-- Half-round hood -->
   <path fill="url(#brass)" d="M134,-29 C134,-39 143,-44 156,-44 H244 C257,-44 266,-39 266,-29 Z"/>
   <path fill="url(#hood-ends)" d="M134,-29 C134,-39 143,-44 156,-44 H244 C257,-44 266,-39 266,-29 Z"/>
@@ -417,12 +417,12 @@
     <circle cx="314" cy="443" r="2.2"/>
   </g>
   <!-- Set as a museum label: artist, then work, then the original's details -->
-  <g font-family="Helvetica Neue, Helvetica, Arial, sans-serif" text-rendering="geometricPrecision">
-    <text x="98" y="454" font-size="10.5" font-weight="bold" fill="#24221e">After Piet Mondrian</text>
-    <text x="98" y="464.5" font-size="8" fill="#5a554c">Dutch, 1872–1944</text>
-    <text x="98" y="481" font-size="10" font-style="italic" fill="#24221e" textLength="192" lengthAdjust="spacingAndGlyphs">Composition with Red, Blue and Yellow</text>
-    <path stroke="#8a8478" stroke-width="0.6" d="M98,488 H122"/>
-    <text x="98" y="498.5" font-size="8" fill="#4a463f">Original: 1930, oil on canvas, 46 × 46 cm</text>
-    <text x="98" y="508" font-size="8" fill="#4a463f">Kunsthaus Zürich</text>
+  <g font-family="EB Garamond, Garamond, Georgia, Times New Roman, serif" text-rendering="geometricPrecision">
+    <text x="98" y="454" font-size="11.5" font-weight="bold" fill="#24221e">After Piet Mondrian</text>
+    <text x="98" y="465" font-size="8.5" fill="#5a554c">Dutch, 1872–1944</text>
+    <text x="98" y="480.5" font-size="11.5" font-style="italic" fill="#24221e" textLength="204" lengthAdjust="spacingAndGlyphs">Composition with Red, Blue and Yellow</text>
+    <path stroke="#8a8478" stroke-width="0.6" d="M98,487.5 H122"/>
+    <text x="98" y="498" font-size="8.8" fill="#4a463f">Original: 1930, oil on canvas, 46 × 46 cm</text>
+    <text x="98" y="508" font-size="8.8" fill="#4a463f">Kunsthaus Zürich</text>
   </g>
 </svg>
