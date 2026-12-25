@@ -6,9 +6,22 @@
       .twinkle { animation: twinkle 4s ease-in-out infinite; }
       .twinkle.b { animation-duration: 5.5s; animation-delay: -1.7s; }
       .twinkle.c { animation-duration: 3.2s; animation-delay: -2.4s; }
+      .flow { animation: flowA 9s linear infinite; }
+      .flow.b { animation: flowB 7s linear infinite; }
+      .breathe { animation: breathe 7s ease-in-out infinite; transform-origin: 330px 60px; }
       @keyframes twinkle {
         0%, 100% { opacity: 1; }
         50% { opacity: 0.5; }
+      }
+      @keyframes flowA {
+        to { stroke-dashoffset: -85; }
+      }
+      @keyframes flowB {
+        to { stroke-dashoffset: -70; }
+      }
+      @keyframes breathe {
+        0%, 100% { transform: scale(1); }
+        50% { transform: scale(1.04); }
       }
     }
   </style>
@@ -98,19 +111,19 @@
     <path d="M-10,130 C20,112 46,118 70,104" stroke="#2a5494" stroke-width="9" opacity="0.5"/>
     <path d="M-10,220 C40,196 70,206 110,190" stroke="#2c5898" stroke-width="10" opacity="0.4"/>
 
-    <!-- Main swirling river: dark underlayer for depth, then body and highlights -->
+    <!-- Main swirling river: dark underlayer for depth, then body and flowing highlights -->
     <path d="M0,166 C50,116 110,156 160,110 C205,70 250,100 236,140 C223,174 186,146 199,123 C211,103 241,115 271,100 C311,80 351,100 410,75" stroke="#173a72" stroke-width="22" opacity="0.5"/>
     <path d="M0,162 C50,112 110,152 160,106 C205,66 250,96 236,136 C223,170 186,142 199,119 C211,99 241,111 271,96 C311,76 351,96 410,71" stroke="#4a7cc0" stroke-width="16"/>
-    <path d="M0,162 C50,112 110,152 160,106 C205,66 250,96 236,136 C223,170 186,142 199,119 C211,99 241,111 271,96 C311,76 351,96 410,71" stroke="#8fb8e8" stroke-width="5" opacity="0.6" stroke-dasharray="40 14 22 9"/>
+    <path class="flow" d="M0,162 C50,112 110,152 160,106 C205,66 250,96 236,136 C223,170 186,142 199,119 C211,99 241,111 271,96 C311,76 351,96 410,71" stroke="#8fb8e8" stroke-width="5" opacity="0.6" stroke-dasharray="40 14 22 9"/>
 
     <path d="M20,192 C70,146 120,196 180,166 C230,141 260,182 320,156 C350,144 375,146 410,136" stroke="#3a64a8" stroke-width="16" opacity="0.9"/>
-    <path d="M20,192 C70,146 120,196 180,166 C230,141 260,182 320,156 C350,144 375,146 410,136" stroke="#7aa6dc" stroke-width="4" opacity="0.5" stroke-dasharray="30 12 18 10"/>
+    <path class="flow b" d="M20,192 C70,146 120,196 180,166 C230,141 260,182 320,156 C350,144 375,146 410,136" stroke="#7aa6dc" stroke-width="4" opacity="0.5" stroke-dasharray="30 12 18 10"/>
 
     <path d="M-10,85 C30,130 60,120 90,150 C120,180 110,200 140,215" stroke="#4d7fc0" stroke-width="12" opacity="0.8"/>
 
     <!-- Spiral around the moon -->
     <path d="M300,72 C286,18 372,-2 384,50 C394,96 326,108 316,74 C308,48 342,36 354,58" stroke="#5f8fcc" stroke-width="8" opacity="0.7"/>
-    <path d="M300,72 C286,18 372,-2 384,50 C394,96 326,108 316,74 C308,48 342,36 354,58" stroke="#a9cdf2" stroke-width="2" opacity="0.5"/>
+    <path class="flow" d="M300,72 C286,18 372,-2 384,50 C394,96 326,108 316,74 C308,48 342,36 354,58" stroke="#a9cdf2" stroke-width="2" opacity="0.5" stroke-dasharray="26 10 14 8"/>
     <path d="M280,40 C300,24 330,30 340,14" stroke="#7aa6dc" stroke-width="4" opacity="0.55"/>
     <path d="M262,96 C250,70 276,56 290,68" stroke="#7aa6dc" stroke-width="3" opacity="0.4"/>
 
@@ -136,20 +149,22 @@
   <!-- Moon bloom, halo, rays and moon -->
   <circle cx="330" cy="60" r="95" fill="url(#halo)"/>
   <circle cx="330" cy="60" r="34" fill="#fff3b0" opacity="0.5" filter="url(#bloom)"/>
-  <g stroke="#f7e27a" stroke-width="1.2" stroke-linecap="round" opacity="0.4">
-    <line x1="330" y1="28" x2="330" y2="12"/>
-    <line x1="330" y1="92" x2="330" y2="108"/>
-    <line x1="298" y1="60" x2="282" y2="60"/>
-    <line x1="362" y1="60" x2="378" y2="60"/>
-    <line x1="309" y1="39" x2="298" y2="28"/>
-    <line x1="351" y1="81" x2="362" y2="92"/>
-    <line x1="351" y1="39" x2="362" y2="28"/>
-    <line x1="309" y1="81" x2="298" y2="92"/>
+  <g class="breathe">
+    <g stroke="#f7e27a" stroke-width="1.2" stroke-linecap="round" opacity="0.4">
+      <line x1="330" y1="28" x2="330" y2="12"/>
+      <line x1="330" y1="92" x2="330" y2="108"/>
+      <line x1="298" y1="60" x2="282" y2="60"/>
+      <line x1="362" y1="60" x2="378" y2="60"/>
+      <line x1="309" y1="39" x2="298" y2="28"/>
+      <line x1="351" y1="81" x2="362" y2="92"/>
+      <line x1="351" y1="39" x2="362" y2="28"/>
+      <line x1="309" y1="81" x2="298" y2="92"/>
+    </g>
+    <circle cx="330" cy="60" r="26" fill="url(#moonFace)"/>
+    <circle cx="324" cy="54" r="6" fill="#e0ad22" opacity="0.4"/>
+    <circle cx="338" cy="68" r="4" fill="#e0ad22" opacity="0.4"/>
+    <circle cx="334" cy="48" r="2.5" fill="#e0ad22" opacity="0.3"/>
   </g>
-  <circle cx="330" cy="60" r="26" fill="url(#moonFace)"/>
-  <circle cx="324" cy="54" r="6" fill="#e0ad22" opacity="0.4"/>
-  <circle cx="338" cy="68" r="4" fill="#e0ad22" opacity="0.4"/>
-  <circle cx="334" cy="48" r="2.5" fill="#e0ad22" opacity="0.3"/>
 
   <!-- Stars -->
   <g fill="url(#glow)">
