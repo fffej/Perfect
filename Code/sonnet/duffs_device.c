@@ -24,7 +24,7 @@
 #include <stdlib.h>
 
 /* Mark intentional fallthrough, using an attribute where one is available. */
-#if __STDC_VERSION__ >= 202311L
+#if defined(__STDC_VERSION__) && __STDC_VERSION__ >= 202311L
 #  define FALLTHROUGH [[fallthrough]]
 #elif defined(__has_attribute)
 #  if __has_attribute(fallthrough)
