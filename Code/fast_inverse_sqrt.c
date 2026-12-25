@@ -4,14 +4,16 @@
  * Computes 1/sqrt(x) by reinterpreting the bits of a float as an integer to
  * get a rough initial guess, then refining it with one Newton-Raphson step.
  * The worst-case relative error is about 0.175%. main() checks this by
- * testing every positive normal float (about 2^31 values, so expect tens of
+ * testing every positive normal float (about 2^31 values; expect tens of
  * seconds at -O2).
  *
  * Requires C11 and IEEE 754 binary32 floats (checked at compile time).
  *
  * Build: cc -std=c11 -O2 -Wall -Wextra -Wpedantic -o rsqrt rsqrt.c -lm
  */
+#include <assert.h>
 #include <float.h>
+#include <inttypes.h>
 #include <math.h>
 #include <stddef.h>
 #include <stdint.h>
@@ -25,15 +27,21 @@ static_assert(FLT_RADIX == 2 && FLT_MANT_DIG == 24 && FLT_MAX_EXP == 128,
 
 /*
  * Magic constant for the initial guess. The original Quake value is
- * 0x5f3759df. Lomont's 0x5f375a86 yields a smaller error after one step.
+ * 0x5f3759df. Lomont's refined value, 0x5f375a86, yields a smaller error
+ * after one step. Define RSQRT_MAGIC on the compiler command line to compare.
  */
+#ifndef RSQRT_MAGIC
 #define RSQRT_MAGIC  UINT32_C(0x5f3759df)
+#endif
 
 /* Documented bound, with headroom over the measured worst case of ~1.75e-3. */
 #define MAX_REL_ERR  2.0e-3
 
-/* Number of positive normal floats: bit patterns 0x00800000..0x7F7FFFFF. */
+/* Positive normal floats: bit patterns 0x00800000..0x7F7FFFFF inclusive. */
 #define NORMAL_COUNT UINT64_C(0x7F000000)
+
+/* A progress dot is printed to stderr every 2^PROGRESS_SHIFT values. */
+#define PROGRESS_SHIFT 24
 
 static uint32_t float_to_bits(float f)
 {
@@ -112,39 +120,45 @@ int main(void)
     const uint32_t first = float_to_bits(FLT_MIN);
     const uint32_t last  = float_to_bits(FLT_MAX);
 
-    double   max_rel      = 0.0;
-    float    worst_x      = 0.0F;
-    float    worst_approx = 0.0F;
-    uint64_t tested       = 0;
+    double   max_rel    = 0.0;
+    uint32_t worst_bits = first;
+    uint64_t tested     = 0;
 
+    fprintf(stderr, "sweeping");
     uint32_t b = first;
     for (;;) {
-        const float  x      = bits_to_float(b);
-        const float  approx = Q_rsqrt(x);
-        const double rel    = fabs(rel_error(x, approx));
+        const float  x   = bits_to_float(b);
+        const double rel = fabs(rel_error(x, Q_rsqrt(x)));
 
         tested++;
         if (rel > max_rel) {
-            max_rel      = rel;
-            worst_x      = x;
-            worst_approx = approx;
+            max_rel    = rel;
+            worst_bits = b;
         }
+        if ((tested & ((UINT64_C(1) << PROGRESS_SHIFT) - 1)) == 0)
+            fputc('.', stderr);
 
         if (b == last)
             break;
         b++;
     }
+    fputc('\n', stderr);
 
     if (tested != NORMAL_COUNT) {
-        fprintf(stderr, "internal error: tested %llu values, expected %llu\n",
-                (unsigned long long)tested, (unsigned long long)NORMAL_COUNT);
+        fprintf(stderr, "internal error: tested %" PRIu64 " values, expected %" PRIu64 "\n",
+                tested, NORMAL_COUNT);
         return EXIT_FAILURE;
     }
 
-    printf("\ntested %llu positive normal floats\n", (unsigned long long)tested);
+    const float worst_x      = bits_to_float(worst_bits);
+    const float worst_approx = Q_rsqrt(worst_x);
+
+    printf("\ntested %" PRIu64 " positive normal floats\n", tested);
     printf("max relative error: %.4e (%.4f%%)\n", max_rel, max_rel * 100.0);
-    printf("worst case: x = %.9g, Q_rsqrt(x) = %.9g, 1/sqrt(x) = %.9g\n",
-           (double)worst_x, (double)worst_approx, 1.0 / sqrt((double)worst_x));
+    printf("worst case: x = %.9g (bits 0x%08" PRIx32 "), "
+           "Q_rsqrt(x) = %.9g, 1/sqrt(x) = %.9g\n",
+           (double)worst_x, worst_bits,
+           (double)worst_approx, 1.0 / sqrt((double)worst_x));
 
     if (max_rel > MAX_REL_ERR) {
         fprintf(stderr, "FAIL: maximum error exceeds bound of %.1e\n", MAX_REL_ERR);
