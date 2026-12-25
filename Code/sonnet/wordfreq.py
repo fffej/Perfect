@@ -12,7 +12,7 @@ import re
 import sys
 import unicodedata
 from collections import Counter
-from collections.abc import Iterable, Mapping, Sequence
+from collections.abc import Iterable, Iterator, Mapping, Sequence
 from typing import NoReturn, TextIO
 
 # Zero-width (non-)joiners occur inside words in Persian and several Indic scripts.
@@ -163,6 +163,25 @@ def discard_output() -> None:
             os.close(devnull)
 
 
+def fail(parser: argparse.ArgumentParser, message: str) -> NoReturn:
+    """Report a failure without the usage text, and exit with status 1."""
+    parser.exit(1, f"{parser.prog}: error: {message}\n")
+
+
+@contextlib.contextmanager
+def handle_output_errors(parser: argparse.ArgumentParser) -> Iterator[None]:
+    """Deal with failures to write to standard output."""
+    try:
+        yield
+    except BrokenPipeError:
+        # The reader (e.g. "head") stopped early. Discard the rest quietly.
+        discard_output()
+    except (OSError, ValueError) as e:
+        # For example, the disk is full or the stream has been closed.
+        discard_output()
+        fail(parser, f"cannot write output: {describe_error(e)}")
+
+
 def positive_int(value: str) -> int:
     """Parse a command-line argument as a whole number of at least 1."""
     try:
@@ -209,18 +228,11 @@ def parse_arguments(
     try:
         return parser.parse_args(argv)
     except SystemExit:
-        # The help text may still be buffered, e.g. when piped to a command which exited.
-        try:
+        # The help text may still be buffered, so write it while errors can be handled.
+        with handle_output_errors(parser):
             if sys.stdout is not None:
                 sys.stdout.flush()
-        except (OSError, ValueError):
-            discard_output()
         raise
-
-
-def fail(parser: argparse.ArgumentParser, message: str) -> NoReturn:
-    """Report a failure without the usage text, and exit with status 1."""
-    parser.exit(1, f"{parser.prog}: error: {message}\n")
 
 
 def run(argv: Sequence[str] | None) -> None:
@@ -233,15 +245,8 @@ def run(argv: Sequence[str] | None) -> None:
     except ReadError as e:
         fail(parser, str(e))
 
-    try:
+    with handle_output_errors(parser):
         write_counts(most_common(counts, args.top), sys.stdout)
-    except BrokenPipeError:
-        # The reader (e.g. "head") stopped early. Discard the rest quietly.
-        discard_output()
-    except (OSError, ValueError) as e:
-        # For example, the disk is full or the stream has been closed.
-        discard_output()
-        fail(parser, f"cannot write output: {describe_error(e)}")
 
 
 def main(argv: Sequence[str] | None = None) -> None:
