@@ -27,7 +27,7 @@ When in eternal lines to time thou grow’st:
 
 ## The Poem in Brief
 
-Should I compare you to a summer’s day? No, you are lovelier and gentler than that. Summer is rough, changeable and short, and everything beautiful eventually fades. But *your* summer won’t, because you live in this poem, and the poem will live as long as there are people to read it.
+Should I compare you to a summer’s day? You are lovelier and gentler than that. Summer can be rough or scorching or dull, and it is soon over. Everything beautiful eventually loses its beauty. But *your* summer won’t, because you live in this poem, and the poem will live as long as there are people to read it.
 
 ## How the Argument Moves
 
@@ -63,7 +63,7 @@ Should I compare you to a summer’s day? No, you are lovelier and gentler than 
 ## Things to Notice
 
 - **A question that answers itself.** Line 2 decides that summer falls short, yet the poem goes on using summer to measure the beloved.
-- **Abstractions get bodies.** The sun has an “eye” and a “complexion,” and Death can “brag.” Forces larger than any person are imagined as persons, which makes them rivals that can be beaten.
+- **Abstractions get bodies.** The sun has an “eye” and a “complexion,” and Death can “brag.” Imagined as a person, Death becomes a rival who can be beaten.
 - **Summer changes owners.** It begins as an outside standard. By line 9 it belongs to the beloved: “*thy* eternal summer.”
 - **The language of property.** “Lease,” “date,” “possession” and “ow’st” treat beauty as something held for a term. Summer’s lease runs out; the beloved’s never does.
 - **Piling up, then pushing back.** “And” opens lines 4, 6 and 7, heaping one loss on another. “But” halts the slide, and two uses of “Nor” hold it off.
