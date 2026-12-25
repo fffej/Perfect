@@ -19,7 +19,7 @@ What hammer, hearing it, fell dumb?
 Who honed the claw, then sheathed it deep
 Inside a paw as soft as sleep?
 Who quenched thee, hissing, in the stream,
-And drew thee, tong-striped, through the steam?
+And drew thee, tiger-striped with steam?
 
 When the stars threw down their spears
 And salted all the dark with tears,
