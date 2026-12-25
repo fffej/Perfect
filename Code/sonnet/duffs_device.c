@@ -35,9 +35,9 @@
 #  define FALLTHROUGH ((void)0)
 #endif
 
-/* Copy `count` shorts from `from` to `to`. Both regions must hold at least
- * `count` elements and must not overlap. If `count` is zero, neither pointer is
- * used, so both may be null. */
+/* Copy `count` elements (not bytes) from `from` to `to`. Both regions must hold
+ * at least `count` elements and must not overlap. If `count` is zero, neither
+ * pointer is used, so both may be null. */
 static void duff_copy(short *restrict to, const short *restrict from,
                       size_t count)
 {
@@ -140,10 +140,8 @@ int main(void)
 {
     /* Keep going after a failure to show which lengths are affected. */
     bool ok = check_empty_with_valid_pointers();
-    for (size_t len = 0; len <= MAX_LEN; len++) {
-        if (!check_length(len))
-            ok = false;
-    }
+    for (size_t len = 0; len <= MAX_LEN; len++)
+        ok = check_length(len) && ok; /* call first, so every length runs */
 
     if (!ok)
         return EXIT_FAILURE;
