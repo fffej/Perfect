@@ -39,8 +39,8 @@ _DESCRIPTION = """\
 Print Bernoulli numbers as exact fractions, using the method of
 Ada Lovelace's Note G (1843).
 
-They are labelled B1, B3, B5, ... as Lovelace numbered them. These are
-the numbers now usually called B2, B4, B6, ..."""
+By default they are labelled B1, B3, B5, ... as Lovelace numbered them.
+These are the numbers now usually called B2, B4, B6, ..."""
 
 
 def note_g(how_many: int) -> list[Fraction]:
