@@ -1,6 +1,6 @@
 # Ozymandias
 
-*by Percy Bysshe Shelley*
+*Percy Bysshe Shelley*
 
 I met a traveller from an antique land,\
 Who said—“Two vast and trunkless legs of stone\
@@ -19,6 +19,13 @@ The lone and level sands stretch far away.”
 
 ---
 
-<sub>First published in <i>The Examiner</i>, 11 January 1818, under the pen name “Glirastes”; collected in <i>Rosalind and Helen</i> (1819).</sub>
+### Notes
 
-<sub><b>Notes:</b> <i>Ozymandias</i> is a Greek name for the pharaoh Ramesses II. In line 8, <i>mocked</i> can mean both “imitated” and “ridiculed”.</sub>
+- **Ozymandias:** a Greek name for the pharaoh Ramesses II.
+- **Lines 6–8:** the passions have outlived (*survive*) both the sculptor’s *hand* that *mocked* them and the king’s *heart* that *fed* them.
+- **Mocked (line 8):** can mean both “imitated” and “ridiculed”.
+- **Form:** a sonnet with an unconventional, interlocking rhyme scheme.
+
+### Publication
+
+First published in *The Examiner* on 11 January 1818, under the pen name “Glirastes”, and later collected in *Rosalind and Helen* (1819).
