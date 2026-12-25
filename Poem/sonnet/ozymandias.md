@@ -142,6 +142,10 @@ No one steps in to comment or explain. The last thing we hear is a description o
 
 ### Untangling lines 6–8
 
+> Tell that its sculptor well those passions read\
+> Which yet survive, stamped on these lifeless things,\
+> The hand that mocked them, and the heart that fed;
+
 The grammar here is famously knotted. Take it one step at a time:
 
 1. What is doing the telling? (Look back to lines 4–5.)
@@ -178,7 +182,9 @@ The meeting is in the past (“met”, “said”), and so are the actions of th
 
 ### The irony of line 11
 
-**Irony** arises when words or events turn out to mean something different from what was intended. Read line 11 aloud twice, first as the king intends it and then as it sounds among the ruins. Which words do you stress each time? Why should the “Mighty” despair in each reading?
+> Look on my Works, ye Mighty, and despair!
+
+**Irony** arises when words or events turn out to mean something different from what was intended. Read the line aloud twice, first as the king intends it and then as it sounds among the ruins. Which words do you stress each time? Why should the “Mighty” despair in each reading?
 
 <details>
 <summary>One way to answer</summary>
@@ -189,7 +195,11 @@ The king means that rivals should despair of ever equalling his works, so a read
 
 ### The last three lines
 
-The grandest claim in the poem is followed at once by its barest statement: “Nothing beside remains.” Read from there to the end. Where do you stop, and where are you carried on? Then set “Works” (line 11) beside “Wreck” (line 13). What do you notice?
+> Nothing beside remains. Round the decay\
+> Of that colossal Wreck, boundless and bare\
+> The lone and level sands stretch far away.
+
+The grandest claim in the poem is followed at once by its barest statement. Where do you stop as you read these lines, and where are you carried on? Then set “Works” (line 11) beside “Wreck” (line 13). What do you notice?
 
 <details>
 <summary>One way to answer</summary>
@@ -206,12 +216,16 @@ The poem is mainly in **iambic pentameter**: five beats to a line. Each unit, or
 
 > the **LONE** | and **LEV** | el **SANDS** | stretch **FAR** | a**WAY**
 
-This steady line sounds calm and unhurried, as flat and even as the sands it describes. Now compare the openings of lines 3, 11 and 12. What changes?
+This steady line sounds calm and unhurried, as flat and even as the sands it describes. Now tap out the openings of these lines. What changes?
+
+- Line 3: “Stand in the desert”
+- Line 11: “Look on my Works”
+- Line 12: “Nothing beside remains”
 
 <details>
 <summary>Check your answer</summary>
 
-“**Stand** in the desert”, “**Look** on my Works” and “**Noth**ing beside remains” each begin on a stress. This disturbs the expected beat and demands attention. In line 12 you may hear the same effect again just after the full stop: “**Round** the decay”.
+Each begins on a stress: “**Stand**”, “**Look**”, “**Noth**ing”. This disturbs the expected beat and demands attention. In line 12 you may hear the same effect again just after the full stop: “**Round** the decay”.
 
 Listen, too, for the hard *c* sounds of “cold command” (line 5), which give the king’s expression a cutting edge.
 
@@ -375,7 +389,7 @@ Smith’s king points to what he has made and invites admiration. Shelley’s gi
 
 1. What do the details of the face (lines 4–8) suggest about the sculptor’s attitude to his ruler? Which words support your view?
 2. How does hearing the story secondhand affect your sense of the king?
-3. The traveller is never named, and nor is his “antique land”. What does the poem gain or lose by leaving them vague?
+3. Neither the traveller nor his “antique land” is ever named. What does the poem gain or lose by leaving them vague?
 
 **Testing the structure**
 
