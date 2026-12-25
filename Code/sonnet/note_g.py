@@ -281,9 +281,13 @@ def main(argv: Sequence[str] | None = None) -> None:
     B3 = -1/30
     B5 = 1/42
     B7 = -1/30
+
+    With the working shown, a blank line separates one number from the next:
+
     >>> main(["-mw", "2"])
         0 = -1/6 + B2
     B2 = 1/6
+    <BLANKLINE>
         0 = -3/10 + 2*B2 + B4
         0 = -3/10 + 2*(1/6) + B4
     B4 = -1/30
@@ -312,6 +316,8 @@ def main(argv: Sequence[str] | None = None) -> None:
             label = f"B{index}"
             labels.append(label)
             if args.working:
+                if earlier:
+                    print()
                 print(f"    {_equation(labels)}")
                 if earlier:
                     print(f"    {_equation(labels, earlier)}")
