@@ -25,7 +25,10 @@ _DEFAULT_COUNT = 4
 
 
 def note_g(how_many: int) -> list[Fraction]:
-    """Return the first `how_many` Bernoulli numbers in Lovelace's numbering.
+    """Return the first `how_many` Bernoulli numbers, starting with B1 = 1/6.
+
+    These are the numbers at odd positions in Lovelace's numbering (B1, B3,
+    B5, ...), so `note_g(n)[-1]` is her B(2n-1), or the modern B(2n).
 
     Raise ValueError if `how_many` is negative.
 
@@ -184,7 +187,10 @@ def main(argv: Sequence[str] | None = None) -> None:
     """
     parser = argparse.ArgumentParser(
         description=__doc__,
-        epilog="example: %(prog)s 7  (prints B1 through B13)",
+        epilog=(
+            "example: %(prog)s 7  "
+            "(prints B1 through B13, or B2 through B14 with --modern)"
+        ),
         # Keep the line breaks and paragraphs of the module docstring.
         formatter_class=argparse.RawDescriptionHelpFormatter,
     )
