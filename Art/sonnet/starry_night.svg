@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 400 300" role="img" aria-labelledby="title desc">
   <title id="title">The Starry Night, after Van Gogh</title>
-  <desc id="desc">A swirling night sky with glints of light riding its currents, twinkling stars and a glowing crescent moon above moonlit blue hills dotted with orchards, a winding river crossed by a stone bridge and shimmering with moonlight, a lamplit village with a cat on a rooftop, wind-stirred grasses and wildflowers, drifting fireflies and a tall cypress swaying in the wind.</desc>
+  <desc id="desc">A swirling night sky with glints of light riding its currents, twinkling stars, shooting stars and a glowing crescent moon above layered blue mountains, a turning windmill, hills dotted with orchards, a winding river crossed by a stone bridge and shimmering with moonlight, a lamplit village with a cat on a rooftop, wind-stirred grasses and wildflowers, drifting fireflies and a tall cypress swaying in the wind.</desc>
   <style>
     @media (prefers-reduced-motion: no-preference) {
       .f10 { animation: f10 2.4s linear infinite; }
@@ -13,6 +13,7 @@
       .glint { animation: glint 9s linear infinite; }
       .spin { animation: spin 36s linear infinite; }
       .counter { animation: spin 52s linear infinite reverse; }
+      .mill { animation: spin 14s linear infinite; }
       .pulse { animation: pulse 4.5s ease-in-out var(--delay, 0s) infinite alternate; }
       .flicker { animation: flicker 2.7s ease-in-out infinite alternate; }
       .flicker-b { animation: flicker 3.9s ease-in-out -1.2s infinite alternate; }
@@ -22,6 +23,7 @@
       .breeze { animation: breeze 4.2s ease-in-out var(--delay, 0s) infinite alternate; transform-box: fill-box; transform-origin: 50% 100%; }
       .tail { animation: tail 3.6s ease-in-out infinite alternate; transform-origin: 196px 251px; }
       .shoot { animation: shoot 11s ease-in 3s infinite; }
+      .shoot-b { animation: shoot 17s ease-in 9.5s infinite; }
       .moon-spin { transform-origin: 350px 50px; }
       .drift { animation: drift 8s ease-in-out var(--delay, 0s) infinite alternate; }
       .blink { animation: blink 2.3s ease-in-out var(--delay, 0s) infinite alternate; }
@@ -61,6 +63,10 @@
       <stop offset="0.55" stop-color="#2c5cab"/>
       <stop offset="0.8" stop-color="#a6ccd4"/>
     </linearGradient>
+    <linearGradient id="distant-hill" x1="0" y1="110" x2="0" y2="210" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#5e87bd"/>
+      <stop offset="1" stop-color="#8db4cc"/>
+    </linearGradient>
     <linearGradient id="far-hill" x1="0" y1="130" x2="0" y2="270" gradientUnits="userSpaceOnUse">
       <stop offset="0" stop-color="#3b66a8"/>
       <stop offset="0.45" stop-color="#294a8a"/>
@@ -99,6 +105,11 @@
     <radialGradient id="lamp">
       <stop offset="0" stop-color="#ffc94a" stop-opacity="0.65"/>
       <stop offset="1" stop-color="#ffc94a" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="moonlight" cx="350" cy="50" r="300" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#fff0a8" stop-opacity="0.3"/>
+      <stop offset="0.45" stop-color="#b9d8b8" stop-opacity="0.14"/>
+      <stop offset="1" stop-color="#8fbbd8" stop-opacity="0"/>
     </radialGradient>
 
     <!-- Golden star -->
@@ -325,8 +336,9 @@
         <circle class="pulse" style="--delay:-0.4s" cx="84" cy="122" r="0.8"/>
       </g>
 
-      <!-- An occasional shooting star (hidden when motion is reduced) -->
+      <!-- Occasional shooting stars (hidden when motion is reduced) -->
       <path class="shoot" d="M236,6 Q272,14 306,38" pathLength="100" fill="none" stroke="#fffbe2" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="24 200" opacity="0"/>
+      <path class="shoot-b" d="M134,4 Q104,18 82,46" pathLength="100" fill="none" stroke="#e4f0e6" stroke-width="1.2" stroke-linecap="round" stroke-dasharray="24 200" opacity="0"/>
 
       <!-- Stars, each twinkling on its own beat -->
       <use href="#star" transform="translate(30 34) rotate(20)"/>
@@ -338,7 +350,7 @@
       <use href="#star-pale" style="--delay:-2s" transform="translate(64 66) rotate(200) scale(0.45)"/>
       <use href="#star" style="--delay:-3.2s" transform="translate(24 106) rotate(305) scale(0.85)"/>
       <use href="#star" style="--delay:-1.6s" transform="translate(12 164) rotate(80) scale(0.5)"/>
-      <use href="#star-pale" style="--delay:-5s" transform="translate(387 108) rotate(290) scale(0.5)"/>
+      <use href="#star-pale" style="--delay:-5s" transform="translate(387 98) rotate(290) scale(0.5)"/>
       <!-- Venus, the brightest, beside the cypress -->
       <use href="#star-pale" transform="translate(126 172) scale(1.5)"/>
       <circle cx="126" cy="172" r="7.5" fill="#fffbe2"/>
@@ -358,6 +370,8 @@
           <circle cx="350" cy="50" r="23" stroke="#f9da55" stroke-width="5" stroke-dasharray="6 2"/>
         </g>
       </g>
+      <!-- Faint earthshine filling out the moon's dark side -->
+      <circle cx="349" cy="49" r="21" fill="#b8a44e" opacity="0.45"/>
       <path d="M347,28 A23,23 0 1 1 330,61 C352,68 366,45 347,28 Z" fill="#ffae22"/>
       <g fill="none" stroke-linecap="round">
         <path d="M358,33 C375,48 367,69 343,69" stroke="#ffe36a" stroke-width="4"/>
@@ -367,6 +381,10 @@
 
       <!-- Pale light gathering along the horizon -->
       <ellipse cx="210" cy="190" rx="170" ry="34" fill="url(#haze)"/>
+
+      <!-- A faraway range, faded by the night air -->
+      <path d="M-10,188 C30,168 70,150 112,162 C150,172 175,184 215,168 C245,156 262,128 296,136 C322,142 340,108 368,114 C388,118 398,128 410,121 L410,240 L-10,240 Z" fill="url(#distant-hill)" opacity="0.72"/>
+      <path fill="none" stroke="#c4dcd8" stroke-width="1.3" stroke-linecap="round" stroke-dasharray="8 4" opacity="0.65" d="M-10,188 C30,168 70,150 112,162 C150,172 175,184 215,168 C245,156 262,128 296,136 C322,142 340,108 368,114 C388,118 398,128 410,121"/>
 
       <!-- Mountains, climbing toward the right -->
       <path d="M-10,208 C45,190 80,158 130,184 C165,203 200,196 232,183 C258,172 276,147 304,153 C330,159 344,129 370,132 C388,133 396,148 410,143 L410,310 L-10,310 Z" fill="url(#far-hill)"/>
@@ -399,6 +417,19 @@
     </g>
 
     <g filter="url(#fine)">
+      <!-- Windmill on the ridge, turning in the wind -->
+      <path d="M360,136 L363,119 H369 L372,136 Z" fill="#162750" stroke="#0a1430" stroke-width="1" stroke-linejoin="round"/>
+      <path d="M362,120 Q366,111 370,120 Z" fill="#56466a" stroke="#0a1430" stroke-width="1" stroke-linejoin="round"/>
+      <path d="M369,121 L371,134" fill="none" stroke="#8fb3dc" stroke-width="0.9" stroke-linecap="round"/>
+      <rect class="flicker-b" x="364.8" y="126" width="2.4" height="3.4" fill="#ffd34d"/>
+      <g transform="translate(366 118)">
+        <g class="mill">
+          <path d="M0,0 L9,-9 M0,0 L9,9 M0,0 L-9,9 M0,0 L-9,-9" fill="none" stroke="#0a1430" stroke-width="1.2" stroke-linecap="round"/>
+          <path d="M3,-3 L8,-8 L11,-5 L6,-1 Z M3,3 L8,8 L5,11 L1,6 Z M-3,3 L-8,8 L-11,5 L-6,1 Z M-3,-3 L-8,-8 L-5,-11 L-1,-6 Z" fill="#b9c9c2" stroke="#0a1430" stroke-width="0.6" stroke-linejoin="round"/>
+        </g>
+        <circle r="1.5" fill="#0a1430"/>
+      </g>
+
       <!-- Orchards stepping up the near hill -->
       <use href="#bush" transform="translate(101 229) scale(0.45)"/>
       <use href="#bush" transform="translate(116 235) scale(0.5)"/>
@@ -481,6 +512,16 @@
       <!-- Doors -->
       <path fill="#0c1530" d="M182,284 v-7 q3,-4 6,0 v7 Z M281,286 v-8 q3.5,-4 7,0 v8 Z M335,285 v-8 q3,-4 6,0 v8 Z"/>
 
+      <!-- Soft halos around the larger windows -->
+      <g class="flicker-b" fill="url(#lamp)">
+        <circle cx="147.5" cy="275" r="9"/>
+        <circle cx="192.5" cy="268" r="11"/>
+        <circle cx="214" cy="274.5" r="9"/>
+        <circle cx="294.5" cy="272.5" r="11"/>
+        <circle cx="344" cy="267" r="11"/>
+        <circle cx="373" cy="277" r="9"/>
+      </g>
+
       <!-- Windows and the light they spill, flickering out of step -->
       <g stroke="#e8861e" stroke-width="1">
         <path class="flicker" fill="#ffd34d" d="M145,272 h5 v6 h-5 Z M189,264 h7 v8 h-7 Z M236,229 h4 v7 h-4 Z M291,269 h7 v7 h-7 Z M341,263 h6 v8 h-6 Z"/>
@@ -528,6 +569,8 @@
       </g>
     </g>
 
+    <!-- Moonlight washing across the whole scene -->
+    <rect width="400" height="300" fill="url(#moonlight)" style="mix-blend-mode:screen"/>
     <rect width="400" height="300" filter="url(#impasto)" opacity="0.34" style="mix-blend-mode:multiply"/>
     <rect width="400" height="300" fill="url(#vignette)"/>
 
