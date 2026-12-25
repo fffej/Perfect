@@ -54,11 +54,15 @@ def note_g(how_many: int) -> list[Fraction]:
     The results agree with the usual modern recurrence, which works quite
     differently from Lovelace's method:
 
-    >>> from math import comb
+    >>> from math import factorial
     >>> modern = [Fraction(1)]
     >>> for m in range(1, 41):
-    ...     total = sum(comb(m + 1, k) * modern[k] for k in range(m))
-    ...     modern.append(-total / (m + 1))
+    ...     total = sum(
+    ...         Fraction(factorial(m), factorial(k) * factorial(m + 1 - k))
+    ...         * modern[k]
+    ...         for k in range(m)
+    ...     )
+    ...     modern.append(-total)
     >>> note_g(20) == modern[2::2]
     True
     """
@@ -82,7 +86,11 @@ def _bernoulli_numbers() -> Iterator[Fraction]:
         n = 3:  0 = -5/14 + 3*B1 + 5*B3 + B5               so B5 = 1/42
         n = 4:  0 = -7/18 + 4*B1 + 14*B3 + (28/3)*B5 + B7  so B7 = -1/30
 
-    The last of these is the calculation set out in Lovelace's table.
+    The last of these is the calculation set out in Lovelace's table:
+
+    >>> b1, b3, b5, b7 = islice(_bernoulli_numbers(), 4)
+    >>> Fraction(-7, 18) + 4 * b1 + 14 * b3 + Fraction(28, 3) * b5 + b7 == 0
+    True
     """
     earlier: list[Fraction] = []
     for n in count(1):
