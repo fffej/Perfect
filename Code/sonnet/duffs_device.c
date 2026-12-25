@@ -50,8 +50,9 @@ static void duff_copy(short *restrict to, const short *restrict from,
 
     /* The first pass enters partway through the loop body. Later passes jump
      * back to the top of the `do`, and the case labels have no effect on them.
-     * For example, a count of 20 enters at case 4 and copies 4 + 8 + 8
-     * elements. */
+     * A remainder of zero means that the first pass is a full one. For example,
+     * a count of 20 enters at case 4 and copies 4 + 8 + 8 elements, while a
+     * count of 16 enters at case 0 and copies 8 + 8. */
     switch (count % 8) {
     case 0: do { *to++ = *from++; FALLTHROUGH;
     case 7:      *to++ = *from++; FALLTHROUGH;
