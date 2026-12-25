@@ -54,7 +54,7 @@ Should I compare you to a summer’s day? You are lovelier and gentler than that
 | 6 | *complexion* | face or appearance; also temperament, which links back to *temperate* |
 | 7 | *fair from fair* | every beautiful thing (the first *fair*) declines from its beauty (the second) |
 | 8 | *untrimm’d* | stripped of ornament; possibly also suggesting sails not adjusted to the wind |
-| 10 | *ow’st* | own |
+| 10 | *fair thou ow’st* | the beauty you own |
 | 11 | *shade* | shadow; the realm of the dead, perhaps echoing the “shadow of death” in Psalm 23 |
 | 12 | *lines* | lines of verse; possibly also lines of descent or the threads of life |
 | 12 | *to time thou grow’st* | you are grafted onto time and become inseparable from it |
