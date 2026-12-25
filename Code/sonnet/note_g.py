@@ -9,7 +9,6 @@ from collections.abc import Iterator, Sequence
 from contextlib import contextmanager
 from fractions import Fraction
 from itertools import count, islice
-from math import comb
 
 
 def note_g(how_many: int) -> list[Fraction]:
@@ -41,12 +40,9 @@ def _bernoulli_numbers() -> Iterator[Fraction]:
     where
 
         A0 = -1/2 * (2n-1)/(2n+1)
-        A(k) = C(2n, k) / (k+1)   for k = 1, 3, 5, ...
 
-    and C is the binomial coefficient. For example, A1 = 2n/2 and
-    A3 = 2n(2n-1)(2n-2) / (2*3*4).
-
-    Fractions keep the results exact, with no floating-point rounding.
+    and the other coefficients come from `_coefficients`. Fractions keep the
+    results exact, with no floating-point rounding.
     """
     earlier: list[Fraction] = []
     for n in count(1):
@@ -55,15 +51,32 @@ def _bernoulli_numbers() -> Iterator[Fraction]:
         # computer bug. This is the corrected order.
         a0 = Fraction(-(2 * n - 1), 2 * (2 * n + 1))
 
-        known_terms = (
-            Fraction(comb(2 * n, k), k + 1) * b_k
-            for k, b_k in zip(count(1, 2), earlier)
-        )
+        known_terms = (a * b for a, b in zip(_coefficients(n), earlier))
 
         # B(2n-1) has a coefficient of 1, so it is what balances the sum.
         value = -sum(known_terms, start=a0)
         yield value
         earlier.append(value)
+
+
+def _coefficients(n: int) -> Iterator[Fraction]:
+    """Yield A1, A3, ..., A(2n-3), each built from the one before it.
+
+    As in Note G, A1 = 2n/2, A3 = A1 * (2n-1)(2n-2) / (3*4), and so on,
+    which avoids working out every coefficient from scratch.
+
+    >>> [str(a) for a in _coefficients(4)]
+    ['4', '14', '28/3']
+    >>> list(_coefficients(1))
+    []
+    """
+    coefficient = Fraction(n)
+    for k in range(1, 2 * n - 1, 2):
+        yield coefficient
+        coefficient *= Fraction(
+            (2 * n - k) * (2 * n - k - 1),
+            (k + 2) * (k + 3),
+        )
 
 
 def _non_negative_int(text: str) -> int:
