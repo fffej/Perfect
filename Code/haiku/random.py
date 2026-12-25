@@ -41,10 +41,12 @@ _SHARED_RNG: Final[random.Random] = random.Random()
 def _check_type(value: object, kind: type[T], field: str) -> T:
     """Return `value` narrowed to `kind`, or raise TypeError.
 
-    Booleans are rejected for int fields, since bool is a subclass of int.
+    `bool` is rejected for `int` fields, since bool is a subclass of int.
     """
-    if not isinstance(value, kind) or (kind is int and isinstance(value, bool)):
+    if not isinstance(value, kind):
         raise TypeError(f"{field} must be {kind.__name__}, got {type(value).__name__}")
+    if kind is int and isinstance(value, bool):
+        raise TypeError(f"{field} must be int, got bool")
     return value
 
 
@@ -125,11 +127,10 @@ def make_moon(rng: random.Random | None = None) -> Moon:
     module-level generator is used and results are not reproducible.
     """
     rng = _resolve_rng(rng)
-    return Moon(
-        name=_make_name(rng),
-        mood=rng.choice(MOODS),
-        size=rng.randint(MIN_SIZE, MAX_SIZE),
-    )
+    name = _make_name(rng)
+    mood = rng.choice(MOODS)
+    size = rng.randint(MIN_SIZE, MAX_SIZE)
+    return Moon(name=name, mood=mood, size=size)
 
 
 def make_moons(
@@ -156,9 +157,9 @@ def main(
 
     Writes nothing when `count` is 0.
     """
-    moons = make_moons(count, rng)
-    if moons:
-        print(format_moons(moons), file=out)
+    text = format_moons(make_moons(count, rng))
+    if text:
+        print(text, file=out)
 
 
 def _non_negative_int(text: str) -> int:
@@ -198,7 +199,7 @@ def _build_parser() -> argparse.ArgumentParser:
 def _cli(argv: Sequence[str] | None = None) -> int:
     """Parse arguments, print the requested moons, and return an exit status."""
     args = _build_parser().parse_args(argv)
-    # random.Random(None) seeds from OS entropy, so no branch is needed.
+    # random.Random(None) seeds from OS entropy, so no special case is needed.
     main(count=args.count, rng=random.Random(args.seed))
     return 0
 
