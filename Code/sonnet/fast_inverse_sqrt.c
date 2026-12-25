@@ -43,20 +43,31 @@ _Static_assert(FLT_RADIX == 2 && FLT_MANT_DIG == 24 && FLT_MAX_EXP == 128,
 
 typedef float (*rsqrt_fn)(float);
 
+/* Reinterpret between a float and its bits without breaking strict aliasing. */
+static inline uint32_t float_bits(float x)
+{
+    uint32_t bits;
+
+    memcpy(&bits, &x, sizeof bits);
+
+    return bits;
+}
+
+static inline float float_from_bits(uint32_t bits)
+{
+    float x;
+
+    memcpy(&x, &bits, sizeof x);
+
+    return x;
+}
+
 /* A positive float's bit pattern is roughly a scaled and offset log2 of its
  * value. Halving and negating that logarithm, with the magic constant
  * correcting the offset, gives a first guess at 1/sqrt(x). */
 static inline float initial_guess(float x, uint32_t magic)
 {
-    uint32_t bits;
-    float y;
-
-    /* Reinterpret the float's bits without breaking strict aliasing. */
-    memcpy(&bits, &x, sizeof bits);
-    bits = magic - (bits >> 1);
-    memcpy(&y, &bits, sizeof y);
-
-    return y;
+    return float_from_bits(magic - (float_bits(x) >> 1));
 }
 
 /* One Newton-Raphson step on f(y) = 1/(y*y) - x. In exact arithmetic this
@@ -206,12 +217,15 @@ struct error_stats {
 
 /* For the approximations, the relative error repeats each time x is multiplied
  * by 4 (apart from rounding effects at the extremes), so testing every float
- * in [1, 4) covers the whole pattern.
+ * in [1, 4) covers the whole pattern. Consecutive positive floats have
+ * consecutive bit patterns, so counting through the bits visits each one.
  *
  * The mean gives each float equal weight. Floats are twice as dense in [1, 2)
  * as in [2, 4), so this differs from a mean over evenly spaced values of x. */
 static struct error_stats measure_errors(rsqrt_fn rsqrt)
 {
+    const uint32_t first = float_bits(1.0F);
+    const uint32_t limit = float_bits(4.0F);
     struct error_stats stats = {
         .lowest = INFINITY,
         .highest = -INFINITY,
@@ -220,14 +234,13 @@ static struct error_stats measure_errors(rsqrt_fn rsqrt)
         .worst_x = 1.0F,
     };
     double total = 0.0;
-    size_t count = 0;
 
-    for (float x = 1.0F; x < 4.0F; x = nextafterf(x, 4.0F)) {
+    for (uint32_t bits = first; bits < limit; bits++) {
+        const float x = float_from_bits(bits);
         const double error = relative_error(rsqrt(x), x);
         const double magnitude = fabs(error);
 
         total += magnitude;
-        count++;
 
         if (magnitude > stats.worst) {
             stats.worst = magnitude;
@@ -236,7 +249,7 @@ static struct error_stats measure_errors(rsqrt_fn rsqrt)
         stats.lowest = fmin(stats.lowest, error);
         stats.highest = fmax(stats.highest, error);
     }
-    stats.mean = total / (double)count;
+    stats.mean = total / (double)(limit - first);
 
     return stats;
 }
