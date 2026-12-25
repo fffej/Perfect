@@ -2,7 +2,7 @@
 
 I filled it late, and past the line,
 and waited in my stocking feet.
-It ticked and muttered to a whine
+It ticked and grumbled to a whine
 and shuddered on its ring of heat.
 
 Its breath went climbing up the pane
@@ -21,5 +21,5 @@ still clicked, with longer, longer stops.
 And yours sat steaming where it would
 if you were here to knock my knee.
 You never could let hot tea be.
-I held it, longer than I should,
-till all its warmth had crossed to me.
+I held it, only held it, good
+and close, till it was cold as me.
