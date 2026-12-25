@@ -349,7 +349,9 @@ def main(argv: Sequence[str] | None = None) -> None:
 
     first_index = 2 if args.modern else 1
     indices = range(first_index, first_index + 2 * args.how_many, 2)
-    width = len(f"B{indices[-1]}") if indices else 0
+    # Test the count, not the range: the truth value of a range longer than
+    # sys.maxsize raises OverflowError.
+    width = len(f"B{indices[-1]}") if args.how_many else 0
     labels: list[str] = []
     earlier: list[Fraction] = []
     with _unlimited_int_digits():
