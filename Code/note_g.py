@@ -9,6 +9,8 @@ rational arithmetic (fractions.Fraction), so they carry no floating-point error.
 Usage:
     python note_g.py [N]
 
+    N is the number of Note G values to print (default: 4).
+
 Doctests:
     >>> [str(b) for b in note_g(5)]
     ['1/6', '-1/30', '1/42', '-1/30', '5/66']
@@ -20,7 +22,13 @@ import argparse
 from fractions import Fraction
 from math import comb
 
-__all__ = ["bernoulli_up_to", "note_g", "format_row", "main"]
+__all__ = [
+    "bernoulli_up_to",
+    "note_g",
+    "format_row",
+    "non_negative_int",
+    "main",
+]
 
 DEFAULT_COUNT = 4
 DEFAULT_DIGITS = 6
@@ -37,7 +45,7 @@ def bernoulli_up_to(m_max: int) -> list[Fraction]:
     This convention gives B_1 = -1/2. Every B_n with n >= 2 is the same under
     either B_1 convention, so the values Note G uses are unaffected.
 
-    Odd-indexed values B_m with m >= 3 are zero, so they are filled in directly
+    Odd-indexed values B_m with m >= 3 are zero, so they are set directly
     rather than computed.
 
     >>> [str(b) for b in bernoulli_up_to(4)]
@@ -111,10 +119,12 @@ def _format_decimal(value: Fraction, digits: int = DEFAULT_DIGITS) -> str:
     """
     if digits < 1:
         raise ValueError("digits must be at least 1")
+
     scale = 10**digits
+    # Nearest integer to |value| * scale, with ties rounded up in magnitude.
     magnitude = abs(value.numerator) * scale
-    # Nearest integer to magnitude / denominator, ties away from zero.
     rounded = (2 * magnitude + value.denominator) // (2 * value.denominator)
+
     int_part, frac_part = divmod(rounded, scale)
     # Drop the sign when the rounded result is zero, so "-0.000000" never appears.
     sign = "-" if value < 0 and rounded != 0 else ""
@@ -137,6 +147,7 @@ def format_row(k: int, value: Fraction) -> str:
     """
     if k < 1:
         raise ValueError("k must be at least 1")
+
     ada_index = 2 * k - 1
     std_index = 2 * k
     return (
@@ -163,6 +174,7 @@ def non_negative_int(text: str) -> int:
         value = int(text)
     except ValueError:
         raise argparse.ArgumentTypeError(f"not an integer: {text!r}") from None
+
     if value < 0:
         raise argparse.ArgumentTypeError(f"must be non-negative, got {value}")
     return value
