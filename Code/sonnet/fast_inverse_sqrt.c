@@ -14,7 +14,8 @@
  * The straightforward 1.0f / sqrtf(x) is included as a baseline for accuracy.
  *
  * Errors are relative and reported with their sign: positive means the result
- * is too large, negative means it is too small.
+ * is too large, negative means it is too small. The last digits can vary with
+ * the compiler and its options, for example if it uses fused multiply-add.
  *
  * For illustration: on modern hardware, 1.0f / sqrtf(x) or a dedicated
  * reciprocal square root estimate instruction is usually the better choice.
@@ -22,6 +23,7 @@
  * Build: cc -std=c11 -O2 -Wall -Wextra rsqrt.c -o rsqrt -lm
  * Usage: ./rsqrt          compare at sample inputs and summarize the errors
  *        ./rsqrt X...     compare at the given inputs only
+ *        ./rsqrt -h       show the usage (also --help)
  */
 #include <float.h>
 #include <math.h>
@@ -227,15 +229,43 @@ static void print_error_summaries(void)
     }
 }
 
+static void print_usage(FILE *stream, const char *program)
+{
+    fprintf(stream,
+            "Usage: %s          compare at sample inputs and summarize "
+            "the errors\n"
+            "       %s X...     compare at the given inputs only\n",
+            program, program);
+}
+
+/* Reports a failed write, such as to a full disk, to the caller. */
+static int finish_output(void)
+{
+    if (fflush(stdout) == EOF || ferror(stdout)) {
+        perror("stdout");
+        return EXIT_FAILURE;
+    }
+
+    return EXIT_SUCCESS;
+}
+
 int main(int argc, char **argv)
 {
+    const char *program = argc > 0 ? argv[0] : "rsqrt";
     float x;
+
+    if (argc == 2
+        && (strcmp(argv[1], "-h") == 0 || strcmp(argv[1], "--help") == 0)) {
+        print_usage(stdout, program);
+        return finish_output();
+    }
 
     /* Check every argument before printing, to avoid a partial report. */
     for (int i = 1; i < argc; i++) {
         if (!parse_input(argv[i], &x)) {
             fprintf(stderr, "not a positive, normal, finite float: '%s'\n",
                     argv[i]);
+            print_usage(stderr, program);
             return EXIT_FAILURE;
         }
     }
@@ -252,11 +282,5 @@ int main(int argc, char **argv)
         print_error_summaries();
     }
 
-    /* Report a failed write, such as to a full disk, to the caller. */
-    if (fflush(stdout) == EOF || ferror(stdout)) {
-        perror("stdout");
-        return EXIT_FAILURE;
-    }
-
-    return EXIT_SUCCESS;
+    return finish_output();
 }
