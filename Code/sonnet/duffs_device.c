@@ -13,6 +13,18 @@
 #include <stdio.h>
 #include <stdlib.h>
 
+/* Tell the compiler that falling through to the next case is intentional.
+ * An attribute is used where available, since not every compiler recognizes a
+ * "fall through" comment. */
+#if defined(__has_attribute)
+#  if __has_attribute(fallthrough)
+#    define FALLTHROUGH __attribute__((fallthrough))
+#  endif
+#endif
+#ifndef FALLTHROUGH
+#  define FALLTHROUGH ((void)0) /* fall through */
+#endif
+
 /* Copy `count` shorts from `from` to `to`. The arrays must not overlap. */
 static void duff_copy(short *restrict to, const short *restrict from,
                       size_t count)
@@ -27,13 +39,13 @@ static void duff_copy(short *restrict to, const short *restrict from,
      * through the body, and every later pass runs all eight copies. A
      * remainder of 0 means the first pass is a full one too. */
     switch (count % 8) {
-    case 0: do { *to++ = *from++; /* fall through */
-    case 7:      *to++ = *from++; /* fall through */
-    case 6:      *to++ = *from++; /* fall through */
-    case 5:      *to++ = *from++; /* fall through */
-    case 4:      *to++ = *from++; /* fall through */
-    case 3:      *to++ = *from++; /* fall through */
-    case 2:      *to++ = *from++; /* fall through */
+    case 0: do { *to++ = *from++; FALLTHROUGH;
+    case 7:      *to++ = *from++; FALLTHROUGH;
+    case 6:      *to++ = *from++; FALLTHROUGH;
+    case 5:      *to++ = *from++; FALLTHROUGH;
+    case 4:      *to++ = *from++; FALLTHROUGH;
+    case 3:      *to++ = *from++; FALLTHROUGH;
+    case 2:      *to++ = *from++; FALLTHROUGH;
     case 1:      *to++ = *from++;
             } while (--passes > 0);
     }
@@ -42,7 +54,8 @@ static void duff_copy(short *restrict to, const short *restrict from,
 enum { MAX_LEN = 40, GUARD = 8, SENTINEL = -1 };
 
 /* Copy `len` elements into the middle of a sentinel-filled buffer, then check
- * that they arrived and that the guard regions on both sides are untouched. */
+ * that they arrived and that the guard regions on both sides are untouched.
+ * `len` must not exceed MAX_LEN. */
 static bool check_length(const short *from, size_t len)
 {
     short buf[GUARD + MAX_LEN + GUARD];
