@@ -10,7 +10,7 @@
 
 **How to use it:** try each question before opening the answer beneath it. Answers to interpretive questions are suggestions, so disagree with them if the text lets you.
 
-**Short on time?** Read [the poem](#the-poem), try [First responses](#first-responses) and [lines 6–8](#untangling-lines-68), then finish with [One last look](#one-last-look).
+**Short on time?** Jot down your statue, read [the poem](#the-poem), try [First responses](#first-responses) and [lines 6–8](#untangling-lines-68), then finish with [One last look](#one-last-look).
 
 ---
 
@@ -49,7 +49,7 @@ The lone and level sands stretch far away.”
 | 6 | *read* | understood (past tense, said “red”) |
 | 6 | *passions* | strong feelings |
 | 7 | *yet* | still |
-| 7 | *survive* | live on; can also mean “outlive” |
+| 7 | *survive* | live on; here, also “outlive” |
 | 7 | *stamped* | pressed or carved into |
 | 8 | *mocked* | imitated or copied; also ridiculed |
 | 8 | *fed* | nourished |
@@ -57,6 +57,7 @@ The lone and level sands stretch far away.”
 | 10 | *Ozymandias* | a Greek form of a royal name of the pharaoh Ramesses II |
 | 10 | *King of Kings* | the supreme ruler, above all other kings |
 | 11 | *ye Mighty* | you powerful people, especially rulers |
+| 11 | *despair* | give up all hope |
 | 12 | *Nothing beside* | nothing else |
 | 12 | *decay* | decayed remains |
 | 13 | *colossal* | gigantic |
