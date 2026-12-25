@@ -42,8 +42,9 @@ def bernoulli_up_to(m_max: int) -> list[Fraction]:
 
         B_m = -(sum_{j<m} C(m+1, j) * B_j) / (m + 1).
 
-    This convention gives B_1 = -1/2. Every B_n with n >= 2 is the same under
-    either B_1 convention, so the values Note G uses are unaffected.
+    This convention yields B_1 = -1/2. The sign of B_1 does not affect any
+    B_n with n >= 2, so the values Note G uses are the same under either
+    convention.
 
     Odd-indexed values B_m with m >= 3 are zero, so they are set directly
     rather than computed.
@@ -63,11 +64,11 @@ def bernoulli_up_to(m_max: int) -> list[Fraction]:
     b: list[Fraction] = [Fraction(1)]  # B_0
     for m in range(1, m_max + 1):
         if m > 1 and m % 2 == 1:
-            # Odd-indexed Bernoulli numbers beyond B_1 vanish.
             b.append(Fraction(0))
             continue
+        # Terms with odd j >= 3 are zero, so skip them.
         total = sum(
-            (comb(m + 1, j) * b[j] for j in range(m)),
+            (comb(m + 1, j) * b[j] for j in range(m) if j < 2 or j % 2 == 0),
             Fraction(0),
         )
         b.append(-total / (m + 1))
@@ -78,9 +79,9 @@ def note_g(n: int) -> list[Fraction]:
     """Return the first n Note G values: modern B_2, B_4, ..., B_{2n}.
 
     The recurrence needs every lower index, so this computes B_0 through B_{2n}
-    and keeps the even-indexed values from B_2 onward. The odd values B_3, B_5,
-    ... are zero and are discarded. Cost grows quickly with n because the
-    numerators and denominators grow, so this is intended for modest n.
+    and keeps the even-indexed values from B_2 onward. Cost grows quickly with
+    n because the numerators and denominators grow, so this is intended for
+    modest n.
 
     >>> [str(b) for b in note_g(3)]
     ['1/6', '-1/30', '1/42']
