@@ -117,6 +117,8 @@ def note_g(n: int) -> list[Fraction]:
 
     >>> [str(b) for b in note_g(3)]
     ['1/6', '-1/30', '1/42']
+    >>> note_g(1)
+    [Fraction(1, 6)]
     >>> note_g(2)[1] == Fraction(-1, 30)
     True
     >>> note_g(5)[-1] == Fraction(5, 66)
@@ -168,7 +170,7 @@ def _format_decimal(value: Fraction, digits: int = DEFAULT_DIGITS) -> str:
     scale = 10**digits
 
     # Computes floor(|value| * scale + 1/2) exactly, using integers only.
-    # Adding 1/2 before flooring sends ties away from zero.
+    # Doubling the numerator and denominator keeps the 1/2 in integer form.
     scaled = abs(value.numerator) * scale
     rounded = (2 * scaled + value.denominator) // (2 * value.denominator)
 
@@ -197,10 +199,8 @@ def format_row(k: int, value: Fraction) -> str:
     if k < 1:
         raise ValueError("k must be at least 1")
 
-    ada_index = 2 * k - 1
-    std_index = 2 * k
     return (
-        f"Ada B_{ada_index} = standard B_{std_index} = {value}"
+        f"Ada B_{2 * k - 1} = standard B_{2 * k} = {value}"
         f"  (~{_format_decimal(value)})"
     )
 
