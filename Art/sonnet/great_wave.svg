@@ -123,6 +123,19 @@
       <stop offset="0" stop-color="#162c48"/>
       <stop offset="1" stop-color="#4a7094"/>
     </linearGradient>
+    <!-- Weathered wood, lit along the gunwale and darkening to the keel -->
+    <linearGradient id="wood-far" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#bd9964"/>
+      <stop offset="1" stop-color="#8b6c42"/>
+    </linearGradient>
+    <linearGradient id="wood-mid" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#d2ad73"/>
+      <stop offset="1" stop-color="#9a7245"/>
+    </linearGradient>
+    <linearGradient id="wood-near" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#e2c088"/>
+      <stop offset="1" stop-color="#ab8250"/>
+    </linearGradient>
     <clipPath id="frame"><rect width="400" height="280"/></clipPath>
     <path id="wave-shape" d="M0,280 L0,112 C25,58 78,18 140,20 C188,21 224,48 230,94 C210,68 172,60 147,79 C113,105 116,160 158,195 C198,229 270,232 330,218 C360,210 385,214 400,222 L400,280 Z"/>
     <clipPath id="wave-clip"><use href="#wave-shape"/></clipPath>
@@ -181,6 +194,7 @@
       <!-- Twisted towel tied round the head -->
       <path d="M-6.8,-6.6 Q-4,-8.4 -1.2,-6.8 M-1.2,-6.8 l1.8,-1" stroke="#f7f1df" stroke-width="0.8" fill="none" stroke-linecap="round"/>
       <path d="M-4,-9 q1,-2 3,-1" stroke="#1d1a16" stroke-width="0.9" fill="none" stroke-linecap="round"/>
+      <path d="M-5.6,-5.4 h0.1 M-3.8,-5.2 h0.1" stroke="#1d1a16" stroke-width="0.7" stroke-linecap="round"/>
       <path d="M-4,-2 Q-7,0 -9,1" stroke="#e8c9a0" stroke-width="1.2" fill="none" stroke-linecap="round"/>
       <circle cx="-8.8" cy="0.8" r="1" fill="#e8c9a0" stroke="#173a63" stroke-width="0.4"/>
     </g>
@@ -244,18 +258,18 @@
     <!-- Third boat, far off and sinking behind the swell -->
     <g class="bob bob-far">
       <path d="M296,221 C318,238 354,236 386,213 C360,242 316,244 296,221 Z" fill="#0d2642" opacity="0.5"/>
-      <path d="M292,208 C314,224 352,222 388,199 L384,209 C356,233 314,235 298,220 Z" fill="#b08b58" stroke="#4a321c" stroke-width="0.9" stroke-linejoin="round"/>
+      <path d="M292,208 C314,224 352,222 388,199 L384,209 C356,233 314,235 298,220 Z" fill="url(#wood-far)" stroke="#4a321c" stroke-width="0.9" stroke-linejoin="round"/>
       <use href="#rower" transform="translate(314,217) rotate(8) scale(0.55)"/>
       <use href="#rower-duck" transform="translate(326,218) scale(0.55)"/>
       <use href="#rower" transform="translate(338,217) rotate(-8) scale(0.55)"/>
       <use href="#rower-duck" transform="translate(350,215) rotate(-16) scale(0.55)"/>
       <use href="#rower" transform="translate(362,211) rotate(-24) scale(0.55)"/>
       <!-- Near side of the hull, so the crew sit down inside the boat -->
-      <path d="M295,213 C318,229 354,226 386,203 L384,209 C356,233 314,235 298,220 Z" fill="#b08b58"/>
+      <path d="M295,213 C318,229 354,226 386,203 L384,209 C356,233 314,235 298,220 Z" fill="url(#wood-far)"/>
       <path d="M296,214 C318,230 354,227 385,204" fill="none" stroke="#e0c08a" stroke-width="0.9"/>
     </g>
 
-    <!-- Great wave -->
+    <!-- Great wave. The moving strokes sit outside the carved layers, so those filters need not be redrawn for them -->
     <g class="surge">
       <g filter="url(#carve)">
         <use href="#wave-shape" fill="url(#deep)" stroke="#0b223b" stroke-width="1.6"/>
@@ -300,31 +314,38 @@
             <path d="M88,104 q11,-15 28,-20 m-20,9 q-1,-8 4,-12 m9,6 q7,2 12,-1"/>
             <path d="M28,212 q0,-16 8,-28 m-6,15 q-5,-5 -5,-11"/>
           </g>
-          <g class="stream" stroke="#f7f1df" stroke-width="1.6" stroke-dasharray="0.1 7">
-            <path d="M8,178 C24,116 66,70 130,54"/>
-            <path d="M24,240 C32,170 60,116 110,82"/>
-            <path d="M66,246 C62,194 76,148 100,120"/>
-            <path d="M118,240 C100,212 95,178 106,150"/>
-          </g>
           <ellipse cx="180" cy="86" rx="72" ry="36" fill="url(#hollow)" stroke="none"/>
           <!-- Light catching the inner face of the curl -->
           <path d="M147,79 C113,105 116,160 158,195 C198,229 270,232 330,218" stroke="#8fb4cf" stroke-width="4.5" opacity="0.75"/>
           <path d="M149,83 C119,108 122,157 161,190 C200,222 268,226 326,213" stroke="#f7f1df" stroke-width="0.8" opacity="0.6"/>
-          <path class="glint" d="M147,79 C113,105 116,160 158,195 C198,229 270,232 330,218" stroke="#f7f1df" stroke-width="1.8" opacity="0.7"/>
-          <!-- Churned foam where the face of the wave meets the sea -->
-          <path class="stream-face" d="M145,187 C190,232 270,236 345,218" stroke="#f7f1df" stroke-width="2.6" stroke-dasharray="0.1 5.5" opacity="0.85"/>
           <path d="M160,204 C200,237 262,240 315,232" stroke="#f7f1df" stroke-width="1.3" stroke-dasharray="0.1 8" opacity="0.7"/>
         </g>
-        <!-- Surf boiling up at the foot of the curl -->
-        <g class="churn">
+      </g>
+      <!-- Running water -->
+      <g fill="none" stroke="#f7f1df" stroke-linecap="round" clip-path="url(#wave-clip)">
+        <g class="stream" stroke-width="1.6" stroke-dasharray="0.1 7">
+          <path d="M8,178 C24,116 66,70 130,54"/>
+          <path d="M24,240 C32,170 60,116 110,82"/>
+          <path d="M66,246 C62,194 76,148 100,120"/>
+          <path d="M118,240 C100,212 95,178 106,150"/>
+        </g>
+        <path class="glint" d="M147,79 C113,105 116,160 158,195 C198,229 270,232 330,218" stroke-width="1.8" opacity="0.7"/>
+        <!-- Churned foam where the face of the wave meets the sea -->
+        <path class="stream-face" d="M145,187 C190,232 270,236 345,218" stroke-width="2.6" stroke-dasharray="0.1 5.5" opacity="0.85"/>
+      </g>
+      <!-- Surf boiling up at the foot of the curl -->
+      <g class="churn">
+        <g filter="url(#carve)">
           <path d="M166,202 Q170,193 178,201 Q185,195 190,209 Q198,202 205,216 Q213,208 221,221 Q230,213 238,224 Q248,218 256,227 Q266,221 276,228 Q290,222 308,223 C280,234 228,235 196,223 Q178,214 166,202 Z" fill="url(#foam)" stroke="#173a63" stroke-width="0.8" stroke-linejoin="round"/>
           <path d="M180,208 C200,224 236,231 282,230" fill="none" stroke="#8fb4cf" stroke-width="1.1" stroke-linecap="round"/>
           <use href="#claw" transform="translate(176,200) rotate(-24) scale(0.27)"/>
           <use href="#claw-long" transform="translate(201,210) rotate(-28) scale(0.3)"/>
           <use href="#claw" transform="translate(232,219) rotate(-34) scale(0.34)"/>
           <use href="#claw-long" transform="translate(262,223) rotate(-22) scale(0.25)"/>
-          <path class="spume" d="M171,191 h0.1 M184,190 h0.1 M196,199 h0.1 M213,204 h0.1 M229,207 h0.1 M246,212 h0.1 M270,217 h0.1" fill="none" stroke="#fbf7ea" stroke-width="1.4" stroke-linecap="round"/>
         </g>
+        <path class="spume" d="M171,191 h0.1 M184,190 h0.1 M196,199 h0.1 M213,204 h0.1 M229,207 h0.1 M246,212 h0.1 M270,217 h0.1" fill="none" stroke="#fbf7ea" stroke-width="1.4" stroke-linecap="round"/>
+      </g>
+      <g filter="url(#carve)">
         <!-- Foam flecks scattered down the back of the wave -->
         <g fill="#f7f1df">
           <circle cx="16" cy="152" r="1.5"/><circle cx="24" cy="164" r="0.8"/><circle cx="31" cy="139" r="1.1"/>
@@ -435,7 +456,7 @@
     <!-- Second boat, half swallowed by the trough -->
     <g class="bob">
       <path d="M110,238 C132,266 176,272 213,247 C184,280 126,278 110,238 Z" fill="#0a203b" opacity="0.55"/>
-      <path d="M104,221 C130,245 172,251 218,233 L211,246 C174,266 130,261 112,238 Z" fill="#bd965f" stroke="#4a321c" stroke-width="1.2" stroke-linejoin="round"/>
+      <path d="M104,221 C130,245 172,251 218,233 L211,246 C174,266 130,261 112,238 Z" fill="url(#wood-mid)" stroke="#4a321c" stroke-width="1.2" stroke-linejoin="round"/>
       <path d="M104,221 L98,212 Q105,215 113,227 Z" fill="#1d3552" stroke="#10243d" stroke-width="0.6" stroke-linejoin="round"/>
       <g class="lean">
         <use href="#rower" transform="translate(140,240) rotate(16) scale(0.85)"/>
@@ -445,7 +466,7 @@
         <use href="#rower" transform="translate(200,239) rotate(-18) scale(0.85)"/>
       </g>
       <!-- Near side of the hull -->
-      <path d="M108,227 C134,249 174,253 215,237 L211,246 C174,266 130,261 112,238 Z" fill="#bd965f"/>
+      <path d="M108,227 C134,249 174,253 215,237 L211,246 C174,266 130,261 112,238 Z" fill="url(#wood-mid)"/>
       <path d="M114,238 C133,258 173,262 209,245" fill="none" stroke="#6b4a26" stroke-width="3" stroke-linecap="round" opacity="0.35"/>
       <path d="M110,232 C136,254 176,257 214,240" fill="none" stroke="#4a321c" stroke-width="0.8"/>
       <path d="M108,227 C134,249 174,253 215,237" fill="none" stroke="#e6c994" stroke-width="1.6"/>
@@ -455,7 +476,7 @@
     <!-- Near boat with crouching rowers -->
     <g class="bob bob-near">
       <path d="M230,244 C258,268 330,272 384,232 C352,282 258,284 230,244 Z" fill="#0a203b" opacity="0.5"/>
-      <path d="M220,224 C248,250 318,258 392,214 L384,232 C330,272 258,268 230,244 Z" fill="#d1ab72" stroke="#4a321c" stroke-width="1.4" stroke-linejoin="round"/>
+      <path d="M220,224 C248,250 318,258 392,214 L384,232 C330,272 258,268 230,244 Z" fill="url(#wood-near)" stroke="#4a321c" stroke-width="1.4" stroke-linejoin="round"/>
       <path d="M220,224 L231,233 L226,236 Z M392,214 L379,223 L386,227 Z" fill="#1d3552"/>
       <path d="M220,224 L213,214 Q221,217 230,230 Z" fill="#1d3552" stroke="#10243d" stroke-width="0.7" stroke-linejoin="round"/>
       <!-- Each rower is placed on the gunwale and tilted with it -->
@@ -469,7 +490,7 @@
         <use href="#rower-duck" transform="translate(357,231) rotate(-27)"/>
       </g>
       <!-- Near side of the hull -->
-      <path d="M224,230 C253,254 320,261 389,219 L384,232 C330,272 258,268 230,244 Z" fill="#d1ab72"/>
+      <path d="M224,230 C253,254 320,261 389,219 L384,232 C330,272 258,268 230,244 Z" fill="url(#wood-near)"/>
       <path d="M232,244 C262,265 326,267 382,232" fill="none" stroke="#6b4a26" stroke-width="3.5" stroke-linecap="round" opacity="0.35"/>
       <path d="M224,230 C253,254 320,261 389,219" fill="none" stroke="#ecd3a0" stroke-width="2.4"/>
       <path d="M228,237 C262,260 325,260 387,224" fill="none" stroke="#4a321c" stroke-width="0.9"/>
@@ -504,8 +525,6 @@
           <path d="M140,267 C124,252 112,238 104,224"/>
           <path d="M160,268 C142,262 130,252 120,240"/>
         </g>
-        <!-- Broken reflections of the near hull in the water -->
-        <path class="shimmer" d="M252,277 h14 M276,275 h22 M308,276 h9 M326,272 h19 M352,266 h12 M370,260 h10" fill="none" stroke="#d1ab72" stroke-width="1.1" stroke-linecap="round" opacity="0.45"/>
         <use href="#swell-foam" transform="translate(0,3.5)" fill="#061a30" opacity="0.45"/>
         <use href="#swell-foam" fill="url(#foam)" stroke="#173a63" stroke-width="0.8" stroke-linejoin="round"/>
         <path d="M64,229 C75,223 84,213 94,208 C105,213 112,222 120,229" fill="none" stroke="#8fb4cf" stroke-width="1.1" stroke-linecap="round"/>
@@ -520,8 +539,10 @@
         <use href="#claw" transform="translate(377,246) rotate(-30) scale(0.34)"/>
         <use href="#claw-long" transform="translate(393,241) rotate(-20) scale(0.28)"/>
         <path d="M0,270 C50,254 90,274 140,268 C190,262 220,279 280,274 C330,269 360,263 400,266" fill="none" stroke="#8fb4cf" stroke-width="1.8"/>
-        <path class="stream" d="M6,262 C34,254 52,246 70,236 M150,262 C172,268 196,262 214,258 M270,266 C300,274 340,266 376,252" fill="none" stroke="#f7f1df" stroke-width="1.8" stroke-linecap="round" stroke-dasharray="0.1 7"/>
       </g>
+      <!-- Broken reflections of the near hull, and foam running over the water -->
+      <path class="shimmer" d="M252,277 h14 M276,275 h22 M308,276 h9 M326,272 h19 M352,266 h12 M370,260 h10" fill="none" stroke="#d1ab72" stroke-width="1.1" stroke-linecap="round" opacity="0.45"/>
+      <path class="stream" d="M6,262 C34,254 52,246 70,236 M150,262 C172,268 196,262 214,258 M270,266 C300,274 340,266 376,252" fill="none" stroke="#f7f1df" stroke-width="1.8" stroke-linecap="round" stroke-dasharray="0.1 7"/>
     </g>
 
     <!-- Title cartouche, read in columns from right to left, with the signature to its left -->
