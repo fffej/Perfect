@@ -7,7 +7,7 @@ What immortal hand or eye
 Could frame thy fearful symmetry?
 
 Beneath what root, what sunless stone,
-Lay banked thine eyes before they shone?
+Lay banked the eyes not yet thine own?
 Who reached bare-armed into the black
 And bore them, spitting, blistering, back?
 
@@ -24,7 +24,7 @@ And drew thee forth, all stripe and steam?
 When bracken rusted on the hill,
 And frost grew ferns across the sill,
 Did he who made thee hear the dams,
-And smell upon thy breath his lambs?
+And smell upon thy breath their lambs?
 
 And did he rise, and bar the door,
 And count his flock, and count once more,
