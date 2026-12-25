@@ -27,7 +27,7 @@
  *   failure if it exceeds MAX_REL_ERR.
  */
 
-#include <assert.h>
+#include <assert.h>   /* provides the static_assert macro in C11 */
 #include <float.h>
 #include <inttypes.h>
 #include <math.h>
@@ -187,16 +187,16 @@ typedef struct {
 /*
  * Exhaustive sweep over all positive normal floats. Their bit patterns are
  * contiguous from FIRST_NORMAL_BITS to LAST_NORMAL_BITS, so each is visited
- * exactly once. The loop runs through LAST_NORMAL_BITS inclusive; the
- * increment after the final iteration produces 0x7F800000 (infinity), which
- * is still representable in uint32_t, so the loop cannot wrap.
+ * exactly once. The loop condition is checked before the increment, so the
+ * increment after LAST_NORMAL_BITS produces 0x7F800000 (infinity), which
+ * fits in uint32_t and cannot wrap.
  */
 static SweepResult sweep(void)
 {
     SweepResult r = {
-        .worst_x = FLT_MIN,
-        .min_rel = INFINITY,
-        .max_rel = -INFINITY,
+        .worst_x  = FLT_MIN,   /* placeholder; overwritten by any finite error */
+        .min_rel  = INFINITY,
+        .max_rel  = -INFINITY,
     };
 
     fputs("sweeping", stderr);
