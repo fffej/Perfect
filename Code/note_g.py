@@ -16,9 +16,10 @@ All arithmetic uses exact rational numbers (fractions.Fraction), so results
 have no floating-point error.
 
 Usage:
-    python note_g.py [N]
+    python note_g.py [N] [--digits D]
 
-    N is the number of Note G values to print (default: 4).
+    N        number of Note G values to print (default: 4)
+    --digits decimal places in the approximations (default: 6)
 
 Run the doctests with:
     python -m doctest -v note_g.py
@@ -44,6 +45,7 @@ __all__ = [
     "format_row",
     "format_rows",
     "non_negative_int",
+    "positive_int",
     "main",
 ]
 
@@ -234,8 +236,8 @@ def _format_decimal(value: Fraction, digits: int = DEFAULT_DIGITS) -> str:
     scale = 10**digits
     magnitude = abs(value)
 
-    # floor(|value| * scale + 1/2), computed exactly. The 1/2 is written as
-    # denominator / (2 * denominator) so the whole expression stays integral.
+    # floor(|value| * scale + 1/2), computed exactly. Written as
+    # (2 * num * scale + den) / (2 * den) so the whole expression is integral.
     rounded = (
         2 * magnitude.numerator * scale + magnitude.denominator
     ) // (2 * magnitude.denominator)
@@ -291,6 +293,20 @@ def format_rows(
     ]
 
 
+def _int_at_least(text: str, minimum: int) -> int:
+    """Parse an integer from text and require it to be at least minimum."""
+    try:
+        value = int(text)
+    except ValueError:
+        raise argparse.ArgumentTypeError(f"not an integer: {text!r}") from None
+
+    if value < minimum:
+        raise argparse.ArgumentTypeError(
+            f"must be at least {minimum}, got {value}"
+        )
+    return value
+
+
 def non_negative_int(text: str) -> int:
     """Parse a non-negative integer for use as an argparse type.
 
@@ -301,27 +317,34 @@ def non_negative_int(text: str) -> int:
     >>> non_negative_int("-2")
     Traceback (most recent call last):
     ...
-    argparse.ArgumentTypeError: must be non-negative, got -2
+    argparse.ArgumentTypeError: must be at least 0, got -2
     >>> non_negative_int("x")
     Traceback (most recent call last):
     ...
     argparse.ArgumentTypeError: not an integer: 'x'
     """
-    try:
-        value = int(text)
-    except ValueError:
-        raise argparse.ArgumentTypeError(f"not an integer: {text!r}") from None
+    return _int_at_least(text, 0)
 
-    if value < 0:
-        raise argparse.ArgumentTypeError(f"must be non-negative, got {value}")
-    return value
+
+def positive_int(text: str) -> int:
+    """Parse a positive integer for use as an argparse type.
+
+    >>> positive_int("3")
+    3
+    >>> positive_int("0")
+    Traceback (most recent call last):
+    ...
+    argparse.ArgumentTypeError: must be at least 1, got 0
+    """
+    return _int_at_least(text, 1)
 
 
 def _build_parser() -> argparse.ArgumentParser:
     """Return the command-line parser for this script.
 
-    >>> _build_parser().parse_args([]).n
-    4
+    >>> args = _build_parser().parse_args([])
+    >>> args.n, args.digits
+    (4, 6)
     """
     parser = argparse.ArgumentParser(
         prog="note_g.py",
@@ -334,6 +357,13 @@ def _build_parser() -> argparse.ArgumentParser:
         default=DEFAULT_COUNT,
         metavar="N",
         help="how many Note G values to print (default: %(default)s)",
+    )
+    parser.add_argument(
+        "--digits",
+        type=positive_int,
+        default=DEFAULT_DIGITS,
+        metavar="D",
+        help="decimal places in approximations (default: %(default)s)",
     )
     return parser
 
@@ -352,11 +382,14 @@ def main(argv: Sequence[str] | None = None) -> None:
     Ada B_2 = modern B_4 = -1/30  (~-0.033333)
     Ada B_3 = modern B_6 = 1/42  (~0.023810)
     Ada B_4 = modern B_8 = -1/30  (~-0.033333)
+    >>> main(["2", "--digits", "3"])
+    Ada B_1 = modern B_2 = 1/6  (~0.167)
+    Ada B_2 = modern B_4 = -1/30  (~-0.033)
     >>> main(["0"])  # prints nothing
     """
     args = _build_parser().parse_args(argv)
 
-    for line in format_rows(note_g(args.n)):
+    for line in format_rows(note_g(args.n), args.digits):
         print(line)
 
 
