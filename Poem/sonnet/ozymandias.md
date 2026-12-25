@@ -21,7 +21,7 @@ The lone and level sands stretch far away.”
 
 ## In brief
 
-A traveller describes a broken statue in the desert. Its inscription orders the mighty to look on the king’s works and despair, but there are no works to see, only sand. A monument built to display power now displays its loss.
+A traveller describes a broken statue in the desert. Its inscription tells the mighty to look on the king’s works and despair, but no works are left to see, only sand. A monument built to display power now displays its loss.
 
 ## Words and phrases
 
@@ -30,18 +30,18 @@ A traveller describes a broken statue in the desert. Its inscription orders the 
 | 1 | *antique* | ancient |
 | 2 | *trunkless* | without a torso |
 | 4 | *visage* | face |
-| 6 | *Tell* | show, bear witness (the frown, lip and sneer do the telling) |
-| 6 | *read* | perceived, understood (past tense, rhyming with *fed*) |
-| 7 | *survive* | outlive (what they outlive is *the hand* and *the heart* of line 8) |
+| 6 | *Tell* | show (the frown, lip and sneer do the telling) |
+| 6 | *read* | understood (past tense, pronounced “red”) |
+| 7 | *survive* | outlive (the object is *the hand* and *the heart* in line 8) |
 | 8 | *mocked* | imitated, with a suggestion of “ridiculed” |
 | 8 | *fed* | nourished (the passions) |
 | 10 | *Ozymandias* | a Greek name for the pharaoh Ramesses II, derived from part of his throne name |
-| 11 | *ye Mighty* | other powerful people, especially rulers |
+| 11 | *ye Mighty* | you powerful people, especially rulers |
 | 12 | *Nothing beside* | nothing else |
 
 ## How the poem moves
 
-The view closes in on the ruined face and the inscription, then pulls back.
+The view closes in on the ruined face and the inscription, then pulls back to the desert.
 
 | Lines | Focus | What happens |
 |---|---|---|
@@ -67,7 +67,7 @@ The king meant that rivals should despair of ever equalling his works. Amid the 
 
 ### The last three lines
 
-One of the barest statements in the poem, “Nothing beside remains,” follows immediately after the grandest. Neither the speaker nor the traveller states a moral. The eye simply moves outward, past the “colossal Wreck”, to sand that seems to have no end.
+The grandest claim in the poem is followed at once by its barest statement: “Nothing beside remains.” Neither the speaker nor the traveller states a moral. The eye simply moves outward, past the “colossal Wreck”, to sand that seems to have no end.
 
 ## Form and sound
 
@@ -77,7 +77,7 @@ The poem has fourteen lines, mainly in iambic pentameter (five beats to a line, 
 
 - As in many Italian sonnets, there is a turn (or *volta*) around line 9, here from the face to the inscription.
 - The alternating rhymes suggest the English form, though there is no closing couplet.
-- Rhymes such as *things* / *Kings* cross the division between the first eight lines and the last six, binding the two together.
+- The rhyme *things* / *Kings* crosses the division between the first eight lines and the last six, binding the two together.
 
 Some rhymes are only approximate, such as *stone* / *frown* and *appear* / *despair*.
 
@@ -89,8 +89,8 @@ The speaker reports the words of a traveller, who in turn quotes the inscription
 
 - **Stressed openings:** several lines disturb the expected beat by starting on a stressed syllable: “**Stand** in the desert,” “**Look** on my Works,” “**Noth**ing beside remains.”
 - **Harsh consonants:** the hard *c* sounds of “cold command” give the king’s expression a cutting edge.
-- **A sudden stop:** “Nothing beside remains” punctures the boast. The full stop falls in the middle of line 12, creating a strong pause (a *caesura*).
-- **A long release:** the next sentence flows across the line endings to the close (*enjambment*), while the alliteration of “boundless and bare” and “lone and level” helps to draw out an unbroken expanse.
+- **A sudden stop:** the full stop after “Nothing beside remains” creates a strong pause in the middle of line 12 (a *caesura*), puncturing the boast.
+- **A long release:** the final sentence then flows across the line endings (*enjambment*), while the alliteration of “boundless and bare” and “lone and level” helps to draw out an unbroken expanse.
 
 ## Themes
 
@@ -105,7 +105,7 @@ Shelley wrote the poem in late 1817 in a friendly competition with the writer Ho
 
 The inscription echoes one recorded by the ancient Greek historian Diodorus Siculus: “King of Kings am I, Osymandias. If anyone would know how great I am and where I lie, let him surpass one of my works.” Shelley keeps the royal title and the challenge, but replaces the invitation to surpass the king with a command to despair.
 
-News that the British Museum was to receive a colossal bust of Ramesses II, known as the “Younger Memnon”, was also attracting interest at the time. However, the bust did not reach England until 1818, after the poem was written, so the sonnet is not an eyewitness description of it.
+The British Museum’s acquisition of a colossal bust of Ramesses II, known as the “Younger Memnon”, was also attracting interest at the time. The bust did not reach England until 1818, however, after the poem was written, so the sonnet is not an eyewitness description of it.
 
 ## A companion poem
 
