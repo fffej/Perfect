@@ -5,6 +5,8 @@ The output uses Lovelace's numbering: her B1, B3, B5, ... are the numbers
 now usually called B2, B4, B6, ...
 """
 
+# To run the examples in the docstrings: python3 -m doctest -v <this file>
+
 from __future__ import annotations
 
 import argparse
@@ -26,7 +28,7 @@ def note_g(how_many: int) -> list[Fraction]:
     >>> note_g(-1)
     Traceback (most recent call last):
         ...
-    ValueError: how_many must be non-negative
+    ValueError: how_many must be non-negative, not -1
 
     The results agree with the usual modern recurrence, which works quite
     differently from Lovelace's method:
@@ -40,7 +42,7 @@ def note_g(how_many: int) -> list[Fraction]:
     True
     """
     if how_many < 0:
-        raise ValueError("how_many must be non-negative")
+        raise ValueError(f"how_many must be non-negative, not {how_many}")
     return list(islice(_bernoulli_numbers(), how_many))
 
 
@@ -187,6 +189,7 @@ def _run() -> int:
         # devnull so that the final flush on exit doesn't fail as well.
         devnull = os.open(os.devnull, os.O_WRONLY)
         os.dup2(devnull, sys.stdout.fileno())
+        os.close(devnull)
         return 1
     return 0
 
