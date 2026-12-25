@@ -70,7 +70,7 @@ static void duff_copy(short *restrict to, const short *restrict from,
 }
 
 enum {
-    MAX_LEN = 40, /* covers each remainder several times */
+    MAX_LEN = 40, /* every remainder, with one to five passes */
     GUARD = 8,    /* room to detect a whole pass of stray writes */
     BUF_LEN = GUARD + MAX_LEN + GUARD,
     SENTINEL = -1 /* does not occur in the source data */
@@ -123,7 +123,7 @@ static bool check_length(size_t len)
 
 int main(void)
 {
-    /* An empty copy must accept null pointers. */
+    /* An empty copy must accept two null pointers. */
     duff_copy(NULL, NULL, 0);
 
     /* Keep going after a failure to show which lengths are affected. */
