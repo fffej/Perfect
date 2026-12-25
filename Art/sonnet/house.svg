@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="400" height="300" viewBox="0 0 400 300" role="img" aria-labelledby="title desc">
   <title id="title">Cottage from golden hour to twilight</title>
-  <desc id="desc">A cozy ivy-clad cottage with flickering windows, a fanlit door, twinkling string lights, a rooster weathervane and a smoking chimney, beside a lantern-lit path and nodding sunflowers. The sun slowly sets, the clouds blush pink, the snowy peaks catch a rosy alpenglow, the sky flushes rose and violet, and the scene deepens into a starry, lamp-lit twilight with a rising moon, the Milky Way, village windows, glowing balloon burners, rising sky lanterns, chimney sparks, a neighbour waving from the window, fireflies, bats, a shooting star and moonlight on the roof and pond before a misty dawn. A moth circles the porch lamp. A robin sings on the fence, near a cat asleep on a red cushion, a listening rabbit, a turning hedgehog, a blinking owl above a child on a tree swing, and a duck with her duckling on a rippling pond where a frog sits, a dragonfly darts and a fish leaps. Sheep graze by a little village church, a lamb hops and a windmill turns on hedged hills before snow-capped mountains, while geese fly in formation and hot air balloons drift by.</desc>
+  <desc id="desc">A cozy ivy-clad cottage with flickering windows, a fanlit door, twinkling string lights, a rooster weathervane and a smoking chimney, beside a lantern-lit path and nodding sunflowers. The sun slowly sets, the clouds blush pink, the snowy peaks catch a rosy alpenglow, the sky flushes rose and violet, and the scene deepens into a starry, lamp-lit twilight with a rising moon, the Milky Way, fireworks over the mountains, village windows, glowing balloon burners, rising sky lanterns, chimney sparks, a neighbour waving from the window, fireflies, bats, a shooting star and moonlight on the roof and pond before a misty dawn. A moth circles the porch lamp. A robin sings on the fence, near a cat on a red cushion that opens its eyes after dark, a listening rabbit, a turning hedgehog, a blinking owl above a child on a tree swing, and a duck with her duckling on a rippling pond where a frog sits, a dragonfly darts and a fish leaps. Sheep graze by a little village church, a lamb hops and a windmill turns on hedged hills before snow-capped mountains, while geese fly in formation and hot air balloons drift by.</desc>
   <defs>
     <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0" stop-color="#1f3774"/>
@@ -137,6 +137,11 @@
       <path d="M-1.5 3 Q-3 -3 0 -4 Q3 -3 1.5 3 Z" fill="#fff0a0"/>
       <path d="M-3 4 H3" stroke="#a8502c" stroke-width="1"/>
     </g>
+    <g id="burst" fill="none" stroke="currentColor" stroke-linecap="round">
+      <path d="M0 -8 V-20 M0 8 V20 M-8 0 H-20 M8 0 H20 M4 -7 L10 -17 M7 -4 L17 -10 M7 4 L17 10 M4 7 L10 17 M-4 7 L-10 17 M-7 4 L-17 10 M-7 -4 L-17 -10 M-4 -7 L-10 -17" stroke-width="1.3"/>
+      <path d="M0 -25h0 M12.5 -21.7h0 M21.7 -12.5h0 M25 0h0 M21.7 12.5h0 M12.5 21.7h0 M0 25h0 M-12.5 21.7h0 M-21.7 12.5h0 M-25 0h0 M-21.7 -12.5h0 M-12.5 -21.7h0" stroke-width="2.4"/>
+      <path d="M2 -8 L3 -11 M8 2 L11 3 M-2 8 L-3 11 M-8 -2 L-11 -3" stroke="#fff" stroke-width="1"/>
+    </g>
     <g id="sunflower">
       <path d="M0 0 V-24" stroke="#35722f" stroke-width="1.8"/>
       <path d="M0 -9 Q-8 -15 -10 -8 Q-5 -5 0 -9 Z M0 -14 Q8 -20 10 -13 Q5 -10 0 -14 Z" fill="#4c9a45"/>
@@ -190,8 +195,9 @@
     </path>
     <animate attributeName="opacity" values="1;1;0;0;1" keyTimes="0;0.3;0.48;0.82;1" dur="48s" repeatCount="indefinite"/>
   </g>
-  <!-- Setting sun -->
+  <!-- Setting sun, its halo fading once it is behind the peaks -->
   <g>
+    <animate attributeName="opacity" values="1;1;0;0;1" keyTimes="0;0.42;0.6;0.8;1" dur="48s" repeatCount="indefinite"/>
     <circle cx="338" cy="58" r="82" fill="url(#glow)">
       <animate attributeName="r" values="80;88;80" dur="8s" repeatCount="indefinite"/>
     </circle>
@@ -596,10 +602,13 @@
   <path d="M94 236 q2 2 4 0 M100 236 q2 2 4 0" fill="none" stroke="#ffe082" stroke-width="1" stroke-linecap="round"/>
   <path d="M98 239 h2 l-1 1.5 Z" fill="#ff8a9a"/>
   <path d="M93 239 l-5 -1 M93 241 l-5 1 M105 239 l5 -1 M105 241 l5 1" stroke="#fff" stroke-width="0.5" opacity="0.7"/>
-  <g fill="none" stroke="#fff" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M108 224 h4 l-4 4 h4 M115 215 h6 l-6 6 h6"/>
-    <animate attributeName="opacity" values="0;1;0" dur="4s" repeatCount="indefinite"/>
-    <animateTransform attributeName="transform" type="translate" values="0 3;3 -5" dur="4s" repeatCount="indefinite"/>
+  <g>
+    <animate attributeName="opacity" values="1;1;0;0;1" keyTimes="0;0.5;0.58;0.84;1" dur="48s" repeatCount="indefinite"/>
+    <g fill="none" stroke="#fff" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M108 224 h4 l-4 4 h4 M115 215 h6 l-6 6 h6"/>
+      <animate attributeName="opacity" values="0;1;0" dur="4s" repeatCount="indefinite"/>
+      <animateTransform attributeName="transform" type="translate" values="0 3;3 -5" dur="4s" repeatCount="indefinite"/>
+    </g>
   </g>
 
   <!-- Tree with swing -->
@@ -894,6 +903,42 @@
     <path d="M222 26h0 M316 62h0 M82 30h0 M254 58h0 M354 96h0" stroke="#cfe0ff" stroke-width="1.2" stroke-linecap="round">
       <animate attributeName="opacity" values="1;0.2;1" dur="2.6s" repeatCount="indefinite"/>
     </path>
+    <!-- Fireworks over the mountains, once night has fully fallen -->
+    <g fill="#fff3c0">
+      <circle cx="160" cy="130" r="1.4" opacity="0">
+        <animate attributeName="cy" values="130;130;72;72" keyTimes="0;0.61;0.64;1" dur="48s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values="0;0;1;0;0" keyTimes="0;0.61;0.615;0.642;1" dur="48s" repeatCount="indefinite"/>
+      </circle>
+      <circle cx="278" cy="136" r="1.4" opacity="0">
+        <animate attributeName="cy" values="136;136;84;84" keyTimes="0;0.645;0.675;1" dur="48s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values="0;0;1;0;0" keyTimes="0;0.645;0.65;0.677;1" dur="48s" repeatCount="indefinite"/>
+      </circle>
+      <circle cx="207" cy="108" r="1.4" opacity="0">
+        <animate attributeName="cy" values="108;108;52;52" keyTimes="0;0.68;0.71;1" dur="48s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values="0;0;1;0;0" keyTimes="0;0.68;0.685;0.712;1" dur="48s" repeatCount="indefinite"/>
+      </circle>
+    </g>
+    <g transform="translate(160 72)" color="#ff8fb1">
+      <g opacity="0">
+        <use href="#burst"/>
+        <animateTransform attributeName="transform" type="scale" values="0.15;0.15;0.9;1.1;1.1" keyTimes="0;0.64;0.66;0.695;1" dur="48s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values="0;0;1;0.85;0;0" keyTimes="0;0.64;0.643;0.665;0.695;1" dur="48s" repeatCount="indefinite"/>
+      </g>
+    </g>
+    <g transform="translate(278 84) scale(0.8)" color="#8ff0e0">
+      <g opacity="0">
+        <use href="#burst"/>
+        <animateTransform attributeName="transform" type="scale" values="0.15;0.15;0.9;1.1;1.1" keyTimes="0;0.675;0.695;0.73;1" dur="48s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values="0;0;1;0.85;0;0" keyTimes="0;0.675;0.678;0.7;0.73;1" dur="48s" repeatCount="indefinite"/>
+      </g>
+    </g>
+    <g transform="translate(207 52) scale(1.15)" color="#ffd36b">
+      <g opacity="0">
+        <use href="#burst"/>
+        <animateTransform attributeName="transform" type="scale" values="0.15;0.15;0.9;1.1;1.1" keyTimes="0;0.71;0.73;0.77;1" dur="48s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values="0;0;1;0.85;0;0" keyTimes="0;0.71;0.713;0.737;0.77;1" dur="48s" repeatCount="indefinite"/>
+      </g>
+    </g>
     <!-- Shooting star -->
     <g opacity="0">
       <path d="M0 0 L22 -9" stroke="url(#streak)" stroke-width="1.5" stroke-linecap="round"/>
@@ -989,6 +1034,15 @@
     <g>
       <use href="#owl-eyes"/>
       <animateTransform attributeName="transform" type="rotate" values="-0.8 291 190;0.8 291 190;-0.8 291 190" dur="6s" calcMode="spline" keySplines="0.4 0 0.6 1;0.4 0 0.6 1" repeatCount="indefinite"/>
+    </g>
+    <!-- The cat wakes to watch the night -->
+    <g opacity="0">
+      <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.57;0.59;0.8;0.83;1" dur="48s" repeatCount="indefinite"/>
+      <g fill="#d8f36a">
+        <ellipse cx="96" cy="237" rx="2.1" ry="1.7"/>
+        <ellipse cx="102" cy="237" rx="2.1" ry="1.7"/>
+      </g>
+      <path d="M96 236 v2 M102 236 v2" stroke="#1d120e" stroke-width="0.9" stroke-linecap="round"/>
     </g>
   </g>
 
