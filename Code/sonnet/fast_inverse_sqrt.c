@@ -396,7 +396,8 @@ static bool print_given_samples(int count, char **texts)
     }
 
     print_sample_header();
-    for (int i = 0; i < count; i++) {
+    /* Stop early if the output fails; the caller reports the failure. */
+    for (int i = 0; i < count && !ferror(stdout); i++) {
         /* Already validated above, so plain conversion is enough. */
         print_sample(strtof(texts[i], NULL));
     }
@@ -455,11 +456,13 @@ static bool run(int argc, char **argv, const char *program)
         return print_given_samples(argc - 1, argv + 1);
     }
 
-    /* The number of arguments, counting the program and the option. */
-    const int expected = range ? 4 : 2;
+    /* The number of arguments that must follow the option. */
+    const int expected = range ? 2 : 0;
+    const int given = argc - 2;
 
-    if (argc != expected) {
-        fprintf(stderr, "wrong number of arguments for '%s'\n", argv[1]);
+    if (given != expected) {
+        fprintf(stderr, "wrong number of arguments for '%s': "
+                "expected %d, got %d\n", argv[1], expected, given);
         return false;
     }
 
