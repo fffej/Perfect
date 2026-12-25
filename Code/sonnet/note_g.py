@@ -16,10 +16,17 @@ Note G includes a table of operations showing how Charles Babbage's proposed
 machine could compute one of these numbers from the earlier ones. This program
 follows the same mathematical method, but not the table step by step.
 
-By default the output uses Lovelace's numbering: her B1, B3, B5, ... are the
-numbers now usually called B2, B4, B6, ... Use --modern to label them the
-modern way. The other modern Bernoulli numbers (B0, B1 and the odd-numbered
-ones, which are zero from B3 onwards) are not printed.
+Run with no arguments, it prints:
+
+    B1 = 1/6
+    B3 = -1/30
+    B5 = 1/42
+    B7 = -1/30
+
+This is Lovelace's numbering: her B1, B3, B5, ... are the numbers now usually
+called B2, B4, B6, ... Use --modern to label them the modern way. The other
+modern Bernoulli numbers (B0, B1 and the odd-numbered ones, which are zero from
+B3 onwards) are not printed.
 
 Requires Python 3.8 or later. To print the first seven numbers, to label them
 the modern way, or to run the examples in the docstrings:
@@ -112,7 +119,7 @@ def _bernoulli_numbers() -> Iterator[Fraction]:
     >>> str(-(misprinted_a0 + 4 * b1 + 14 * b3 + Fraction(28, 3) * b5))
     '139/630'
     """
-    earlier: list[Fraction] = []
+    earlier: list[Fraction] = []  # B1, B3, ..., B(2n-3)
     for n in count(1):
         a0 = Fraction(-(2 * n - 1), 2 * (2 * n + 1))
         # The products A1*B1, A3*B3, ..., A(2n-3)*B(2n-3).
@@ -185,6 +192,10 @@ def _unlimited_int_digits() -> Iterator[None]:
 
     Large Bernoulli numbers can exceed the default limit. The setting applies
     to the whole process, so the old value is restored afterwards.
+
+    >>> with _unlimited_int_digits():
+    ...     len(str(10**10000))
+    10001
     """
     if not hasattr(sys, "set_int_max_str_digits"):
         yield  # This version of Python has no limit.
