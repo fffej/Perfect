@@ -132,11 +132,10 @@ static double reference_rsqrt(float x)
     return 1.0 / sqrt((double)x);
 }
 
-/* Signed error of an approximation relative to a double-precision reference. */
-static double relative_error(float approx, float x)
+/* Signed error of an approximation relative to the exact value, as given by
+ * the double-precision reference. */
+static double relative_error(float approx, double exact)
 {
-    const double exact = reference_rsqrt(x);
-
     return ((double)approx - exact) / exact;
 }
 
@@ -167,13 +166,15 @@ static void print_input(float x)
 
 static void print_sample(float x)
 {
+    const double exact = reference_rsqrt(x);
+
     print_input(x);
-    printf(" %12.6g", reference_rsqrt(x));
+    printf(" %12.6g", exact);
     for (size_t v = 0; v < ARRAY_LEN(variants); v++) {
         const float approx = variants[v].rsqrt(x);
 
         /* %g keeps very small errors from being shown as zero. */
-        printf(" %+13.4g%%", 100.0 * relative_error(approx, x));
+        printf(" %+13.4g%%", 100.0 * relative_error(approx, exact));
     }
     putchar('\n');
 }
@@ -181,9 +182,10 @@ static void print_sample(float x)
 static void print_default_samples(void)
 {
     /* Spread over the whole supported range, to show that the errors do not
-     * grow or shrink with the size of the input. */
+     * grow or shrink with the size of the input. The rows for 1 and 4 show
+     * that multiplying x by 4 leaves the relative errors unchanged. */
     static const float inputs[] = {
-        FLT_MIN, 1e-20F, 0.01F, 0.5F, 1.0F, 2.0F, 100.0F, 1e20F, FLT_MAX
+        FLT_MIN, 1e-20F, 0.01F, 0.5F, 1.0F, 2.0F, 4.0F, 100.0F, 1e20F, FLT_MAX
     };
 
     print_sample_header();
@@ -237,7 +239,7 @@ static struct error_stats measure_errors(rsqrt_fn rsqrt)
 
     for (uint32_t bits = first; bits < limit; bits++) {
         const float x = float_from_bits(bits);
-        const double error = relative_error(rsqrt(x), x);
+        const double error = relative_error(rsqrt(x), reference_rsqrt(x));
         const double magnitude = fabs(error);
 
         total += magnitude;
