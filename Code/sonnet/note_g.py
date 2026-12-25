@@ -28,6 +28,7 @@ Requires Python 3.8 or later.
 
     python3 <this file>               # print the first four numbers
     python3 <this file> 10            # print the first ten
+    python3 <this file> --modern      # label them B2, B4, B6, B8
     python3 <this file> --working     # show how each one is found
     python3 <this file> --help        # list the options, with examples
     python3 -m doctest -v <this file> # run the examples in the docstrings
@@ -146,7 +147,11 @@ def _sum_of_known_terms(n: int, earlier: Sequence[Fraction]) -> Fraction:
 
 
 def _constant_term(n: int) -> Fraction:
-    """Return A0 = -1/2 * (2n-1)/(2n+1)."""
+    """Return A0 = -1/2 * (2n-1)/(2n+1).
+
+    >>> str(_constant_term(4))
+    '-7/18'
+    """
     return Fraction(-(2 * n - 1), 2 * (2 * n + 1))
 
 
@@ -347,8 +352,8 @@ def main(argv: Sequence[str] | None = None) -> None:
 
     first_index = 2 if args.modern else 1
     indices = range(first_index, first_index + 2 * args.how_many, 2)
-    # The last label is the longest. (With a count of 0, the width is unused.)
-    width = len(f"B{first_index + 2 * (args.how_many - 1)}")
+    # The last label is the longest.
+    width = len(f"B{indices[-1]}") if indices else 0
     labels: list[str] = []
     earlier: list[Fraction] = []
     with _unlimited_int_digits():
