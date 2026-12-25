@@ -62,8 +62,10 @@
 /* Width of the variant names in the reports; no name may be longer. */
 #define NAME_WIDTH 8
 
-/* Measurements over at least this many floats report their progress. */
+/* Measurements over at least PROGRESS_THRESHOLD floats report their progress,
+ * dividing the work into PROGRESS_PARTS nearly equal parts. */
 #define PROGRESS_THRESHOLD (UINT32_C(1) << 28)
+#define PROGRESS_PARTS 10
 
 /* The magic number of the original first guess. */
 #define QUAKE_MAGIC UINT32_C(0x5f3759df)
@@ -371,8 +373,10 @@ static void measure_errors(float first, uint32_t count,
                            struct error_stats *stats)
 {
     const uint32_t begin = float_bits(first);
-    /* Report about every tenth of a long measurement, never for a short one. */
-    const uint32_t step = count >= PROGRESS_THRESHOLD ? count / 10 + 1 : count;
+    /* A step of count means that a short measurement never reports. */
+    const uint32_t step = count >= PROGRESS_THRESHOLD
+                              ? count / PROGRESS_PARTS + 1
+                              : count;
 
     for (size_t v = 0; v < VARIANT_COUNT; v++) {
         stats[v] = (struct error_stats){
@@ -393,7 +397,7 @@ static void measure_errors(float first, uint32_t count,
 
         if (i > 0 && i % step == 0) {
             fprintf(stderr, "measured about %" PRIu32 "%% of the floats\n",
-                    10 * (i / step));
+                    100 / PROGRESS_PARTS * (i / step));
         }
     }
 }
@@ -521,11 +525,12 @@ static bool wants_help(int argc, char *const *argv)
 static bool print_given_samples(int count, char *const *texts)
 {
     bool all_valid = true;
-    float x = 0.0F;
 
     for (int i = 0; i < count; i++) {
+        float unused;
+
         /* Unlike &&, this never skips the call after an earlier failure. */
-        all_valid &= read_input(texts[i], &x);
+        all_valid &= read_input(texts[i], &unused);
     }
     if (!all_valid) {
         return false;
@@ -534,9 +539,8 @@ static bool print_given_samples(int count, char *const *texts)
     print_sample_header();
     /* Stop early if the output fails; finish_output reports it. */
     for (int i = 0; i < count && !ferror(stdout); i++) {
-        /* This cannot fail, since every input was checked above. */
-        (void)parse_input(texts[i], &x);
-        print_sample(x);
+        /* Every input was checked above, so plain conversion is safe. */
+        print_sample(strtof(texts[i], NULL));
     }
 
     return true;
