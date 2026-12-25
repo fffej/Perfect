@@ -23,12 +23,12 @@ And drew thee forth, all stripe and steam?
 
 When bracken rusted on the hill
 And frost came fingering the sill,
-Did he who knelt where lambs are born
+Did he who knelt while lambs were born
 Hear breathing underneath the thorn?
 
 And did he rise, and bar the door,
 And count his lambs, and count once more,
-And fold the least beneath his chin
+And tuck the least beneath his chin
 While something mewed to be let in?
 
 Tyger Tyger, burning bright,
