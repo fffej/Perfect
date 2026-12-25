@@ -10,10 +10,10 @@
  * The test runs every length in [0, MAX_LEN] from every source offset in
  * [0, UNROLL) to every destination offset in [0, UNROLL): TOTAL_CASES cases.
  *
- *   - The destination lives in a heap buffer surrounded by sentinel shorts.
- *     Stray writes inside the buffer are caught by value checks.
+ *   - The destination lives in a heap buffer surrounded by sentinel shorts,
+ *     so stray writes inside the buffer are caught by value checks.
  *   - Source values are all distinct, so a copy from the wrong place fails.
- *   - Each source is its own heap block of exactly soff + n shorts, so any
+ *   - Each source is a separate heap block of exactly soff + n shorts, so any
  *     overread of a non-empty source is out of bounds. Value checks cannot see
  *     overreads; AddressSanitizer can. An empty source gets one spare short,
  *     because malloc(0) may return NULL, so overreads of an empty source are
@@ -22,12 +22,13 @@
  *   - Before the real run, deliberately broken copies must each be rejected in
  *     exactly the cases where they are wrong, and accepted everywhere else.
  *     This shows that the harness can fail, and that it fails in the right
- *     places. Any mismatch in a self-check is reported case by case.
+ *     places. Each mismatch is reported case by case.
  *
  * Build and run:
  *   cc -std=c11 -Wall -Wextra -Werror -g -fsanitize=address,undefined duff_test.c -o duff_test
  *   ./duff_test
  */
+#include <assert.h>
 #include <limits.h>
 #include <stdarg.h>
 #include <stdbool.h>
@@ -41,7 +42,7 @@ enum {
     GUARD       = 8,                           /* sentinel shorts before and after dst, at least */
     MAX_HEAD    = GUARD + UNROLL - 1,          /* largest index of dst[0] within buf */
     BUF_LEN     = MAX_HEAD + MAX_LEN + GUARD,  /* holds the largest head, count, and trailing guard */
-    SRC_MAX     = UNROLL - 1 + MAX_LEN,        /* upper bound on soff + n, and one past the last source index */
+    SRC_MAX     = UNROLL - 1 + MAX_LEN,        /* largest soff + n, and one past the last source index */
     MAX_REPORTS = 20,                          /* diagnostics printed per category per suite */
     TOTAL_CASES = UNROLL * (MAX_LEN + 1) * UNROLL,
 
@@ -71,8 +72,8 @@ static_assert(SRC_OFFSET >= SHRT_MIN && SRC_TOP <= SHRT_MAX,
 static_assert(SENTINEL <= SHRT_MAX && SENTINEL > SRC_TOP,
               "SENTINEL must fit in a short and lie above the source range");
 
-/* Every source value is congruent to SRC_OFFSET modulo SRC_STEP. A value in
- * any other residue class is never a source value. */
+/* Every source value is congruent to SRC_OFFSET modulo SRC_STEP, so a value
+ * in any other residue class is never a source value. */
 static_assert(CLOBBER >= SHRT_MIN && CLOBBER <= SHRT_MAX,
               "CLOBBER must fit in a short");
 static_assert((CLOBBER - SRC_OFFSET) % SRC_STEP != 0,
@@ -95,8 +96,8 @@ static_assert(CLOBBER != SENTINEL,
 #  define PRINTF_LIKE(f, a)
 #endif
 
-/* Detects whether the build has AddressSanitizer, so main() can warn when
- * overreads of the source would go undetected. */
+/* Detects AddressSanitizer, so main() can warn when overreads of the source
+ * would go undetected. */
 #if defined(__SANITIZE_ADDRESS__)
 #  define HAVE_ASAN 1
 #elif defined(__has_feature)
@@ -379,7 +380,7 @@ static bool run_case(diag_state *d, const copy_case *c, copy_fn copy)
         src_mem[i] = source_value(i);
 
     for (size_t i = 0; i < BUF_LEN; i++)
-        buf[i] = (short)SENTINEL;
+        buf[i] = SENTINEL;
 
     copy(buf + head, src_mem + c->soff, c->n);
 
@@ -393,8 +394,8 @@ static bool run_case(diag_state *d, const copy_case *c, copy_fn copy)
 
 /* Runs every case through copy. A case counts as a mismatch when its outcome
  * (rejected or accepted) differs from should_reject(case). Rejection reasons
- * go to d, if enabled. Each mismatch is always reported, so a failed
- * self-check shows exactly where the harness went wrong. */
+ * go to d, if enabled. Mismatches are always reported, so a failed self-check
+ * shows exactly where the harness went wrong. */
 static suite_result run_suite(copy_fn copy, reject_pred should_reject, diag_state *d)
 {
     suite_result res = { .rejected = 0, .mismatches = 0 };
