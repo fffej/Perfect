@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import argparse
 import contextlib
+import errno
 import functools
 import heapq
 import io
@@ -181,18 +182,27 @@ def fail(parser: argparse.ArgumentParser, message: str) -> NoReturn:
     parser.exit(1, f"{parser.prog}: error: {message}\n")
 
 
+def is_closed_pipe(error: Exception) -> bool:
+    """Check whether writing failed because the reader has gone away."""
+    if isinstance(error, BrokenPipeError):
+        return True
+    # Windows can report a closed pipe as an invalid argument instead.
+    return (
+        os.name == "nt" and isinstance(error, OSError) and error.errno == errno.EINVAL
+    )
+
+
 @contextlib.contextmanager
 def handle_output_errors(parser: argparse.ArgumentParser) -> Iterator[None]:
     """Deal with failures to write to standard output."""
     try:
         yield
-    except BrokenPipeError:
-        # The reader (e.g. "head") stopped early. Discard the rest quietly.
-        discard_output()
     except (OSError, ValueError) as e:
-        # For example, the disk is full or the stream has been closed.
         discard_output()
-        fail(parser, f"cannot write output: {describe_error(e)}")
+        # If the reader (e.g. "head") stopped early, discard the rest quietly.
+        # Otherwise the disk may be full, or the stream may have been closed.
+        if not is_closed_pipe(e):
+            fail(parser, f"cannot write output: {describe_error(e)}")
 
 
 def positive_int(value: str) -> int:
