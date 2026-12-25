@@ -22,13 +22,13 @@ Who plunged thee, hissing, in the stream,
 And drew thee forth, all stripe and steam?
 
 When bracken rusted on the hill
-And frost came fingering the sill,
-Did he who knelt while lambs were born
+And frost came feeling at the sill,
+Did he, still red from lambs new-born,
 Hear breathing underneath the thorn?
 
 And did he rise, and bar the door,
-And count his lambs, and count once more,
-And tuck the least beneath his chin
+And count his flock, and count once more,
+And hold the least beneath his chin
 While something mewed to be let in?
 
 Tyger Tyger, burning bright,
