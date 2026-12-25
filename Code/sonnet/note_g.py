@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
 """Ada Lovelace's Note G (1843): Bernoulli numbers on the Analytical Engine.
 
-Charles Babbage designed the Analytical Engine but never finished building it.
-In Note G, Lovelace set out a table showing how the machine could compute a
-Bernoulli number from the earlier ones. This program uses the same
-mathematical method, without following her table step by step, and prints the
-results as exact fractions. Each number comes from an equation involving the
-numbers before it.
+Bernoulli numbers are a sequence of fractions that appears throughout
+mathematics, for example in formulas for sums of powers. In Note G, Lovelace
+set out a table showing how Charles Babbage's Analytical Engine, which was
+designed but never finished, could compute one of them from the earlier ones.
+This program uses the same mathematical method, without following her table
+step by step, and prints the results as exact fractions.
 
 Lovelace's B1, B3, B5, ... are the numbers now usually called B2, B4, B6, ...
 This program uses her labels unless you ask for --modern ones. Her table
@@ -32,9 +32,8 @@ B1 = 1/6
     0 = 1/30 + B3
 B3 = -1/30
 
-Bernoulli numbers appear throughout mathematics, for example in formulas for
-sums of powers. The fourth powers of the whole numbers from 1 to n can be
-added one at a time, or with a short formula:
+To see one of these numbers at work, take the fourth powers of the whole
+numbers from 1 to n. They can be added one at a time, or with a short formula:
 
     n**5/5 + n**4/2 + n**3/3 + B3*n
 
