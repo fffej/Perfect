@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="400" height="300" viewBox="0 0 400 300" role="img" aria-labelledby="title desc">
   <title id="title">Cottage from golden hour to twilight</title>
-  <desc id="desc">A cozy ivy-clad cottage with flickering windows, a fanlit door, twinkling string lights, a rooster weathervane and a smoking chimney, beside a lantern-lit path and nodding sunflowers. The sun slowly sets, the sky flushes rose and violet, and the scene deepens into a starry, lamp-lit twilight with the Milky Way, rising sky lanterns, a neighbour waving from the window, fireflies, bats, a shooting star and moonlight on the pond before dawning again. A moth circles the porch lamp. A robin sings on the fence, near a cat asleep on a red cushion, a listening rabbit, a turning hedgehog, a blinking owl above a child on a tree swing, and a duck with her duckling on a rippling pond where a frog sits, a dragonfly darts and a fish leaps. Sheep graze by a little village church, a lamb hops and a windmill turns on hedged hills before snow-capped mountains, while geese fly in formation and hot air balloons drift by.</desc>
+  <desc id="desc">A cozy ivy-clad cottage with flickering windows, a fanlit door, twinkling string lights, a rooster weathervane and a smoking chimney, beside a lantern-lit path and nodding sunflowers. The sun slowly sets, the clouds blush pink, the sky flushes rose and violet, and the scene deepens into a starry, lamp-lit twilight with the Milky Way, village windows, glowing balloon burners, rising sky lanterns, a neighbour waving from the window, fireflies, bats, a shooting star and moonlight on the pond before a misty dawn. A moth circles the porch lamp. A robin sings on the fence, near a cat asleep on a red cushion, a listening rabbit, a turning hedgehog, a blinking owl above a child on a tree swing, and a duck with her duckling on a rippling pond where a frog sits, a dragonfly darts and a fish leaps. Sheep graze by a little village church, a lamb hops and a windmill turns on hedged hills before snow-capped mountains, while geese fly in formation and hot air balloons drift by.</desc>
   <defs>
     <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0" stop-color="#1f3774"/>
@@ -153,8 +153,9 @@
     <animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;0.42;0.6;0.8;1" dur="48s" repeatCount="indefinite"/>
   </rect>
 
-  <!-- Early stars and crescent moon -->
+  <!-- Early stars and crescent moon, brightening as the light goes -->
   <g fill="#fff">
+    <animate attributeName="opacity" values="0.45;0.45;1;1;0.45" keyTimes="0;0.3;0.55;0.8;1" dur="48s" repeatCount="indefinite"/>
     <circle cx="24" cy="20" r="1.2"/>
     <circle cx="96" cy="14" r="0.9">
       <animate attributeName="opacity" values="1;0.2;1" dur="3s" repeatCount="indefinite"/>
@@ -202,17 +203,27 @@
   </g>
 
   <!-- High wispy clouds -->
-  <path d="M0 108 Q35 102 72 108 Q42 111 0 114 Z M118 74 Q152 68 188 73 Q158 76 126 78 Z M262 116 Q310 108 368 115 Q318 118 276 121 Z" fill="#ffe3d6" opacity="0.55"/>
+  <path d="M0 108 Q35 102 72 108 Q42 111 0 114 Z M118 74 Q152 68 188 73 Q158 76 126 78 Z M262 116 Q310 108 368 115 Q318 118 276 121 Z" fill="#ffe3d6" opacity="0.55">
+    <animate attributeName="fill" values="#ffe3d6;#ffe3d6;#ff8fa3;#a98ac4;#a98ac4;#ffb8b0;#ffe3d6" keyTimes="0;0.28;0.44;0.6;0.8;0.91;1" dur="48s" repeatCount="indefinite"/>
+  </path>
 
-  <!-- Drifting clouds, lit from below -->
+  <!-- Drifting clouds, lit from below and blushing at sunset -->
   <g>
-    <path d="M32 66 a15 15 0 0 1 22 -15 a22 22 0 0 1 40 2 a14 14 0 0 1 8 27 H39 a8 8 0 0 1 -7 -14 Z" fill="#fff"/>
-    <path d="M33 74 Q55 71 70 74 T109 72 Q108 79 102 80 H39 Q35 78 33 74 Z" fill="#f6d3c4" opacity="0.8"/>
+    <path d="M32 66 a15 15 0 0 1 22 -15 a22 22 0 0 1 40 2 a14 14 0 0 1 8 27 H39 a8 8 0 0 1 -7 -14 Z" fill="#fff">
+      <animate attributeName="fill" values="#ffffff;#ffffff;#ffc4cc;#b9a8da;#b9a8da;#ffd9d0;#ffffff" keyTimes="0;0.28;0.44;0.6;0.8;0.91;1" dur="48s" repeatCount="indefinite"/>
+    </path>
+    <path d="M33 74 Q55 71 70 74 T109 72 Q108 79 102 80 H39 Q35 78 33 74 Z" fill="#f6d3c4" opacity="0.8">
+      <animate attributeName="fill" values="#f6d3c4;#f6d3c4;#ff8f86;#8575b0;#8575b0;#ffab9c;#f6d3c4" keyTimes="0;0.28;0.44;0.6;0.8;0.91;1" dur="48s" repeatCount="indefinite"/>
+    </path>
     <animateTransform attributeName="transform" type="translate" values="0 0;18 0;0 0" dur="24s" calcMode="spline" keySplines="0.4 0 0.6 1;0.4 0 0.6 1" repeatCount="indefinite"/>
   </g>
   <g>
-    <path d="M230 46 a10 10 0 0 1 15 -9 a15 15 0 0 1 27 2 a9 9 0 0 1 4 18 H235 a6 6 0 0 1 -5 -11 Z" fill="#fff" opacity="0.85"/>
-    <path d="M300 92 q8 -9 19 -4 q10 -10 22 0 q14 -2 18 8 h-58 Z" fill="#fff3e4" opacity="0.7"/>
+    <path d="M230 46 a10 10 0 0 1 15 -9 a15 15 0 0 1 27 2 a9 9 0 0 1 4 18 H235 a6 6 0 0 1 -5 -11 Z" fill="#fff" opacity="0.85">
+      <animate attributeName="fill" values="#ffffff;#ffffff;#ffbccb;#a99bd2;#a99bd2;#ffd4d0;#ffffff" keyTimes="0;0.28;0.44;0.6;0.8;0.91;1" dur="48s" repeatCount="indefinite"/>
+    </path>
+    <path d="M300 92 q8 -9 19 -4 q10 -10 22 0 q14 -2 18 8 h-58 Z" fill="#fff3e4" opacity="0.7">
+      <animate attributeName="fill" values="#fff3e4;#fff3e4;#ff9d98;#9a86bc;#9a86bc;#ffc2b4;#fff3e4" keyTimes="0;0.28;0.44;0.6;0.8;0.91;1" dur="48s" repeatCount="indefinite"/>
+    </path>
     <animateTransform attributeName="transform" type="translate" values="0 0;-14 0;0 0" dur="30s" calcMode="spline" keySplines="0.4 0 0.6 1;0.4 0 0.6 1" repeatCount="indefinite"/>
   </g>
 
@@ -258,6 +269,10 @@
   <path d="M76 185 Q96 191 108 204 M84 182 Q108 188 122 202 M346 189 Q370 193 400 193 M354 196 Q376 200 400 200" fill="none" stroke="#e3ec9a" stroke-width="0.8" opacity="0.7"/>
   <path d="M62 179 C66 188 43 192 52 210" fill="none" stroke="#ead9a4" stroke-width="2.5" stroke-linecap="round"/>
 
+  <!-- Village cottages -->
+  <path d="M188 204 V198 H198 V204 Z M335 199 V193 H344 V199 Z M346 202 V197 H354 V202 Z" fill="#f4dfc4"/>
+  <path d="M186.5 198.5 L193 192 L199.5 198.5 Z M333.5 193.5 L339.5 188 L345.5 193.5 Z M344.5 197.5 L350 192.5 L355.5 197.5 Z" fill="#9c3b35"/>
+
   <!-- Village church -->
   <g>
     <path d="M208 196 V184 L216 178 L224 184 V196 Z" fill="#f4dfc4"/>
@@ -295,6 +310,17 @@
   <g>
     <use href="#sheep" transform="translate(251 200) scale(0.6)"/>
     <animateTransform attributeName="transform" type="translate" values="0 0;0 0;2 -5;4 0;2 -5;0 0;0 0" keyTimes="0;0.6;0.66;0.72;0.78;0.84;1" dur="6s" repeatCount="indefinite"/>
+  </g>
+
+  <!-- Dawn mist lying in the valley -->
+  <g fill="url(#puff)" opacity="0.65">
+    <animate attributeName="opacity" values="0.65;0;0;0.65" keyTimes="0;0.16;0.84;1" dur="48s" repeatCount="indefinite"/>
+    <g>
+      <ellipse cx="60" cy="205" rx="90" ry="9"/>
+      <ellipse cx="240" cy="209" rx="80" ry="8"/>
+      <ellipse cx="370" cy="204" rx="75" ry="9"/>
+      <animateTransform attributeName="transform" type="translate" values="-10 0;14 0;-10 0" dur="24s" repeatCount="indefinite"/>
+    </g>
   </g>
 
   <path d="M0 214 Q110 194 220 216 T400 210 V300 H0 Z" fill="url(#grass)"/>
@@ -850,6 +876,23 @@
       <animateTransform attributeName="transform" type="translate" values="232 12;232 12;166 39;166 39" keyTimes="0;0.8;0.9;1" dur="8s" repeatCount="indefinite"/>
       <animate attributeName="opacity" values="0;0;1;0;0" keyTimes="0;0.8;0.83;0.9;1" dur="8s" repeatCount="indefinite"/>
     </g>
+    <!-- Balloon burners glowing -->
+    <g>
+      <g>
+        <circle cx="36" cy="112" r="13" fill="url(#glow)"/>
+        <path d="M34.5 119 Q34 115 36 112 Q38 115 37.5 119 Z" fill="#fff0a0"/>
+        <animate attributeName="opacity" values="0.2;0.2;1;0.8;1;0.2" keyTimes="0;0.5;0.56;0.63;0.7;1" dur="5s" repeatCount="indefinite"/>
+      </g>
+      <animateTransform attributeName="transform" type="translate" values="0 0;8 -7;0 0" dur="16s" calcMode="spline" keySplines="0.4 0 0.6 1;0.4 0 0.6 1" repeatCount="indefinite"/>
+    </g>
+    <g>
+      <g>
+        <circle cx="235" cy="77" r="7" fill="url(#glow)"/>
+        <path d="M234 82 Q234 80 235 78 Q236 80 236 82 Z" fill="#fff0a0"/>
+        <animate attributeName="opacity" values="0.2;0.2;1;0.8;1;0.2" keyTimes="0;0.5;0.56;0.63;0.7;1" dur="7s" begin="-2s" repeatCount="indefinite"/>
+      </g>
+      <animateTransform attributeName="transform" type="translate" values="0 0;-6 5;0 0" dur="19s" calcMode="spline" keySplines="0.4 0 0.6 1;0.4 0 0.6 1" repeatCount="indefinite"/>
+    </g>
     <!-- Sky lanterns floating up from the valley -->
     <g opacity="0">
       <use href="#skylantern"/>
@@ -891,6 +934,8 @@
         <animateMotion path="M290 90 C320 60 390 80 360 105 S270 130 250 100 S270 110 290 90 Z" dur="10s" begin="-4s" repeatCount="indefinite"/>
       </g>
     </g>
+    <!-- Village windows -->
+    <path d="M191 201h0 M195 201h0 M339.5 196h0 M350 199.5h0" stroke="#ffd36b" stroke-width="2.2" stroke-linecap="round"/>
     <use href="#chapel-lights"/>
     <circle cx="62" cy="163" r="1.8" fill="#ffd36b"/>
     <g fill="url(#glow)" opacity="0.55">
