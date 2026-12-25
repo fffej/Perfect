@@ -9,17 +9,17 @@ Could frame thy fearful symmetry?
 In what deeps, what starless skies,
 Smouldered first thy lantern eyes?
 Who went down on naked wing,
-Cupped the coal, and felt it sting?
+Cupped the coal, and bore the sting?
 
 And what shoulder, & what art,
 Could twist the sinews of thy heart?
-When it beat its first red drum,
-Did the hand that made it numb?
+When it struck its first red drum,
+Did thy maker's song fall dumb?
 
 Who the bellows bent to blow
-Till thy brain began to glow?
-Who, with tongs and smoking hand,
-Quenched it hissing in the sand?
+Till thy skull was all aglow?
+Who, with tongs and blistered hand,
+Quenched thee, hissing, in the sand?
 
 When the stars threw down their spears
 And salted heaven with their tears,
