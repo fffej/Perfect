@@ -7,10 +7,12 @@
  * infinite or NaN inputs. float must be an IEEE 754 binary32 value with the
  * same byte order as uint32_t.
  *
- * Errors are relative to 1/sqrt(x) computed in double precision. The last
- * digits can vary with the compiler and its options, for example if it uses
- * fused multiply-add. Do not build with -ffast-math or -ffinite-math-only,
- * which let the compiler assume that there are no infinities or NaNs.
+ * Errors are relative to 1/sqrt(x) computed in double precision. Fused
+ * multiply-add would change the rounding of the variants, so it is disabled
+ * for Clang below, and GCC does not use it across operations in -std=c11 mode.
+ * With other compilers or modes, the last digits can differ. Do not build with
+ * -ffast-math or -ffinite-math-only, which let the compiler assume that there
+ * are no infinities or NaNs.
  *
  * For illustration only: on modern hardware, 1.0f / sqrtf(x) or a dedicated
  * reciprocal square root estimate instruction is usually the better choice.
@@ -32,6 +34,12 @@
 #if defined(__FAST_MATH__) || \
     (defined(__FINITE_MATH_ONLY__) && __FINITE_MATH_ONLY__)
 #error "build without -ffast-math or -ffinite-math-only"
+#endif
+
+/* Clang fuses multiplications and additions by default. GCC does not
+ * implement this pragma and would warn about it. */
+#ifdef __clang__
+#pragma STDC FP_CONTRACT OFF
 #endif
 
 #define ARRAY_LEN(a) (sizeof (a) / sizeof (a)[0])
