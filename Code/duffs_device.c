@@ -8,8 +8,8 @@
  * ranges must not overlap, which the `restrict` qualifiers promise.
  *
  * The test runs every length in [0, MAX_LEN] from every source offset in
- * [0, UNROLL) to every destination offset in [0, UNROLL), for a total of
- * UNROLL * (MAX_LEN + 1) * UNROLL cases.
+ * [0, UNROLL) to every destination offset in [0, UNROLL). That is
+ * UNROLL * (MAX_LEN + 1) * UNROLL cases in all.
  *
  *   - The destination lives in a heap buffer with sentinel shorts around it.
  *     Stray writes inside the buffer are caught by value checks. Writes outside
@@ -21,7 +21,8 @@
  *   - After each copy, the whole source block is checked for modification.
  *   - Before the real run, deliberately broken copies must each be rejected in
  *     exactly the cases where they are wrong, and accepted in every other case.
- *     This shows the harness can fail, and that it fails in the right places.
+ *     This shows that the harness can fail, and that it fails in the right
+ *     places.
  *
  * The test uses assert() for internal consistency checks, so do not define
  * NDEBUG when building it.
@@ -69,6 +70,10 @@ static_assert(SRC_OFFSET >= SHRT_MIN && SRC_TOP <= SHRT_MAX,
 static_assert(SENTINEL <= SHRT_MAX && SENTINEL > SRC_TOP,
               "SENTINEL must fit in a short and lie above the source range");
 
+/* Source values never equal zero, so a stray zero write is always detectable. */
+static_assert(SRC_STEP * 0 + SRC_OFFSET != 0 || SRC_STEP * 1 + SRC_OFFSET != 0,
+              "source values must not include zero");
+
 #if defined(__has_attribute)
 #  if __has_attribute(fallthrough)
 #    define FALL_THROUGH __attribute__((fallthrough))
@@ -94,7 +99,7 @@ typedef struct {
 /* A copy routine under test. */
 typedef void (*copy_fn)(short *restrict to, const short *restrict from, size_t count);
 
-/* Says whether a case must be rejected by the harness. */
+/* Says whether the harness must reject a case. */
 typedef bool (*reject_pred)(const copy_case *c);
 
 /* Controls diagnostic output for one suite. Passed explicitly, so there is no
@@ -164,8 +169,9 @@ static void duff_copy(short *restrict to, const short *restrict from, size_t cou
 
     const size_t rem = count % UNROLL;
 
-    /* Passes through the loop, counting a partial pass as one. Computed this
-     * way rather than as (count + UNROLL - 1) / UNROLL, which can overflow. */
+    /* Number of passes through the loop, counting a partial pass as one.
+     * Computed this way rather than as (count + UNROLL - 1) / UNROLL, which
+     * can overflow. */
     size_t passes = count / UNROLL + (rem != 0);
 
     switch (rem) {
@@ -306,7 +312,7 @@ static bool run_case(diag_state *d, const copy_case *c, copy_fn copy)
     short *src_mem = malloc((src_len ? src_len : 1) * sizeof *src_mem);
     short *buf = malloc(BUF_LEN * sizeof *buf);
 
-    /* Running out of memory is not a verdict on the copy, so stop the run
+    /* Running out of memory says nothing about the copy, so stop the run
      * rather than count it as a rejection. */
     if (src_mem == NULL || buf == NULL) {
         fprintf(stderr, "out of memory\n");
