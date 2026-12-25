@@ -8,15 +8,18 @@
 Shall I compare thee to a summer’s day?\
 Thou art more lovely and more temperate:\
 Rough winds do shake the darling buds of May,\
-And summer’s lease hath all too short a date;\
+And summer’s lease hath all too short a date;
+
 Sometime too hot the eye of heaven shines,&emsp;<sub>5</sub>\
 And often is his gold complexion dimm’d;\
 And every fair from fair sometime declines,\
-By chance, or nature’s changing course, untrimm’d;\
+By chance, or nature’s changing course, untrimm’d;
+
 But thy eternal summer shall not fade,\
 Nor lose possession of that fair thou ow’st;&emsp;<sub>10</sub>\
 Nor shall Death brag thou wander’st in his shade,\
-When in eternal lines to time thou grow’st:\
+When in eternal lines to time thou grow’st:
+
 &emsp;&emsp;So long as men can breathe, or eyes can see,\
 &emsp;&emsp;So long lives this, and this gives life to thee.
 
@@ -24,7 +27,7 @@ When in eternal lines to time thou grow’st:\
 
 ## In Brief
 
-Should I compare you to a summer’s day? You are lovelier and gentler than that. Summer can be rough, scorching or overcast, and it is soon over. Everything beautiful eventually fades, but your beauty will not, because this poem will keep it alive for as long as there are people to read it.
+Should I compare you to a summer’s day? No: you are lovelier and gentler. Summer can be rough, scorching or overcast, and it is soon over. Everything beautiful eventually fades, but your beauty will not, because this poem will keep it alive for as long as there are people to read it.
 
 ## Glossary
 
@@ -34,9 +37,8 @@ Should I compare you to a summer’s day? You are lovelier and gentler than that
 | 2 | *temperate* | mild; also even-tempered and self-controlled |
 | 3 | *darling* | dearly loved, precious |
 | 3 | *May* | in the calendar England then used, May ran into what is now early June |
-| 4 | *lease* | allotted term |
-| 4 | *date* | duration, especially the fixed term of a lease |
-| 5 | *Sometime* | sometimes |
+| 4 | *lease*, *date* | allotted term, and how long it lasts |
+| 5 | *Sometime* | sometimes (in line 7, “at some time”) |
 | 5 | *eye of heaven* | the sun |
 | 6 | *his* | the sun’s (*his* could also mean “its”) |
 | 6 | *complexion* | face, appearance; also temperament, which links back to *temperate* |
@@ -64,11 +66,8 @@ Should I compare you to a summer’s day? You are lovelier and gentler than that
 - **A transformed image.** Summer begins as an outside standard of comparison. By line 9 it belongs to the beloved: “*thy* eternal summer.”
 - **A rule and its exception.** Line 7 says that *every* “fair” declines. Line 10 picks up the same word to insist that this one will not.
 - **The language of property.** “Lease,” “date,” “possession” and “ow’st” treat beauty as something held for a term. Summer’s lease is short, but the beloved’s has no end.
-- **Excess and balance.** Summer’s lease is “all *too* short,” and the sun is sometimes “*too* hot.” The beloved, by contrast, is “temperate.”
-- **Living abstractions.** The sun has an eye and a complexion, and Death can brag. The poem turns time and mortality into rivals that can be answered.
-- **Mounting complaints.** Lines 4, 6 and 7 each begin with “And,” as if the speaker could go on listing summer’s faults. “But” in line 9 stops the slide.
+- **Mounting complaints.** “And” opens lines 4, 6 and 7, as if the speaker could go on listing faults forever. “But” in line 9 stops the slide.
 - **Eternity twice over.** The “eternal summer” of line 9 depends on the “eternal lines” of line 12. The beauty lasts because the verse does.
-- **Insistent repetition.** “Nor … Nor” piles up the defiance in lines 10–11, while “So long … So long” and “this … this” give the couplet its certainty.
 - **Plain words.** Every word in the couplet has just one syllable. The poem’s largest claim is made in its simplest language.
 - **The last word.** A poem that boasts of its own power still ends on “thee.”
 
