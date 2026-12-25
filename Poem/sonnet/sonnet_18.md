@@ -25,20 +25,6 @@ When in eternal lines to time thou grow’st:
 
 ---
 
-## The Poem in Brief
-
-Should I compare you to a summer’s day? You are lovelier and gentler than that. Summer can be rough, scorching or overcast, and it is soon over. Everything beautiful fades. But *your* summer won’t, because you live in this poem, and the poem will live as long as there are people to read it.
-
-## How the Argument Moves
-
-| Lines | Step | What happens |
-| :--- | :--- | :--- |
-| 1–2 | **The question** | The speaker proposes a comparison and at once finds the beloved superior. |
-| 3–6 | **The case against summer** | It is rough, brief and changeable. |
-| 7–8 | **Everything fades** | The complaint widens from summer to all beautiful things. |
-| 9–12 | **The turn** | “But” exempts the beloved from decay and death. |
-| 13–14 | **The promise** | The poem reveals itself as the source of that immortality. |
-
 ## Words to Know
 
 | Line | Word or phrase | Meaning |
@@ -58,9 +44,20 @@ Should I compare you to a summer’s day? You are lovelier and gentler than that
 | 12 | *to time thou grow’st* | you are grafted onto time and become inseparable from it |
 | 14 | *this* | this poem |
 
+## How the Argument Moves
+
+Should I compare you to a summer’s day? No: you are lovelier and gentler than that. Summer fades, as all beautiful things do, but you will not, because you live in this poem.
+
+| Lines | Step | What happens |
+| :--- | :--- | :--- |
+| 1–2 | **The question** | The speaker proposes a comparison and at once finds the beloved superior. |
+| 3–6 | **The case against summer** | It is rough, brief and changeable. |
+| 7–8 | **Everything fades** | The complaint widens from summer to all beautiful things. |
+| 9–12 | **The turn** | “But” exempts the beloved from decay and death. |
+| 13–14 | **The promise** | The poem reveals itself as the source of that immortality. |
+
 ## Things to Notice
 
-- **A question that answers itself.** The speaker asks whether to make a comparison, then spends the poem showing why it won’t do.
 - **Summer changes owners.** It begins as an outside standard that the beloved surpasses. By line 9 it belongs to the beloved: “*thy* eternal summer.”
 - **Faces for the sky and for Death.** The sun has an “eye” and a “complexion,” and Death can “brag.” Imagined as a person, Death becomes a rival who can be beaten.
 - **The language of property.** “Lease,” “date,” “possession” and “ow’st” treat beauty as something held for a term. Summer’s lease runs out; the beloved’s never does.
@@ -77,11 +74,11 @@ The meter is iambic pentameter: five two-syllable feet per line, each typically 
 
 > Shall **I** | com**pare** | thee **to** | a **sum** | mer’s **day**?
 
-This is the underlying pattern, not a script for performance: most readers put little weight on “to.” Line 3 pushes the other way, adding stress where the pattern expects none:
+This is the underlying pattern, not a script for performance: most readers put little weight on “to.” Line 3 departs from it in the opposite direction, adding a stress where none is expected:
 
 > **Rough winds** | do **shake** | the **dar** | ling **buds** | of **May**
 
-“Rough winds” invites two heavy stresses, so the line opens with a buffet.
+The two heavy stresses of “Rough winds” open the line with a buffet.
 
 ## Context
 
@@ -89,7 +86,7 @@ Sonnet 18 belongs to the so-called “Fair Youth” sonnets (1–126), generally
 
 The boast that poetry can outlast death was already old. Horace claimed to have built “a monument more lasting than bronze” (*Odes* 3.30), and Ovid closed the *Metamorphoses* by predicting that his fame would keep him alive. Poets also promised this survival to the people they loved: in Sonnet 75 of the *Amoretti* (1595), Edmund Spenser tells his beloved, “My verse your vertues rare shall eternize.” Shakespeare’s achievement lies less in the idea than in the force and simplicity with which he states it.
 
-The promise has come true in an odd way. The verse has lasted for centuries, but the beloved, never named and scarcely described, has never been identified for certain. The 1609 edition of the sonnets carries a dedication to a mysterious “Mr. W.H.”, signed with the initials of the publisher, Thomas Thorpe. Henry Wriothesley, Earl of Southampton, and William Herbert, Earl of Pembroke, are often proposed as the young man, but neither case is proven. What the poem preserves most vividly may not be a person but the act of praising one.
+The promise has come true in an odd way. The verse has lasted for centuries, but the beloved, never named and scarcely described, has never been identified for certain. The 1609 edition carries a dedication to a mysterious “Mr. W.H.”, signed with the initials of the publisher, Thomas Thorpe. Henry Wriothesley, Earl of Southampton, and William Herbert, Earl of Pembroke, are often proposed as the young man, but neither case is proven. What the poem preserves most vividly may not be a person but the act of praising one.
 
 ## Questions to Consider
 
