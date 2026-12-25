@@ -9,14 +9,14 @@ Its breath went climbing up the pane
 and rubbed out gate and yard and lane.
 I drowned the bag and watched it bleed
 from amber into peaty brown,
-then laced my fingers, taking heed
+then cupped the mug with practised heed
 to turn the chip the other way,
 and while the glass was blind and grey,
 too soon, too hot, I drank it down.
 
 The yard came back in streaks and drops:
 the gate, the bin, next door's one light.
-The kettle, shrinking out of sight
-of boiling, ticked by fits and stops.
+The kettle, talked out for the night,
+still clicked and sighed by fits and stops.
 I'd filled your mug as well. I stood
 and held it till it cooled for good.
