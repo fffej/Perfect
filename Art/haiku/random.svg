@@ -1,8 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="400" height="300" viewBox="0 0 400 300">
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#d9ad3a"/>
-      <stop offset="1" stop-color="#b8861c"/>
+      <stop offset="0" stop-color="#e2b543"/>
+      <stop offset="1" stop-color="#ad7716"/>
     </linearGradient>
     <clipPath id="frame">
       <rect width="400" height="300"/>
@@ -10,17 +10,25 @@
   </defs>
   <g clip-path="url(#frame)">
     <rect width="400" height="300" fill="url(#bg)"/>
-    <circle cx="383" cy="45" r="32" fill="#9d2a04" opacity="0.92"/>
-    <circle cx="383" cy="45" r="46" fill="none" stroke="#9d2a04" stroke-width="1" opacity="0.35"/>
-    <circle cx="232" cy="6" r="27" fill="#7c214f" opacity="0.9"/>
-    <rect x="215" y="230" width="67" height="26" fill="#648dd5"/>
-    <rect x="159" y="154" width="78" height="27" fill="#55cf73"/>
-    <polygon points="152,258 175,300 66,281 66,300" fill="#3d2266"/>
+
+    <g>
+      <circle cx="336" cy="72" r="58" fill="none" stroke="#9d2a04" stroke-width="1" opacity="0.2"/>
+      <circle cx="336" cy="72" r="44" fill="none" stroke="#9d2a04" stroke-width="1.5" opacity="0.35"/>
+      <circle cx="336" cy="72" r="30" fill="#9d2a04" opacity="0.92"/>
+    </g>
+
+    <circle cx="236" cy="34" r="16" fill="#7c214f" opacity="0.9"/>
+
+    <polygon points="58,300 150,258 172,300" fill="#3d2266"/>
+
+    <rect x="150" y="150" width="80" height="28" fill="#55cf73"/>
+    <rect x="222" y="226" width="70" height="26" fill="#648dd5"/>
+
     <g stroke-linecap="round" fill="none">
-      <line x1="245" y1="35" x2="175" y2="152" stroke="#429188" stroke-width="4"/>
-      <line x1="152" y1="134" x2="139" y2="229" stroke="#b967c8" stroke-width="3"/>
-      <line x1="128" y1="110" x2="320" y2="58" stroke="#55366e" stroke-width="6"/>
-      <line x1="164" y1="207" x2="193" y2="167" stroke="#b07b13" stroke-width="7"/>
+      <line x1="232" y1="50" x2="176" y2="146" stroke="#429188" stroke-width="4"/>
+      <line x1="138" y1="120" x2="146" y2="232" stroke="#b967c8" stroke-width="3"/>
+      <line x1="112" y1="104" x2="326" y2="60" stroke="#55366e" stroke-width="6"/>
+      <line x1="164" y1="212" x2="196" y2="170" stroke="#b07b13" stroke-width="7"/>
     </g>
   </g>
 </svg>
