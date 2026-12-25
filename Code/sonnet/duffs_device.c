@@ -1,8 +1,8 @@
 /*
  * Duff's device (Tom Duff, 1983): a loop unrolled eight times, with a switch
  * that jumps into the middle of it to handle the remainder. It works because
- * case labels may appear anywhere inside the body of their switch, including
- * inside a nested loop.
+ * case labels may appear almost anywhere inside the body of their switch,
+ * including inside a nested loop.
  *
  * Duff's original wrote every value to a single memory-mapped output register,
  * so `to` was never incremented. This version is a memory-to-memory copy.
@@ -64,7 +64,7 @@ enum {
 };
 
 /* Copy `len` elements into the middle of a sentinel-filled buffer, then check
- * that they arrived and that the guard regions on both sides are untouched.
+ * that they arrived and that the elements on both sides are untouched.
  * `len` must not exceed MAX_LEN. */
 static bool check_length(const short *from, size_t len)
 {
