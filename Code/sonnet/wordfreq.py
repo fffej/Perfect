@@ -37,6 +37,7 @@ examples:
 output:
   Each line is a word, a space and its count, most frequent first.
   Words with equal counts are listed in code point order.
+  The output is UTF-8 text.
 
 what counts as a word:
   Words are runs of letters and digits, which may contain apostrophes.
@@ -427,7 +428,9 @@ def build_parser() -> argparse.ArgumentParser:
         metavar="path",
         help='UTF-8 text files to count together; "-" means standard input (the default)',
     )
-    amount = parser.add_mutually_exclusive_group()
+
+    selection = parser.add_argument_group("choosing which words to show")
+    amount = selection.add_mutually_exclusive_group()
     amount.add_argument(
         "-n",
         "--top",
@@ -446,7 +449,7 @@ def build_parser() -> argparse.ArgumentParser:
         dest="top",
         help="show every word",
     )
-    parser.add_argument(
+    selection.add_argument(
         "-m",
         "--min-length",
         type=positive_int,
@@ -457,7 +460,7 @@ def build_parser() -> argparse.ArgumentParser:
             "or joiners (default: %(default)s)"
         ),
     )
-    parser.add_argument(
+    selection.add_argument(
         "-c",
         "--min-count",
         type=positive_int,
@@ -465,7 +468,7 @@ def build_parser() -> argparse.ArgumentParser:
         metavar="N",
         help="only show words which occur at least N times (default: %(default)s)",
     )
-    parser.add_argument(
+    selection.add_argument(
         "-i",
         "--ignore",
         type=single_word,
@@ -474,7 +477,7 @@ def build_parser() -> argparse.ArgumentParser:
         metavar="WORD",
         help='leave a word such as "the" out of the results (may be repeated)',
     )
-    parser.add_argument(
+    selection.add_argument(
         "-s",
         "--stop-words",
         action="append",
