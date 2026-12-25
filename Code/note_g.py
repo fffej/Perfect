@@ -1,6 +1,10 @@
 """Bernoulli numbers from Ada Lovelace's Note G (1843), computed exactly.
 
-Note G, one of the notes appended to Lovelace's translation of Menabrea's memoir on the Analytical Engine, describes a program for computing Bernoulli numbers. Its subscripts are shifted relative to the modern convention: Note G's B_1, B_3, B_5, ... are the modern B_2, B_4, B_6, ... This script uses exact rational arithmetic (fractions.Fraction), so the results carry no floating-point error.
+Note G, one of the notes appended to Lovelace's translation of Menabrea's memoir
+on the Analytical Engine, describes a program for computing Bernoulli numbers.
+Its subscripts are shifted relative to the modern convention: Note G's B_1, B_3,
+B_5, ... are the modern B_2, B_4, B_6, ... This script uses exact rational
+arithmetic (fractions.Fraction), so the results carry no floating-point error.
 
 Usage:
     python note_g.py [N]
@@ -22,11 +26,11 @@ __all__ = ["bernoulli_up_to", "note_g", "main"]
 def bernoulli_up_to(m_max: int) -> list[Fraction]:
     """Return [B_0, B_1, ..., B_m_max] as exact Fractions.
 
-    Uses the identity sum_{j=0}^{m} C(m+1, j) * B_j = 0 for m >= 1, with
-    B_0 = 1. Solving for B_m gives B_m = -(sum_{j<m} C(m+1, j) * B_j) / (m+1).
+    Uses the identity sum_{j=0}^{m} C(m+1, j) * B_j = 0 for m >= 1, with B_0 = 1.
+    Solving for B_m gives B_m = -(sum_{j<m} C(m+1, j) * B_j) / (m+1).
 
-    This is the convention in which B_1 = -1/2. Every B_n with n >= 2 is the
-    same under either convention, so the values Note G uses are unaffected.
+    This is the convention in which B_1 = -1/2. Every B_n with n >= 2 is the same
+    under either convention, so the values Note G uses are unaffected.
 
     >>> [str(b) for b in bernoulli_up_to(4)]
     ['1', '-1/2', '1/6', '0', '-1/30']
@@ -52,6 +56,10 @@ def note_g(n: int) -> list[Fraction]:
     ['1/6', '-1/30', '1/42']
     >>> note_g(0)
     []
+    >>> note_g(-1)
+    Traceback (most recent call last):
+    ...
+    ValueError: n must be non-negative
     """
     if n < 0:
         raise ValueError("n must be non-negative")
@@ -59,8 +67,19 @@ def note_g(n: int) -> list[Fraction]:
 
 
 def non_negative_int(text: str) -> int:
-    """Parse a non-negative integer for use as an argparse type."""
-    value = int(text)
+    """Parse a non-negative integer for use as an argparse type.
+
+    >>> non_negative_int("7")
+    7
+    >>> non_negative_int("-2")
+    Traceback (most recent call last):
+    ...
+    argparse.ArgumentTypeError: must be non-negative, got -2
+    """
+    try:
+        value = int(text)
+    except ValueError:
+        raise argparse.ArgumentTypeError(f"not an integer: {text!r}") from None
     if value < 0:
         raise argparse.ArgumentTypeError(f"must be non-negative, got {value}")
     return value
