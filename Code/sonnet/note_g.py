@@ -188,7 +188,13 @@ def main(argv: Sequence[str] | None = None) -> None:
 def _run() -> int:
     """Run `main` as a script and return the process exit status."""
     try:
-        main()
+        try:
+            main()
+        finally:
+            # --help exits from inside argparse with its text still buffered.
+            # Flush here so that a closed pipe is handled below.
+            if sys.stdout is not None:
+                sys.stdout.flush()
     except KeyboardInterrupt:
         return 130  # Stop quietly if a long run is interrupted.
     except BrokenPipeError:
