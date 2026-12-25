@@ -55,7 +55,7 @@ So the king’s words reach us along a chain:
 
 **inscription → traveller → speaker → reader**
 
-He addresses the “Mighty” directly, yet others now decide how he is heard. You might also argue that the sculptor “speaks” silently through the face.
+The king addresses the “Mighty” directly, yet others now decide how he is heard. You might also argue that the sculptor “speaks” silently through the face.
 
 </details>
 
@@ -111,12 +111,12 @@ Sum up the poem in one sentence. Then trace where your eye is led, and compare y
 
 ### Untangling lines 6–8
 
-The grammar here is famously knotted. Try to work out three things: what is doing the telling, *what* survives, and *whose* are the “hand” and the “heart”?
+The grammar here is famously knotted. Try to work out three things: what is doing the telling, *what* survives, and *whose* are the “hand” and the “heart”? If you get stuck, try reading *survive* as “outlive”.
 
 <details>
 <summary>Untie the knot</summary>
 
-The subject of “Tell” is the frown, lip and sneer. The key to the rest is that *survive* takes an object. It means “outlive”: the passions outlive the hand and the heart. *Them* in line 8 means the passions too. In plainer order:
+The subject of “Tell” is the frown, lip and sneer. The key to the rest is that *survive* takes an object: the passions outlive the hand and the heart. *Them* in line 8 means the passions too. In plainer order:
 
 > The frown, lip and sneer show that the sculptor understood those passions well. The passions, stamped on lifeless stone, still outlive both the hand that mocked them and the heart that fed them.
 
@@ -182,6 +182,13 @@ Each idea below can be challenged. Test both sides against the text.
 **The poet and the contest.** Shelley was a political radical and a fierce critic of monarchy and tyranny. He wrote the poem in late 1817 in a friendly competition with the writer Horace Smith, who produced a sonnet on the same subject. Shelley’s poem first appeared in *The Examiner* on 11 January 1818, under the pen name “Glirastes” (“dormouse-lover”, a playful nod to his pet name for Mary Shelley). It was later collected in *Rosalind and Helen* (1819).
 
 **The king.** Ramesses II ruled Egypt for more than sixty years in the thirteenth century BCE and was a great builder of monuments. The inscription in the poem echoes one recorded by the ancient Greek historian Diodorus Siculus: “King of Kings am I, Osymandias. If anyone would know how great I am and where I lie, let him surpass one of my works.” Shelley keeps the royal title and the challenge, but replaces the invitation to surpass the king with a command to despair. What difference does that change make to the king’s character?
+
+<details>
+<summary>One way to answer</summary>
+
+The older inscription is proud, but it still imagines a contest that someone might win. “Despair” rules that out. Shelley’s king seems more threatening and more certain, which gives him further to fall.
+
+</details>
 
 **The statue.** The British Museum’s expected acquisition of a colossal bust of Ramesses II, known as the “Younger Memnon”, was attracting interest at the time. However, the bust did not reach England until 1818, after the poem was written, and Shelley never visited Egypt. The sonnet is a work of imagination, not an eyewitness description.
 
