@@ -348,6 +348,12 @@ def write_counts(items: Iterable[tuple[str, int]], stream: TextIO | None) -> Non
     stream.flush()  # report any failure now, not during interpreter shutdown
 
 
+def flush_output() -> None:
+    """Write out anything still buffered for standard output, if it is open."""
+    if sys.stdout is not None:
+        sys.stdout.flush()
+
+
 def discard_output() -> None:
     """Point standard output at the null device, so that exiting can't fail again."""
     # A closed or replacement stream may have no file descriptor to redirect.
@@ -493,24 +499,17 @@ def build_parser() -> argparse.ArgumentParser:
     return parser
 
 
-def parse_arguments(
-    parser: argparse.ArgumentParser, argv: Sequence[str] | None
+def parse_options(
+    parser: argparse.ArgumentParser, arguments: list[str]
 ) -> argparse.Namespace:
-    """Parse and check the command line, exiting cleanly if help can't be written."""
-    arguments = sys.argv[1:] if argv is None else list(argv)
-
-    # Everything after "--" is a path. Split those off here, because some Python
-    # versions mishandle "--" when options and paths are intermixed.
-    end = arguments.index("--") if "--" in arguments else len(arguments)
-    before, literal_paths = arguments[:end], arguments[end + 1 :]
-
+    """Parse the arguments before any "--", exiting cleanly if help can't be written."""
     # Intermixed parsing allows options between paths, as in "a.txt -n 5 b.txt".
     # Some Python versions leave the paths out of the help text that way, so parse
     # normally for help.
-    wants_help = any(map(HELP_OPTION.match, before))
+    wants_help = any(map(HELP_OPTION.match, arguments))
     parse = parser.parse_args if wants_help else parser.parse_intermixed_args
     try:
-        args = parse(before)
+        return parse(arguments)
     except OSError:
         # Some Python versions let a failure to write the help text escape,
         # for example when output is unbuffered and the reader has gone away.
@@ -520,11 +519,21 @@ def parse_arguments(
     except SystemExit:
         # The help text may still be buffered, so write it while errors can be handled.
         with handle_output_errors(parser):
-            if sys.stdout is not None:
-                sys.stdout.flush()
+            flush_output()
         raise
 
-    paths = args.paths + literal_paths
+
+def parse_arguments(
+    parser: argparse.ArgumentParser, argv: Sequence[str] | None
+) -> argparse.Namespace:
+    """Parse and check the command line."""
+    arguments = sys.argv[1:] if argv is None else list(argv)
+
+    # Everything after "--" is a path. Split those off here, because some Python
+    # versions mishandle "--" when options and paths are intermixed.
+    end = arguments.index("--") if "--" in arguments else len(arguments)
+    args = parse_options(parser, arguments[:end])
+    paths = args.paths + arguments[end + 1 :]
 
     # Say what is missing, rather than complaining that standard input, which the
     # user only asked for once, is being used twice.
@@ -573,8 +582,7 @@ def main(argv: Sequence[str] | None = None) -> None:
         # Ctrl-C may also have stopped the reader of a pipe. Flush now, so that
         # any buffered output can't cause a second error during shutdown.
         try:
-            if sys.stdout is not None:
-                sys.stdout.flush()
+            flush_output()
         except (OSError, ValueError):
             discard_output()
         sys.exit(130)  # the conventional status for Ctrl-C, without a traceback
