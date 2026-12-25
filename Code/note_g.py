@@ -1,6 +1,6 @@
 """Bernoulli numbers from Ada Lovelace's Note G (1843), computed exactly.
 
-Note G is one of the notes Lovelace appended to her translation of Luigi
+Note G is one of the notes Lovelace appended to her 1843 translation of Luigi
 Menabrea's memoir on Charles Babbage's Analytical Engine. It gives a program
 for computing Bernoulli numbers under a subscript convention shifted from the
 modern one: Ada's B_k is the modern B_{2k}. So Ada's B_1 is the modern B_2,
@@ -64,7 +64,7 @@ def _modern_index(k: int) -> int:
 
 
 def _is_known_zero(m: int) -> bool:
-    """Return True if the modern B_m is known to be zero without computation.
+    """Return True if the modern B_m is zero, so it need not be computed.
 
     Every odd index m >= 3 has B_m = 0. B_1 is not zero: under the convention
     used here it is -1/2, so it is computed like any other value.
@@ -79,8 +79,7 @@ def _next_bernoulli(m: int, values: Sequence[Fraction]) -> Fraction:
     """Return B_m given the previous values B_0, ..., B_{m-1}.
 
     Solves sum_{j=0}^{m} C(m+1, j) * B_j = 0 for B_m. Terms whose B_j is
-    known to be zero are skipped. For odd m >= 3 the identity gives 0 as
-    well, so that case returns 0 directly.
+    known to be zero are skipped.
 
     >>> _next_bernoulli(1, [Fraction(1)])
     Fraction(-1, 2)
@@ -104,10 +103,14 @@ def _next_bernoulli(m: int, values: Sequence[Fraction]) -> Fraction:
     if _is_known_zero(m):
         return _ZERO
 
-    total = _ZERO
-    for j in range(m):
-        if not _is_known_zero(j):
-            total += comb(m + 1, j) * values[j]
+    total = sum(
+        (
+            comb(m + 1, j) * values[j]
+            for j in range(m)
+            if not _is_known_zero(j)
+        ),
+        _ZERO,
+    )
     return -total / (m + 1)
 
 
