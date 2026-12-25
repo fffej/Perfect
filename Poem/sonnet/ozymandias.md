@@ -21,7 +21,7 @@ The lone and level sands stretch far away.”
 
 ## In brief
 
-A traveller describes a broken statue in an empty desert. Its inscription tells the mighty to look on the king’s works and despair, but there are no works left to see. A monument built to display power now displays its loss.
+A traveller tells of a broken statue in the desert. Its inscription orders the mighty to look on the king’s works and despair, but around it there is only sand. A monument built to display power has become evidence of its loss.
 
 ## Words and phrases
 
@@ -30,9 +30,9 @@ A traveller describes a broken statue in an empty desert. Its inscription tells 
 | 1 | *antique* | ancient |
 | 2 | *trunkless* | without a torso |
 | 4 | *visage* | face |
-| 6 | *Tell* | show, bear witness (its subject is the frown, lip and sneer) |
+| 6 | *Tell* | show, bear witness (the frown, lip and sneer are doing the telling) |
 | 6 | *read* | perceived, understood (past tense, rhyming with *fed*) |
-| 7 | *survive* | outlive (what they outlive arrives in line 8) |
+| 7 | *survive* | outlive (*the hand* and *the heart* in line 8 are what is outlived) |
 | 8 | *mocked* | imitated, with a suggestion of “ridiculed” |
 | 8 | *fed* | nourished (the passions) |
 | 10 | *Ozymandias* | a Greek name for the pharaoh Ramesses II, derived from part of his throne name |
@@ -41,7 +41,7 @@ A traveller describes a broken statue in an empty desert. Its inscription tells 
 
 ## How the poem moves
 
-The poem works like a camera: it closes in on the ruined face and the inscription, then pulls back.
+The view closes in on the ruined face and the inscription, then pulls back.
 
 | Lines | Focus | What happens |
 |---|---|---|
@@ -55,9 +55,9 @@ The poem works like a camera: it closes in on the ruined face and the inscriptio
 
 ### Untangling lines 6–8
 
-The grammar is famously knotted. In plain order:
+The grammar is famously knotted. In plainer order:
 
-> The frown, lip and sneer show that the sculptor read those passions well. The passions, stamped on lifeless stone, have outlived both the hand that mocked them and the heart that fed them.
+> The frown, lip and sneer show that the sculptor read those passions well. Stamped on lifeless stone, the passions have outlived both the hand that mocked them and the heart that fed them.
 
 The hand is usually taken to be the sculptor’s and the heart the king’s. Both men are gone, but the sneer remains. “Mocked” matters here: in faithfully copying his ruler, the sculptor may also have been exposing him.
 
@@ -77,7 +77,7 @@ The poem has fourteen lines, mainly in iambic pentameter (five beats to a line, 
 
 - As in many Italian sonnets, there is a turn (or *volta*) at line 9, here from the face to the inscription.
 - The alternating rhymes suggest the English form, though there is no closing couplet.
-- Rhymes carry across the division between the first eight lines and the last six, binding the two together.
+- Rhymes such as *things* / *Kings* cross the division between the first eight lines and the last six, binding the two together.
 
 Some rhymes are only approximate, such as *stone* / *frown* and *appear* / *despair*.
 
@@ -89,8 +89,8 @@ The speaker reports the words of a traveller, who in turn quotes the inscription
 
 - **Stressed openings:** several lines disturb the expected beat by starting on a stressed syllable: “**Stand** in the desert,” “**Look** on my Works,” “**Noth**ing beside remains.”
 - **Harsh consonants:** the hard *c* sounds of “cold command” give the king’s expression a cutting edge.
-- **A sudden stop:** “Nothing beside remains” punctures the boast and ends in the middle of line 12, creating a strong pause (a *caesura*).
-- **A long release:** the next sentence flows across the line endings to the close (*enjambment*), while the alliteration of “boundless and bare” and “lone and level” draws out an unbroken expanse.
+- **A sudden stop:** “Nothing beside remains” punctures the boast. The full stop falls in the middle of line 12, creating a strong pause (a *caesura*).
+- **A long release:** the next sentence flows across the line endings to the close (*enjambment*), while the alliteration of “boundless and bare” and “lone and level” helps to draw out an unbroken expanse.
 
 ## Themes
 
