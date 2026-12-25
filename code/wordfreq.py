@@ -1,3 +1,5 @@
+"""Print the most frequent words in a text file."""
+
 from __future__ import annotations
 
 import argparse
@@ -13,7 +15,7 @@ from typing import TextIO
 # ("don't", "o'clock"). \w would include underscore, so [^\W_] excludes it.
 WORD_PATTERN = re.compile(r"[^\W_]+(?:'[^\W_]+)*")
 
-# Normalize typographic apostrophes so "don’t" and "don't" count as one word.
+# Map typographic apostrophes to ASCII so "don’t" and "don't" count as one word.
 APOSTROPHES = str.maketrans({"\u2018": "'", "\u2019": "'"})
 
 EXIT_OK = 0
@@ -56,6 +58,7 @@ def parse_args(argv: Sequence[str] | None = None) -> argparse.Namespace:
     )
     parser.add_argument(
         "file",
+        metavar="FILE",
         help="path to the text file, or '-' to read from stdin",
     )
     parser.add_argument(
@@ -63,28 +66,34 @@ def parse_args(argv: Sequence[str] | None = None) -> argparse.Namespace:
         "--top",
         type=positive_int,
         default=10,
+        metavar="N",
         help="number of words to show (default: %(default)s)",
     )
     return parser.parse_args(argv)
 
 
 def read_text(path: str) -> str:
-    """Read UTF-8 text from a file path, or from stdin if path is '-'.
+    """Read text from `path`, or from stdin if `path` is '-'.
 
-    Invalid byte sequences are replaced rather than raising, so a stray
-    byte in a large file doesn't abort the whole count.
+    Input is decoded as UTF-8. Invalid byte sequences are replaced rather
+    than raising, so one stray byte doesn't abort a large count.
     """
     if path == "-":
-        return sys.stdin.buffer.read().decode("utf-8", errors="replace")
-    with open(path, encoding="utf-8", errors="replace") as f:
-        return f.read()
+        data = sys.stdin.buffer.read()
+    else:
+        with open(path, "rb") as f:
+            data = f.read()
+    return data.decode("utf-8", errors="replace")
 
 
 def silence_stdout() -> None:
-    """Redirect stdout to devnull so the interpreter doesn't fail while
-    flushing at exit after the reader has closed the pipe (e.g. `| head`)."""
+    """Point stdout at devnull so interpreter shutdown doesn't fail while
+    flushing a pipe whose reader has gone away (e.g. `| head`)."""
     devnull = os.open(os.devnull, os.O_WRONLY)
-    os.dup2(devnull, sys.stdout.fileno())
+    try:
+        os.dup2(devnull, sys.stdout.fileno())
+    finally:
+        os.close(devnull)
 
 
 def main(argv: Sequence[str] | None = None) -> int:
@@ -92,7 +101,7 @@ def main(argv: Sequence[str] | None = None) -> int:
     try:
         text = read_text(args.file)
     except OSError as e:
-        print(f"error: {e}", file=sys.stderr)
+        print(f"error: cannot read {args.file!r}: {e.strerror or e}", file=sys.stderr)
         return EXIT_ERROR
 
     rows = top_words(count_words(text), args.top)
