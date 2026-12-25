@@ -507,10 +507,11 @@ static bool print_given_samples(int count, char **texts)
     bool all_valid = true;
     float x = 0.0F;
 
+    /* Keep going after a bad input, so that every one is reported. */
     for (int i = 0; i < count; i++) {
-        /* The order of the operands ensures that every input is read, so that
-         * every bad argument is reported. */
-        all_valid = read_input(texts[i], &x) && all_valid;
+        if (!read_input(texts[i], &x)) {
+            all_valid = false;
+        }
     }
     if (!all_valid) {
         return false;
