@@ -3,6 +3,8 @@
 
 **William Shakespeare** · first published 1609
 
+A summer’s day sounds like high praise. For this speaker, it isn’t nearly high enough.
+
 ---
 
 Shall I compare thee to a summer’s day?\
@@ -27,8 +29,6 @@ When in eternal lines to time thou grow’st:
 
 ## The Argument at a Glance
 
-A summer’s day sounds like high praise. For this speaker, it isn’t nearly high enough.
-
 | Lines | Rhyme | Step | In plain English |
 | :--- | :--- | :--- | :--- |
 | 1–4 | *ABAB* | **The comparison** | Should I compare you to summer? You are lovelier and gentler. Summer can be rough, and it is soon over. |
@@ -36,7 +36,7 @@ A summer’s day sounds like high praise. For this speaker, it isn’t nearly hi
 | 9–12 | *EFEF* | **The turn** | But *your* summer will not fade, and Death will never boast of having you, because you will live in poetry. |
 | 13–14 | *GG* | **The promise** | As long as there are people to read this poem, you will live in it. |
 
-This is an English, or Shakespearean, sonnet: three quatrains (four-line units) and a closing couplet. Its main turn, or *volta*, arrives with “But” at line 9, where an Italian (Petrarchan) sonnet usually turns. Shakespeare gets a decisive reversal there and still has a couplet in reserve to clinch the case.
+This is an English, or Shakespearean, sonnet: three quatrains (four-line units) and a closing couplet. Its main turn, or *volta*, arrives with “But” at line 9, where an Italian (Petrarchan) sonnet usually turns. That leaves the couplet free to clinch the case.
 
 ## Words to Know
 
@@ -71,7 +71,6 @@ This is an English, or Shakespearean, sonnet: three quatrains (four-line units) 
 ### The imagery
 
 - **The language of property.** “Lease,” “date,” “possession” and “ow’st” treat time and beauty as things held on terms. Summer’s lease runs out; the beloved’s hold on beauty never will.
-- **Fairness lost and kept.** In line 7, beauty slips away from “fair” things. In line 10, the beloved keeps it.
 - **Death denied a boast.** Death appears as a braggart who will never get to claim this prize. His “shade” also contrasts with the blazing sun of line 5.
 - **From one eye to many.** The changeable “eye of heaven” gives way to the human “eyes” of line 13. The beloved’s survival now rests with readers.
 
