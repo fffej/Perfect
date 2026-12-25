@@ -21,7 +21,7 @@ The lone and level sands stretch far away.”
 
 ## In brief
 
-A traveller describes a broken statue in the desert. Its inscription tells the mighty to look on the king’s works and despair, but no works are left to see, only sand. A monument built to display power now displays its loss.
+A traveller describes a broken statue in the desert. Its inscription tells the mighty to look on the king’s works and despair, but there are no works left to see, only sand. A monument built to display power now displays its loss.
 
 ## Words and phrases
 
@@ -32,12 +32,13 @@ A traveller describes a broken statue in the desert. Its inscription tells the m
 | 4 | *visage* | face |
 | 6 | *Tell* | show (the frown, lip and sneer do the telling) |
 | 6 | *read* | understood (past tense, pronounced “red”) |
-| 7 | *survive* | outlive (the object is *the hand* and *the heart* in line 8) |
+| 7 | *survive* | outlive (its objects are *the hand* and *the heart* in line 8) |
 | 8 | *mocked* | imitated, with a suggestion of “ridiculed” |
 | 8 | *fed* | nourished (the passions) |
 | 10 | *Ozymandias* | a Greek name for the pharaoh Ramesses II, derived from part of his throne name |
 | 11 | *ye Mighty* | you powerful people, especially rulers |
 | 12 | *Nothing beside* | nothing else |
+| 12 | *decay* | the decayed remains |
 
 ## How the poem moves
 
@@ -57,7 +58,7 @@ The view closes in on the ruined face and the inscription, then pulls back to th
 
 The grammar is famously knotted. In plainer order:
 
-> The frown, lip and sneer show that the sculptor read those passions well. Stamped on lifeless stone, the passions have outlived both the hand that mocked them and the heart that fed them.
+> The frown, lip and sneer show that the sculptor read those passions well. The passions, stamped on lifeless stone, have outlived both the hand that mocked them and the heart that fed them.
 
 The hand is usually taken to be the sculptor’s and the heart the king’s. Both men are gone, but the sneer remains. “Mocked” matters here: in faithfully copying his ruler, the sculptor may also have been exposing him.
 
@@ -73,7 +74,11 @@ The grandest claim in the poem is followed at once by its barest statement: “N
 
 ### A restless sonnet
 
-The poem has fourteen lines, mainly in iambic pentameter (five beats to a line, in an unstressed–stressed pattern). Its interlocking rhyme scheme, *ABABACDCEDEFEF*, follows neither the Italian nor the English pattern but recalls both:
+The poem has fourteen lines, mainly in iambic pentameter: five beats to a line, in an unstressed–stressed pattern. The last line is a clear example:
+
+> the **LONE** | and **LEV** | el **SANDS** | stretch **FAR** | a**WAY**
+
+Its interlocking rhyme scheme, *ABABACDCEDEFEF*, follows neither the Italian nor the English pattern but recalls both:
 
 - As in many Italian sonnets, there is a turn (or *volta*) around line 9, here from the face to the inscription.
 - The alternating rhymes suggest the English form, though there is no closing couplet.
