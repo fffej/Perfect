@@ -16,6 +16,16 @@ Requires Python 3.8 or later.
     python3 <this file> --help        # list the options, with examples
     python3 -m doctest -v <this file> # run the examples in the docstrings
 
+For example, `python3 <this file> --working 2` prints:
+
+        0 = -1/6 + B1
+    B1 = 1/6
+
+        0 = -3/10 + 2*B1 + B3
+        0 = -3/10 + 2*(1/6) + B3
+        0 = 1/30 + B3
+    B3 = -1/30
+
 Lovelace's B1, B3, B5, ... are the numbers now usually called B2, B4, B6, ...
 This program uses her labels unless you ask for --modern ones.
 
@@ -25,13 +35,14 @@ added one at a time, or with a short formula:
 
     n**5/5 + n**4/2 + n**3/3 + B3*n
 
-Here B3 is -1/30, the second number in Lovelace's sequence. For n = 100, both
-ways give the same total:
+Here B3 is -1/30, the second number in Lovelace's sequence. Both ways give the
+same total for every n from 0 to 100:
 
->>> n = 100
 >>> _, b3 = note_g(2)
->>> shortcut = Fraction(n**5, 5) + Fraction(n**4, 2) + Fraction(n**3, 3) + b3*n
->>> sum(k**4 for k in range(1, n + 1)) == shortcut
+>>> def shortcut(n):
+...     return (Fraction(n**5, 5) + Fraction(n**4, 2) + Fraction(n**3, 3)
+...             + b3 * n)
+>>> all(sum(k**4 for k in range(1, n + 1)) == shortcut(n) for n in range(101))
 True
 """
 
