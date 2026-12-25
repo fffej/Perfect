@@ -5,6 +5,10 @@
  * The switch jumps into the middle of the do-while, so the leftover
  * (count % UNROLL) copies run first, then the loop runs full passes of UNROLL.
  * The two ranges must not overlap; `restrict` tells the compiler so.
+ *
+ * The test copies every length from 0 to MAX_LEN into the middle of a buffer
+ * surrounded by guard words, then checks the copied values and that no
+ * guard word was touched.
  */
 #include <stddef.h>
 #include <stdio.h>
@@ -17,8 +21,14 @@ enum {
     BUF_LEN = GUARD + MAX_LEN + GUARD
 };
 
-/* Source values run from -50 to 67, so this value never appears in the source. */
-#define SENTINEL ((short)0x5A5A)
+/* The case labels below are written for exactly 8 copies per pass. */
+_Static_assert(UNROLL == 8, "duff_copy's case labels assume UNROLL == 8");
+
+/* Source values are 3*i - 50 for i in [0, MAX_LEN), so they run from -50 to 67. */
+#define SENTINEL ((short)0x5A5A)    /* 23130, outside the source range */
+_Static_assert(SENTINEL > 3 * (MAX_LEN - 1) - 50, "SENTINEL must not occur in source");
+
+static short source[MAX_LEN];
 
 static void duff_copy(short *restrict to, const short *restrict from, size_t count)
 {
@@ -44,7 +54,11 @@ static void duff_copy(short *restrict to, const short *restrict from, size_t cou
     }
 }
 
-static short source[MAX_LEN];
+static void fill_source(void)
+{
+    for (size_t i = 0; i < MAX_LEN; i++)
+        source[i] = (short)((int)i * 3 - 50);
+}
 
 /* Copies n shorts into the middle of a guarded buffer and returns the number
  * of mismatches or stray writes. */
@@ -78,7 +92,7 @@ static int check_copy(size_t n)
     for (size_t i = GUARD + n; i < BUF_LEN; i++) {
         if (buf[i] != SENTINEL) {
             fprintf(stderr, "count %zu: wrote past end at offset %zu\n",
-                    n, i - GUARD);
+                    n, i - GUARD - n);
             failures++;
         }
     }
@@ -90,18 +104,10 @@ int main(void)
 {
     int failures = 0;
 
-    for (size_t i = 0; i < MAX_LEN; i++)
-        source[i] = (short)((int)i * 3 - 50);
+    fill_source();
 
-    for (size_t i = 0; i < MAX_LEN; i++) {
-        if (source[i] == SENTINEL) {
-            fprintf(stderr, "source[%zu] collides with SENTINEL\n", i);
-            return EXIT_FAILURE;
-        }
-    }
-
-    /* Test every count from 0 to MAX_LEN so that all eight remainders
-     * are hit, with multiple passes for each. */
+    /* Every length from 0 to MAX_LEN, so all eight remainders are hit,
+     * each with several passes. */
     for (size_t n = 0; n <= MAX_LEN; n++)
         failures += check_copy(n);
 
