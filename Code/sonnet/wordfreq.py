@@ -80,12 +80,13 @@ JOINERS = "\u200c\u200d"
 APOSTROPHE_VARIANTS = "\u2019\u02bc\uff07"
 
 # Invisible characters which never separate words: the soft hyphen, the word joiner,
-# the zero-width no-break space (a byte order mark left over from joining files)
-# and the directional controls often found in text mixing Arabic or Hebrew with
-# Latin, including the embedding, override and isolate characters.
+# the invisible mathematical operators, the zero-width no-break space (a byte order
+# mark left over from joining files) and the directional and other format controls,
+# such as those found in text mixing Arabic or Hebrew with Latin.
 IGNORABLE = (
-    "\u00ad\u2060\ufeff\u061c\u200e\u200f"
+    "\u00ad\u2060\u2061\u2062\u2063\u2064\ufeff\u061c\u200e\u200f"
     "\u202a\u202b\u202c\u202d\u202e\u2066\u2067\u2068\u2069"
+    "\u206a\u206b\u206c\u206d\u206e\u206f"
 )
 
 # Applied to non-ASCII text before counting.
