@@ -227,19 +227,30 @@ static void print_default_samples(void)
 }
 
 /* Converts a whole string to an input that the approximations support.
- * Returns false, after describing the problem and leaving *x unchanged, if
- * that is not possible. */
-static bool read_input(const char *text, float *x)
+ * Returns false, leaving *x unchanged, if that is not possible. */
+static bool parse_input(const char *text, float *x)
 {
     char *end;
     const float value = strtof(text, &end);
 
-    if (end != text && *end == '\0' && isnormal(value) && value > 0.0F) {
-        *x = value;
+    if (end == text || *end != '\0' || !isnormal(value) || value <= 0.0F) {
+        return false;
+    }
+    *x = value;
+
+    return true;
+}
+
+/* Like parse_input, but also describes the problem on failure. */
+static bool read_input(const char *text, float *x)
+{
+    if (parse_input(text, x)) {
         return true;
     }
 
     /* Tell a mistyped or misplaced option apart from a negative number. */
+    char *end;
+    (void)strtof(text, &end);
     const char *problem = text[0] == '-' && end == text
         ? "unknown or misused option"
         : "not a positive, normal, finite float";
@@ -432,8 +443,7 @@ static bool print_given_samples(int count, char **texts)
     for (int i = 0; i < count && !ferror(stdout); i++) {
         float x;
 
-        /* Convert exactly as during validation, which this input passed. */
-        if (read_input(texts[i], &x)) {
+        if (parse_input(texts[i], &x)) {
             print_sample(x);
         }
     }
