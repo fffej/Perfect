@@ -7,6 +7,7 @@ MAX_SIZE = 9
 
 
 def make_moon(rng=random):
+    """Return a random (name, mood, size) tuple for a moon."""
     name = rng.choice(STARTS) + rng.choice(ENDS)
     mood = rng.choice(MOODS)
     size = rng.randint(1, MAX_SIZE)
@@ -14,6 +15,9 @@ def make_moon(rng=random):
 
 
 def render_moon(name, mood, size):
+    """Return a multi-line string depicting a moon, centered on its bar."""
+    if not 1 <= size <= MAX_SIZE:
+        raise ValueError(f"size must be between 1 and {MAX_SIZE}, got {size}")
     padding = " " * (MAX_SIZE - size)
     return f"{name} is a {mood} moon\n{padding}({'#' * size})"
 
