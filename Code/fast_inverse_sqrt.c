@@ -3,21 +3,26 @@
  *
  * Computes 1/sqrt(x) by reinterpreting the bits of a float as an integer to
  * get a rough initial guess, then refining it with one Newton-Raphson step.
- * The relative error is about 0.175% at worst. main() checks this exhaustively
- * over every positive normal float.
+ * The worst-case relative error is about 0.175%. main() verifies this by
+ * testing every positive normal float (about 2^31 values, so expect a few
+ * seconds of runtime).
  *
- * Requires IEEE 754 binary32 floats; this is checked at compile time.
+ * Requires C11, IEEE 754 binary32 floats (checked at compile time), and
+ * linking with -lm.
  */
 #include <float.h>
 #include <math.h>
-#include <stddef.h>
 #include <stdint.h>
 #include <stdio.h>
+#include <stdlib.h>
 #include <string.h>
 
 _Static_assert(sizeof(float) == sizeof(uint32_t), "float must be 32 bits");
 _Static_assert(FLT_RADIX == 2 && FLT_MANT_DIG == 24 && FLT_MAX_EXP == 128,
                "float must be IEEE 754 binary32");
+
+#define RSQRT_MAGIC 0x5f3759dfU
+#define MAX_REL_ERR 2.0e-3   /* documented bound, with headroom over ~1.75e-3 */
 
 static uint32_t float_to_bits(float f)
 {
@@ -33,32 +38,32 @@ static float bits_to_float(uint32_t u)
     return f;
 }
 
-static float Q_rsqrt(float number)
+/*
+ * Approximates 1/sqrt(x). Special cases: NaN and negative inputs give NaN,
+ * zero gives +infinity, and infinity gives 0. Subnormal inputs are accepted,
+ * but the error bound is only verified for normal floats.
+ */
+static float Q_rsqrt(float x)
 {
-    const float threehalfs = 1.5F;
-    uint32_t i;
-    float y;
-
-    if (isnan(number) || number < 0.0F)
+    if (isnan(x) || x < 0.0F)
         return NAN;
-    if (number == 0.0F)
+    if (x == 0.0F)
         return INFINITY;
-    if (isinf(number))
+    if (isinf(x))
         return 0.0F;
 
-    const float half = number * 0.5F;
+    const float half = 0.5F * x;
+    uint32_t i = RSQRT_MAGIC - (float_to_bits(x) >> 1);  /* magic initial guess */
+    float y = bits_to_float(i);
 
-    i = float_to_bits(number);
-    i = 0x5f3759dfU - (i >> 1);          /* magic initial guess */
-    y = bits_to_float(i);
-
-    y = y * (threehalfs - half * y * y); /* one Newton-Raphson step */
-    return y;
+    return y * (1.5F - half * y * y);                    /* one Newton-Raphson step */
 }
 
 int main(void)
 {
-    static const float samples[] = { 0.25F, 1.0F, 2.0F, 4.0F, 100.0F };
+    static const float samples[] = {
+        0.01F, 0.25F, 1.0F, 2.0F, 4.0F, 100.0F, 1.0e6F
+    };
     const size_t n = sizeof samples / sizeof samples[0];
 
     printf("%12s %14s %14s %12s\n", "x", "Q_rsqrt(x)", "1/sqrt(x)", "rel. error");
@@ -67,7 +72,7 @@ int main(void)
         const double exact  = 1.0 / sqrt((double)x);
         const double approx = (double)Q_rsqrt(x);
 
-        printf("%12.4f %14.8f %14.8f %+11.4e\n",
+        printf("%12.6g %14.8f %14.8f %+12.4e\n",
                (double)x, approx, exact, (approx - exact) / exact);
     }
 
@@ -97,5 +102,11 @@ int main(void)
     printf("\nmax relative error over all positive normal floats: %.4e (%.4f%%) at x = %.9g\n",
            max_rel, max_rel * 100.0, (double)worst_x);
 
-    return 0;
+    if (max_rel > MAX_REL_ERR) {
+        fprintf(stderr, "FAIL: maximum error exceeds bound of %.1e\n", MAX_REL_ERR);
+        return EXIT_FAILURE;
+    }
+
+    printf("PASS: maximum error is within the bound of %.1e\n", MAX_REL_ERR);
+    return EXIT_SUCCESS;
 }
