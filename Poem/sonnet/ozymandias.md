@@ -1,5 +1,6 @@
 # Ozymandias
-*Percy Bysshe Shelley* (1818)
+
+**Percy Bysshe Shelley**
 
 I met a traveller from an antique land,\
 Who said—“Two vast and trunkless legs of stone\
@@ -15,3 +16,7 @@ Look on my Works, ye Mighty, and despair!’\
 Nothing beside remains. Round the decay\
 Of that colossal Wreck, boundless and bare\
 The lone and level sands stretch far away.”
+
+---
+
+*First published in* The Examiner*, 11 January 1818*
