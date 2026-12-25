@@ -19,14 +19,17 @@ What hammer, hearing it, fell dumb?
 Who honed each claw, then sheathed it deep
 Inside a paw as soft as sleep?
 Who quenched thee, hissing, in the stream,
-And drew thee forth, still striped with steam?
+And drew thee, striped with smoke and steam?
 
 When the stars threw down their spears
 And salted all the dark with tears,
-Did he who knelt to fold the fleece
-Hear thee stir, and whisper, *Peace*?
-Did he count his lambs that night,
-Then count once more by candlelight?
+Did he who knelt to fold the sheep
+Hear thee waking from thy sleep?
+
+Did he bar the gate that night
+Against thy slow and amber light,
+And count his lambs, and count once more,
+And find thee purring at the door?
 
 Tyger Tyger, burning bright,
 In the forests of the night:
