@@ -11,29 +11,25 @@
  * [0, UNROLL) to every destination offset in [0, UNROLL): TOTAL_CASES cases.
  * Each case checks three things:
  *
- *   - Destination values. The copy lands in a heap buffer surrounded by
- *     sentinel shorts. The copied range must hold the expected values, and
- *     every other slot must still hold SENTINEL, so a stray write inside the
- *     buffer is caught. Writes outside the buffer are reported by
- *     AddressSanitizer, since the buffer is its own heap block.
+ *   - Destination. The copy writes into a heap buffer ringed by sentinel
+ *     shorts. The copied range must hold the expected values, and every other
+ *     slot must still hold SENTINEL, so a stray write inside the buffer is
+ *     caught. Writes outside the buffer are reported by AddressSanitizer.
  *   - Source reads. The source is its own heap block of exactly soff + n shorts
- *     (at least one). An overread runs past the block. AddressSanitizer reports
- *     it and aborts the run, so a run that finishes under ASan has no overreads.
- *     Value checks cannot see overreads.
+ *     (at least one). An overread runs past the block, which AddressSanitizer
+ *     reports and aborts on, so a run that finishes under ASan has no
+ *     overreads. Value checks cannot see overreads.
  *   - Source writes. The source is re-checked after the copy, so a write
  *     anywhere in it is caught.
  *
  * Source values are all distinct, so copying from the wrong place fails.
- *
  * An empty copy reads nothing, so its source pointer is one past the end of
- * its block. Any read through that pointer is out of bounds.
- *
- * In this file, "rejected" means the harness reports a failure for a case.
+ * its block; any read through it is out of bounds.
  *
  * Before the real run, seven deliberately broken copies must each be rejected
- * by the harness in exactly the cases where they are wrong, and accepted
- * everywhere else. This shows that the harness can fail, and that it fails in
- * the right places.
+ * exactly where they are wrong, and accepted everywhere else. This shows that
+ * the harness can fail, and that it fails in the right places. In this file,
+ * "rejected" means the harness reports a failure for a case.
  *
  * Build and run:
  *   cc -std=c11 -Wall -Wextra -Werror -g -fsanitize=address,undefined duff_test.c -o duff_test
@@ -163,6 +159,7 @@ typedef struct {
 
 /* Outcome of one suite run. */
 typedef struct {
+    size_t cases;       /* cases run */
     size_t rejected;    /* cases the harness rejected */
     size_t mismatches;  /* cases whose outcome differed from the prediction */
 } suite_result;
@@ -442,8 +439,7 @@ static void print_mismatch(const char *name, const copy_case *c, bool passed,
  * MAX_REPORTS mismatches are printed, and the rest are counted. */
 static suite_result run_suite(const char *name, copy_fn copy, reject_pred should_reject)
 {
-    suite_result result = { .rejected = 0, .mismatches = 0 };
-    size_t total = 0;
+    suite_result result = { .cases = 0, .rejected = 0, .mismatches = 0 };
 
     /* Every source offset, every length, and every destination offset. The
      * lengths cover every remainder mod UNROLL, and the longer ones cover
@@ -457,7 +453,7 @@ static suite_result run_suite(const char *name, copy_fn copy, reject_pred should
                 const bool passed      = run_case(&c, copy, why);
                 const bool must_reject = should_reject(&c);
 
-                total++;
+                result.cases++;
                 if (!passed)
                     result.rejected++;
 
@@ -471,14 +467,38 @@ static suite_result run_suite(const char *name, copy_fn copy, reject_pred should
     }
 
     /* Catches an edit to the loop bounds that would silently change coverage. */
-    if (total != TOTAL_CASES)
-        fatal("internal error: ran %zu cases, expected %zu\n", total, TOTAL_CASES);
+    if (result.cases != TOTAL_CASES)
+        fatal("internal error: ran %zu cases, expected %zu\n", result.cases, TOTAL_CASES);
 
     if (result.mismatches > MAX_REPORTS)
         fprintf(stderr, "%s: (%zu further mismatches not shown)\n",
                 name, result.mismatches - MAX_REPORTS);
 
     return result;
+}
+
+/* Runs every mutant and returns how many had a wrong outcome in at least one
+ * case. All mutants run, so every failing self-check is reported. */
+static size_t run_self_checks(const mutant *mutants, size_t count)
+{
+    size_t failed = 0;
+
+    for (size_t m = 0; m < count; m++) {
+        const suite_result sc =
+            run_suite(mutants[m].name, mutants[m].copy, mutants[m].should_reject);
+
+        if (sc.mismatches != 0) {
+            failed++;
+            fprintf(stderr,
+                    "harness self-check failed: %s was wrongly accepted or rejected in %zu cases\n",
+                    mutants[m].name, sc.mismatches);
+        } else {
+            printf("harness self-check: %s rejected in exactly the %zu cases where it is wrong\n",
+                   mutants[m].name, sc.rejected);
+        }
+    }
+
+    return failed;
 }
 
 int main(void)
@@ -497,32 +517,14 @@ int main(void)
         fprintf(stderr, "warning: built without AddressSanitizer; "
                         "source overreads will not be detected\n");
 
-    /* Self-checks: each broken copy must be rejected in exactly the cases where
-     * it is wrong, and accepted everywhere else. Every mutant runs, so all
-     * failing self-checks are reported together. */
-    size_t failed_mutants = 0;
-
-    for (size_t m = 0; m < ARRAY_LEN(mutants); m++) {
-        const suite_result self_check =
-            run_suite(mutants[m].name, mutants[m].copy, mutants[m].should_reject);
-
-        if (self_check.mismatches != 0) {
-            failed_mutants++;
-            fprintf(stderr,
-                    "harness self-check failed: %s was wrongly accepted or rejected in %zu cases\n",
-                    mutants[m].name, self_check.mismatches);
-        } else {
-            printf("harness self-check: %s rejected in exactly the %zu cases where it is wrong\n",
-                   mutants[m].name, self_check.rejected);
-        }
-    }
-
     /* A harness that cannot tell broken copies apart says nothing about
-     * duff_copy, so the real run is skipped. */
-    if (failed_mutants != 0) {
+     * duff_copy, so the real run is skipped if any self-check fails. */
+    const size_t failed = run_self_checks(mutants, ARRAY_LEN(mutants));
+
+    if (failed != 0) {
         fprintf(stderr, "harness self-check failed for %zu of %zu mutants; "
                         "skipping duff_copy\n",
-                failed_mutants, ARRAY_LEN(mutants));
+                failed, ARRAY_LEN(mutants));
         return EXIT_FAILURE;
     }
 
@@ -531,11 +533,11 @@ int main(void)
     if (real.mismatches == 0) {
         printf("duff_copy: all %zu cases passed "
                "(source offsets 0..%d, sizes 0..%d, destination offsets 0..%d)\n",
-               TOTAL_CASES, UNROLL - 1, MAX_LEN, UNROLL - 1);
+               real.cases, UNROLL - 1, MAX_LEN, UNROLL - 1);
         return EXIT_SUCCESS;
     }
 
     fprintf(stderr, "duff_copy: %zu of %zu cases failed\n",
-            real.mismatches, TOTAL_CASES);
+            real.mismatches, real.cases);
     return EXIT_FAILURE;
 }
