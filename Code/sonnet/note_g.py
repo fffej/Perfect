@@ -62,10 +62,12 @@ def note_g(how_many: int) -> list[Fraction]:
 
     The results agree with the usual modern recurrence:
 
-    >>> from math import comb
+    >>> from math import factorial
+    >>> def choose(n, k):
+    ...     return factorial(n) // (factorial(k) * factorial(n - k))
     >>> modern = [Fraction(1)]
     >>> for m in range(1, 41):
-    ...     total = sum(comb(m + 1, k) * modern[k] for k in range(m))
+    ...     total = sum(choose(m + 1, k) * modern[k] for k in range(m))
     ...     modern.append(-total / (m + 1))
     >>> note_g(20) == modern[2::2]
     True
@@ -105,10 +107,11 @@ def _bernoulli_numbers() -> Iterator[Fraction]:
     earlier: list[Fraction] = []
     for n in count(1):
         a0 = Fraction(-(2 * n - 1), 2 * (2 * n + 1))
-        terms = (a * b for a, b in zip(_coefficients(n), earlier))
+        # The products A1*B1, A3*B3, ..., A(2n-3)*B(2n-3).
+        products = (a * b for a, b in zip(_coefficients(n), earlier))
 
         # B(2n-1) has a coefficient of 1, so it is what balances the sum.
-        value = -sum(terms, start=a0)
+        value = -sum(products, start=a0)
         earlier.append(value)
         yield value
 
@@ -127,10 +130,12 @@ def _coefficients(n: int) -> Iterator[Fraction]:
     ['4', '14', '28/3']
     >>> list(_coefficients(1))
     []
-    >>> from math import comb
+    >>> from math import factorial
+    >>> def choose(n, k):
+    ...     return factorial(n) // (factorial(k) * factorial(n - k))
     >>> all(
     ...     list(_coefficients(n))
-    ...     == [Fraction(comb(2 * n, k), k + 1) for k in range(1, 2 * n - 1, 2)]
+    ...     == [Fraction(choose(2 * n, k), k + 1) for k in range(1, 2 * n - 1, 2)]
     ...     for n in range(1, 21)
     ... )
     True
