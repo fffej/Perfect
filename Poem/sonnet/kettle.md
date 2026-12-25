@@ -22,5 +22,5 @@ still clicked, with long and longer stops.
 I set yours down beside your chair.
 *Wait,* you would say, and catch my sleeve,
 and blow, and eye me through the steam.
-It's wearing now a skin of cream.
+By now it wears a skin of cream.
 I'm waiting. Look. I didn't leave.
