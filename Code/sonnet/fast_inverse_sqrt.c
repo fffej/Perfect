@@ -10,6 +10,9 @@
  * for the same number of arithmetic operations. The straightforward
  * 1.0f / sqrtf(x) is included as a baseline for accuracy.
  *
+ * Errors are reported with their sign: positive means the result is too large,
+ * negative means it is too small.
+ *
  * For illustration: on modern hardware, 1.0f / sqrtf(x) or a dedicated
  * reciprocal square root estimate instruction is usually the better choice.
  *
@@ -44,7 +47,9 @@ static inline float initial_guess(float x, uint32_t magic)
     return y;
 }
 
-/* The original: a first guess followed by one Newton-Raphson step. */
+/* The original: a first guess followed by one Newton-Raphson step. In exact
+ * arithmetic this step never yields more than 1/sqrt(x), whatever positive
+ * guess it starts from, so the errors lean to one side. */
 static inline float q_rsqrt(float x)
 {
     const float y = initial_guess(x, UINT32_C(0x5f3759df));
@@ -82,12 +87,12 @@ static double reference_rsqrt(float x)
     return 1.0 / sqrt((double)x);
 }
 
-/* Error of an approximation relative to a double-precision reference. */
+/* Signed error of an approximation relative to a double-precision reference. */
 static double relative_error(float approx, float x)
 {
     const double exact = reference_rsqrt(x);
 
-    return fabs((double)approx - exact) / exact;
+    return ((double)approx - exact) / exact;
 }
 
 static void print_samples(void)
@@ -108,7 +113,7 @@ static void print_samples(void)
             const float approx = variants[v].rsqrt(x);
 
             /* %g keeps very small errors from being shown as zero. */
-            printf(" %13.4g%%", 100.0 * relative_error(approx, x));
+            printf(" %+13.4g%%", 100.0 * relative_error(approx, x));
         }
         putchar('\n');
     }
@@ -118,30 +123,44 @@ static void print_samples(void)
  * by 4 (apart from rounding effects at the extremes), so testing every float
  * in [1, 4) covers the whole pattern.
  *
+ * "Worst" and "mean" refer to the size of the error, ignoring its sign. The
+ * range shows the most negative and most positive errors.
+ *
  * The mean gives each float equal weight. Floats are twice as dense in [1, 2)
  * as in [2, 4), so this differs from a mean over evenly spaced values of x. */
 static void print_error_summary(const struct variant *variant)
 {
-    double worst_error = 0.0;
-    double total_error = 0.0;
+    double lowest = INFINITY;
+    double highest = -INFINITY;
+    double worst = 0.0;
+    double total = 0.0;
     float worst_x = 1.0F;
     size_t count = 0;
 
     for (float x = 1.0F; x < 4.0F; x = nextafterf(x, 4.0F)) {
         const double error = relative_error(variant->rsqrt(x), x);
+        const double magnitude = fabs(error);
 
-        total_error += error;
+        total += magnitude;
         count++;
 
-        if (error > worst_error) {
-            worst_error = error;
+        if (magnitude > worst) {
+            worst = magnitude;
             worst_x = x;
+        }
+        if (error < lowest) {
+            lowest = error;
+        }
+        if (error > highest) {
+            highest = error;
         }
     }
 
-    printf("%-8s worst %.4g%% (at x = %.9g), mean %.4g%%\n",
-           variant->name, 100.0 * worst_error, worst_x,
-           100.0 * total_error / (double)count);
+    printf("%-8s worst %.4g%% (at x = %.9g), mean %.4g%%, "
+           "range %+.4g%% to %+.4g%%\n",
+           variant->name, 100.0 * worst, worst_x,
+           100.0 * total / (double)count,
+           100.0 * lowest, 100.0 * highest);
 }
 
 int main(void)
