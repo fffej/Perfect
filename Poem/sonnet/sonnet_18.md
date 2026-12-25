@@ -34,6 +34,7 @@ Should I compare you to a summer’s day? You are lovelier and gentler than that
 | Line | Word or phrase | Meaning |
 | ---: | :--- | :--- |
 | 1 | *thee* (also *thou*, *thy*) | familiar forms of “you” and “your,” which could express intimacy |
+| 2 | *lovely* | beautiful; also lovable |
 | 2 | *temperate* | mild; also self-controlled |
 | 3 | *May* | under the calendar England then used, May ran into what is now early June |
 | 4 | *lease*, *date* | a term of tenancy, and how long it lasts |
@@ -51,7 +52,7 @@ Should I compare you to a summer’s day? You are lovelier and gentler than that
 
 ## The Shape of the Argument
 
-This is an English (Shakespearean) sonnet: three quatrains and a closing couplet. Each has its own job.
+This is an English (Shakespearean) sonnet: three quatrains and a closing couplet, each with its own job.
 
 | Lines | Rhyme | Step | What happens |
 | :--- | :--- | :--- | :--- |
@@ -60,16 +61,17 @@ This is an English (Shakespearean) sonnet: three quatrains and a closing couplet
 | 9–12 | *EFEF* | **The turn** | “But” exempts the beloved from decay and death. |
 | 13–14 | *GG* | **The promise** | The poem reveals itself as the source of that immortality. |
 
-The turn (or *volta*) falls at line 9, where an Italian (Petrarchan) sonnet typically pivots. The couplet then drives the answer home: the beloved will last because the poem will.
+The turn (or *volta*) falls at line 9, where an Italian (Petrarchan) sonnet typically pivots.
 
 ## Things to Notice
 
-- **Summer changes owners.** It begins as an outside standard that the beloved surpasses. By line 9 it belongs to the beloved: “*thy* eternal summer.”
+- **A question that answers itself.** The speaker asks permission to make a comparison, then spends the poem showing why it falls short.
+- **Summer changes owners.** It begins as an outside standard. By line 9 it belongs to the beloved: “*thy* eternal summer.”
 - **The language of property.** “Lease,” “date,” “possession” and “ow’st” treat beauty as something held for a term. Summer’s lease runs out; the beloved’s never does.
 - **Faces for the sky and for Death.** The sun has an “eye” and a “complexion,” and Death can “brag.” Imagined as a person, Death becomes a rival who can be beaten.
 - **Piling up, then pushing back.** “And” opens lines 4, 6 and 7, heaping one loss on another. “But” halts the slide, and “Nor,” used twice, holds it off.
 - **“Eternal,” twice.** The beloved’s “eternal summer” (line 9) depends on the poet’s “eternal lines” (line 12).
-- **Eyes above and below.** The changeable “eye of heaven” in line 5 gives way to the human “eyes” of line 13. The beloved’s survival now rests with readers.
+- **Eyes above and below.** The changeable “eye of heaven” gives way to the human “eyes” of line 13. The beloved’s survival now rests with readers.
 - **A locking couplet.** “So long” and “this” are each repeated, and *l* sounds run from “long” to “lives” to “life.” Every word has just one syllable, so the largest claim is made in the simplest language. Even while boasting of its own power, the poem ends on “thee.”
 
 ## Hearing the Meter
