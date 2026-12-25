@@ -36,8 +36,9 @@
 #  define FALLTHROUGH ((void)0)
 #endif
 
-/* Copy `count` shorts from `from` to `to`. The regions must not overlap.
- * If `count` is zero, neither pointer is used, so both may be null. */
+/* Copy `count` shorts from `from` to `to`. Both regions must hold at least
+ * `count` elements and must not overlap. If `count` is zero, neither pointer is
+ * used, so both may be null. */
 static void duff_copy(short *restrict to, const short *restrict from,
                       size_t count)
 {
@@ -122,14 +123,14 @@ int main(void)
 
     /* Test every length up to MAX_LEN, covering each remainder several
      * times. Keep going after a failure to show which lengths are affected. */
-    int failures = 0;
+    size_t failures = 0;
     for (size_t len = 0; len <= MAX_LEN; len++) {
         if (!check_length(len))
             failures++;
     }
 
     if (failures > 0) {
-        fprintf(stderr, "FAIL: %d of %d lengths failed\n",
+        fprintf(stderr, "FAIL: %zu of %d lengths failed\n",
                 failures, MAX_LEN + 1);
         return EXIT_FAILURE;
     }
