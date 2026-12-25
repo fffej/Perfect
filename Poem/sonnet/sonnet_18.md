@@ -33,10 +33,10 @@ A summer’s day sounds like high praise. For this speaker, it isn’t nearly hi
 | :--- | :--- | :--- | :--- |
 | 1–4 | *ABAB* | **The comparison** | You are lovelier and gentler than summer, which can be rough and is soon over. |
 | 5–8 | *CDCD* | **The loss** | The sun can scorch or cloud over, and everything beautiful fades sooner or later. |
-| 9–12 | *EFEF* | **The turn** | But *your* summer will not fade, and Death will never claim you, because you will live in poetry. |
+| 9–12 | *EFEF* | **The turn** | But *your* summer will not fade, and Death will never boast of having you, because you will live in poetry. |
 | 13–14 | *GG* | **The promise** | As long as there are people to read this poem, you will live in it. |
 
-This is an English, or Shakespearean, sonnet: three quatrains and a couplet. Its main turn, or *volta*, arrives with “But” at line 9, the same place an Italian (Petrarchan) sonnet usually turns. The couplet then clinches the case.
+This is an English, or Shakespearean, sonnet: three quatrains and a couplet. Its main turn, or *volta*, arrives with “But” at line 9, where an Italian (Petrarchan) sonnet usually turns. The couplet then clinches the case.
 
 ## Words to Know
 
@@ -63,8 +63,8 @@ This is an English, or Shakespearean, sonnet: three quatrains and a couplet. Its
 ### The argument
 
 - **A question that answers itself.** The speaker asks whether to make a comparison, shows why it falls short, and builds the poem on it anyway.
-- **Two claims, then the proof.** Line 2 calls the beloved “more lovely and more temperate.” Shaken buds and a too-hot sun show summer falling short on both counts.
-- **From one day to all time.** The poem opens on a single day, widens to a season and then to “every fair,” and ends with the whole span of human life.
+- **Two claims, then the proof.** Line 2 calls the beloved “more lovely and more temperate.” Shaken buds and a too-hot sun show where summer falls short.
+- **A widening view.** The poem opens on a single day, stretches to a season and then to “every fair,” and ends with the whole span of human life.
 - **Summer changes owners.** It begins as an outside standard. By line 9 it belongs to the beloved: “*thy* eternal summer.”
 - **Piling up, then pushing back.** “And” opens lines 4, 6 and 7, heaping one loss on another. “But” halts the slide, and a repeated “Nor” holds it off.
 
@@ -77,17 +77,17 @@ This is an English, or Shakespearean, sonnet: three quatrains and a couplet. Its
 ### The ending
 
 - **Eternal, twice over.** The word describes the beloved’s summer (line 9) and then the poet’s lines (line 12). The first depends on the second.
-- **A locking couplet.** “So long” and “this” are each repeated, and every word has just one syllable, so the largest claim is made in the simplest language. In the last line, “lives” turns into “life,” passing from the poem to the beloved. The final word is “thee.”
+- **A locking couplet.** “So long” and “this” are each repeated, and every word has just one syllable, so the largest claim is made in the simplest language. “Lives” turns into “life,” passing from the poem to the beloved, and the final word is “thee.”
 
 ## Hearing the Meter
 
 The meter is iambic pentameter: five feet per line, each typically an unstressed syllable followed by a stressed one (shown in bold).
 
-> Shall **I** | com**pare** | thee **to** | a **sum** | mer’s **day**?
+> Shall **I** | com**pare** | thee **to** | a **sum**- | mer’s **day**?
 
 This is the underlying pattern, not a script for performance: most readers put little weight on “to.” Line 3 can be heard to break the pattern by opening with two strong stresses, a foot called a *spondee*:
 
-> **Rough winds** | do **shake** | the **dar** | ling **buds** | of **May**
+> **Rough winds** | do **shake** | the **dar**- | ling **buds** | of **May**
 
 The paired stresses make the line begin with a buffet, like the wind it describes.
 
