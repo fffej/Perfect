@@ -79,7 +79,8 @@ def _next_bernoulli(m: int, values: Sequence[Fraction]) -> Fraction:
     """Return B_m given the previous values B_0, ..., B_{m-1}.
 
     Solves sum_{j=0}^{m} C(m+1, j) * B_j = 0 for B_m. Terms whose B_j is
-    known to be zero are skipped.
+    known to be zero are skipped. For odd m >= 3 the identity gives 0 as
+    well, so that case returns 0 directly.
 
     >>> _next_bernoulli(1, [Fraction(1)])
     Fraction(-1, 2)
