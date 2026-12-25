@@ -139,20 +139,23 @@ static bool check_empty_with_valid_pointers(void)
 int main(void)
 {
     /* Keep going after a failure to show which lengths are affected. */
+    int checks = 0;
     int failures = 0;
     for (size_t len = 0; len <= MAX_LEN; len++) {
+        checks++;
         if (!check_length(len))
             failures++;
     }
+
+    checks++;
     if (!check_empty_with_valid_pointers())
         failures++;
 
     if (failures > 0) {
-        fprintf(stderr, "FAIL: %d of %d checks failed\n",
-                failures, MAX_LEN + 2);
+        fprintf(stderr, "FAIL: %d of %d checks failed\n", failures, checks);
         return EXIT_FAILURE;
     }
 
-    printf("OK: lengths 0 to %d copied correctly\n", MAX_LEN);
+    printf("OK: all %d checks passed (lengths 0 to %d)\n", checks, MAX_LEN);
     return EXIT_SUCCESS;
 }
