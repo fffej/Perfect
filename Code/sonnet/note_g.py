@@ -17,7 +17,7 @@ from contextlib import contextmanager
 from fractions import Fraction
 from itertools import count, islice
 
-# Four numbers ends at B7, the one Lovelace's program targets.
+# Printing four numbers ends at B7, the one Lovelace's program targets.
 _DEFAULT_COUNT = 4
 
 
@@ -162,6 +162,7 @@ def main(argv: Sequence[str] | None = None) -> None:
     """
     parser = argparse.ArgumentParser(
         description=__doc__,
+        epilog="example: pass 7 to print B1 through B13",
         # Keep the line breaks and paragraphs of the module docstring.
         formatter_class=argparse.RawDescriptionHelpFormatter,
     )
