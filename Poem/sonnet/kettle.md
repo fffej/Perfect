@@ -18,8 +18,8 @@ The yard came back in streaks and drops:
 the gate, the bin, next door's one light.
 The kettle, talked out for the night,
 still clicked, with longer, longer stops.
-And yours sat steaming where it would
-if you were here to knock my knee.
+And yours sat steaming where it stood
+the nights you sat and knocked my knee.
 You never could let hot tea be.
-I held it, only held it, good
-and close, and let it cool on me.
+I held it while the heat was good,
+and after, while it cooled on me.
