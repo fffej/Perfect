@@ -1,3 +1,4 @@
+#!/usr/bin/env python3
 """Print the most common words in text files."""
 
 from __future__ import annotations
@@ -140,11 +141,6 @@ def read_lines(paths: Iterable[str]) -> Iterator[str]:
             raise ReadError(f"cannot read {source}: {describe_error(e)}") from e
 
 
-def count_paths(paths: Iterable[str]) -> Counter[str]:
-    """Count the words in all the inputs together."""
-    return count_words(read_lines(paths))
-
-
 def most_common(counts: Mapping[str, int], limit: int) -> list[tuple[str, int]]:
     """Return the most frequent words, listing ties in code point order."""
     return heapq.nsmallest(limit, counts.items(), key=lambda item: (-item[1], item[0]))
@@ -221,6 +217,7 @@ def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         description=__doc__,
         epilog=(
+            "Each output line is a word, a space and its count, most frequent first. "
             "Words are runs of letters and digits, which may contain apostrophes. "
             "Hyphens and underscores separate words. Case is ignored. "
             "Text written without spaces between words, such as Chinese, Japanese "
@@ -266,7 +263,7 @@ def run(argv: Sequence[str] | None) -> None:
     args = parse_arguments(parser, argv)
 
     try:
-        counts = count_paths(args.paths)
+        counts = count_words(read_lines(args.paths))
     except ReadError as e:
         fail(parser, str(e))
 
