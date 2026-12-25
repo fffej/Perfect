@@ -66,7 +66,7 @@ static void duff_copy(short *restrict to, const short *restrict from,
 
 enum {
     MAX_LEN = 40,
-    GUARD = 8, /* room to catch an extra trip around the loop */
+    GUARD = 8, /* one extra trip around the loop stays inside the buffer */
     BUF_LEN = GUARD + MAX_LEN + GUARD,
     SENTINEL = -1 /* does not occur in the source data */
 };
@@ -79,7 +79,7 @@ static bool check_length(size_t len)
     assert(len <= MAX_LEN);
 
     /* An exact-size allocation lets a sanitizer catch reads on either side of
-     * the source. */
+     * the source. An empty source is represented by a null pointer. */
     short *from = NULL;
     if (len > 0) {
         from = malloc(len * sizeof *from);
@@ -117,10 +117,11 @@ static bool check_length(size_t len)
 
 int main(void)
 {
-    /* An empty copy must not touch either pointer. */
+    /* An empty copy must accept two null pointers. */
     duff_copy(NULL, NULL, 0);
 
-    /* Test every length, covering each remainder several times. */
+    /* Test every length up to MAX_LEN, covering each remainder several
+     * times. Keep going after a failure to show which lengths are affected. */
     int failures = 0;
     for (size_t len = 0; len <= MAX_LEN; len++) {
         if (!check_length(len))
