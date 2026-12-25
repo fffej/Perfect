@@ -175,6 +175,7 @@ def count_words(pieces: Iterable[str]) -> Counter[str]:
 def word_length(word: str) -> int:
     """Count the characters in a word, not counting combining marks or joiners."""
     if word.isascii():
+        # An apostrophe counts as a character, so "don't" has length 5.
         return len(word)
     return sum(char not in JOINERS and not is_mark(char) for char in word)
 
@@ -490,6 +491,12 @@ def parse_arguments(
     parse = parser.parse_args if wants_help else parser.parse_intermixed_args
     try:
         args = parse(before)
+    except OSError:
+        # Some Python versions let a failure to write the help text escape,
+        # for example when output is unbuffered and the reader has gone away.
+        with handle_output_errors(parser):
+            raise
+        parser.exit()
     except SystemExit:
         # The help text may still be buffered, so write it while errors can be handled.
         with handle_output_errors(parser):
