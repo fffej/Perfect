@@ -1,6 +1,6 @@
 # Ozymandias
 
-**Percy Bysshe Shelley**
+*by Percy Bysshe Shelley*
 
 I met a traveller from an antique land,\
 Who said—“Two vast and trunkless legs of stone\
@@ -19,4 +19,6 @@ The lone and level sands stretch far away.”
 
 ---
 
-<sub>First published in <i>The Examiner</i>, 11 January 1818, under the pen name “Glirastes”.</sub>
+<sub>First published in <i>The Examiner</i>, 11 January 1818, under the pen name “Glirastes”; collected in <i>Rosalind and Helen</i> (1819).</sub>
+
+<sub><b>Notes:</b> <i>Ozymandias</i> is a Greek name for the pharaoh Ramesses II. In line 8, <i>mocked</i> can mean both “imitated” and “ridiculed”.</sub>
