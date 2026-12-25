@@ -10,4 +10,4 @@ that held the dark, still grained with rain.
 I drowned the teabag, watched it bloom
 from amber into oak-leaf brown,
 then cupped the one warm thing in the room,
-and blew, and drank the morning down.
+blew once, and drank the morning down.
