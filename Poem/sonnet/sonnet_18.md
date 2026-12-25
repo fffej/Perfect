@@ -33,7 +33,7 @@ A summer’s day sounds like high praise, but for this speaker it is not nearly 
 | :--- | :--- | :--- | :--- |
 | 1–4 | *ABAB* | **The comparison** | You are lovelier and gentler than summer, which can be rough and is soon over. |
 | 5–8 | *CDCD* | **The loss** | The sun can scorch or cloud over, and everything beautiful fades sooner or later. |
-| 9–12 | *EFEF* | **The turn** | *Your* summer will not fade, and Death will never claim you, because you will live in poetry. |
+| 9–12 | *EFEF* | **The turn** | But *your* summer will not fade, and Death will never claim you, because you will live in poetry. |
 | 13–14 | *GG* | **The promise** | As long as there are people to read this poem, you will live in it. |
 
 The turn, or *volta*, arrives with “But” at line 9, where an Italian (Petrarchan) sonnet also typically pivots. The couplet then clinches the case.
@@ -60,7 +60,7 @@ The turn, or *volta*, arrives with “But” at line 9, where an Italian (Petrar
 
 ## Things to Notice
 
-- **A question that answers itself.** The speaker asks whether to make a comparison, shows why it falls short, and builds the whole poem on it anyway.
+- **A question that answers itself.** The speaker asks whether to make a comparison, shows why it falls short, and builds the poem on it anyway.
 - **Summer changes owners.** It begins as an outside standard. By line 9 it belongs to the beloved: “*thy* eternal summer.”
 - **The language of property.** “Lease,” “date,” “possession” and “ow’st” treat time and beauty as things held on terms. Summer’s lease runs out; the beloved’s never will.
 - **“Fair” lost and kept.** In line 7, every “fair” eventually declines. In line 10, the beloved keeps “that fair” after all.
@@ -91,7 +91,7 @@ Sonnet 18 belongs to the so-called “Fair Youth” sonnets (1–126), generally
 
 The boast that poetry can outlast death was already old. Horace claimed to have built “a monument more lasting than bronze” (*Odes* 3.30), and Ovid closed the *Metamorphoses* by predicting that his fame would keep him alive. Poets also promised this survival to the people they loved: in Sonnet 75 of the *Amoretti* (1595), Edmund Spenser tells his beloved, “My verse your vertues rare shall eternize.” Shakespeare’s achievement lies less in the idea than in the force and simplicity with which he states it.
 
-The promise has come true in an odd way. The verse has lasted for centuries, but the beloved, scarcely described and never named, has never been identified for certain. The 1609 edition carries a dedication to a mysterious “Mr. W.H.”, signed with the initials of the publisher, Thomas Thorpe. Henry Wriothesley, Earl of Southampton, and William Herbert, Earl of Pembroke, are often proposed as the young man, but neither case is proven. What the poem preserves most vividly may not be a person but the act of praising one.
+The promise has come true in an odd way. The verse has lasted more than four centuries, but the beloved, scarcely described and never named, has never been identified for certain. The 1609 edition carries a dedication to a mysterious “Mr. W.H.”, signed with the initials of the publisher, Thomas Thorpe. Henry Wriothesley, Earl of Southampton, and William Herbert, Earl of Pembroke, are often proposed as the young man, but neither case is proven. What the poem preserves most vividly may not be a person but the act of praising one.
 
 ## Questions to Consider
 
