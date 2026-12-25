@@ -8,6 +8,7 @@
  */
 #include <stddef.h>
 #include <stdio.h>
+#include <stdlib.h>
 
 /* Copy count shorts from `from` to `to`. The arrays must not overlap. */
 static void duff_copy(short *restrict to, const short *restrict from,
@@ -19,6 +20,8 @@ static void duff_copy(short *restrict to, const short *restrict from,
     /* Number of passes, rounded up, without risk of overflow. */
     size_t passes = count / 8 + (count % 8 != 0);
 
+    /* The case labels are inside the do-while: the first pass starts partway
+     * through the body, and every later pass runs all eight copies. */
     switch (count % 8) {
     case 0: do { *to++ = *from++; /* fall through */
     case 7:      *to++ = *from++; /* fall through */
@@ -32,18 +35,34 @@ static void duff_copy(short *restrict to, const short *restrict from,
     }
 }
 
+/* Check every length from 0 to MAX_LEN, which covers each remainder several
+ * times, and confirm that nothing past the end is written. */
 int main(void)
 {
-    short from[20], to[20];
-    const size_t len = sizeof from / sizeof from[0];
+    enum { MAX_LEN = 40, SENTINEL = -1 };
+    short from[MAX_LEN], to[MAX_LEN + 8];
+    const size_t capacity = sizeof to / sizeof to[0];
 
-    for (size_t i = 0; i < len; i++)
+    for (size_t i = 0; i < MAX_LEN; i++)
         from[i] = (short)i;
 
-    duff_copy(to, from, len);
+    for (size_t len = 0; len <= MAX_LEN; len++) {
+        for (size_t i = 0; i < capacity; i++)
+            to[i] = SENTINEL;
 
-    for (size_t i = 0; i < len; i++)
-        printf("%d%c", to[i], i + 1 < len ? ' ' : '\n');
+        duff_copy(to, from, len);
 
-    return 0;
+        for (size_t i = 0; i < capacity; i++) {
+            const short expected = i < len ? from[i] : SENTINEL;
+
+            if (to[i] != expected) {
+                fprintf(stderr, "FAIL: len=%zu, index=%zu: got %d, want %d\n",
+                        len, i, to[i], expected);
+                return EXIT_FAILURE;
+            }
+        }
+    }
+
+    printf("OK: lengths 0 to %d copied correctly\n", MAX_LEN);
+    return EXIT_SUCCESS;
 }
