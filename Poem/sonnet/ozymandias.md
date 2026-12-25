@@ -8,7 +8,7 @@
 
 **How to use this guide:** try each question before opening the answer beneath it. Answers to interpretive questions are suggestions, so disagree with them if the text lets you.
 
-**Short on time?** Read the poem, try [First responses](#first-responses), untangle lines 6–8, then finish with [One last look](#one-last-look).
+**Short on time?** Read the poem, try [First responses](#first-responses), [untangle lines 6–8](#untangling-lines-68), then finish with [One last look](#one-last-look).
 
 **Before you read:** picture a statue built to make people afraid. What expression is on its face? What is written underneath? Jot down your answers. You will return to them at the end.
 
@@ -44,10 +44,12 @@ The lone and level sands stretch far away.”
 | 6 | *read* | understood (past tense, said “red”) |
 | 7 | *yet* | still |
 | 7 | *survive* | continue to exist; also *outlive* |
+| 7 | *stamped* | pressed or marked permanently |
 | 8 | *mocked* | imitated or copied; also ridiculed |
 | 8 | *fed* | nourished |
 | 9 | *pedestal* | the base on which a statue stands |
 | 10 | *Ozymandias* | a Greek name for the pharaoh Ramesses II, taken from part of his throne name |
+| 10 | *King of Kings* | a ruler above all other rulers |
 | 11 | *ye Mighty* | you powerful people, especially rulers |
 | 12 | *Nothing beside* | nothing else |
 | 12 | *decay* | decayed remains |
@@ -200,7 +202,7 @@ The rhyme *things* / *Kings* crosses from octave to sestet, binding the two toge
 
 ### Themes
 
-Test both sides of each reading against the text.
+Each reading has something to be said against it. Test both against the text.
 
 | Theme | In the poem | One reading | But consider |
 |---|---|---|---|
@@ -364,4 +366,11 @@ For example, you might begin:
 
 Return to the statue you imagined before reading. How does it compare with Shelley’s? Would you now change its expression, its inscription or its surroundings? Why?
 
-Finally, answer the big question in a sentence: **what lasts, and who decides how we are remembered?**
+Finally, answer the big question in a sentence or two: **what lasts, and who decides how we are remembered?** Support your answer with one detail from the poem.
+
+<details>
+<summary>Compare with one possible answer</summary>
+
+What lasts may not be what we hoped would last, and others help to decide what it means. Ozymandias wanted to be remembered for his “Works”, but what we see is his “sneer”, as a sculptor read it and a traveller retold it.
+
+</details>
