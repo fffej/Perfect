@@ -7,7 +7,7 @@ a time gives the same result as a short formula whose last term is the number
 Lovelace called B3, times n:
 
 >>> n = 100
->>> b3 = note_g(2)[1]
+>>> _, b3 = note_g(2)
 >>> shortcut = Fraction(n**5, 5) + Fraction(n**4, 2) + Fraction(n**3, 3) + b3*n
 >>> sum(k**4 for k in range(1, n + 1)) == shortcut
 True
@@ -71,10 +71,12 @@ def note_g(how_many: int) -> list[Fraction]:
 
     The results agree with the usual modern recurrence:
 
-    >>> from math import comb
+    >>> from math import factorial
+    >>> def choose(n, k):
+    ...     return factorial(n) // (factorial(k) * factorial(n - k))
     >>> modern = [Fraction(1)]
     >>> for m in range(1, 41):
-    ...     total = sum(comb(m + 1, k) * modern[k] for k in range(m))
+    ...     total = sum(choose(m + 1, k) * modern[k] for k in range(m))
     ...     modern.append(-total / (m + 1))
     >>> note_g(20) == modern[2::2]
     True
@@ -106,7 +108,7 @@ def _bernoulli_numbers() -> Iterator[Fraction]:
     the first published computer bug. It is corrected here. Left in place,
     it would turn A0 into -9/14 and spoil the result for B7:
 
-    >>> b1, b3, b5 = islice(_bernoulli_numbers(), 3)
+    >>> b1, b3, b5 = note_g(3)
     >>> misprinted_a0 = Fraction(-9, 14)
     >>> str(-(misprinted_a0 + 4 * b1 + 14 * b3 + Fraction(28, 3) * b5))
     '139/630'
@@ -146,10 +148,13 @@ def _coefficients(n: int) -> Iterator[Fraction]:
     In modern notation, A(k) is the binomial coefficient C(2n, k) divided
     by k+1:
 
-    >>> from math import comb
+    >>> from math import factorial
+    >>> def choose(n, k):
+    ...     return factorial(n) // (factorial(k) * factorial(n - k))
     >>> all(
     ...     list(_coefficients(n))
-    ...     == [Fraction(comb(2 * n, k), k + 1) for k in range(1, 2 * n - 1, 2)]
+    ...     == [Fraction(choose(2 * n, k), k + 1)
+    ...         for k in range(1, 2 * n - 1, 2)]
     ...     for n in range(1, 20)
     ... )
     True
