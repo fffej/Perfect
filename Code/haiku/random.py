@@ -39,14 +39,9 @@ _SHARED_RNG: Final[random.Random] = random.Random()
 
 
 def _check_type(value: object, kind: type[T], field: str) -> T:
-    """Return `value` narrowed to `kind`, or raise TypeError.
-
-    `bool` is rejected for `int` fields, since bool is a subclass of int.
-    """
+    """Return `value` narrowed to `kind`, or raise TypeError."""
     if not isinstance(value, kind):
         raise TypeError(f"{field} must be {kind.__name__}, got {type(value).__name__}")
-    if kind is int and isinstance(value, bool):
-        raise TypeError(f"{field} must be int, got bool")
     return value
 
 
@@ -57,12 +52,14 @@ def _require_int(
     high: int | None = None,
 ) -> int:
     """Return `value` if it is an int (not a bool) within the optional bounds."""
-    number = _check_type(value, int, field)
-    if low is not None and number < low:
-        raise ValueError(f"{field} must be at least {low}, got {number}")
-    if high is not None and number > high:
-        raise ValueError(f"{field} must be at most {high}, got {number}")
-    return number
+    # bool is a subclass of int, so it must be rejected explicitly.
+    if isinstance(value, bool) or not isinstance(value, int):
+        raise TypeError(f"{field} must be int, got {type(value).__name__}")
+    if low is not None and value < low:
+        raise ValueError(f"{field} must be at least {low}, got {value}")
+    if high is not None and value > high:
+        raise ValueError(f"{field} must be at most {high}, got {value}")
+    return value
 
 
 def _require_name(value: object) -> str:
@@ -127,10 +124,11 @@ def make_moon(rng: random.Random | None = None) -> Moon:
     module-level generator is used and results are not reproducible.
     """
     rng = _resolve_rng(rng)
-    name = _make_name(rng)
-    mood = rng.choice(MOODS)
-    size = rng.randint(MIN_SIZE, MAX_SIZE)
-    return Moon(name=name, mood=mood, size=size)
+    return Moon(
+        name=_make_name(rng),
+        mood=rng.choice(MOODS),
+        size=rng.randint(MIN_SIZE, MAX_SIZE),
+    )
 
 
 def make_moons(
