@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400" viewBox="0 0 400 400" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="480" viewBox="-40 -40 480 480" role="img" aria-labelledby="title desc">
   <title id="title">Composition with Red, Blue and Yellow, after Mondrian</title>
-  <desc id="desc">A painting in a pale wooden strip frame. A large red square at the upper right, a smaller blue square at the lower left and a narrow yellow rectangle at the lower right are divided by black bars on off-white.</desc>
+  <desc id="desc">A painting in a pale wooden strip frame, hanging on a softly lit gallery wall. A large red square at the upper right, a smaller blue square at the lower left and a narrow yellow rectangle at the lower right are divided by black bars on off-white.</desc>
   <defs>
     <clipPath id="canvas">
       <rect width="400" height="400"/>
@@ -22,6 +22,14 @@
       <rect x="-5" y="296" width="410" height="14"/>
       <rect x="378" y="346" width="27" height="18"/>
     </clipPath>
+    <!-- The grid: bar weights vary, as in the 1930 painting; ends run past the canvas -->
+    <g id="bars">
+      <rect x="88" y="-5" width="10" height="410"/>
+      <rect x="-5" y="126" width="98" height="15"/>
+      <rect x="-5" y="296" width="410" height="14"/>
+      <rect x="368" y="303" width="10" height="102"/>
+      <rect x="373" y="346" width="32" height="18"/>
+    </g>
     <!-- Canvas grain: centred on mid-grey so soft-light adds texture with little shift in colour -->
     <filter id="grain" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
       <feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="3" seed="7" stitchTiles="stitch"/>
@@ -30,6 +38,19 @@
         <feFuncR type="linear" slope="1.8" intercept="-0.4"/>
         <feFuncG type="linear" slope="1.8" intercept="-0.4"/>
         <feFuncB type="linear" slope="1.8" intercept="-0.4"/>
+        <feFuncA type="linear" slope="0" intercept="1"/>
+      </feComponentTransfer>
+    </filter>
+    <!-- Linen weave: short upright and level threads laid over one another -->
+    <filter id="weave" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency="0.55 0.07" numOctaves="2" seed="51" result="warp"/>
+      <feTurbulence type="fractalNoise" baseFrequency="0.07 0.55" numOctaves="2" seed="53" result="weft"/>
+      <feComposite in="warp" in2="weft" operator="arithmetic" k2="0.5" k3="0.5"/>
+      <feColorMatrix type="saturate" values="0"/>
+      <feComponentTransfer>
+        <feFuncR type="linear" slope="2.4" intercept="-0.7"/>
+        <feFuncG type="linear" slope="2.4" intercept="-0.7"/>
+        <feFuncB type="linear" slope="2.4" intercept="-0.7"/>
         <feFuncA type="linear" slope="0" intercept="1"/>
       </feComponentTransfer>
     </filter>
@@ -76,7 +97,10 @@
       <feTurbulence type="fractalNoise" baseFrequency="0.09" numOctaves="2" seed="5" result="waver"/>
       <feDisplacementMap in="SourceGraphic" in2="waver" scale="1.2" xChannelSelector="R" yChannelSelector="G"/>
     </filter>
-    <!-- Shadows cast by the canvas onto the frame: a tight one at the contact, a soft one beyond -->
+    <!-- Soft shadows: the frame on the wall, and the canvas on the frame -->
+    <filter id="cast" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="10"/>
+    </filter>
     <filter id="shadow" x="-15%" y="-15%" width="130%" height="130%">
       <feGaussianBlur stdDeviation="5"/>
     </filter>
@@ -89,12 +113,26 @@
       <stop offset="0.5" stop-color="#fff" stop-opacity="0"/>
       <stop offset="1" stop-color="#000" stop-opacity="0.07"/>
     </linearGradient>
+    <!-- Gallery wall, brightest where the lamp falls above the picture -->
+    <radialGradient id="wall" cx="0.4" cy="0.25" r="0.85">
+      <stop offset="0" stop-color="#dddbd5"/>
+      <stop offset="0.55" stop-color="#c9c7c1"/>
+      <stop offset="1" stop-color="#adaba6"/>
+    </radialGradient>
     <!-- Old varnish, a little warmer toward the edges -->
     <radialGradient id="varnish" cx="0.5" cy="0.5" r="0.72">
       <stop offset="0.45" stop-color="#b89a55" stop-opacity="0"/>
       <stop offset="1" stop-color="#b89a55" stop-opacity="0.16"/>
     </radialGradient>
   </defs>
+
+  <!-- Wall, with a fine plaster texture, and the shadows of the hung frame -->
+  <g style="isolation:isolate">
+    <rect x="-40" y="-40" width="480" height="480" fill="url(#wall)"/>
+    <rect x="-40" y="-40" width="480" height="480" filter="url(#grain)" opacity="0.14" style="mix-blend-mode:soft-light"/>
+  </g>
+  <rect x="7" y="13" width="398" height="398" fill="#24211b" opacity="0.3" filter="url(#cast)"/>
+  <rect x="2" y="3" width="399" height="399" fill="#24211b" opacity="0.34" filter="url(#contact)"/>
 
   <!-- Strip frame, set back behind the canvas as Mondrian often mounted his work -->
   <g style="isolation:isolate">
@@ -163,15 +201,11 @@
         <rect x="93" y="303" width="280" height="97" filter="url(#cracks)"/>
       </g>
       <rect x="93" width="307" height="303" filter="url(#cracks)" opacity="0.08" pointer-events="none"/>
-      <!-- Grid: bar weights vary, as in the 1930 painting; ends run past the canvas -->
+      <!-- Grid, standing very slightly proud of the colour planes -->
       <g filter="url(#hand)">
-        <g fill="#121211">
-          <rect x="88" y="-5" width="10" height="410"/>
-          <rect x="-5" y="126" width="98" height="15"/>
-          <rect x="-5" y="296" width="410" height="14"/>
-          <rect x="368" y="303" width="10" height="102"/>
-          <rect x="373" y="346" width="32" height="18"/>
-        </g>
+        <use href="#bars" x="-0.7" y="-0.7" fill="#fff" opacity="0.3"/>
+        <use href="#bars" x="0.9" y="0.9" fill="#000" opacity="0.22"/>
+        <use href="#bars" fill="#121211"/>
         <!-- A faint sheen on the brush ridges of the black paint -->
         <g pointer-events="none" opacity="0.09" style="mix-blend-mode:screen">
           <g clip-path="url(#upright-bars)">
@@ -184,7 +218,8 @@
       </g>
       <!-- Surface texture and varnish over paint and bars alike -->
       <g pointer-events="none">
-        <rect width="400" height="400" filter="url(#grain)" opacity="0.18" style="mix-blend-mode:soft-light"/>
+        <rect width="400" height="400" filter="url(#weave)" opacity="0.2" style="mix-blend-mode:soft-light"/>
+        <rect width="400" height="400" filter="url(#grain)" opacity="0.12" style="mix-blend-mode:soft-light"/>
         <rect width="400" height="400" fill="url(#varnish)" style="mix-blend-mode:multiply"/>
         <rect width="400" height="400" fill="url(#light)"/>
       </g>
