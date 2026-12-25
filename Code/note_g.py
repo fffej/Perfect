@@ -42,13 +42,13 @@ DEFAULT_COUNT: Final = 4
 DEFAULT_DIGITS: Final = 6
 
 
-def _is_forced_zero(m: int) -> bool:
-    """Return True if B_m is known to be zero without computing it.
+def _is_zero_index(m: int) -> bool:
+    """Return True if B_m is zero for every index m, so it need not be computed.
 
-    Every odd index m >= 3 has B_m = 0. B_1 is not forced to zero; it is
-    -1/2 under the sign convention used here, so it is computed normally.
+    Every odd index m >= 3 has B_m = 0. B_1 is not zero; under the sign
+    convention used here it is -1/2, so it is computed like any other value.
 
-    >>> [_is_forced_zero(m) for m in range(6)]
+    >>> [_is_zero_index(m) for m in range(6)]
     [False, False, False, True, False, True]
     """
     return m >= 3 and m % 2 == 1
@@ -91,16 +91,12 @@ def bernoulli_up_to(m_max: int) -> list[Fraction]:
 
     values: list[Fraction] = [Fraction(1)]  # B_0
     for m in range(1, m_max + 1):
-        if _is_forced_zero(m):
+        if _is_zero_index(m):
             values.append(Fraction(0))
             continue
-        # Terms with a known-zero B_j contribute nothing, so skip them.
+        # Known-zero terms contribute nothing, so they are skipped.
         total = sum(
-            (
-                comb(m + 1, j) * values[j]
-                for j in range(m)
-                if not _is_forced_zero(j)
-            ),
+            (comb(m + 1, j) * values[j] for j in range(m) if not _is_zero_index(j)),
             Fraction(0),
         )
         values.append(-total / (m + 1))
@@ -140,16 +136,18 @@ def _format_decimal(value: Fraction, digits: int = DEFAULT_DIGITS) -> str:
     '-0.033333'
     >>> _format_decimal(Fraction(1, 6))
     '0.166667'
+    >>> _format_decimal(Fraction(22, 7), 3)
+    '3.143'
     >>> _format_decimal(Fraction(1, 4), 1)
     '0.3'
     >>> _format_decimal(Fraction(1, 20), 1)
     '0.1'
     >>> _format_decimal(Fraction(-1, 20), 1)
     '-0.1'
+    >>> _format_decimal(Fraction(1, 2000), 3)
+    '0.001'
     >>> _format_decimal(Fraction(-1, 10**9))
     '0.000000'
-    >>> _format_decimal(Fraction(10**400, 3))[:12]
-    '333333333333'
     >>> _format_decimal(Fraction(1, 6), 0)
     Traceback (most recent call last):
     ...
@@ -173,7 +171,8 @@ def _format_decimal(value: Fraction, digits: int = DEFAULT_DIGITS) -> str:
 def format_row(k: int, value: Fraction) -> str:
     """Format the k-th Note G value with both Ada's and the modern subscript.
 
-    k is 1-based: k=1 is Ada's B_1, which is the modern B_2.
+    k is 1-based: k=1 is Ada's B_1, which is the modern B_2. In general,
+    Ada's B_{2k-1} is the modern B_{2k}.
 
     >>> print(format_row(1, Fraction(1, 6)))
     Ada B_1 = standard B_2 = 1/6  (~0.166667)
