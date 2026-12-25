@@ -51,10 +51,11 @@ static void duff_copy(short *restrict to, const short *restrict from,
     /* Divide by 8, rounding up. The usual (count + 7) / 8 could wrap around. */
     size_t passes = (count - 1) / 8 + 1;
 
-    /* The switch chooses where the first pass begins. Later passes jump back to
-     * the top of the `do`, ignoring the case labels. For example, a count of 20
-     * enters at case 4 and copies 4 + 8 + 8 elements. A count of 16 enters at
-     * case 0 and copies 8 + 8. */
+    /* The first pass copies the remainder, count % 8, or a full eight if the
+     * remainder is zero. The switch does this by choosing where to enter the
+     * loop. Later passes jump back to the top of the `do`, ignoring the case
+     * labels. For example, a count of 20 enters at case 4 and copies 4 + 8 + 8
+     * elements. A count of 16 enters at case 0 and copies 8 + 8. */
     switch (count % 8) {
     case 0: do { *to++ = *from++; FALLTHROUGH;
     case 7:      *to++ = *from++; FALLTHROUGH;
