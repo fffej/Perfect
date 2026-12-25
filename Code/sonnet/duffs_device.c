@@ -45,6 +45,8 @@ static void duff_copy(short *restrict to, const short *restrict from,
     if (count == 0)
         return; /* otherwise case 0 would copy eight elements */
 
+    assert(to != NULL && from != NULL);
+
     /* Round up without the overflow that (count + 7) / 8 could cause. */
     size_t passes = (count - 1) / 8 + 1;
 
