@@ -27,10 +27,7 @@
  * Build and run:
  *   cc -std=c11 -Wall -Wextra -Werror -g -fsanitize=address,undefined duff_test.c -o duff_test
  *   ./duff_test
- *
- * Do not define NDEBUG. The bounds check in source_value() relies on assert().
  */
-#include <assert.h>
 #include <limits.h>
 #include <stdarg.h>
 #include <stdbool.h>
@@ -41,10 +38,10 @@
 enum {
     UNROLL      = 8,
     MAX_LEN     = 40,                          /* largest count tested */
-    GUARD       = 8,                           /* sentinel shorts on each side of dst, at least */
+    GUARD       = 8,                           /* sentinel shorts before and after dst, at least */
     MAX_HEAD    = GUARD + UNROLL - 1,          /* largest index of dst[0] within buf */
-    BUF_LEN     = MAX_HEAD + MAX_LEN + GUARD,  /* fits the largest head, count, and trailing guard */
-    SRC_MAX     = UNROLL - 1 + MAX_LEN,        /* upper bound on soff + n */
+    BUF_LEN     = MAX_HEAD + MAX_LEN + GUARD,  /* holds the largest head, count, and trailing guard */
+    SRC_MAX     = UNROLL - 1 + MAX_LEN,        /* upper bound on soff + n, and one past the last source index */
     MAX_REPORTS = 20,                          /* diagnostics printed per category per suite */
     TOTAL_CASES = UNROLL * (MAX_LEN + 1) * UNROLL,
 
@@ -74,14 +71,14 @@ static_assert(SRC_OFFSET >= SHRT_MIN && SRC_TOP <= SHRT_MAX,
 static_assert(SENTINEL <= SHRT_MAX && SENTINEL > SRC_TOP,
               "SENTINEL must fit in a short and lie above the source range");
 
-/* CLOBBER must not equal any source value, or a broken copy that writes it
- * could pass for a correct copy. The source value at index i equals zero
- * exactly when -SRC_OFFSET is a non-negative multiple of SRC_STEP whose
- * quotient is an index below SRC_MAX. */
-static_assert(!(SRC_OFFSET <= 0 &&
-                (-SRC_OFFSET) % SRC_STEP == 0 &&
-                (-SRC_OFFSET) / SRC_STEP < SRC_MAX),
-              "CLOBBER (zero) must not equal any source value");
+/* Every source value is congruent to SRC_OFFSET modulo SRC_STEP. A value in
+ * any other residue class is never a source value. */
+static_assert(CLOBBER >= SHRT_MIN && CLOBBER <= SHRT_MAX,
+              "CLOBBER must fit in a short");
+static_assert((CLOBBER - SRC_OFFSET) % SRC_STEP != 0,
+              "CLOBBER must not equal any source value");
+static_assert(CLOBBER != SENTINEL,
+              "CLOBBER must differ from SENTINEL, or a clobber would go unseen");
 
 #if defined(__has_attribute)
 #  if __has_attribute(fallthrough)
@@ -96,6 +93,16 @@ static_assert(!(SRC_OFFSET <= 0 &&
 #  define PRINTF_LIKE(f, a) __attribute__((format(printf, f, a)))
 #else
 #  define PRINTF_LIKE(f, a)
+#endif
+
+/* Detects whether the build has AddressSanitizer, so main() can warn when
+ * overreads of the source would go undetected. */
+#if defined(__SANITIZE_ADDRESS__)
+#  define HAVE_ASAN 1
+#elif defined(__has_feature)
+#  if __has_feature(address_sanitizer)
+#    define HAVE_ASAN 1
+#  endif
 #endif
 
 #define ARRAY_LEN(a) (sizeof(a) / sizeof((a)[0]))
@@ -164,10 +171,14 @@ static void report_dropped(const diag_state *d, const char *what)
         fprintf(stderr, "(%zu further %s not shown)\n", d->dropped, what);
 }
 
-/* Value stored at index i of the source. i must be below SRC_MAX. */
+/* Value stored at index i of the source. Exits if i is out of range. This is
+ * an explicit check rather than assert(), so it holds under NDEBUG too. */
 static short source_value(size_t i)
 {
-    assert(i < SRC_MAX);
+    if (i >= SRC_MAX) {
+        fprintf(stderr, "internal error: source index %zu out of range\n", i);
+        exit(EXIT_FAILURE);
+    }
     return (short)(SRC_STEP * (int)i + SRC_OFFSET);
 }
 
@@ -333,20 +344,24 @@ static bool destination_ok(diag_state *d, const short *buf, size_t head, const c
     return true;
 }
 
-/* Runs one copy, then checks the destination and the source. Both checks
- * always run, so one case can report a problem in each. Returns true only if
- * both pass. */
+/* Runs one copy in fresh heap blocks, then checks the destination and the
+ * source. Both checks always run, so one case can report a problem in each.
+ * Returns true only if both pass.
+ *
+ * Each case gets fresh blocks on purpose. The source block must be exactly
+ * sized for AddressSanitizer to catch an overread. */
 static bool run_case(diag_state *d, const copy_case *c, copy_fn copy)
 {
-    /* The source block ends exactly where the copy's input ends. */
+    /* Exact extent of the copy's input. */
     const size_t src_len = c->soff + c->n;
+
+    /* malloc(0) may return NULL, which would look like an allocation failure,
+     * so an empty source gets one spare short. Its overreads are not
+     * detectable. */
+    const size_t src_alloc = src_len ? src_len : 1;
 
     /* Index of dst[0] within buf. */
     const size_t head = GUARD + c->doff;
-
-    /* malloc(0) may return NULL, which would look like an allocation failure,
-     * so an empty source gets one spare short. Its overreads are not detectable. */
-    const size_t src_alloc = src_len ? src_len : 1;
 
     short *src_mem = malloc(src_alloc * sizeof *src_mem);
     short *buf = malloc(BUF_LEN * sizeof *buf);
@@ -413,8 +428,7 @@ static suite_result run_suite(copy_fn copy, reject_pred should_reject, diag_stat
         }
     }
 
-    /* Checked explicitly, not with assert(), so it holds even under NDEBUG.
-     * Catches an edit to the loop bounds that would silently change coverage. */
+    /* Catches an edit to the loop bounds that would silently change coverage. */
     if (total != (size_t)TOTAL_CASES) {
         fprintf(stderr, "internal error: ran %zu cases, expected %zu\n",
                 total, (size_t)TOTAL_CASES);
@@ -436,6 +450,11 @@ int main(void)
         { "write_past_end",               write_past_end,               always_rejected },
         { "write_before_dst",             write_before_dst,             always_rejected },
     };
+
+#ifndef HAVE_ASAN
+    fprintf(stderr, "warning: built without AddressSanitizer; "
+                    "source overreads will not be detected\n");
+#endif
 
     /* Self-checks: each broken copy must be rejected in exactly the cases where
      * it is wrong, and accepted everywhere else. Rejection reasons stay quiet
