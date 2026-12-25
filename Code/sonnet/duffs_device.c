@@ -16,6 +16,7 @@
  *   cc -std=c99 -Wall -Wextra -Wpedantic -g -fsanitize=address,undefined \
  *      -fno-sanitize-recover=all duff.c -o duff && ./duff
  */
+#include <assert.h>
 #include <stdbool.h>
 #include <stddef.h>
 #include <stdio.h>
@@ -74,6 +75,8 @@ static const short SENTINEL = -1; /* does not occur in the source data */
  * `len` must not exceed MAX_LEN. */
 static bool check_length(size_t len)
 {
+    assert(len <= MAX_LEN);
+
     /* An exact-size allocation lets a sanitizer catch reads on either side of
      * the source. */
     short *from = NULL;
@@ -126,7 +129,8 @@ int main(void)
     }
 
     if (failures > 0) {
-        fprintf(stderr, "%d of %d lengths failed\n", failures, MAX_LEN + 1);
+        fprintf(stderr, "FAIL: %d of %d lengths failed\n",
+                failures, MAX_LEN + 1);
         return EXIT_FAILURE;
     }
 
