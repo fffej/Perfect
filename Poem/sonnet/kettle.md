@@ -11,12 +11,12 @@ I drowned the teabag, watched it bleed
 from amber into saddle brown,
 then laced my fingers round the mug,
 the squat one with the chipped blue rim,
-and, while the world was still rubbed dim,
+and, while the glass was blind and dim,
 too soon, too hot, I drank it down.
 
 The yard came back in streaks and drops:
-the gate, the bins, next door's one light.
+the gate, one bin, next door's one light.
 The kettle, shrinking on the ring,
-clicked to itself, and then was quiet.
-I'd filled the other mug. I stood
+clicked to itself, and then sat quiet.
+I'd filled your mug as well. I stood
 and held it till the steaming stopped.
