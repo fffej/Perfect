@@ -11,16 +11,16 @@ I drowned two bags and watched them bleed
 from amber into harness brown.
 My thumb, which hadn't yet agreed,
 had found your chip and turned it round,
-and while there was no yard, no town,
+and, blind to window, yard and town,
 too hot to taste, I drank mine down.
 
 The yard came back in streaks and drops:
 the gate, the bin, next door's one light.
 The kettle, talked out for the night,
-still clicked, with longer, longer stops.
+still clicked, with long and longer stops.
 
-I set yours there, beside your chair.
+I set yours down beside your chair.
 *Wait,* you would say, and catch my sleeve,
-and blow, and watch me through the steam.
+and blow, and eye me through the steam.
 A skin has closed across the cream.
 I'm waiting. Look. I didn't leave.
