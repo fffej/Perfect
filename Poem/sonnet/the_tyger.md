@@ -8,18 +8,18 @@ Could frame thy fearful symmetry?
 
 In what furnace of the skies
 Kindled first thy lantern eyes?
-On what wings did he aspire?
-With what hand laid hold of fire?
+On what wings did he aspire
+Whose bare hand laid hold of fire?
 
 And what shoulder, & what art,
 Could twist the sinews of thy heart?
 And when that heart began to beat,
-What dread hand stirred thy dreadful feet?
+Who stood unshaken at thy feet?
 
 What the hammer? what the chain?
 In what forge was wrought thy brain?
-What the anvil? what dread grasp
-Dared its deadly terrors clasp?
+What the anvil? what fierce grip
+Held its terrors, lest they slip?
 
 When the stars threw down their spears
 And water'd heaven with their tears,
