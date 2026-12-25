@@ -27,7 +27,7 @@ When in eternal lines to time thou grow’st:
 
 ## The Poem in Brief
 
-Should I compare you to a summer’s day? No: you are lovelier and gentler. Summer can be rough, scorching or overcast, and it is soon over. Everything beautiful fades sooner or later. But *your* summer will not, because you will live in this poem for as long as there are people to read it.
+Should I compare you to a summer’s day? You are lovelier and gentler than that. Summer can be rough, scorching or overcast, and it is soon over. Everything beautiful fades sooner or later. But *your* summer will not, because you will live in this poem for as long as there are people to read it.
 
 ## Words to Know
 
@@ -42,8 +42,8 @@ Should I compare you to a summer’s day? No: you are lovelier and gentler. Summ
 | 6 | *his* | the sun’s (*his* could also mean “its”) |
 | 6 | *complexion* | face or appearance; also temperament, which links back to *temperate* |
 | 7 | *fair from fair* | every beautiful thing (the first *fair*) declines from its beauty (the second) |
-| 8 | *untrimm’d* | stripped of ornament; possibly also suggesting sails not adjusted to the wind |
-| 10 | *that fair thou ow’st* | that beauty you own (with a possible hint of “owe”) |
+| 8 | *untrimm’d* | stripped of ornament; possibly also suggesting sails left unadjusted to the wind |
+| 10 | *that fair thou ow’st* | that beauty you own |
 | 11 | *shade* | shadow; the realm of the dead, perhaps echoing the “shadow of death” in Psalm 23 |
 | 12 | *lines* | lines of verse; possibly also lines of descent or the threads of life |
 | 12 | *to time thou grow’st* | you are grafted onto time and become inseparable from it |
@@ -60,19 +60,19 @@ This is an English (Shakespearean) sonnet: three quatrains and a closing couplet
 | 9–12 | *EFEF* | **The turn** | “But” exempts the beloved from decay and death. |
 | 13–14 | *GG* | **The promise** | The poem reveals itself as the source of that immortality. |
 
-The turn (or *volta*) falls at line 9, where an Italian (Petrarchan) sonnet typically pivots. The couplet then explains how the promise will be kept.
+The turn (or *volta*) falls at line 9, where an Italian (Petrarchan) sonnet typically pivots. The couplet then clinches the case.
 
 ## Things to Notice
 
-- **A question that answers itself.** The speaker asks whether to make a comparison, shows why it falls short, and makes it anyway.
+- **A question that answers itself.** The speaker asks whether to make a comparison, shows why it falls short, and builds the whole poem on it anyway.
 - **Wrong in both directions.** The sun is “too hot” in line 5 and “dimm’d” in line 6. Summer lacks the balance that makes the beloved “temperate.”
 - **Summer changes owners.** It begins as an outside standard. By line 9 it belongs to the beloved: “*thy* eternal summer.”
 - **The language of property.** “Lease,” “date,” “possession” and “ow’st” treat beauty as something held for a term. Summer’s lease runs out; the beloved’s never does.
 - **Piling up, then pushing back.** “And” opens lines 4, 6 and 7, heaping one loss on another. “But” halts the slide, and “Nor,” used twice, holds it off.
-- **Death silenced.** Death is imagined as a boaster denied his boast. The poet, meanwhile, makes a large one of his own.
-- **“Eternal,” twice.** The beloved’s “eternal summer” (line 9) depends on the poet’s “eternal lines” (line 12).
+- **Two kinds of “eternal.”** The beloved’s “eternal summer” (line 9) depends on the poet’s “eternal lines” (line 12).
+- **A boast for a boast.** Death is denied the chance to brag. The poet, meanwhile, does some bragging of his own.
 - **Eyes above and below.** The changeable “eye of heaven” gives way to the human “eyes” of line 13. The beloved’s survival now rests with readers.
-- **A locking couplet.** “So long” and “this” are each repeated, and every word has just one syllable, so the largest claim is made in the simplest language. Even while boasting of its own power, the poem ends on “thee.”
+- **A locking couplet.** “So long” and “this” are each repeated, and every word has just one syllable, so the largest claim is made in the simplest language. Even while celebrating its own power, the poem ends on “thee.”
 
 ## Hearing the Meter
 
@@ -86,7 +86,7 @@ This is the underlying pattern, not a script for performance: most readers put l
 
 The paired stresses make the line begin with a buffet, like the wind it describes.
 
-Spelling and pronunciation help with the count. The apostrophes in “ow’st” and “grow’st” keep each to one syllable, and “wander’st” to two. “Temperate,” often said today with two syllables, gets all three in line 2, so that its last syllable can chime with “date.”
+The apostrophes help with the count, keeping “ow’st” and “grow’st” to one syllable and “wander’st” to two. “Temperate,” often said today with two syllables, can be given all three in line 2, letting its last syllable chime with “date.”
 
 ## Context
 
@@ -100,7 +100,7 @@ The promise has come true in an odd way. The verse has lasted for centuries, but
 
 1. Is the poem more a tribute to the beloved or to the poet’s own skill? Which lines support your view?
 2. What do we actually learn about the beloved? What kind of life can a poem give to someone it barely describes?
-3. Does the speaker’s confidence ever sound less than secure? Consider how much of the poem dwells on loss before “But” arrives.
+3. Does the speaker’s confidence ever sound less than secure? Consider how much of the poem dwells on loss.
 4. The promise holds only “So long as men can breathe, or eyes can see.” How eternal is that?
 5. Read the poem aloud. Where does your voice want to break from the regular meter, and what do those moments emphasize?
 6. Choose your own comparison for someone you admire. Where does it fall short, and what does that reveal about them?
