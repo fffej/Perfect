@@ -7,13 +7,13 @@ What immortal hand or eye
 Could frame thy fearful symmetry?
 
 Under what root, what drownèd stone,
-Lay banked those eyes before they shone?
+Lay banked thine eyes before they shone?
 Who reached bare-armed into the black
 And bore them, spitting, blistering, back?
 
-Who bent the ribs to cage that heat?
+Who bent those ribs to cage their heat?
 Who strung the hocks and hushed the feet?
-And when the heart began to drum,
+And when thy heart began to drum,
 Whose hammer faltered, and hung dumb?
 
 Who honed the hooks, and sheathed them deep
@@ -34,4 +34,4 @@ While something mewed to be let in?
 Tyger Tyger, burning bright,
 In the forests of the night:
 What immortal heart could bear
-To make thee, love thee, bar thee there?
+To make thee, love thee, leave thee there?
