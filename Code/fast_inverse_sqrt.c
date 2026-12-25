@@ -50,6 +50,7 @@ static_assert(FLT_RADIX == 2 && FLT_MANT_DIG == 24 && FLT_MAX_EXP == 128,
 
 /* A progress dot is written to stderr every 2^PROGRESS_SHIFT values. */
 #define PROGRESS_SHIFT 24
+#define PROGRESS_MASK  ((UINT32_C(1) << PROGRESS_SHIFT) - 1)
 
 static uint32_t float_to_bits(float f)
 {
@@ -138,11 +139,12 @@ static void print_samples(void)
            "x", "Q_rsqrt(x)", "1/sqrt(x)", "rel. error");
     for (size_t k = 0; k < n; k++) {
         const float  x      = samples[k];
-        const double exact  = exact_rsqrt((double)x);
         const float  approx = Q_rsqrt(x);
+        const double exact  = exact_rsqrt((double)x);
+        const double rel    = ((double)approx - exact) / exact;
 
         printf("%12.6g %14.9g %14.9g %+12.4e\n",
-               (double)x, (double)approx, exact, rel_error(x, approx));
+               (double)x, (double)approx, exact, rel);
     }
 }
 
@@ -155,16 +157,15 @@ typedef struct {
 /*
  * Exhaustive sweep over all positive normal floats. Their bit patterns are
  * contiguous from FIRST_NORMAL_BITS to LAST_NORMAL_BITS, so each is visited
- * exactly once. The loop compares before incrementing, so the counter never
- * wraps around.
+ * exactly once. The loop exits after LAST_NORMAL_BITS is processed, so the
+ * counter never wraps around.
  */
 static SweepResult sweep(void)
 {
     SweepResult r = { FIRST_NORMAL_BITS, 0.0, 0.0 };
-    uint32_t    b = FIRST_NORMAL_BITS;
 
     fputs("sweeping", stderr);
-    do {
+    for (uint32_t b = FIRST_NORMAL_BITS; ; b++) {
         const float  x   = bits_to_float(b);
         const double rel = rel_error(x, Q_rsqrt(x));
 
@@ -173,9 +174,11 @@ static SweepResult sweep(void)
             r.worst_rel   = rel;
             r.worst_bits  = b;
         }
-        if ((b & ((UINT32_C(1) << PROGRESS_SHIFT) - 1)) == 0)
+        if ((b & PROGRESS_MASK) == 0)
             fputc('.', stderr);
-    } while (b++ != LAST_NORMAL_BITS);
+        if (b == LAST_NORMAL_BITS)
+            break;
+    }
     fputc('\n', stderr);
 
     return r;
