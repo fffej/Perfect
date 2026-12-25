@@ -86,7 +86,7 @@ The poem has fourteen lines, mainly in iambic pentameter: five beats to a line, 
 
 > the **LONE** | and **LEV** | el **SANDS** | stretch **FAR** | a**WAY**
 
-Its interlocking rhyme scheme (*ABABACDCEDEFEF*) follows neither the Italian nor the English pattern but recalls both:
+Its interlocking rhyme scheme (*ABABACDCEDEFEF*) follows neither the Italian (Petrarchan) nor the English (Shakespearean) pattern but recalls both:
 
 | Rhyme | Lines | Words |
 |---|---|---|
@@ -181,6 +181,14 @@ Smith carries the lesson forward to his readers’ own city. Shelley leaves us i
 
 5. Who or what holds the most power by the end of the poem: the ruler, the sculptor, the poet or time? Use a quotation to defend your choice.
 6. Which warning do you find more effective, Smith’s direct one or Shelley’s implied one? Why?
+
+## Writing about the poem
+
+A strong paragraph makes a claim, quotes briefly and explains how particular words support the claim. For example:
+
+> Shelley lets the setting defeat the king without any need for comment. The inscription’s capitalised “Works” promises something magnificent, but it is answered by the blunt sentence “Nothing beside remains.” The full stop that follows leaves a pause in the middle of line 12, as though there were simply nothing more to show.
+
+**Your turn:** find the claim, the evidence and the explanation in this example. Then write a paragraph of your own about the sculptor, using no more than two short quotations.
 
 ## Try it yourself
 
