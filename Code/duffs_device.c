@@ -86,12 +86,16 @@ typedef struct {
 } copy_case;
 
 static size_t diagnostics_left = MAX_REPORTS;
+static size_t diagnostics_dropped = 0;
 
-/* Prints a diagnostic for one case to stderr, at most MAX_REPORTS in total. */
+/* Prints a diagnostic for one case to stderr, at most MAX_REPORTS in total.
+ * Diagnostics beyond that are counted so the summary can mention them. */
 static void PRINTF_LIKE(2, 3) report_case(const copy_case *c, const char *fmt, ...)
 {
-    if (diagnostics_left == 0)
+    if (diagnostics_left == 0) {
+        diagnostics_dropped++;
         return;
+    }
     diagnostics_left--;
 
     fprintf(stderr, "src offset %zu, count %zu, dst offset %zu: ",
@@ -215,7 +219,7 @@ static bool run_case(const copy_case *c)
             src_mem[i] = source_value(i);
 
         for (size_t i = 0; i < BUF_LEN; i++)
-            buf[i] = (short)SENTINEL;
+            buf[i] = SENTINEL;
 
         duff_copy(buf + head, src_mem + c->soff, c->n);
 
@@ -258,9 +262,8 @@ int main(void)
         return EXIT_SUCCESS;
     }
 
-    fprintf(stderr, "duff_copy: %zu of %zu cases failed", failures, total);
-    if (failures > MAX_REPORTS)
-        fprintf(stderr, " (only the first %d diagnostics are shown)", MAX_REPORTS);
-    fprintf(stderr, "\n");
+    fprintf(stderr, "duff_copy: %zu of %zu cases failed\n", failures, total);
+    if (diagnostics_dropped > 0)
+        fprintf(stderr, "(%zu further diagnostics not shown)\n", diagnostics_dropped);
     return EXIT_FAILURE;
 }
