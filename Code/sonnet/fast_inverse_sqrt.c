@@ -5,7 +5,8 @@
  * Assumes float is an IEEE 754 binary32 value with the same byte order as
  * uint32_t.
  *
- * Three variants of the trick are compared:
+ * Four variants of the trick are compared:
+ *   guess     the Quake III first guess alone, to show what refinement adds
  *   classic   the Quake III constants with one refinement step
  *   classic2  the same with a second step, trading speed for accuracy
  *   tuned     retuned constants (due to Jan Kadlec) with a worst error about
@@ -66,10 +67,16 @@ static inline float newton_step(float x, float y)
     return y * (1.5F - 0.5F * x * y * y);
 }
 
+/* The original first guess, without any refinement. */
+static inline float guess_rsqrt(float x)
+{
+    return initial_guess(x, UINT32_C(0x5f3759df));
+}
+
 /* The original: a first guess followed by one Newton-Raphson step. */
 static inline float classic_rsqrt(float x)
 {
-    return newton_step(x, initial_guess(x, UINT32_C(0x5f3759df)));
+    return newton_step(x, guess_rsqrt(x));
 }
 
 /* A second step roughly squares the relative error, until float rounding
@@ -99,6 +106,7 @@ static const struct variant {
     const char *name;
     rsqrt_fn rsqrt;
 } variants[] = {
+    {"guess", guess_rsqrt},
     {"classic", classic_rsqrt},
     {"classic2", classic2_rsqrt},
     {"tuned", tuned_rsqrt},
@@ -233,12 +241,13 @@ static struct error_stats measure_errors(rsqrt_fn rsqrt)
 static void print_error_summaries(void)
 {
     printf("\nRelative error over every float in [1, 4):\n");
+    printf("%-8s %12s %12s %12s %12s %12s\n",
+           "variant", "worst", "worst at x", "mean", "lowest", "highest");
 
     for (size_t v = 0; v < ARRAY_LEN(variants); v++) {
         const struct error_stats stats = measure_errors(variants[v].rsqrt);
 
-        printf("%-8s worst %.4g%% (at x = %.9g), mean %.4g%%, "
-               "range %+.4g%% to %+.4g%%\n",
+        printf("%-8s %11.4g%% %12.9g %11.4g%% %+11.4g%% %+11.4g%%\n",
                variants[v].name, 100.0 * stats.worst, stats.worst_x,
                100.0 * stats.mean,
                100.0 * stats.lowest, 100.0 * stats.highest);
