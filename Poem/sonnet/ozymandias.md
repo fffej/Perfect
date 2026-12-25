@@ -21,13 +21,9 @@ Nothing beside remains. Round the decay\
 Of that colossal Wreck, boundless and bare\
 The lone and level sands stretch far away.”
 
-**Second reading:** listen for who is speaking. Where does one voice hand over to another?
+**Second reading:** mark each place where one voice hands over to another. How many voices can you find?
 
 ---
-
-## In brief
-
-A traveller describes a broken statue in an empty desert. Its inscription tells the mighty to look on the king’s works and despair, but there are no works to be seen. A monument built to display power now displays the loss of it.
 
 ## Words and phrases
 
@@ -39,7 +35,7 @@ A traveller describes a broken statue in an empty desert. Its inscription tells 
 | 6 | *Tell* | show (the frown, lip and sneer do the telling) |
 | 6 | *read* | understood (past tense, pronounced “red”) |
 | 7 | *yet* | still |
-| 7 | *survive* | outlive (usually taken to govern *the hand* and *the heart* in line 8) |
+| 7 | *survive* | outlive (the passions outlive the hand and heart of line 8) |
 | 8 | *mocked* | imitated, with a suggestion of “ridiculed” |
 | 8 | *fed* | nourished (the passions) |
 | 10 | *Ozymandias* | a Greek name for the pharaoh Ramesses II, derived from part of his throne name |
@@ -48,9 +44,13 @@ A traveller describes a broken statue in an empty desert. Its inscription tells 
 | 12 | *decay* | the decayed remains |
 | 13 | *colossal* | gigantic (a *colossus* is a huge statue) |
 
+## In brief
+
+A traveller describes a broken statue in an empty desert. Its inscription tells the mighty to look on the king’s works and despair, but there are no works to be seen. A monument built to display power now displays the loss of it.
+
 ## How the poem moves
 
-The view closes in from the legs to the face and the inscription, then pulls back to the desert.
+The view closes in from the legs to the face, moves to the inscription, then pulls back to the desert.
 
 | Lines | Focus | What happens |
 |---|---|---|
@@ -118,7 +118,7 @@ The speaker reports the words of a traveller, who in turn quotes the inscription
 | Theme | In the poem | An idea to test |
 |---|---|---|
 | **Power and pride** | “sneer of cold command”; “King of Kings” | The ruins expose the ruler’s certainty as hollow. |
-| **Art** | “its sculptor well those passions read” | Art outlasts its maker and subject, yet stone breaks too. The poem, made of words, is still being read. |
+| **Art** | “its sculptor well those passions read” | Art can outlast its maker and subject, yet even stone breaks. Will words last longer? |
 | **Time and nature** | “Nothing beside remains”; “lone and level sands” | No enemy or act of destruction is named. The king’s works have simply vanished, and the desert remains. |
 
 ## Background
@@ -131,7 +131,7 @@ The British Museum’s expected acquisition of a colossal bust of Ramesses II, k
 
 ## A companion poem
 
-Smith’s sonnet appeared in *The Examiner* on 1 February 1818, also under the title “Ozymandias”:
+Smith’s sonnet appeared in *The Examiner* on 1 February 1818, also under the title “Ozymandias”. As you read, look for the moment where it leaves Shelley’s path.
 
 > In Egypt’s sandy silence, all alone,\
 > Stands a gigantic Leg, which far off throws\
@@ -169,7 +169,7 @@ Smith carries the lesson forward to his readers’ own city. Shelley leaves us i
 
 **Looking closely**
 
-1. What do the details of the face suggest about the sculptor’s attitude to his ruler? Which words support your view?
+1. What do the details of the face (lines 4–8) suggest about the sculptor’s attitude to his ruler? Which words support your view?
 2. How does hearing the story secondhand affect your sense of the king?
 
 **Testing the structure**
@@ -179,7 +179,7 @@ Smith carries the lesson forward to his readers’ own city. Shelley leaves us i
 
 **Making a judgement**
 
-5. Who or what holds the most power by the end of the poem: the ruler, the sculptor, the poet or time?
+5. Who or what holds the most power by the end of the poem: the ruler, the sculptor, the poet or time? Use a quotation to defend your choice.
 6. Which warning do you find more effective, Smith’s direct one or Shelley’s implied one? Why?
 
 ## Try it yourself
