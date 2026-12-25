@@ -125,7 +125,8 @@ def count_paths(paths: Iterable[str]) -> Counter[str]:
         except UnicodeError as e:
             # The codec's byte position is relative to an internal buffer, so omit it.
             raise ReadError(f"cannot read {source}: not valid UTF-8 text") from e
-        except OSError as e:
+        except (OSError, ValueError) as e:
+            # ValueError covers paths which open() rejects, such as those with a null.
             raise ReadError(f"cannot read {source}: {describe_error(e)}") from e
     return counts
 
