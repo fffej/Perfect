@@ -287,7 +287,9 @@ static const char *parse_input(const char *text, float *x)
     if (end == text || *end != '\0' || isnan(value)) {
         return "not a number";
     }
-    if (value < 0.0F) {
+    /* Testing the sign bit also catches negative inputs that strtof rounds to
+     * negative zero. */
+    if (signbit(value)) {
         return "negative numbers are not supported";
     }
     /* This includes positive inputs that strtof rounds to zero. */
