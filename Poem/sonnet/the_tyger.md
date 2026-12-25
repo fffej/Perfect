@@ -14,7 +14,7 @@ And bore them, spitting, blistering, back?
 Who bent thy ribs to cage that heat?
 Who strung thy hocks and hushed thy feet?
 And when thy heart began to drum,
-Whose hammer faltered, and fell dumb?
+Whose hammer stopped, mid-air, and dumb?
 
 Who honed the hooks, and sheathed them deep
 In paws that knead the moss in sleep?
@@ -23,8 +23,8 @@ And drew thee forth, all stripe and steam?
 
 When bracken rusted on the hill,
 And frost grew ferns across the sill,
-Did he who made thee hear his rams
-Stampede, and smell thee, red from lambs?
+Did he who made thee wake to rams
+Stampeding, and thy breath of lambs?
 
 And did he rise, and bar the door,
 And count his flock, and count once more,
