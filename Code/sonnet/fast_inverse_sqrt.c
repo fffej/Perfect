@@ -472,12 +472,17 @@ int main(int argc, char **argv)
 
     if (argc <= 1) {
         print_default_report();
-    } else if (argc == 2 && is_option(argv[1], "-h", "--help")) {
+    } else if (is_option(argv[1], "-h", "--help") && argc == 2) {
         print_usage(stdout, program);
-    } else if (argc == 2 && is_option(argv[1], "-a", "--all")) {
+    } else if (is_option(argv[1], "-a", "--all") && argc == 2) {
         print_error_summaries(FLT_MIN, FLT_MAX);
-    } else if (argc == 4 && is_option(argv[1], "-r", "--range")) {
+    } else if (is_option(argv[1], "-r", "--range") && argc == 4) {
         valid = print_given_range(argv[2], argv[3]);
+    } else if (is_option(argv[1], "-h", "--help") ||
+               is_option(argv[1], "-a", "--all") ||
+               is_option(argv[1], "-r", "--range")) {
+        fprintf(stderr, "wrong number of arguments for '%s'\n", argv[1]);
+        valid = false;
     } else {
         valid = print_given_samples(argc - 1, argv + 1);
     }
