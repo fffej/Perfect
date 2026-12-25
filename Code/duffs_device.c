@@ -16,8 +16,8 @@
  *   - Each source is a separate heap block of exactly soff + n shorts, so an
  *     overread of a non-empty source is out of bounds. Value checks cannot see
  *     overreads; AddressSanitizer can. An empty source gets one spare short,
- *     because malloc(0) may return NULL, so overreads of an empty source are
- *     not detectable.
+ *     because malloc(0) may return NULL. Overreads of an empty source are
+ *     therefore not detectable.
  *   - The source is checked for modification after each copy.
  *   - Before the real run, deliberately broken copies must each be rejected in
  *     exactly the cases where they are wrong, and accepted everywhere else.
@@ -37,19 +37,19 @@
 
 enum {
     UNROLL      = 8,
-    MAX_LEN     = 40,                          /* largest count tested */
-    GUARD       = 8,                           /* sentinel shorts on each side of dst */
-    MAX_HEAD    = GUARD + UNROLL - 1,          /* largest index of dst[0] within buf */
-    SRC_MAX     = UNROLL - 1 + MAX_LEN,        /* largest soff + n */
-    BUF_LEN     = MAX_HEAD + MAX_LEN + GUARD,  /* room for head, count, and trailing guard */
-    MAX_REPORTS = 20,                          /* mismatches printed per suite */
-    WHY_LEN     = 128,                         /* room for one failure description */
+    MAX_LEN     = 40,                              /* largest count tested */
+    GUARD       = 8,                               /* sentinel shorts on each side of dst */
+    MAX_HEAD    = GUARD + UNROLL - 1,              /* largest index of dst[0] within buf */
+    SRC_LIMIT   = UNROLL - 1 + MAX_LEN,            /* largest soff + n; source indices are below this */
+    BUF_LEN     = MAX_HEAD + MAX_LEN + GUARD,      /* room for head, count, and trailing guard */
+    MAX_REPORTS = 20,                              /* mismatches printed per suite */
+    WHY_LEN     = 128,                             /* room for one failure description */
 
-    SRC_STEP    = 3,                           /* source value i is SRC_STEP * i + SRC_OFFSET */
+    SRC_STEP    = 3,                               /* source value i is SRC_STEP * i + SRC_OFFSET */
     SRC_OFFSET  = -50,
-    SRC_TOP     = SRC_STEP * (SRC_MAX - 1) + SRC_OFFSET,  /* largest source value */
-    SENTINEL    = 12345,                       /* marks untouched destination slots */
-    CLOBBER     = 0                            /* value written by the broken copies */
+    SRC_TOP     = SRC_STEP * (SRC_LIMIT - 1) + SRC_OFFSET,  /* largest source value */
+    SENTINEL    = 12345,                           /* marks untouched destination slots */
+    CLOBBER     = 0                                /* value written by the broken copies */
 };
 
 #define TOTAL_CASES ((size_t)UNROLL * (MAX_LEN + 1) * UNROLL)
@@ -64,7 +64,8 @@ static_assert(MAX_LEN >= 2 * UNROLL, "MAX_LEN must cover several passes");
 /* Source values must be distinct, so the step must be positive. */
 static_assert(SRC_STEP > 0, "source values must be distinct");
 
-/* Source values must fit in a short. */
+/* Source values must fit in a short. The smallest is SRC_OFFSET and the
+ * largest is SRC_TOP, because the step is positive. */
 static_assert(SRC_OFFSET >= SHRT_MIN && SRC_TOP <= SHRT_MAX,
               "source values must fit in a short");
 
@@ -73,7 +74,7 @@ static_assert(SRC_OFFSET >= SHRT_MIN && SRC_TOP <= SHRT_MAX,
 static_assert(SENTINEL <= SHRT_MAX && SENTINEL > SRC_TOP,
               "SENTINEL must fit in a short and lie above the source range");
 
-/* CLOBBER must fit in a short, differ from the sentinel, and fall in a residue
+/* CLOBBER must fit in a short, differ from the sentinel, and lie in a residue
  * class modulo SRC_STEP that no source value occupies. Every source value is
  * congruent to SRC_OFFSET modulo SRC_STEP, so a clobber from any other class
  * can never be mistaken for copied data. The double modulo keeps the result
@@ -102,6 +103,9 @@ static_assert((((CLOBBER - SRC_OFFSET) % SRC_STEP) + SRC_STEP) % SRC_STEP != 0,
 #  if __has_feature(address_sanitizer)
 #    define HAVE_ASAN 1
 #  endif
+#endif
+#ifndef HAVE_ASAN
+#  define HAVE_ASAN 0
 #endif
 
 #define ARRAY_LEN(a) (sizeof(a) / sizeof((a)[0]))
@@ -136,7 +140,7 @@ typedef struct {
  * an explicit check rather than assert(), so it holds under NDEBUG too. */
 static short source_value(size_t i)
 {
-    if (i >= SRC_MAX) {
+    if (i >= SRC_LIMIT) {
         fprintf(stderr, "internal error: source index %zu out of range\n", i);
         exit(EXIT_FAILURE);
     }
@@ -159,8 +163,8 @@ static size_t head_of(const copy_case *c)
  * body, which is why they are not indented like ordinary switch cases. */
 static void duff_copy(short *restrict to, const short *restrict from, size_t count)
 {
-    /* Zero is handled first. Otherwise the do-while body would copy a full
-     * UNROLL. */
+    /* A zero count must return early. Otherwise the do-while would run once
+     * and --passes would wrap around. */
     if (count == 0)
         return;
 
@@ -387,7 +391,7 @@ static suite_result run_suite(copy_fn copy, reject_pred should_reject)
                 const copy_case c = { .soff = soff, .n = n, .doff = doff };
                 char why[WHY_LEN] = "";
 
-                const bool passed     = run_case(&c, copy, why);
+                const bool passed      = run_case(&c, copy, why);
                 const bool must_reject = should_reject(&c);
 
                 total++;
@@ -427,10 +431,9 @@ int main(void)
         { "write_before_dst",             write_before_dst,             always_rejected },
     };
 
-#ifndef HAVE_ASAN
-    fprintf(stderr, "warning: built without AddressSanitizer; "
-                    "source overreads will not be detected\n");
-#endif
+    if (!HAVE_ASAN)
+        fprintf(stderr, "warning: built without AddressSanitizer; "
+                        "source overreads will not be detected\n");
 
     /* Self-checks: each broken copy must be rejected in exactly the cases where
      * it is wrong, and accepted everywhere else. */
