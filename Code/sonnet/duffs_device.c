@@ -36,18 +36,6 @@
 #  define FALLTHROUGH ((void)0)
 #endif
 
-/* Number of copy statements in duff_copy's loop. */
-enum { UNROLL = 8 };
-
-/* The case labels and copy statements are written out by hand, so stop the
- * build if UNROLL is changed without them. Before C11, a negative array size
- * serves as the compile-time check. */
-#if defined(__STDC_VERSION__) && __STDC_VERSION__ >= 201112L
-_Static_assert(UNROLL == 8, "update duff_copy to match UNROLL");
-#else
-typedef char unroll_must_match_duff_copy[UNROLL == 8 ? 1 : -1];
-#endif
-
 /* Copy `count` elements (not bytes) from `from` to `to`. Both regions must hold
  * at least `count` elements and must not overlap. If `count` is zero, neither
  * pointer is used, so both may be null. */
@@ -61,15 +49,14 @@ static void duff_copy(short *restrict to, const short *restrict from,
     assert(to != NULL);
     assert(from != NULL);
 
-    /* Divide by UNROLL, rounding up. The usual (count + UNROLL - 1) / UNROLL
-     * could wrap around. */
-    size_t passes = (count - 1) / UNROLL + 1;
+    /* Divide by 8, rounding up. The usual (count + 7) / 8 could wrap around. */
+    size_t passes = (count - 1) / 8 + 1;
 
-    /* The first pass enters partway through the loop and copies count % UNROLL
-     * elements, or a full UNROLL if the remainder is zero. Later passes start
-     * at the top, where the case labels have no effect. For example, a count of
-     * 20 enters at case 4 and makes three passes, copying 4 + 8 + 8 elements. */
-    switch (count % UNROLL) {
+    /* The first pass enters partway through the loop and copies count % 8
+     * elements, or 8 if the remainder is zero. Later passes start at the top,
+     * where the case labels have no effect. For example, a count of 20 enters
+     * at case 4 and makes three passes, copying 4 + 8 + 8 elements. */
+    switch (count % 8) {
     case 0: do { *to++ = *from++; FALLTHROUGH;
     case 7:      *to++ = *from++; FALLTHROUGH;
     case 6:      *to++ = *from++; FALLTHROUGH;
@@ -84,10 +71,10 @@ static void duff_copy(short *restrict to, const short *restrict from,
 
 /* Test dimensions, in elements. */
 enum {
-    MAX_LEN = 5 * UNROLL,   /* every remainder, with up to five passes */
-    GUARD = UNROLL,         /* room to detect a whole pass of stray writes */
+    MAX_LEN = 40,   /* every remainder, with up to five passes */
+    GUARD = 8,      /* room to detect a whole pass of stray writes */
     BUF_LEN = GUARD + MAX_LEN + GUARD,
-    SENTINEL = -1           /* does not occur in the source data */
+    SENTINEL = -1   /* does not occur in the source data */
 };
 
 /* Copy `len` elements into the middle of a sentinel-filled buffer, then check
@@ -102,8 +89,9 @@ static bool check_length(size_t len)
     for (size_t i = 0; i < BUF_LEN; i++)
         actual[i] = expected[i] = SENTINEL;
 
-    /* An empty copy has no source data, so `source` stays null. Otherwise, an
-     * exact-size allocation lets a sanitizer catch out-of-bounds reads. */
+    /* An exact-size allocation lets a sanitizer catch out-of-bounds reads.
+     * An empty copy has no source data, so `source` stays null, which also
+     * checks that duff_copy does not use it. */
     short *source = NULL;
     if (len > 0) {
         source = malloc(len * sizeof *source);
@@ -117,7 +105,6 @@ static bool check_length(size_t len)
     for (size_t i = 0; i < len; i++)
         source[i] = expected[GUARD + i] = (short)i;
 
-    /* Passing a null source when `len` is zero checks that it is not used. */
     duff_copy(actual + GUARD, source, len);
     free(source);
 
