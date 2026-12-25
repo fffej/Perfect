@@ -176,6 +176,11 @@
       <stop offset="0.3" stop-color="#86663f"/>
       <stop offset="1" stop-color="#a47f50"/>
     </linearGradient>
+    <!-- Soft shade cast onto the floor by the skirting board -->
+    <linearGradient id="floor-shade" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#120d07" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#120d07" stop-opacity="0"/>
+    </linearGradient>
     <!-- Corners of the room falling into shade -->
     <radialGradient id="vignette" gradientUnits="userSpaceOnUse" cx="200" cy="200" r="460">
       <stop offset="0.55" stop-color="#0d0c0b" stop-opacity="0"/>
@@ -238,14 +243,20 @@
     <path stroke="#8b857a" stroke-width="1" d="M-80,566.5 H480"/>
     <path stroke="#1c1b19" stroke-width="1" d="M-80,570.5 H480"/>
     <rect x="-80" y="584" width="560" height="52" fill="url(#oak)"/>
+    <!-- Board-to-board variation in the oak -->
+    <g clip-path="url(#floor-area)">
+      <path fill="#3b260f" opacity="0.16" d="M-24,584 H20 L4.8,608 H-42.9 Z M64,584 H108 L91,636 H39 Z M195.5,613 H243.9 L247,636 H195 Z M284,584 H328 L352,636 H299 Z M372,584 H416 L430.6,603 H383.7 Z"/>
+      <path fill="#ffdca3" opacity="0.1" d="M20,584 H64 L46.2,621 H-3.5 Z M152,584 H196 L195,636 H143 Z M240,584 H284 L288.6,600 H242.2 Z M416,584 H460 L508,636 H456 Z"/>
+    </g>
     <rect x="-80" y="584" width="560" height="52" filter="url(#wood-down)" opacity="0.45" style="mix-blend-mode:multiply"/>
-    <!-- Seams run toward a single vanishing point -->
+    <!-- Seams run toward a single vanishing point; end joints meet them exactly -->
     <g clip-path="url(#floor-area)" fill="none" stroke="#2a1d10" stroke-opacity="0.55" stroke-width="0.9">
       <path d="M-68,584 L-117,636 M-24,584 L-65,636 M20,584 L-13,636 M64,584 L39,636 M108,584 L91,636 M152,584 L143,636 M196,584 L195,636 M240,584 L247,636 M284,584 L299,636 M328,584 L352,636 M372,584 L404,636 M416,584 L456,636 M460,584 L508,636"/>
-      <path d="M-44,608 H0 M42,621 H91 M101,597 H145 M195,613 H244 M250,600 H290 M346,625 H397 M386,603 H432"/>
+      <path d="M-42.9,608 H4.8 M-3.5,621 H46.2 M103.8,597 H149.8 M195.5,613 H243.9 M242.2,600 H288.6 M346.9,625 H397.2 M383.7,603 H430.6"/>
     </g>
     <ellipse cx="200" cy="610" rx="230" ry="30" fill="url(#lamp)" opacity="0.55" style="mix-blend-mode:soft-light"/>
-    <rect x="-80" y="584" width="560" height="3" fill="#120d07" opacity="0.6"/>
+    <rect x="-80" y="584" width="560" height="14" fill="url(#floor-shade)"/>
+    <rect x="-80" y="584" width="560" height="1.5" fill="#120d07" opacity="0.6"/>
     <rect x="-80" y="566" width="560" height="70" fill="url(#vignette)"/>
   </g>
 
@@ -431,12 +442,12 @@
   <path fill="none" stroke="#fffbe8" stroke-linecap="round" stroke-width="1" opacity="0.85" d="M156,-40.5 H185 M190,-40.5 H194"/>
 
   <!-- Gallery label, centred under the painting and held by two small brass pins -->
-  <rect x="72" y="441" width="260" height="90" fill="#15130f" opacity="0.3" filter="url(#card-shadow)"/>
-  <rect x="69" y="437" width="264" height="89" fill="#15130f" opacity="0.34" filter="url(#contact)"/>
+  <rect x="72" y="441" width="260" height="96" fill="#15130f" opacity="0.3" filter="url(#card-shadow)"/>
+  <rect x="69" y="437" width="264" height="95" fill="#15130f" opacity="0.34" filter="url(#contact)"/>
   <g style="isolation:isolate">
-    <rect x="68" y="435" width="264" height="90" rx="0.8" fill="#f1efe8"/>
-    <rect x="68" y="435" width="264" height="90" filter="url(#grain)" opacity="0.18" style="mix-blend-mode:soft-light"/>
-    <rect x="68" y="435" width="264" height="90" rx="0.8" fill="url(#light)"/>
+    <rect x="68" y="435" width="264" height="96" rx="0.8" fill="#f1efe8"/>
+    <rect x="68" y="435" width="264" height="96" filter="url(#grain)" opacity="0.18" style="mix-blend-mode:soft-light"/>
+    <rect x="68" y="435" width="264" height="96" rx="0.8" fill="url(#light)"/>
   </g>
   <g fill="#2b271e" opacity="0.35">
     <circle cx="76" cy="443.4" r="2.2"/>
@@ -448,11 +459,11 @@
   </g>
   <!-- Set as a museum label: artist, then work, then the original's details -->
   <g font-family="EB Garamond, Garamond, Georgia, Times New Roman, serif" text-rendering="geometricPrecision">
-    <text x="86" y="455" font-size="14" font-weight="bold" fill="#24221e">After Piet Mondrian</text>
-    <text x="86" y="468.5" font-size="10.5" fill="#575249">Dutch, 1872–1944</text>
-    <text x="86" y="486.5" font-size="14" font-style="italic" fill="#24221e" textLength="228" lengthAdjust="spacingAndGlyphs">Composition with Red, Blue and Yellow</text>
-    <path stroke="#8a8478" stroke-width="0.6" d="M86,494 H114"/>
-    <text x="86" y="506.5" font-size="10.5" fill="#45413a">Original: 1930, oil on canvas, 46 × 46 cm</text>
-    <text x="86" y="518.5" font-size="10.5" fill="#45413a">Kunsthaus Zürich</text>
+    <text x="86" y="457" font-size="14" font-weight="bold" fill="#24221e">After Piet Mondrian</text>
+    <text x="86" y="470.5" font-size="10.5" fill="#575249">Dutch, 1872–1944</text>
+    <text x="86" y="490" font-size="14" font-style="italic" fill="#24221e" textLength="228" lengthAdjust="spacingAndGlyphs">Composition with Red, Blue and Yellow</text>
+    <path stroke="#8a8478" stroke-width="0.6" d="M86,498.5 H114"/>
+    <text x="86" y="511.5" font-size="10.5" fill="#45413a">Original: 1930, oil on canvas, 46 × 46 cm</text>
+    <text x="86" y="523.5" font-size="10.5" fill="#45413a">Kunsthaus Zürich</text>
   </g>
 </svg>
