@@ -27,7 +27,7 @@ When in eternal lines to time thou grow’st:
 
 ## The Argument at a Glance
 
-A summer’s day sounds like high praise, but the speaker finds it not nearly high enough. The poem makes its case in three quatrains and a couplet, the form of the English (Shakespearean) sonnet.
+A summer’s day sounds like high praise, but for this speaker it is not nearly high enough. He makes his case in three quatrains and a couplet, the form of the English (Shakespearean) sonnet.
 
 | Lines | Rhyme | Step | In plain English |
 | :--- | :--- | :--- | :--- |
@@ -36,7 +36,7 @@ A summer’s day sounds like high praise, but the speaker finds it not nearly hi
 | 9–12 | *EFEF* | **The turn** | *Your* summer will not fade, and Death will never claim you, because you will live in poetry. |
 | 13–14 | *GG* | **The promise** | As long as there are people to read this poem, you will live in it. |
 
-The turn, or *volta*, arrives with “But” at line 9, the point where an Italian (Petrarchan) sonnet also typically pivots. The couplet then clinches the case.
+The turn, or *volta*, arrives with “But” at line 9, where an Italian (Petrarchan) sonnet also typically pivots. The couplet then clinches the case.
 
 ## Words to Know
 
@@ -62,9 +62,9 @@ The turn, or *volta*, arrives with “But” at line 9, the point where an Itali
 
 - **A question that answers itself.** The speaker asks whether to make a comparison, shows why it falls short, and builds the whole poem on it anyway.
 - **Summer changes owners.** It begins as an outside standard. By line 9 it belongs to the beloved: “*thy* eternal summer.”
-- **The language of property.** “Lease,” “date,” “possession” and “ow’st” treat time and beauty as things held on terms. Summer’s lease runs out, but the beloved’s beauty is never surrendered.
+- **The language of property.** “Lease,” “date,” “possession” and “ow’st” treat time and beauty as things held on terms. Summer’s lease runs out; the beloved’s never will.
 - **“Fair” lost and kept.** In line 7, every “fair” eventually declines. In line 10, the beloved keeps “that fair” after all.
-- **Eternal, twice.** The beloved’s “eternal summer” (line 9) depends on the poet’s “eternal lines” (line 12).
+- **Death as a boaster.** Death is imagined as a rival who would like to “brag” about his latest conquest, and is denied the chance.
 - **Piling up, then pushing back.** “And” opens lines 4, 6 and 7, heaping one loss on another. “But” halts the slide, and a repeated “Nor” holds it off.
 - **From one eye to many.** The changeable “eye of heaven” gives way to the human “eyes” of line 13. The beloved’s survival now rests with readers.
 - **A locking couplet.** “So long” and “this” are each repeated, and every word has just one syllable, so the largest claim is made in the simplest language. Even while celebrating its own power, the poem ends on “thee.”
@@ -91,7 +91,7 @@ Sonnet 18 belongs to the so-called “Fair Youth” sonnets (1–126), generally
 
 The boast that poetry can outlast death was already old. Horace claimed to have built “a monument more lasting than bronze” (*Odes* 3.30), and Ovid closed the *Metamorphoses* by predicting that his fame would keep him alive. Poets also promised this survival to the people they loved: in Sonnet 75 of the *Amoretti* (1595), Edmund Spenser tells his beloved, “My verse your vertues rare shall eternize.” Shakespeare’s achievement lies less in the idea than in the force and simplicity with which he states it.
 
-The promise has come true in an odd way. The verse has lasted for centuries, but the beloved, never named and scarcely described, has never been identified for certain. The 1609 edition carries a dedication to a mysterious “Mr. W.H.”, signed with the initials of the publisher, Thomas Thorpe. Henry Wriothesley, Earl of Southampton, and William Herbert, Earl of Pembroke, are often proposed as the young man, but neither case is proven. What the poem preserves most vividly may not be a person but the act of praising one.
+The promise has come true in an odd way. The verse has lasted for centuries, but the beloved, scarcely described and never named, has never been identified for certain. The 1609 edition carries a dedication to a mysterious “Mr. W.H.”, signed with the initials of the publisher, Thomas Thorpe. Henry Wriothesley, Earl of Southampton, and William Herbert, Earl of Pembroke, are often proposed as the young man, but neither case is proven. What the poem preserves most vividly may not be a person but the act of praising one.
 
 ## Questions to Consider
 
