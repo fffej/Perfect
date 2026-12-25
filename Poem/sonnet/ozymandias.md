@@ -14,7 +14,7 @@
 4. [Themes](#themes)
 5. [Background](#background)
 6. [A companion poem](#a-companion-poem)
-7. [Your response](#your-response)
+7. [Your response](#your-response): [discussion](#questions-for-discussion) · [essay writing](#writing-about-the-poem) · [creative writing](#try-it-yourself)
 8. [One last look](#one-last-look)
 
 **How to use it:** try each question before opening the answer beneath it. Answers to interpretive questions are suggestions, so disagree with them if the text lets you.
@@ -196,7 +196,7 @@ The grandest claim in the poem is followed at once by its barest statement: “N
 
 The full stop in the middle of line 12 is a **caesura** (a pause within a line). It cuts the statement off, as if there were nothing more to show. The next sentence then runs across line endings (**enjambment**) to the close, and the eye travels with it over sand that seems to have no end. Repeated opening sounds (**alliteration**) in “boundless and bare” and “lone and level” help to draw out the expanse.
 
-“Wreck” seems to answer “Works”: what the king points to with pride, the traveller finds in pieces. The shared opening sound links the two words. Their capital letters may strengthen the link, but these vary between editions.
+“Wreck” seems to answer “Works”: what the king points to with pride, the traveller finds in pieces. The matching capital *W* links the two words for the eye, though not for the ear, since the *W* in “Wreck” is silent. Capital letters vary between editions, so do not rest too much on this.
 
 </details>
 
