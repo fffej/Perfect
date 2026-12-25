@@ -127,28 +127,28 @@ static double rel_error(double approx, double exact)
     return (approx - exact) / exact;
 }
 
-/* Reports msg to stderr if cond is false. Returns cond unchanged. */
-static bool expect(bool cond, const char *msg)
+/*
+ * Reports msg to stderr if cond is false. Returns cond unchanged.
+ * Callers combine results with &=, so every check runs even after a failure.
+ */
+static bool check(bool cond, const char *msg)
 {
     if (!cond)
         fprintf(stderr, "FAIL: %s\n", msg);
     return cond;
 }
 
-/*
- * Verifies the documented special-case behavior. Every check is evaluated, so
- * all failures are reported.
- */
+/* Verifies the documented special-case behavior. */
 static bool check_special_cases(void)
 {
     bool ok = true;
 
-    ok = expect(isnan(Q_rsqrt(NAN)),        "Q_rsqrt(NaN) is not NaN")        && ok;
-    ok = expect(isnan(Q_rsqrt(-1.0F)),      "Q_rsqrt(-1) is not NaN")         && ok;
-    ok = expect(isnan(Q_rsqrt(-INFINITY)),  "Q_rsqrt(-inf) is not NaN")       && ok;
-    ok = expect(Q_rsqrt(0.0F) == INFINITY,  "Q_rsqrt(+0) is not +inf")        && ok;
-    ok = expect(Q_rsqrt(-0.0F) == INFINITY, "Q_rsqrt(-0) is not +inf")        && ok;
-    ok = expect(Q_rsqrt(INFINITY) == 0.0F,  "Q_rsqrt(+inf) is not 0")         && ok;
+    ok &= check(isnan(Q_rsqrt(NAN)),        "Q_rsqrt(NaN) is not NaN");
+    ok &= check(isnan(Q_rsqrt(-1.0F)),      "Q_rsqrt(-1) is not NaN");
+    ok &= check(isnan(Q_rsqrt(-INFINITY)),  "Q_rsqrt(-inf) is not NaN");
+    ok &= check(Q_rsqrt(0.0F) == INFINITY,  "Q_rsqrt(+0) is not +inf");
+    ok &= check(Q_rsqrt(-0.0F) == INFINITY, "Q_rsqrt(-0) is not +inf");
+    ok &= check(Q_rsqrt(INFINITY) == 0.0F,  "Q_rsqrt(+inf) is not 0");
 
     return ok;
 }
@@ -157,14 +157,14 @@ static bool check_special_cases(void)
 static void print_samples(void)
 {
     static const float samples[] = {
-        0.01F, 0.25F, 1.0F, 2.0F, 4.0F, 100.0F, 1.0e6F
+        0.01F, 0.25F, 1.0F, 2.0F, 4.0F, 100.0F, 1.0e6F, FLT_MIN, FLT_MAX
     };
 
     printf("%12s %14s %14s %12s\n",
            "x", "Q_rsqrt(x)", "1/sqrt(x)", "rel. error");
     for (size_t k = 0; k < ARRAY_SIZE(samples); k++) {
         const float  x      = samples[k];
-        const double approx = Q_rsqrt(x);
+        const double approx = (double)Q_rsqrt(x);
         const double exact  = exact_rsqrt((double)x);
 
         printf("%12.6g %14.9g %14.9g %+12.4e\n",
@@ -173,13 +173,14 @@ static void print_samples(void)
 }
 
 typedef struct {
+    uint64_t count;        /* inputs visited                                 */
+    uint64_t nonfinite;    /* inputs whose error was NaN or infinite         */
     float    worst_x;      /* finite input with the largest |relative error| */
     float    worst_approx; /* Q_rsqrt(worst_x)                               */
     double   worst_rel;    /* signed relative error at worst_x               */
     double   max_abs_rel;  /* |worst_rel|                                    */
     double   min_rel;      /* most negative signed error seen                */
     double   max_rel;      /* most positive signed error seen                */
-    uint64_t nonfinite;    /* inputs whose error was NaN or infinite         */
 } SweepResult;
 
 /*
@@ -191,13 +192,14 @@ typedef struct {
 static SweepResult sweep(void)
 {
     SweepResult r = {
+        .count        = 0,
+        .nonfinite    = 0,
         .worst_x      = FLT_MIN,
         .worst_approx = 0.0F,
         .worst_rel    = 0.0,
         .max_abs_rel  = 0.0,
         .min_rel      = INFINITY,
         .max_rel      = -INFINITY,
-        .nonfinite    = 0,
     };
 
     fputs("sweeping", stderr);
@@ -206,6 +208,8 @@ static SweepResult sweep(void)
         const float  x      = bits_to_float(bits);
         const float  approx = Q_rsqrt(x);
         const double rel    = rel_error((double)approx, exact_rsqrt((double)x));
+
+        r.count++;
 
         /*
          * A NaN or infinite error would compare unpredictably against the
@@ -232,6 +236,7 @@ static SweepResult sweep(void)
 
     fputc('\n', stderr);
 
+    assert(r.count == NORMAL_COUNT);
     return r;
 }
 
@@ -253,7 +258,7 @@ int main(void)
 
     const SweepResult r = sweep();
 
-    printf("\ntested %" PRIu64 " positive normal floats\n", NORMAL_COUNT);
+    printf("\ntested %" PRIu64 " positive normal floats\n", r.count);
     printf("max relative error: %.4e (%.4f%%), signed at worst point: %+.4e\n",
            r.max_abs_rel, r.max_abs_rel * 100.0, r.worst_rel);
     printf("signed error range: [%+.4e, %+.4e]\n", r.min_rel, r.max_rel);
@@ -262,17 +267,19 @@ int main(void)
            (double)r.worst_x, float_to_bits(r.worst_x),
            (double)r.worst_approx, exact_rsqrt((double)r.worst_x));
 
-    if (r.nonfinite != 0) {
-        fprintf(stderr, "FAIL: %" PRIu64 " inputs produced NaN or infinity\n",
-                r.nonfinite);
-        return EXIT_FAILURE;
-    }
+    bool ok = true;
+    ok &= check(r.nonfinite == 0,
+                "some inputs produced NaN or infinity (see count below)");
+    if (r.nonfinite != 0)
+        fprintf(stderr, "      %" PRIu64 " inputs affected\n", r.nonfinite);
 
-    if (r.max_abs_rel > MAX_REL_ERR) {
-        fprintf(stderr, "FAIL: maximum error %.4e exceeds bound of %.1e\n",
+    ok &= check(r.max_abs_rel <= MAX_REL_ERR, "maximum error exceeds bound");
+    if (r.max_abs_rel > MAX_REL_ERR)
+        fprintf(stderr, "      error %.4e exceeds bound of %.1e\n",
                 r.max_abs_rel, MAX_REL_ERR);
+
+    if (!ok)
         return EXIT_FAILURE;
-    }
 
     printf("PASS: maximum error is within the bound of %.1e\n", MAX_REL_ERR);
     return EXIT_SUCCESS;
