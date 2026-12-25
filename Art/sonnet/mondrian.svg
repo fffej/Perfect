@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="560" height="640" viewBox="-80 -84 560 640" role="img" aria-labelledby="title desc">
   <title id="title">Composition with Red, Blue and Yellow, after Mondrian</title>
-  <desc id="desc">A painting in a pale wooden strip frame, hanging on a deep grey gallery wall under a brass picture lamp that throws a soft fan of warm light, with a small pinned label card below. A large red square at the upper right, a smaller blue square at the lower left and a small yellow rectangle at the lower right are divided by black bars on off-white.</desc>
+  <desc id="desc">A painting in a pale wooden strip frame, hanging on a deep grey gallery wall under a domed brass picture lamp that throws a soft fan of warm light, with a small pinned label card below. A large red square at the upper right, a smaller blue square at the lower left and a small yellow rectangle at the lower right are divided by black bars on off-white.</desc>
   <defs>
     <clipPath id="canvas">
       <rect width="400" height="400"/>
@@ -117,8 +117,11 @@
     <filter id="card-shadow" x="-10%" y="-30%" width="120%" height="160%">
       <feGaussianBlur stdDeviation="3.5"/>
     </filter>
-    <filter id="lamp-shadow" filterUnits="userSpaceOnUse" x="90" y="-50" width="220" height="80">
+    <filter id="lamp-shadow" filterUnits="userSpaceOnUse" x="90" y="-60" width="220" height="100">
       <feGaussianBlur stdDeviation="4"/>
+    </filter>
+    <filter id="glow" filterUnits="userSpaceOnUse" x="110" y="-50" width="180" height="50">
+      <feGaussianBlur stdDeviation="2.4"/>
     </filter>
     <filter id="beam-soft" filterUnits="userSpaceOnUse" x="-80" y="-84" width="560" height="640">
       <feGaussianBlur stdDeviation="14"/>
@@ -152,8 +155,13 @@
     <!-- Deep warm-grey gallery wall, so the pale frame and whites stand out -->
     <radialGradient id="wall" gradientUnits="userSpaceOnUse" cx="200" cy="100" r="460">
       <stop offset="0" stop-color="#a39d92"/>
-      <stop offset="0.5" stop-color="#736f68"/>
-      <stop offset="1" stop-color="#353331"/>
+      <stop offset="0.5" stop-color="#716d66"/>
+      <stop offset="1" stop-color="#302e2d"/>
+    </radialGradient>
+    <!-- Corners of the room falling into shade -->
+    <radialGradient id="vignette" gradientUnits="userSpaceOnUse" cx="200" cy="200" r="430">
+      <stop offset="0.55" stop-color="#0d0c0b" stop-opacity="0"/>
+      <stop offset="1" stop-color="#0d0c0b" stop-opacity="0.38"/>
     </radialGradient>
     <!-- Warm pool thrown by the picture lamp -->
     <radialGradient id="lamp">
@@ -175,10 +183,10 @@
     </linearGradient>
     <!-- Darkening toward the turned-away ends of the hood -->
     <linearGradient id="hood-ends" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0" stop-color="#2e2008" stop-opacity="0.45"/>
+      <stop offset="0" stop-color="#2e2008" stop-opacity="0.55"/>
       <stop offset="0.2" stop-color="#2e2008" stop-opacity="0"/>
       <stop offset="0.75" stop-color="#2e2008" stop-opacity="0"/>
-      <stop offset="1" stop-color="#2e2008" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#2e2008" stop-opacity="0.65"/>
     </linearGradient>
     <!-- Upright brass rod, lit from the left -->
     <linearGradient id="stem" x1="0" y1="0" x2="1" y2="0">
@@ -186,10 +194,16 @@
       <stop offset="0.35" stop-color="#e8d08a"/>
       <stop offset="1" stop-color="#513c16"/>
     </linearGradient>
+    <!-- Domed head of a brass pin -->
+    <radialGradient id="pin" cx="0.35" cy="0.3" r="0.75">
+      <stop offset="0" stop-color="#fff3c4"/>
+      <stop offset="0.45" stop-color="#c3a153"/>
+      <stop offset="1" stop-color="#543f18"/>
+    </radialGradient>
     <!-- Old varnish, a little warmer toward the edges -->
     <radialGradient id="varnish" cx="0.5" cy="0.5" r="0.72">
       <stop offset="0.45" stop-color="#b89a55" stop-opacity="0"/>
-      <stop offset="1" stop-color="#b89a55" stop-opacity="0.16"/>
+      <stop offset="1" stop-color="#b89a55" stop-opacity="0.13"/>
     </radialGradient>
   </defs>
 
@@ -201,7 +215,8 @@
     <path d="M138,-30 H262 C345,10 425,150 456,380 H-56 C-25,150 55,10 138,-30 Z" fill="url(#beam)" filter="url(#beam-soft)"/>
     <ellipse cx="200" cy="-12" rx="150" ry="44" fill="url(#lamp)"/>
     <!-- Light escaping upward from the back of the hood -->
-    <ellipse cx="200" cy="-46" rx="74" ry="12" fill="url(#lamp)" opacity="0.7"/>
+    <ellipse cx="200" cy="-47" rx="74" ry="12" fill="url(#lamp)" opacity="0.7"/>
+    <rect x="-80" y="-84" width="560" height="640" fill="url(#vignette)"/>
     <rect x="-80" y="-84" width="560" height="640" filter="url(#grain)" opacity="0.2" style="mix-blend-mode:soft-light"/>
   </g>
   <!-- Shadows of the hung frame: broad, directional and contact -->
@@ -279,14 +294,14 @@
   <g transform="translate(28 28) scale(0.86)">
     <g clip-path="url(#canvas)" style="isolation:isolate">
       <!-- Off-white ground, with slightly different whites in each plane -->
-      <rect width="400" height="400" fill="#ebeae2"/>
-      <path fill="#e4e5df" d="M0,0 H93 V133 H0 Z"/>
-      <path fill="#efede3" d="M93,303 H373 V400 H93 Z"/>
-      <path fill="#e9e8df" d="M0,133 H93 V303 H0 Z"/>
+      <rect width="400" height="400" fill="#eeede5"/>
+      <path fill="#e5e7e2" d="M0,0 H93 V133 H0 Z"/>
+      <path fill="#f2efe4" d="M93,303 H373 V400 H93 Z"/>
+      <path fill="#ebeae1" d="M0,133 H93 V303 H0 Z"/>
       <!-- Colour planes: edges run under the bars to avoid seams -->
-      <path fill="#d9291a" d="M93,0 H400 V303 H93 Z"/>
-      <path fill="#164a91" d="M0,303 H93 V400 H0 Z"/>
-      <path fill="#f2c80f" d="M373,355 H400 V400 H373 Z"/>
+      <path fill="#dd2a18" d="M93,0 H400 V303 H93 Z"/>
+      <path fill="#154b97" d="M0,303 H93 V400 H0 Z"/>
+      <path fill="#f6cb0c" d="M373,355 H400 V400 H373 Z"/>
       <g fill="url(#glaze)">
         <rect x="93" y="0" width="307" height="303"/>
         <rect x="0" y="303" width="93" height="97"/>
@@ -304,11 +319,11 @@
         <rect x="373" y="303" width="27" height="97" filter="url(#brush-down)"/>
       </g>
       <!-- Craquelure, strongest in the pale planes and barely there in the colours -->
-      <g pointer-events="none" opacity="0.2">
+      <g pointer-events="none" opacity="0.17">
         <rect x="0" y="0" width="93" height="303" filter="url(#cracks)"/>
         <rect x="93" y="303" width="280" height="97" filter="url(#cracks)"/>
       </g>
-      <rect x="93" width="307" height="303" filter="url(#cracks)" opacity="0.08" pointer-events="none"/>
+      <rect x="93" width="307" height="303" filter="url(#cracks)" opacity="0.07" pointer-events="none"/>
       <!-- Grid, standing very slightly proud of the colour planes -->
       <g filter="url(#hand)">
         <!-- A soft build-up of paint where each plane meets the black -->
@@ -347,43 +362,53 @@
   <!-- The top edge of the frame, nearest the lamp, catches the most light -->
   <ellipse cx="200" cy="1" rx="130" ry="1.6" fill="url(#lamp)" pointer-events="none"/>
 
-  <!-- Brass picture lamp, its stems rising from behind the frame -->
-  <g fill="#15130f" opacity="0.34" filter="url(#lamp-shadow)">
-    <rect x="132" y="-18" width="136" height="12" rx="6"/>
-    <path d="M169,-8 H173 V0 H169 Z M227,-8 H231 V0 H227 Z"/>
+  <!-- Brass picture lamp, its curved arms rising from behind the frame -->
+  <g opacity="0.34" filter="url(#lamp-shadow)">
+    <path fill="#15130f" d="M132,-8 C132,-18 142,-22 154,-22 H246 C258,-22 268,-18 268,-8 V-5 H132 Z"/>
+    <path fill="none" stroke="#15130f" stroke-width="4" d="M171,0 V-10 M229,0 V-10"/>
   </g>
-  <g fill="url(#stem)">
-    <rect x="170" y="-34" width="3.4" height="34"/>
-    <rect x="226.6" y="-34" width="3.4" height="34"/>
+  <!-- Swan-neck arms -->
+  <g fill="none" stroke-linecap="round">
+    <path stroke="#5b441a" stroke-width="3.6" d="M171.7,-1 C171.7,-14 180,-16 180,-33 M228.3,-1 C228.3,-14 220,-16 220,-33"/>
+    <path stroke="#d9bd70" stroke-width="1.2" d="M171.2,-2 C171.2,-14 179.5,-16 179.5,-33 M227.8,-2 C227.8,-14 219.5,-16 219.5,-33"/>
   </g>
   <g fill="url(#brass)">
     <rect x="166" y="-3.5" width="11.4" height="3.5" rx="1.2"/>
     <rect x="222.6" y="-3.5" width="11.4" height="3.5" rx="1.2"/>
   </g>
-  <ellipse cx="200" cy="-27" rx="82" ry="9" fill="url(#lamp)"/>
-  <rect x="132" y="-41" width="136" height="13" rx="4" fill="url(#brass)"/>
-  <rect x="132" y="-41" width="136" height="13" rx="4" fill="url(#hood-ends)"/>
-  <!-- Turned end caps and their finials -->
-  <g fill="url(#brass)">
-    <rect x="130" y="-42" width="8" height="15" rx="2.5"/>
-    <rect x="262" y="-42" width="8" height="15" rx="2.5"/>
-    <circle cx="129" cy="-34.5" r="2.2"/>
-    <circle cx="271" cy="-34.5" r="2.2"/>
+  <!-- Warm glow from the open underside -->
+  <rect x="140" y="-30" width="120" height="7" rx="3.5" fill="#ffe3a3" opacity="0.75" filter="url(#glow)"/>
+  <!-- Half-round hood -->
+  <path fill="url(#brass)" d="M134,-29 C134,-39 143,-44 156,-44 H244 C257,-44 266,-39 266,-29 Z"/>
+  <path fill="url(#hood-ends)" d="M134,-29 C134,-39 143,-44 156,-44 H244 C257,-44 266,-39 266,-29 Z"/>
+  <!-- Rolled lower lip and the lit slot beneath it -->
+  <rect x="132.5" y="-30.5" width="135" height="3" rx="1.5" fill="url(#brass)"/>
+  <rect x="142" y="-27.8" width="116" height="1.8" rx="0.9" fill="#fff7df"/>
+  <ellipse cx="200" cy="-25" rx="70" ry="5" fill="url(#lamp)"/>
+  <!-- Turned finials -->
+  <g fill="url(#pin)">
+    <circle cx="132" cy="-29" r="2.6"/>
+    <circle cx="268" cy="-29" r="2.6"/>
   </g>
-  <path stroke="#4d3916" stroke-opacity="0.8" stroke-width="0.8" d="M138.4,-41 V-28 M261.6,-41 V-28"/>
+  <path fill="none" stroke="#4d3916" stroke-opacity="0.7" stroke-width="0.8" d="M146,-30.5 C146,-38 151,-43 159,-44 M254,-30.5 C254,-38 249,-43 241,-44"/>
   <!-- Glints on the polished hood -->
-  <path stroke="#fffbe8" stroke-linecap="round" stroke-width="1" opacity="0.85" d="M152,-37.2 H181 M186,-37.2 H190"/>
-  <rect x="142" y="-28.6" width="116" height="1.8" rx="0.9" fill="#fff7df"/>
-  <ellipse cx="200" cy="-26" rx="66" ry="4" fill="url(#lamp)"/>
+  <path fill="none" stroke="#fffbe8" stroke-linecap="round" stroke-width="1" opacity="0.85" d="M156,-40.5 H185 M190,-40.5 H194"/>
 
   <!-- Gallery label, centred under the painting and held by two small brass pins -->
   <rect x="84" y="443" width="236" height="76" fill="#15130f" opacity="0.3" filter="url(#card-shadow)"/>
   <rect x="81" y="439" width="240" height="75" fill="#15130f" opacity="0.34" filter="url(#contact)"/>
-  <rect x="80" y="437" width="240" height="76" rx="0.8" fill="#f1efe8"/>
-  <rect x="80" y="437" width="240" height="76" rx="0.8" fill="url(#light)"/>
-  <g fill="url(#brass)">
-    <circle cx="86" cy="443" r="1.9"/>
-    <circle cx="314" cy="443" r="1.9"/>
+  <g style="isolation:isolate">
+    <rect x="80" y="437" width="240" height="76" rx="0.8" fill="#f1efe8"/>
+    <rect x="80" y="437" width="240" height="76" filter="url(#grain)" opacity="0.18" style="mix-blend-mode:soft-light"/>
+    <rect x="80" y="437" width="240" height="76" rx="0.8" fill="url(#light)"/>
+  </g>
+  <g fill="#2b271e" opacity="0.35">
+    <circle cx="87" cy="444.4" r="2.2"/>
+    <circle cx="315" cy="444.4" r="2.2"/>
+  </g>
+  <g fill="url(#pin)">
+    <circle cx="86" cy="443" r="2.2"/>
+    <circle cx="314" cy="443" r="2.2"/>
   </g>
   <g font-family="Helvetica Neue, Helvetica, Arial, sans-serif" text-anchor="middle" text-rendering="geometricPrecision">
     <text x="200" y="455" font-size="10.5" font-weight="bold" font-style="italic" fill="#24221e" textLength="210" lengthAdjust="spacingAndGlyphs">Composition with Red, Blue and Yellow</text>
