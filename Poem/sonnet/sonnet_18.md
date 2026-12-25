@@ -56,14 +56,16 @@ Should I compare you to a summer’s day? You are lovelier and gentler than that
 | 11 | *shade* | shadow; the realm of the dead, perhaps echoing the “shadow of death” in Psalm 23 |
 | 12 | *lines* | lines of verse; possibly also lines of descent or the threads of life |
 | 12 | *to time thou grow’st* | you are grafted onto time and become inseparable from it |
+| 14 | *this* | this poem |
 
 ## Things to Notice
 
-- **A question that answers itself.** The speaker asks permission to make a comparison, then spends the poem showing why it won’t do.
+- **A question that answers itself.** The speaker asks whether to make a comparison, then spends the poem showing why it won’t do.
 - **Summer changes owners.** It begins as an outside standard that the beloved surpasses. By line 9 it belongs to the beloved: “*thy* eternal summer.”
-- **The sky gets a face, and so does Death.** The sun has an “eye” and a “complexion,” and Death can “brag.” Imagined as a person, Death becomes a rival who can be beaten.
+- **Faces for the sky and for Death.** The sun has an “eye” and a “complexion,” and Death can “brag.” Imagined as a person, Death becomes a rival who can be beaten.
 - **The language of property.** “Lease,” “date,” “possession” and “ow’st” treat beauty as something held for a term. Summer’s lease runs out; the beloved’s never does.
 - **Piling up, then pushing back.** “And” opens lines 4, 6 and 7, heaping one loss on another. “But” halts the slide, and two uses of “Nor” hold it off.
+- **“Eternal,” twice.** The beloved’s “eternal summer” (line 9) depends on the poet’s “eternal lines” (line 12).
 - **Eyes above and below.** The fickle “eye of heaven” in line 5 gives way to the human “eyes” of line 13. The beloved’s survival now rests with readers.
 - **A locking couplet.** “So long” is repeated, “this” meets “this,” and the *l* sounds run from “long” to “lives” to “life.” Every word has just one syllable, so the largest claim is made in the simplest language. Even while boasting of its own power, the poem ends on “thee.”
 
