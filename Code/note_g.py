@@ -249,7 +249,7 @@ def non_negative_int(text: str) -> int:
 def main(argv: Sequence[str] | None = None) -> None:
     """Print Note G values with Ada's subscript and the modern subscript.
 
-    With no argument, argv is taken from sys.argv.
+    If argv is None, arguments are read from sys.argv.
 
     >>> main(["3"])
     Ada B_1 = standard B_2 = 1/6  (~0.166667)
