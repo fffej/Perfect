@@ -116,13 +116,17 @@ def make_moon(rng: random.Random | None = None) -> Moon:
     always produces the same moon.
     """
     rng = _resolve_rng(rng)
-    name = _make_name(rng)
-    mood = rng.choice(MOODS)
-    size = rng.randint(MIN_SIZE, MAX_SIZE)
-    return Moon(name=name, mood=mood, size=size)
+    return Moon(
+        name=_make_name(rng),
+        mood=rng.choice(MOODS),
+        size=rng.randint(MIN_SIZE, MAX_SIZE),
+    )
 
 
-def make_moons(count: int = DEFAULT_COUNT, rng: random.Random | None = None) -> list[Moon]:
+def make_moons(
+    count: int = DEFAULT_COUNT,
+    rng: random.Random | None = None,
+) -> list[Moon]:
     """Return a list of `count` randomly generated Moons."""
     number = _require_int(count, "count", low=0)
     rng = _resolve_rng(rng)
@@ -139,7 +143,10 @@ def main(
     rng: random.Random | None = None,
     out: TextIO | None = None,
 ) -> None:
-    """Write `count` random moons to `out` (default: stdout), separated by blank lines."""
+    """Write `count` random moons to `out` (default: stdout), separated by blank lines.
+
+    Writes nothing when `count` is 0.
+    """
     moons = make_moons(count, rng)
     if moons:
         print(format_moons(moons), file=out)
