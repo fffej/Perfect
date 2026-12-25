@@ -2,6 +2,8 @@
 
 Note G is one of the notes appended to Lovelace's translation of Menabrea's memoir on the Analytical Engine. It gives a program for computing Bernoulli numbers, using subscripts shifted relative to the modern convention: Note G's B_1, B_3, B_5, ... are the modern B_2, B_4, B_6, ...
 
+The sign convention is B_1 = -1/2, so the odd-indexed modern values B_3, B_5, ... are zero and are never computed.
+
 All arithmetic uses exact rational numbers (fractions.Fraction), so the results have no floating-point error.
 
 Usage:
@@ -62,7 +64,14 @@ def _next_bernoulli(m: int, values: Sequence[Fraction]) -> Fraction:
     Fraction(-1, 2)
     >>> _next_bernoulli(2, [Fraction(1), Fraction(-1, 2)])
     Fraction(1, 6)
+    >>> _next_bernoulli(0, [Fraction(1)])
+    Traceback (most recent call last):
+    ...
+    ValueError: m must be at least 1
     """
+    if m < 1:
+        raise ValueError("m must be at least 1")
+
     total = sum(
         (
             comb(m + 1, j) * values[j]
@@ -165,6 +174,8 @@ def _format_decimal(value: Fraction, digits: int = DEFAULT_DIGITS) -> str:
     '3.143'
     >>> _format_decimal(Fraction(1, 4), 1)
     '0.3'
+    >>> _format_decimal(Fraction(-1, 4), 1)
+    '-0.3'
     >>> _format_decimal(Fraction(1, 20), 1)
     '0.1'
     >>> _format_decimal(Fraction(-1, 20), 1)
@@ -261,7 +272,7 @@ def non_negative_int(text: str) -> int:
 def main(argv: Sequence[str] | None = None) -> None:
     """Print Note G values with Ada's subscript and the modern subscript.
 
-    If argv is None, arguments are read from sys.argv.
+    If argv is None, arguments are read from sys.argv. Output goes to stdout.
 
     >>> main(["3"])
     Ada B_1 = standard B_2 = 1/6  (~0.166667)
