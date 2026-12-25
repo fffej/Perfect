@@ -53,9 +53,9 @@ static void duff_copy(short *restrict to, const short *restrict from,
     size_t passes = (count - 1) / 8 + 1;
 
     /* The first pass enters partway through the loop and copies count % 8
-     * elements, or eight if that is zero. Later passes start at the top, where
-     * the case labels have no effect. For example, a count of 20 enters at
-     * case 4 and makes three passes, copying 4 + 8 + 8 elements. */
+     * elements, or all eight if the remainder is zero. Later passes start at
+     * the top, where the case labels have no effect. For example, a count of 20
+     * enters at case 4 and makes three passes, copying 4 + 8 + 8 elements. */
     switch (count % 8) {
     case 0: do { *to++ = *from++; FALLTHROUGH;
     case 7:      *to++ = *from++; FALLTHROUGH;
