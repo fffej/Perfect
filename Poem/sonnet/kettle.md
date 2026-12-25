@@ -7,7 +7,7 @@ and rocked its heels against the heat.
 
 Its breath went climbing up the pane
 and hid the dark, the beaded rain.
-I dunked the teabag, watched it bloom
+I drowned the teabag, watched it bloom
 from amber into saddle brown,
-then, hugging the one warm thing in the room,
+then, hugging all that warmed the room,
 blew once, and drank the morning down.
