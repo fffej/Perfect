@@ -75,6 +75,7 @@ def _bernoulli_numbers() -> Iterator[Fraction]:
         # used here is the correct one.
         a0 = Fraction(-(2 * n - 1), 2 * (2 * n + 1))
 
+        # There are n-1 coefficients, one for each earlier number.
         known_terms = (a * b for a, b in zip(_coefficients(n), earlier))
 
         # B(2n-1) has a coefficient of 1, so it is what balances the sum.
@@ -162,7 +163,7 @@ def main(argv: Sequence[str] | None = None) -> None:
     """
     parser = argparse.ArgumentParser(
         description=__doc__,
-        epilog="example: pass 7 to print B1 through B13",
+        epilog="example: %(prog)s 7  (prints B1 through B13)",
         # Keep the line breaks and paragraphs of the module docstring.
         formatter_class=argparse.RawDescriptionHelpFormatter,
     )
