@@ -85,8 +85,7 @@ static bool check_length(size_t len)
     assert(len <= MAX_LEN);
 
     /* An exact-size allocation lets a sanitizer catch out-of-bounds reads.
-     * An empty copy has no source data, so `source` stays null, which also
-     * checks that duff_copy does not use it. */
+     * An empty copy has no source data, so `source` stays null. */
     short *source = NULL;
     if (len > 0) {
         source = malloc(len * sizeof *source);
@@ -124,7 +123,7 @@ static bool check_length(size_t len)
 
 int main(void)
 {
-    /* An empty copy must also accept a null destination. */
+    /* An empty copy must also accept null pointers for both arguments. */
     duff_copy(NULL, NULL, 0);
 
     /* Keep going after a failure to show which lengths are affected. */
