@@ -2,16 +2,19 @@ from __future__ import annotations
 
 import argparse
 import random
+from dataclasses import dataclass
+from typing import Final
 
 __all__ = ["Moon", "make_moon", "make_moons", "main"]
 
-STARTS = ("Vel", "Or", "Ka", "Mun", "Ith", "Bo")
-ENDS = ("ara", "ix", "o", "une", "eth", "py")
-MOODS = ("shy", "loud", "sleepy", "suspicious", "hopeful")
-MIN_SIZE = 1
-MAX_SIZE = 9
+STARTS: Final = ("Vel", "Or", "Ka", "Mun", "Ith", "Bo")
+ENDS: Final = ("ara", "ix", "o", "une", "eth", "py")
+MOODS: Final = ("shy", "loud", "sleepy", "suspicious", "hopeful")
+MIN_SIZE: Final = 1
+MAX_SIZE: Final = 9
+DEFAULT_COUNT: Final = 5
 
-_DEFAULT_RNG = random.Random()
+_DEFAULT_RNG: Final = random.Random()
 
 
 @dataclass(frozen=True)
@@ -23,6 +26,8 @@ class Moon:
     def __post_init__(self) -> None:
         if self.mood not in MOODS:
             raise ValueError(f"mood must be one of {MOODS}, got {self.mood!r}")
+        if isinstance(self.size, bool) or not isinstance(self.size, int):
+            raise TypeError(f"size must be an int, got {type(self.size).__name__}")
         if not MIN_SIZE <= self.size <= MAX_SIZE:
             raise ValueError(
                 f"size must be between {MIN_SIZE} and {MAX_SIZE}, got {self.size}"
@@ -52,16 +57,26 @@ def make_moons(count: int, rng: random.Random | None = None) -> list[Moon]:
     return [make_moon(rng) for _ in range(count)]
 
 
-def main(count: int = 5, rng: random.Random | None = None) -> None:
+def main(count: int = DEFAULT_COUNT, rng: random.Random | None = None) -> None:
     """Print `count` random moons."""
     for moon in make_moons(count, rng):
         print(moon.render())
 
 
+def _non_negative_int(value: str) -> int:
+    try:
+        number = int(value)
+    except ValueError:
+        raise argparse.ArgumentTypeError(f"invalid int value: {value!r}") from None
+    if number < 0:
+        raise argparse.ArgumentTypeError(f"must be non-negative, got {number}")
+    return number
+
+
 def _cli(argv: list[str] | None = None) -> None:
     parser = argparse.ArgumentParser(description="Print random moons.")
     parser.add_argument(
-        "-n", "--count", type=int, default=5,
+        "-n", "--count", type=_non_negative_int, default=DEFAULT_COUNT,
         help="number of moons to print (default: %(default)s)",
     )
     parser.add_argument(
@@ -69,8 +84,6 @@ def _cli(argv: list[str] | None = None) -> None:
         help="seed for reproducible output",
     )
     args = parser.parse_args(argv)
-    if args.count < 0:
-        parser.error(f"count must be non-negative, got {args.count}")
     rng = random.Random(args.seed) if args.seed is not None else None
     main(args.count, rng)
 
