@@ -4,22 +4,22 @@
  * duff_copy(to, from, count) copies `count` shorts from `from` to `to`, unrolled
  * UNROLL ways. A switch on count % UNROLL jumps into the middle of a do-while
  * loop. The first pass copies the remainder, or a full UNROLL when the remainder
- * is zero. Every later pass copies a full UNROLL. The source and destination
- * must not overlap, as the `restrict` qualifiers promise.
+ * is zero. Every later pass copies a full UNROLL. Source and destination must
+ * not overlap, as the `restrict` qualifiers promise.
  *
  * The test runs every count in [0, MAX_LEN] from every source offset in
  * [0, UNROLL) to every destination offset in [0, UNROLL): TOTAL_CASES cases.
- * Each case checks three things:
+ * Each case checks two things:
  *
  *   - Destination: the copy lands in a heap buffer surrounded by sentinel
- *     shorts. The copied range must match the source, and every other slot
- *     must still hold SENTINEL, so a stray write anywhere is caught.
- *   - Source: each source is its own heap block of soff + n shorts (at least
- *     one, see run_case). An overread runs past the block, and
- *     AddressSanitizer reports it. Value checks cannot see overreads, so the
- *     source is also re-checked after the copy to catch writes into it.
- *   - Values: source values are all distinct, so copying from the wrong place
- *     fails.
+ *     shorts. The copied range must hold the expected values, and every other
+ *     slot must still hold SENTINEL, so a stray write anywhere is caught.
+ *   - Source: the source is its own heap block of exactly soff + n shorts (at
+ *     least one). An overread runs past the block, which AddressSanitizer
+ *     reports. Value checks cannot see overreads, so the source is also
+ *     re-checked after the copy to catch writes into it.
+ *
+ * Source values are all distinct, so copying from the wrong place fails.
  *
  * An empty copy reads nothing, so its source pointer is one past the end of
  * its block. Any read through that pointer is out of bounds.
@@ -34,6 +34,7 @@
  */
 #include <assert.h>
 #include <limits.h>
+#include <stdarg.h>
 #include <stdbool.h>
 #include <stddef.h>
 #include <stdio.h>
@@ -122,6 +123,17 @@ static_assert(CLOBBER != SENTINEL,
 #  define HAVE_ASAN 0
 #endif
 
+/* Prints a message to stderr and exits. Used for internal errors and for
+ * running out of memory, which say nothing about the copy under test. */
+static _Noreturn void fatal(const char *fmt, ...)
+{
+    va_list ap;
+    va_start(ap, fmt);
+    vfprintf(stderr, fmt, ap);
+    va_end(ap);
+    exit(EXIT_FAILURE);
+}
+
 /* One test case: copy n shorts from source offset soff to destination offset doff. */
 typedef struct {
     size_t soff;
@@ -152,10 +164,8 @@ typedef struct {
  * explicit check rather than assert(), so it holds under NDEBUG too. */
 static short source_value(size_t i)
 {
-    if (i >= SRC_LIMIT) {
-        fprintf(stderr, "internal error: source index %zu out of range\n", i);
-        exit(EXIT_FAILURE);
-    }
+    if (i >= SRC_LIMIT)
+        fatal("internal error: source index %zu out of range\n", i);
     return (short)(SRC_STEP * (int)i + SRC_OFFSET);
 }
 
@@ -380,12 +390,8 @@ static bool run_case(const copy_case *c, copy_fn copy, char *why)
     short *src_mem = malloc(src_alloc * sizeof *src_mem);
     short *buf     = malloc(BUF_LEN * sizeof *buf);
 
-    /* Running out of memory says nothing about the copy, so stop the run
-     * rather than count it as a rejection. */
-    if (src_mem == NULL || buf == NULL) {
-        fprintf(stderr, "out of memory\n");
-        exit(EXIT_FAILURE);
-    }
+    if (src_mem == NULL || buf == NULL)
+        fatal("out of memory\n");
 
     for (size_t i = 0; i < src_alloc; i++)
         src_mem[i] = (i < src_len) ? source_value(i) : SENTINEL;
@@ -451,11 +457,8 @@ static suite_result run_suite(const char *name, copy_fn copy, reject_pred should
     }
 
     /* Catches an edit to the loop bounds that would silently change coverage. */
-    if (total != TOTAL_CASES) {
-        fprintf(stderr, "internal error: ran %zu cases, expected %zu\n",
-                total, TOTAL_CASES);
-        exit(EXIT_FAILURE);
-    }
+    if (total != TOTAL_CASES)
+        fatal("internal error: ran %zu cases, expected %zu\n", total, TOTAL_CASES);
 
     if (result.mismatches > MAX_REPORTS)
         fprintf(stderr, "%s: (%zu further mismatches not shown)\n",
