@@ -96,6 +96,20 @@
       <stop offset="0.45" stop-color="#1a4675"/>
       <stop offset="1" stop-color="#0a203b"/>
     </linearGradient>
+    <linearGradient id="swell" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3a719b"/>
+      <stop offset="1" stop-color="#1c4670"/>
+    </linearGradient>
+    <linearGradient id="fore" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1d4a73"/>
+      <stop offset="1" stop-color="#091d35"/>
+    </linearGradient>
+    <!-- Foam, cooling to a pale blue-grey where it turns under -->
+    <linearGradient id="foam" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fffaea"/>
+      <stop offset="0.6" stop-color="#f5f0df"/>
+      <stop offset="1" stop-color="#d5dfdc"/>
+    </linearGradient>
     <linearGradient id="fuji" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0" stop-color="#162c48"/>
       <stop offset="1" stop-color="#4a7094"/>
@@ -103,6 +117,8 @@
     <clipPath id="frame"><rect width="400" height="280"/></clipPath>
     <path id="wave-shape" d="M0,280 L0,112 C25,58 78,18 140,20 C188,21 224,48 230,94 C210,68 172,60 147,79 C113,105 116,160 158,195 C198,229 270,232 330,218 C360,210 385,214 400,222 L400,280 Z"/>
     <clipPath id="wave-clip"><use href="#wave-shape"/></clipPath>
+    <path id="far-shape" d="M110,230 C155,222 195,236 240,224 C285,212 312,218 345,190 C365,174 385,170 404,176 L404,284 L110,284 Z"/>
+    <clipPath id="far-clip"><use href="#far-shape"/></clipPath>
     <path id="crest-shape" d="M0,112 C25,58 78,18 140,20 C188,21 224,48 230,94 C218,82 209,76 199,74 Q196,62 186,69 Q180,54 168,63 Q158,47 145,58 Q130,42 118,57 Q100,47 91,68 Q72,63 67,85 Q48,85 45,108 Q27,108 25,130 Q10,132 0,148 Z"/>
     <path id="swell-foam" d="M42,234 C57,227 68,218 80,210 Q92,200 102,208 C113,218 122,229 132,238 Q122,232 118,240 Q116,225 108,232 Q105,216 97,226 Q92,212 85,227 Q79,218 72,233 Q66,226 60,236 Q52,229 42,234 Z"/>
     <!-- Slight unevenness, like lines cut by hand into a woodblock -->
@@ -155,6 +171,7 @@
       <path d="M-6.8,-7 Q-4,-10 -1.3,-7.4" stroke="#173a63" stroke-width="1.1" fill="none"/>
       <path d="M-4,-9 q1,-2 3,-1" stroke="#1d1a16" stroke-width="0.9" fill="none" stroke-linecap="round"/>
       <path d="M-4,-2 Q-7,0 -9,1" stroke="#e8c9a0" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+      <circle cx="-8.8" cy="0.8" r="1" fill="#e8c9a0" stroke="#173a63" stroke-width="0.4"/>
     </g>
     <!-- A companion who has ducked right down, showing only the crown of his head -->
     <g id="rower-duck">
@@ -192,7 +209,8 @@
 
     <!-- Far swell -->
     <g filter="url(#carve)">
-      <path d="M110,230 C155,222 195,236 240,224 C285,212 312,218 345,190 C365,174 385,170 404,176 L404,284 L110,284 Z" fill="#2b5e89" stroke="#10304f" stroke-width="0.9"/>
+      <use href="#far-shape" fill="url(#swell)" stroke="#10304f" stroke-width="0.9"/>
+      <rect x="100" y="160" width="310" height="120" filter="url(#mottle)" clip-path="url(#far-clip)" opacity="0.4"/>
       <g fill="none" stroke="#173a63" stroke-width="3" stroke-linecap="round">
         <path d="M318,226 C346,214 362,192 396,188"/>
         <path d="M338,234 C360,224 375,206 400,203"/>
@@ -203,7 +221,7 @@
         <path d="M226,232 C250,229 270,224 290,224"/>
         <path d="M184,235 q8,-3 16,0 M206,241 q10,-4 20,0 M258,233 q8,-3 16,0"/>
       </g>
-      <path d="M308,216 C332,204 345,180 368,173 C382,169 393,172 404,177 L404,190 Q394,184 390,190 Q386,180 378,188 Q374,180 366,190 Q360,186 355,198 Q346,194 342,206 Q332,202 328,213 Q318,208 308,216 Z" fill="#f7f1df" stroke="#173a63" stroke-width="0.8" stroke-linejoin="round"/>
+      <path d="M308,216 C332,204 345,180 368,173 C382,169 393,172 404,177 L404,190 Q394,184 390,190 Q386,180 378,188 Q374,180 366,190 Q360,186 355,198 Q346,194 342,206 Q332,202 328,213 Q318,208 308,216 Z" fill="url(#foam)" stroke="#173a63" stroke-width="0.8" stroke-linejoin="round"/>
       <use href="#claw" transform="translate(330,201) rotate(-46) scale(0.22)"/>
       <use href="#claw-long" transform="translate(348,188) rotate(-42) scale(0.3)"/>
       <use href="#claw" transform="translate(367,176) rotate(-28) scale(0.45)"/>
@@ -293,10 +311,17 @@
         </g>
         <!-- Foam crest, with a shadow under its scalloped edge -->
         <use href="#crest-shape" transform="translate(1.5,4)" fill="#061a30" opacity="0.45" clip-path="url(#wave-clip)"/>
-        <use href="#crest-shape" fill="#f7f1df" stroke="#173a63" stroke-width="1" stroke-linejoin="round"/>
+        <use href="#crest-shape" fill="url(#foam)" stroke="#173a63" stroke-width="1" stroke-linejoin="round"/>
+        <!-- Foam dripping from each scallop of the crest -->
+        <g fill="none" stroke="#f7f1df" stroke-linecap="round" clip-path="url(#wave-clip)">
+          <path d="M25,131 q-4,6 -5,13 M45,109 q-5,6 -6,13 M67,86 q-6,5 -9,12 M91,69 q-7,4 -11,10 M118,58 q-7,3 -12,8 M145,59 q-6,2 -10,6" stroke-width="1.2"/>
+          <path d="M18,149 h0.1 M37,127 h0.1 M55,103 h0.1 M76,83 h0.1 M102,69 h0.1 M131,68 h0.1" stroke-width="2"/>
+        </g>
         <!-- Shading lines inside the foam -->
         <path d="M12,112 C34,70 80,34 138,31 M40,92 C62,62 96,44 134,43 M132,28 C172,27 204,45 218,70" fill="none" stroke="#8fb4cf" stroke-width="1.5" stroke-linecap="round"/>
         <path d="M8,128 C20,96 40,74 62,62 M70,70 C86,54 104,47 122,47 M150,37 C172,39 190,50 202,64" fill="none" stroke="#8fb4cf" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="0.1 6"/>
+        <!-- Little curls rolling within the foam -->
+        <path d="M17,122 q1,-8 7,-8 q5,2 1,5 M40,99 q2,-8 9,-7 q4,3 -1,5 M69,70 q4,-7 10,-5 q3,4 -2,5 M105,47 q5,-6 11,-3 q2,4 -3,4 M140,37 q6,-4 11,0 q1,4 -4,3 M174,45 q7,-2 10,4 q-1,4 -5,1 M201,65 q7,1 8,7 q-3,3 -5,-1" fill="none" stroke="#5f8db0" stroke-width="0.8" stroke-linecap="round"/>
         <!-- Lace-like gaps where blue shows through the foam -->
         <g fill="#2c6aa0">
           <ellipse cx="33" cy="99" rx="3" ry="1.4" transform="rotate(-52 33 99)"/>
@@ -439,7 +464,7 @@
     <!-- Foreground wave, peaked to echo Fuji -->
     <g class="heave">
       <g filter="url(#carve)">
-        <path d="M-4,252 C30,240 55,226 80,210 Q92,200 102,208 C125,232 145,252 175,257 C205,262 230,248 262,259 C300,272 350,250 404,239 L404,286 L-4,286 Z" fill="#12314f" stroke="#081c33" stroke-width="1.2"/>
+        <path d="M-4,252 C30,240 55,226 80,210 Q92,200 102,208 C125,232 145,252 175,257 C205,262 230,248 262,259 C300,272 350,250 404,239 L404,286 L-4,286 Z" fill="url(#fore)" stroke="#081c33" stroke-width="1.2"/>
         <g fill="none" stroke="#2d638f" stroke-width="3" stroke-linecap="round">
           <path d="M30,262 C58,250 78,232 90,218"/>
           <path d="M65,268 C82,252 92,238 96,224"/>
@@ -454,7 +479,7 @@
           <path d="M160,268 C142,262 130,252 120,240"/>
         </g>
         <use href="#swell-foam" transform="translate(0,3.5)" fill="#061a30" opacity="0.45"/>
-        <use href="#swell-foam" fill="#f7f1df" stroke="#173a63" stroke-width="0.8" stroke-linejoin="round"/>
+        <use href="#swell-foam" fill="url(#foam)" stroke="#173a63" stroke-width="0.8" stroke-linejoin="round"/>
         <path d="M64,229 C75,223 84,213 94,208 C105,213 112,222 120,229" fill="none" stroke="#8fb4cf" stroke-width="1.1" stroke-linecap="round"/>
         <use href="#claw" transform="translate(77,212) rotate(-38) scale(0.3)"/>
         <use href="#claw-long" transform="translate(91,204) rotate(-6) scale(0.3)"/>
