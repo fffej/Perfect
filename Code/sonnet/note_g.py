@@ -6,6 +6,7 @@ import argparse
 import os
 import sys
 from collections.abc import Iterator, Sequence
+from contextlib import contextmanager
 from fractions import Fraction
 from itertools import count, islice
 from math import comb
@@ -31,18 +32,9 @@ def note_g(how_many: int) -> list[Fraction]:
 
 
 def _bernoulli_numbers() -> Iterator[Fraction]:
-    """Yield B1, B3, B5, ... without end, each built from those before it."""
-    earlier: list[Fraction] = []
-    while True:
-        value = _next_bernoulli(earlier)
-        yield value
-        earlier.append(value)
+    """Yield B1, B3, B5, ... without end, each built from those before it.
 
-
-def _next_bernoulli(earlier: Sequence[Fraction]) -> Fraction:
-    """Return B(2n-1), given all of B1, B3, ..., B(2n-3).
-
-    Note G uses the relation
+    Note G finds B(2n-1) from the relation
 
         0 = A0 + A1*B1 + A3*B3 + ... + A(2n-3)*B(2n-3) + B(2n-1)
 
@@ -55,26 +47,23 @@ def _next_bernoulli(earlier: Sequence[Fraction]) -> Fraction:
     A3 = 2n(2n-1)(2n-2) / (2*3*4).
 
     Fractions keep the results exact, with no floating-point rounding.
-
-    >>> _next_bernoulli([])
-    Fraction(1, 6)
-    >>> _next_bernoulli([Fraction(1, 6)])
-    Fraction(-1, 30)
     """
-    n = len(earlier) + 1
+    earlier: list[Fraction] = []
+    for n in count(1):
+        # The published table gives the division in operation 4 (used to
+        # build A0) the wrong way round, often called the first published
+        # computer bug. This is the corrected order.
+        a0 = Fraction(-(2 * n - 1), 2 * (2 * n + 1))
 
-    # The published table gives the division in operation 4 (used to build A0)
-    # the wrong way round, often called the first published computer bug.
-    # This is the corrected order.
-    a0 = Fraction(-(2 * n - 1), 2 * (2 * n + 1))
+        known_terms = (
+            Fraction(comb(2 * n, k), k + 1) * b_k
+            for k, b_k in zip(count(1, 2), earlier)
+        )
 
-    known_terms = (
-        Fraction(comb(2 * n, k), k + 1) * b_k
-        for k, b_k in zip(count(1, 2), earlier)
-    )
-
-    # B(2n-1) has a coefficient of 1, so it is what balances the sum.
-    return -sum(known_terms, start=a0)
+        # B(2n-1) has a coefficient of 1, so it is what balances the sum.
+        value = -sum(known_terms, start=a0)
+        yield value
+        earlier.append(value)
 
 
 def _non_negative_int(text: str) -> int:
@@ -86,6 +75,25 @@ def _non_negative_int(text: str) -> int:
     if value < 0:
         raise argparse.ArgumentTypeError("must be non-negative")
     return value
+
+
+@contextmanager
+def _unlimited_int_digits() -> Iterator[None]:
+    """Temporarily lift Python's limit on converting large integers to text.
+
+    Large Bernoulli numbers can exceed the default limit. The setting applies
+    to the whole process, so the old value is restored afterwards.
+    """
+    if not hasattr(sys, "set_int_max_str_digits"):
+        yield  # This version of Python has no limit.
+        return
+
+    old_limit = sys.get_int_max_str_digits()
+    sys.set_int_max_str_digits(0)
+    try:
+        yield
+    finally:
+        sys.set_int_max_str_digits(old_limit)
 
 
 def main(argv: Sequence[str] | None = None) -> None:
@@ -110,21 +118,10 @@ def main(argv: Sequence[str] | None = None) -> None:
     )
     args = parser.parse_args(argv)
 
-    # Large Bernoulli numbers can exceed Python's default limit on the number
-    # of digits when converting an integer to text, so lift it while printing.
-    # The limit applies to the whole process, so restore it afterwards.
-    old_limit = None
-    if hasattr(sys, "set_int_max_str_digits"):
-        old_limit = sys.get_int_max_str_digits()
-        sys.set_int_max_str_digits(0)
-
-    try:
+    with _unlimited_int_digits():
         values = islice(_bernoulli_numbers(), args.count)
         for index, value in zip(count(1, 2), values):
             print(f"B{index} = {value}", flush=True)
-    finally:
-        if old_limit is not None:
-            sys.set_int_max_str_digits(old_limit)
 
 
 if __name__ == "__main__":
