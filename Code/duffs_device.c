@@ -21,15 +21,16 @@ enum {
     BUF_LEN = GUARD + MAX_LEN + GUARD
 };
 
-/* The case labels below are written for exactly UNROLL copies per pass. */
+/* The case labels in duff_copy() are written for exactly UNROLL copies per pass. */
 _Static_assert(UNROLL == 8, "duff_copy's case labels assume UNROLL == 8");
 
-/* Source values are 3*i - 50 for i in [0, MAX_LEN), so they lie in [SRC_MIN, SRC_MAX]. */
-#define SRC_MIN (-50)
-#define SRC_MAX (3 * (MAX_LEN - 1) - 50)
+/* Source value i is SRC_STEP * i + SRC_OFFSET, for i in [0, MAX_LEN). */
+#define SRC_STEP   3
+#define SRC_OFFSET (-50)
 
-/* Must fit in a short and lie outside the source range. */
+/* Must fit in a short and lie outside the range of source values. */
 #define SENTINEL ((short)12345)
+#define SRC_MAX  (SRC_STEP * (MAX_LEN - 1) + SRC_OFFSET)
 _Static_assert(SENTINEL > SRC_MAX, "SENTINEL must be outside the source range");
 
 static short source[MAX_LEN];
@@ -61,7 +62,7 @@ static void duff_copy(short *restrict to, const short *restrict from, size_t cou
 static void fill_source(void)
 {
     for (size_t i = 0; i < MAX_LEN; i++)
-        source[i] = (short)((int)i * 3 - 50);
+        source[i] = (short)((int)i * SRC_STEP + SRC_OFFSET);
 }
 
 /* Copies n shorts into the middle of a guarded buffer and returns the number
@@ -69,35 +70,34 @@ static void fill_source(void)
 static int check_copy(size_t n)
 {
     short buf[BUF_LEN];
-    short *to = buf + GUARD;
+    short *dst = buf + GUARD;
     int failures = 0;
 
     for (size_t i = 0; i < BUF_LEN; i++)
         buf[i] = SENTINEL;
 
-    duff_copy(to, source, n);
+    duff_copy(dst, source, n);
 
-    for (size_t i = 0; i < n; i++) {
-        if (to[i] != source[i]) {
-            fprintf(stderr, "count %zu: to[%zu] = %hd, expected %hd\n",
-                    n, i, to[i], source[i]);
-            failures++;
-        }
-    }
-
-    for (size_t i = 0; i < GUARD; i++) {
-        if (buf[i] != SENTINEL) {
-            fprintf(stderr, "count %zu: wrote before start at offset %zu\n",
-                    n, i);
-            failures++;
-        }
-    }
-
-    for (size_t i = GUARD + n; i < BUF_LEN; i++) {
-        if (buf[i] != SENTINEL) {
-            fprintf(stderr, "count %zu: wrote past end at offset %zu\n",
-                    n, i - GUARD - n);
-            failures++;
+    for (size_t i = 0; i < BUF_LEN; i++) {
+        if (i < GUARD) {
+            if (buf[i] != SENTINEL) {
+                fprintf(stderr, "count %zu: wrote before start at offset %zu\n",
+                        n, i);
+                failures++;
+            }
+        } else if (i < GUARD + n) {
+            size_t k = i - GUARD;
+            if (buf[i] != source[k]) {
+                fprintf(stderr, "count %zu: dst[%zu] = %hd, expected %hd\n",
+                        n, k, buf[i], source[k]);
+                failures++;
+            }
+        } else {
+            if (buf[i] != SENTINEL) {
+                fprintf(stderr, "count %zu: wrote past end at offset %zu\n",
+                        n, i - GUARD - n);
+                failures++;
+            }
         }
     }
 
