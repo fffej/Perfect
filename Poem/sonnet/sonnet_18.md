@@ -43,6 +43,7 @@ This is an English, or Shakespearean, sonnet: three quatrains and a couplet. Yet
 | Line | Word or phrase | Meaning |
 | ---: | :--- | :--- |
 | 1 | *thee* (also *thou*, *thy*) | familiar forms of “you” and “your,” which could express intimacy |
+| 1 | *a summer’s day* | a day in summer; possibly also the summer season as a whole |
 | 2 | *temperate* | mild; also self-controlled |
 | 3 | *May* | under the calendar England then used, May ran into what is now early June |
 | 4 | *lease*, *date* | a term of tenancy, and when it expires |
@@ -60,8 +61,9 @@ This is an English, or Shakespearean, sonnet: three quatrains and a couplet. Yet
 
 - **A question that answers itself.** The speaker asks whether to make a comparison, shows why it falls short, and builds the poem on it anyway.
 - **Summer changes owners.** It begins as an outside standard. By line 9 it belongs to the beloved: “*thy* eternal summer.”
-- **The language of property.** “Lease,” “date,” “possession” and “ow’st” treat time and beauty as things held on terms. Summer’s lease runs out; the beloved’s possession of beauty never will.
+- **The language of property.** “Lease,” “date,” “possession” and “ow’st” treat time and beauty as things held on terms. Summer’s lease runs out; the beloved’s hold on beauty never will.
 - **Piling up, then pushing back.** “And” opens lines 4, 6 and 7, heaping one loss on another. “But” halts the slide, and a repeated “Nor” holds it off.
+- **Eternal, twice over.** The word describes the beloved’s summer (line 9) and then the poet’s lines (line 12). The first depends on the second.
 - **From one eye to many.** The changeable “eye of heaven” gives way to the human “eyes” of line 13. The beloved’s survival now rests with readers.
 - **A locking couplet.** “So long” and “this” are each repeated, and every word has just one syllable, so the largest claim is made in the simplest language. “This” is the poem itself, yet even while celebrating its own power, it ends on “thee.”
 
