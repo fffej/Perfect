@@ -100,7 +100,7 @@ class Moon:
         """Return a two-line description with the size bar centered under the title."""
         title = self.title
         bar = f"({BAR_CHAR * self.size})"
-        indent = " " * max(0, (len(title) - len(bar)) // 2)
+        indent = " " * ((len(title) - len(bar)) // 2)
         return f"{title}\n{indent}{bar}"
 
 
@@ -147,9 +147,8 @@ def main(
     Writes nothing when `count` is 0.
     """
     moons = make_moons(count, rng)
-    if not moons:
-        return
-    print(format_moons(moons), file=out)
+    if moons:
+        print(format_moons(moons), file=out)
 
 
 def _non_negative_int(text: str) -> int:
