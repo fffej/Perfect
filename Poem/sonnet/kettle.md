@@ -8,7 +8,7 @@ it shuddered on its ring of heat.
 Its breath went climbing up the pane
 and rubbed out gate and bin and lane.
 I drowned two bags and watched them bleed
-from amber into heavy brown,
+from amber into harness brown,
 then, with a thumb that didn't need
 my eyes, I turned the chip away,
 and while the glass was blind and grey,
@@ -20,7 +20,7 @@ The kettle, talked out for the night,
 still clicked, with long and longer stops.
 
 And yours stood steaming by your chair.
-*Wait,* you would say, and catch my knee,
-and blow, and watch me over it.
-It's cold now. I have let it sit.
-I'm waiting, like you told me to.
+*Wait,* you would say, and catch my sleeve,
+and blow, and eye me through the steam.
+It's cold now, with a skin of cream.
+I'm waiting. See? I didn't leave.
