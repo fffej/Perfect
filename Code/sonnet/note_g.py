@@ -232,24 +232,27 @@ def _equation(labels: Sequence[str], known: Sequence[Fraction] = ()) -> str:
     return "0 = " + " + ".join(terms)
 
 
-def _print_working(labels: Sequence[str], earlier: Sequence[Fraction]) -> None:
+def _print_working(labels: Sequence[str], values: Sequence[Fraction]) -> None:
     """Show the steps that lead to the last number in `labels`.
 
-    Show the equation with names. If there are any `earlier` values, then
-    show it again with those filled in, and once more with the known terms
-    added up.
+    `values` holds the value of every number named in `labels`.
 
-    >>> _print_working(["B1"], [])
+    Show the equation with names. If there are any earlier numbers, then
+    show it again with their values filled in, and once more with the known
+    terms added up.
+
+    >>> _print_working(["B1"], note_g(1))
         0 = -1/6 + B1
-    >>> _print_working(["B1", "B3"], note_g(1))
+    >>> _print_working(["B1", "B3"], note_g(2))
         0 = -3/10 + 2*B1 + B3
         0 = -3/10 + 2*(1/6) + B3
         0 = 1/30 + B3
     """
+    *earlier, value = values
     steps = [_equation(labels)]
     if earlier:
-        total = _sum_of_known_terms(len(labels), earlier)
-        steps += [_equation(labels, earlier), f"0 = {total} + {labels[-1]}"]
+        # The known terms and the new number add up to zero.
+        steps += [_equation(labels, earlier), f"0 = {-value} + {labels[-1]}"]
     for step in steps:
         print(f"    {step}")
 
@@ -389,19 +392,19 @@ def main(argv: Sequence[str] | None = None) -> None:
     # The last label is the longest.
     width = len(f"B{indices[-1]}") if indices else 0
     labels: list[str] = []
-    earlier: list[Fraction] = []
+    values: list[Fraction] = []
     with _unlimited_int_digits():
         # The finite range goes first so that zip stops without computing
         # one number too many.
         for index, value in zip(indices, _bernoulli_numbers()):
             label = f"B{index}"
             labels.append(label)
+            values.append(value)
             if args.working:
-                if earlier:
+                if len(values) > 1:
                     print()
-                _print_working(labels, earlier)
+                _print_working(labels, values)
             print(f"{label:<{width}} = {value}", flush=True)
-            earlier.append(value)
 
 
 def _run() -> int:
