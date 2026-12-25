@@ -14,10 +14,15 @@
  *   - Source values are all distinct, so a copy from the wrong place fails.
  *   - Each source is a separate heap block of exactly soff + n shorts, so any
  *     read past the copied range is out of bounds. Value checks cannot see
- *     overreads, but AddressSanitizer can. Build with -fsanitize=address -g.
+ *     overreads, but AddressSanitizer can.
  *   - After each copy, the source is checked for modification.
+ *
+ * Build and run:
+ *   cc -std=c11 -Wall -Wextra -g -fsanitize=address,undefined duff_test.c -o duff_test
+ *   ./duff_test
  */
 #include <assert.h>
+#include <limits.h>
 #include <stdarg.h>
 #include <stdbool.h>
 #include <stddef.h>
@@ -37,13 +42,23 @@ enum {
     SENTINEL    = 12345
 };
 
+/* The largest source value. Source values run from SRC_OFFSET upward. */
+#define SRC_TOP (SRC_STEP * (SRC_MAX - 1) + SRC_OFFSET)
+
 /* The case labels in duff_copy() are written for exactly UNROLL == 8. */
 static_assert(UNROLL == 8, "duff_copy's case labels assume UNROLL == 8");
 
-/* The sentinel must be above every source value, so it can never be
- * mistaken for copied data. */
-static_assert(SENTINEL > SRC_STEP * (SRC_MAX - 1) + SRC_OFFSET,
-              "SENTINEL must be above the source range");
+/* Source values must be distinct, so the step must be positive. */
+static_assert(SRC_STEP > 0, "source values must be distinct");
+
+/* Source values must fit in a short. */
+static_assert(SRC_OFFSET >= SHRT_MIN && SRC_TOP <= SHRT_MAX,
+              "source values must fit in a short");
+
+/* The sentinel must fit in a short and must be above every source value,
+ * so it can never be mistaken for copied data. */
+static_assert(SENTINEL <= SHRT_MAX && SENTINEL > SRC_TOP,
+              "SENTINEL must fit in a short and lie above the source range");
 
 #if defined(__has_attribute)
 #  if __has_attribute(fallthrough)
@@ -60,14 +75,24 @@ static_assert(SENTINEL > SRC_STEP * (SRC_MAX - 1) + SRC_OFFSET,
 #  define PRINTF_LIKE(f, a)
 #endif
 
+/* One test case: copy n shorts from source offset soff to destination offset doff. */
+typedef struct {
+    size_t soff;
+    size_t n;
+    size_t doff;
+} copy_case;
+
 static size_t reports_left = MAX_REPORTS;
 
-/* Prints a diagnostic to stderr, at most MAX_REPORTS in total. */
-static void PRINTF_LIKE(1, 2) report(const char *fmt, ...)
+/* Prints a diagnostic for one case to stderr, at most MAX_REPORTS in total. */
+static void PRINTF_LIKE(2, 3) report_case(const copy_case *c, const char *fmt, ...)
 {
     if (reports_left == 0)
         return;
     reports_left--;
+
+    fprintf(stderr, "src offset %zu, count %zu, dst offset %zu: ",
+            c->soff, c->n, c->doff);
 
     va_list ap;
     va_start(ap, fmt);
@@ -75,8 +100,7 @@ static void PRINTF_LIKE(1, 2) report(const char *fmt, ...)
     va_end(ap);
 }
 
-/* Source value i is SRC_STEP * i + SRC_OFFSET. The values are distinct,
- * and they fit in a short. */
+/* Source value i is SRC_STEP * i + SRC_OFFSET. */
 static short source_value(size_t i)
 {
     return (short)(SRC_STEP * (int)i + SRC_OFFSET);
@@ -121,76 +145,72 @@ static void duff_copy(short *restrict to, const short *restrict from, size_t cou
 }
 
 /* Returns true if src[0..n) still holds its original values. */
-static bool source_intact(const short *src, size_t n)
+static bool source_intact(const short *src, size_t n, const copy_case *c)
 {
     for (size_t i = 0; i < n; i++) {
         if (src[i] != source_value(i)) {
-            report("source[%zu] was modified: %hd, expected %hd\n",
-                   i, src[i], source_value(i));
+            report_case(c, "source[%zu] was modified: %hd, expected %hd\n",
+                        i, src[i], source_value(i));
             return false;
         }
     }
     return true;
 }
 
-/* Returns true if buf holds the expected copy of n shorts at index head,
+/* Returns true if buf holds the expected copy of c->n shorts at index head,
  * with SENTINEL everywhere else. The expected copy is source values
- * soff .. soff+n-1. */
-static bool destination_ok(const short *buf, size_t head,
-                           size_t soff, size_t n, size_t doff)
+ * c->soff .. c->soff + c->n - 1. */
+static bool destination_ok(const short *buf, size_t head, const copy_case *c)
 {
     for (size_t i = 0; i < BUF_LEN; i++) {
-        if (i >= head && i < head + n) {
+        if (i >= head && i < head + c->n) {
             const size_t k = i - head;
-            const short expected = source_value(soff + k);
+            const short expected = source_value(c->soff + k);
             if (buf[i] != expected) {
-                report("src offset %zu, count %zu, dst offset %zu: "
-                       "dst[%zu] = %hd, expected %hd\n",
-                       soff, n, doff, k, buf[i], expected);
+                report_case(c, "dst[%zu] = %hd, expected %hd\n",
+                            k, buf[i], expected);
                 return false;
             }
         } else if (buf[i] != SENTINEL) {
-            report("src offset %zu, count %zu, dst offset %zu: %s (buf[%zu])\n",
-                   soff, n, doff,
-                   i < head ? "wrote before start" : "wrote past end",
-                   i);
+            report_case(c, "%s (buf[%zu])\n",
+                        i < head ? "wrote before start" : "wrote past end", i);
             return false;
         }
     }
     return true;
 }
 
-/* Copies n shorts from source offset soff to destination offset doff, then
- * checks the result. Returns false and reports the first problem found. */
-static bool check_copy(size_t soff, size_t n, size_t doff)
+/* Runs one copy, then checks the destination and the source. Returns false
+ * and reports the first problem found. */
+static bool check_copy(const copy_case *c)
 {
     /* The heap block ends exactly where the copy's input ends. */
-    const size_t src_len = soff + n;
+    const size_t src_len = c->soff + c->n;
 
     /* Allocate at least one element, so an empty block is never a NULL
      * pointer. */
     short *src_mem = malloc((src_len ? src_len : 1) * sizeof *src_mem);
     if (src_mem == NULL) {
-        report("out of memory\n");
+        report_case(c, "out of memory\n");
         return false;
     }
 
     for (size_t i = 0; i < src_len; i++)
         src_mem[i] = source_value(i);
 
-    const short *src = src_mem + soff;
+    const short *src = src_mem + c->soff;
 
     short buf[BUF_LEN];
-    const size_t head = GUARD + doff;   /* index of dst[0] within buf */
+    const size_t head = GUARD + c->doff;   /* index of dst[0] within buf */
     short *dst = buf + head;
 
     for (size_t i = 0; i < BUF_LEN; i++)
         buf[i] = SENTINEL;
 
-    duff_copy(dst, src, n);
+    duff_copy(dst, src, c->n);
 
-    bool ok = destination_ok(buf, head, soff, n, doff)
-           && source_intact(src_mem, src_len);
+    bool ok = destination_ok(buf, head, c)
+           && source_intact(src_mem, src_len, c);
 
     free(src_mem);
     return ok;
@@ -207,8 +227,9 @@ int main(void)
     for (size_t soff = 0; soff < UNROLL; soff++) {
         for (size_t n = 0; n <= MAX_LEN; n++) {
             for (size_t doff = 0; doff < UNROLL; doff++) {
+                const copy_case c = { .soff = soff, .n = n, .doff = doff };
                 total++;
-                if (!check_copy(soff, n, doff))
+                if (!check_copy(&c))
                     failures++;
             }
         }
