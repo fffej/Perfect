@@ -2,7 +2,7 @@
 
 I filled it late, and past the line,
 and waited in my stocking feet.
-It ticked and muttered toward a whine
+It ticked and muttered to a whine
 and shuddered on its ring of heat.
 
 Its breath went climbing up the pane
@@ -14,12 +14,12 @@ my eyes, I turned the chip away,
 and while the glass was blind and grey,
 too soon, too hot, I drank mine down.
 
-The yard came back in streaks and drops,
+The yard came back in streaks and drops:
 the gate, the bin, next door's one light.
 The kettle, talked out for the night,
 still clicked, with longer, longer stops.
 And yours sat steaming where it would
 if you were here to knock my knee.
-You never could leave hot tea be.
+You never could let hot tea be.
 I held it, longer than I should,
 till all its warmth had crossed to me.
