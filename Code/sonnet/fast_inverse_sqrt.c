@@ -49,6 +49,9 @@
 /* Exit status for invalid arguments, distinct from EXIT_FAILURE. */
 #define EXIT_USAGE 2
 
+/* The magic number of the original first guess. */
+#define QUAKE_MAGIC UINT32_C(0x5f3759df)
+
 _Static_assert(sizeof(float) == sizeof(uint32_t), "float must be 32 bits");
 _Static_assert(FLT_RADIX == 2 && FLT_MANT_DIG == 24 &&
                FLT_MIN_EXP == -125 && FLT_MAX_EXP == 128,
@@ -97,7 +100,7 @@ static inline float newton_step(float x, float y)
 /* The original first guess, without any refinement. */
 static inline float guess_rsqrt(float x)
 {
-    return initial_guess(x, UINT32_C(0x5f3759df));
+    return initial_guess(x, QUAKE_MAGIC);
 }
 
 /* The original: a first guess followed by one Newton-Raphson step. */
@@ -208,38 +211,20 @@ static void print_default_samples(void)
 }
 
 /* Converts a whole string to an input that the approximations support.
- * Returns false, leaving *x unchanged, if that is not possible. */
-static bool parse_input(const char *text, float *x)
+ * Returns false, after describing the problem and leaving *x unchanged, if
+ * that is not possible. */
+static bool read_input(const char *text, float *x)
 {
     char *end;
     const float value = strtof(text, &end);
 
-    if (end == text || *end != '\0' || !isnormal(value) || value < 0.0F) {
-        return false;
-    }
-    *x = value;
-
-    return true;
-}
-
-/* Tells a mistyped or misplaced option apart from a negative number. */
-static bool looks_like_option(const char *text)
-{
-    char *end;
-
-    (void)strtof(text, &end);
-
-    return text[0] == '-' && end == text;
-}
-
-/* Like parse_input, but also describes the problem with a rejected string. */
-static bool read_input(const char *text, float *x)
-{
-    if (parse_input(text, x)) {
+    if (end != text && *end == '\0' && isnormal(value) && value > 0.0F) {
+        *x = value;
         return true;
     }
 
-    const char *problem = looks_like_option(text)
+    /* Tell a mistyped or misplaced option apart from a negative number. */
+    const char *problem = text[0] == '-' && end == text
         ? "unknown or misused option"
         : "not a positive, normal, finite float";
 
@@ -377,11 +362,8 @@ static bool print_given_samples(int count, char **texts)
 
     print_sample_header();
     for (int i = 0; i < count; i++) {
-        float x = 0.0F;
-
-        /* Cannot fail: every input was checked above. */
-        (void)parse_input(texts[i], &x);
-        print_sample(x);
+        /* Every input was checked above, so it converts cleanly. */
+        print_sample(strtof(texts[i], NULL));
     }
 
     return true;
