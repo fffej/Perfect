@@ -17,14 +17,14 @@ And when thy heart began to drum,
 What hammer, hearing it, fell dumb?
 
 Who worked the bellows, long and low?
-Who honed thy tooth on moons of snow?
+Who whet the sickles sheathed below?
 Who drew thee, hissing, from the stream,
-Barred with shadow, cloaked in steam?
+Tiger-striped by tongs and steam?
 
 When the stars threw down their spears
 And salted all the dark with tears,
 Did he who knelt to fold the fleece
-Watch thee waking, and whisper *peace*?
+Watch thee wake, and whisper *peace*?
 
 Tyger Tyger, burning bright,
 In the forests of the night:
