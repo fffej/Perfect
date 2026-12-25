@@ -21,9 +21,11 @@ The lone and level sands stretch far away.”
 
 ## In brief
 
-A traveller describes a broken statue in a desert. Its pedestal orders the mighty to look on the king’s works and despair, but there are no works to see, only sand. A monument built to display power now displays its loss.
+A traveller describes a shattered statue in an empty desert. The inscription on its pedestal tells the mighty to look on the king’s works and despair, but no works are left to see. A monument built to display power now displays its loss.
 
 ## How the poem moves
+
+The poem works like a camera: it closes in on the ruined face and its inscription, then suddenly pulls back.
 
 | Lines | Focus | What happens |
 |---|---|---|
@@ -90,13 +92,25 @@ The British Museum’s acquisition of a colossal bust of Ramesses II, known as t
 
 ## A companion poem
 
-Smith’s sonnet, published in *The Examiner* on 1 February 1818, opens like this:
+Smith’s sonnet appeared in *The Examiner* on 1 February 1818:
 
 > In Egypt’s sandy silence, all alone,\
 > Stands a gigantic Leg, which far off throws\
-> The only shadow that the Desert knows:—
+> The only shadow that the Desert knows:—\
+> “I am great OZYMANDIAS,” saith the stone,\
+> “The King of Kings; this mighty City shows\
+> The wonders of my hand.”— The City’s gone,—\
+> Naught but the Leg remaining to disclose\
+> The site of this forgotten Babylon.
+>
+> We wonder,—and some Hunter may express\
+> Wonder like ours, when thro’ the wilderness\
+> Where London stood, holding the Wolf in chace,\
+> He meets some fragment huge, and stops to guess\
+> What powerful but unrecorded race\
+> Once dwelt in that annihilated place.
 
-Smith takes us straight to the ruin, while Shelley places a traveller between us and the statue. Smith later imagines a future hunter coming across a similar fragment where London once stood, turning the warning directly on his own readers. Shelley leaves us to make that connection ourselves.
+Smith takes us straight to the ruin, while Shelley places a traveller between us and the statue. Smith’s last six lines then imagine London reduced to wilderness, turning the warning directly on his own readers. Shelley leaves us to make that connection ourselves.
 
 ## Questions for discussion
 
