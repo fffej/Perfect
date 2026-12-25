@@ -9,14 +9,14 @@ Its breath went climbing up the pane
 and rubbed out gate and yard and lane.
 I drowned the bag and watched it bleed
 from amber into peaty brown,
-then laced my fingers round my mug,
-the squat one with the chipped blue rim,
+then laced my fingers round the squat
+blue-rimmed one with the chip in it,
 and while the glass was blind with steam,
 too soon, too hot, I drank it down.
 
 The yard came back in streaks and drops:
 the gate, the bin, next door's one light.
 The kettle, cooling out of sight,
-still ticked, the way it does, then stops.
+ticked twice, the way a kettle stops.
 I'd filled your mug as well. I stood
-and held it till the steaming stopped.
+and held it till it cooled for good.
