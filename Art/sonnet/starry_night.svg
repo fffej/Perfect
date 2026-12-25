@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 400 300" role="img" aria-labelledby="title desc">
   <title id="title">The Starry Night, after Van Gogh</title>
-  <desc id="desc">A swirling night sky with glints of light riding its currents, twinkling stars and a glowing crescent moon above moonlit blue hills dotted with orchards, a winding river that catches the moonlight, a lamplit village, drifting fireflies and a tall cypress swaying in the wind.</desc>
+  <desc id="desc">A swirling night sky with glints of light riding its currents, twinkling stars and a glowing crescent moon above moonlit blue hills dotted with orchards, a winding river crossed by a stone bridge and shimmering with moonlight, a lamplit village with a cat on a rooftop, wind-stirred grasses and wildflowers, drifting fireflies and a tall cypress swaying in the wind.</desc>
   <style>
     @media (prefers-reduced-motion: no-preference) {
       .f10 { animation: f10 2.4s linear infinite; }
@@ -19,6 +19,8 @@
       .flicker-c { animation: flicker 3.3s ease-in-out -2.1s infinite alternate; }
       .sway { animation: sway 7s ease-in-out infinite alternate; transform-origin: 55px 310px; }
       .sway-small { animation: sway 5.4s ease-in-out -2s infinite alternate; transform-origin: 30px 310px; }
+      .breeze { animation: breeze 4.2s ease-in-out var(--delay, 0s) infinite alternate; transform-box: fill-box; transform-origin: 50% 100%; }
+      .tail { animation: tail 3.6s ease-in-out infinite alternate; transform-origin: 196px 251px; }
       .shoot { animation: shoot 11s ease-in 3s infinite; }
       .moon-spin { transform-origin: 350px 50px; }
       .drift { animation: drift 8s ease-in-out var(--delay, 0s) infinite alternate; }
@@ -36,6 +38,8 @@
     @keyframes pulse { from { opacity: 0.66; } to { opacity: 1; } }
     @keyframes flicker { from { opacity: 0.72; } to { opacity: 1; } }
     @keyframes sway { from { transform: rotate(-0.5deg); } to { transform: rotate(0.7deg); } }
+    @keyframes breeze { from { transform: rotate(-4deg); } to { transform: rotate(6deg); } }
+    @keyframes tail { from { transform: rotate(-9deg); } to { transform: rotate(12deg); } }
     @keyframes drift {
       0% { transform: translate(0, 0); }
       33% { transform: translate(5px, -6px); }
@@ -172,6 +176,15 @@
       <path d="M-8,2 Q-6,-5 0,-3 M-2,-7 Q5,-9 6,-2 M3,3 Q8,-3 11,3" stroke="#3f7259" stroke-width="1.6"/>
       <path d="M-5,5 Q0,0 4,5 M-1,-8 Q3,-9 4,-6" stroke="#6f9468" stroke-width="1"/>
     </g>
+
+    <!-- A tuft of moonlit grass with wildflowers -->
+    <g id="tuft" fill="none" stroke-linecap="round">
+      <path d="M0,0 Q-2,-9 -8,-13 M0,0 Q0,-12 2,-18 M0,0 Q3,-8 9,-12" stroke="#4f7a58" stroke-width="1.4"/>
+      <path d="M-2,0 Q-5,-6 -5,-11 M2,0 Q4,-9 5,-14" stroke="#8aa76c" stroke-width="0.8"/>
+      <circle cx="2" cy="-18" r="1.7" fill="#f4d35e"/>
+      <circle cx="-8" cy="-13" r="1.3" fill="#dfe9f2"/>
+      <circle cx="9" cy="-12" r="1.1" fill="#f0a23a"/>
+    </g>
   </defs>
 
   <g clip-path="url(#frame)">
@@ -307,6 +320,9 @@
         <circle class="pulse" style="--delay:-0.8s" cx="47" cy="139" r="1"/>
         <circle class="pulse" style="--delay:-4s" cx="330" cy="127" r="1.1"/>
         <circle class="pulse" style="--delay:-2.9s" cx="391" cy="70" r="0.9"/>
+        <circle class="pulse" style="--delay:-1.9s" cx="122" cy="52" r="0.7"/>
+        <circle class="pulse" style="--delay:-3.6s" cx="288" cy="8" r="0.7"/>
+        <circle class="pulse" style="--delay:-0.4s" cx="84" cy="122" r="0.8"/>
       </g>
 
       <!-- An occasional shooting star (hidden when motion is reduced) -->
@@ -377,6 +393,8 @@
       <g fill="none" stroke-linecap="round">
         <path class="f17" stroke="#cfe2df" stroke-width="1" stroke-dasharray="6 11" d="M317,205 C302,212 271,214 274,221 C276,229 292,231 268,239 C236,249 204,248 182,273"/>
         <path class="f15" stroke="#f0e27a" stroke-width="1.3" stroke-dasharray="3 12" d="M310,208 C292,213 272,216 276,224 C280,232 274,235 254,242 C228,249 208,254 192,273"/>
+        <!-- Broken reflection of the moon -->
+        <path class="flicker" stroke="#ffe36a" stroke-width="1.4" d="M267,236 h7 M258,240 h12 M253,244 h9 M261,238 h4"/>
       </g>
     </g>
 
@@ -394,6 +412,10 @@
       <use href="#bush" transform="translate(348 224) scale(0.6)"/>
       <use href="#bush" transform="translate(370 208) scale(0.45)"/>
       <use href="#bush" transform="translate(387 213) scale(0.55)"/>
+
+      <!-- Little stone bridge -->
+      <path d="M259,227 Q273,211 289,222 L288,226 L280,225 Q273,215 267,228 Z" fill="#46608a" stroke="#0a1430" stroke-width="0.9" stroke-linejoin="round"/>
+      <path d="M260,224 Q273,209 288,219" fill="none" stroke="#b9c9c2" stroke-width="1" stroke-linecap="round" stroke-dasharray="3 1.5"/>
 
       <!-- Trees behind the village -->
       <use href="#bush" transform="translate(134 262)"/>
@@ -450,6 +472,12 @@
       <!-- Warm moonlight on the slopes that face the moon -->
       <path d="M239,169 L245,219 M150,256 L162,267 M214,254 L226,266 M185,242 L204,258 M240,243 L258,256 M285,247 L310,262 M336,239 L354,256 M373,256 L390,268" fill="none" stroke="#d9dfb0" stroke-width="0.9" stroke-linecap="round" opacity="0.7"/>
 
+      <!-- A cat watching the sky from the rooftop -->
+      <g fill="#080f24">
+        <path class="tail" d="M196,251 Q202,253 203,248 Q203,245 205,244" fill="none" stroke="#080f24" stroke-width="1.5" stroke-linecap="round"/>
+        <path d="M190,247 C189,243 191,241 191,239 L190.5,235 L193,237 L195,235 L195.5,239 C195,241 198,244 198,252 Z"/>
+      </g>
+
       <!-- Doors -->
       <path fill="#0c1530" d="M182,284 v-7 q3,-4 6,0 v7 Z M281,286 v-8 q3.5,-4 7,0 v8 Z M335,285 v-8 q3,-4 6,0 v8 Z"/>
 
@@ -470,6 +498,14 @@
         <path stroke="#6d8a5a" stroke-width="1.5" d="M118,279 Q135,274 150,290 M180,295 Q195,285 212,298 M280,296 Q295,284 310,299 M360,297 Q378,283 398,291"/>
         <path stroke="#7fa3a0" stroke-width="1" d="M140,282 Q149,277 156,284 M222,290 Q233,283 244,292 M330,291 Q338,286 345,294 M388,281 Q396,275 403,282"/>
       </g>
+
+      <!-- Grasses and wildflowers in the foreground -->
+      <g transform="translate(137 301)"><use class="breeze" href="#tuft"/></g>
+      <g transform="translate(169 303) scale(0.8)"><use class="breeze" style="--delay:-1.4s" href="#tuft"/></g>
+      <g transform="translate(231 302) scale(0.9)"><use class="breeze" style="--delay:-2.6s" href="#tuft"/></g>
+      <g transform="translate(275 303) scale(0.75)"><use class="breeze" style="--delay:-0.7s" href="#tuft"/></g>
+      <g transform="translate(347 301)"><use class="breeze" style="--delay:-3.3s" href="#tuft"/></g>
+      <g transform="translate(382 300) scale(0.85)"><use class="breeze" style="--delay:-2s" href="#tuft"/></g>
 
       <!-- Cypress, swaying in the same wind that stirs the sky -->
       <g class="sway">
