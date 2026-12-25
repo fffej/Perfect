@@ -25,6 +25,7 @@ EPILOG = """\
 examples:
   %(prog)s book.txt
   %(prog)s -n 20 -i the -i and chapter1.txt chapter2.txt
+  %(prog)s --min-length 4 book.txt
   cat notes.txt | %(prog)s
 
 output:
@@ -282,6 +283,14 @@ def build_parser() -> argparse.ArgumentParser:
         help="number of words to show (default: %(default)s)",
     )
     parser.add_argument(
+        "-m",
+        "--min-length",
+        type=positive_int,
+        default=1,
+        metavar="N",
+        help="only show words of at least N code points (default: %(default)s)",
+    )
+    parser.add_argument(
         "-i",
         "--ignore",
         type=single_word,
@@ -326,11 +335,15 @@ def run(argv: Sequence[str] | None) -> None:
     except ReadError as e:
         fail(parser, str(e))
 
-    for word in args.ignore:
-        del counts[word]  # a Counter allows deleting a word it doesn't contain
+    ignored = set(args.ignore)
+    selected = {
+        word: count
+        for word, count in counts.items()
+        if len(word) >= args.min_length and word not in ignored
+    }
 
     with handle_output_errors(parser):
-        write_counts(most_common(counts, args.top), sys.stdout)
+        write_counts(most_common(selected, args.top), sys.stdout)
 
 
 def main(argv: Sequence[str] | None = None) -> None:
