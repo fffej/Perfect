@@ -24,6 +24,8 @@
  * Build: cc -std=c11 -O2 -Wall -Wextra rsqrt.c -o rsqrt -lm
  * Usage: ./rsqrt          compare at sample inputs and summarize the errors
  *        ./rsqrt X...     compare at the given inputs only
+ *        ./rsqrt -a       summarize the errors over every supported input,
+ *                         which takes much longer (also --all)
  *        ./rsqrt -h       show the usage (also --help)
  */
 #include <float.h>
@@ -115,7 +117,7 @@ static inline float library_rsqrt(float x)
     return 1.0F / sqrtf(x);
 }
 
-/* The functions to compare. Both reports below are driven by this table. */
+/* The functions to compare. All reports below are driven by this table. */
 static const struct variant {
     const char *name;
     rsqrt_fn rsqrt;
@@ -217,27 +219,28 @@ struct error_stats {
     float worst_x;  /* first input with the largest magnitude */
 };
 
-/* For the approximations, the relative error repeats each time x is multiplied
- * by 4 (apart from rounding effects at the extremes), so testing every float
- * in [1, 4) covers the whole pattern. Consecutive positive floats have
- * consecutive bit patterns, so counting through the bits visits each one.
+/* Measures the errors over every float from first to last, inclusive. Both
+ * must be positive and finite, with first <= last. Consecutive positive floats
+ * have consecutive bit patterns, so counting through the bits visits each one.
  *
  * The mean gives each float equal weight. Floats are twice as dense in [1, 2)
- * as in [2, 4), so this differs from a mean over evenly spaced values of x. */
-static struct error_stats measure_errors(rsqrt_fn rsqrt)
+ * as in [2, 4), for example, so this differs from a mean over evenly spaced
+ * values of x. */
+static struct error_stats measure_errors(rsqrt_fn rsqrt, float first,
+                                         float last)
 {
-    const uint32_t first = float_bits(1.0F);
-    const uint32_t limit = float_bits(4.0F);
+    const uint32_t begin = float_bits(first);
+    const uint32_t end = float_bits(last) + 1;
     struct error_stats stats = {
         .lowest = INFINITY,
         .highest = -INFINITY,
         .worst = 0.0,
         .mean = 0.0,
-        .worst_x = 1.0F,
+        .worst_x = first,
     };
     double total = 0.0;
 
-    for (uint32_t bits = first; bits < limit; bits++) {
+    for (uint32_t bits = begin; bits < end; bits++) {
         const float x = float_from_bits(bits);
         const double error = relative_error(rsqrt(x), reference_rsqrt(x));
         const double magnitude = fabs(error);
@@ -251,24 +254,28 @@ static struct error_stats measure_errors(rsqrt_fn rsqrt)
         stats.lowest = fmin(stats.lowest, error);
         stats.highest = fmax(stats.highest, error);
     }
-    stats.mean = total / (double)(limit - first);
+    stats.mean = total / (double)(end - begin);
 
     return stats;
 }
 
-static void print_error_summaries(void)
+static void print_error_summaries(float first, float last)
 {
-    printf("\nRelative error over every float in [1, 4):\n");
-    printf("%-8s %12s %12s %12s %12s %12s\n",
+    printf("Relative error over every float from %.9g to %.9g:\n",
+           first, last);
+    printf("%-8s %12s %14s %12s %12s %12s\n",
            "variant", "worst", "worst at x", "mean", "lowest", "highest");
 
     for (size_t v = 0; v < ARRAY_LEN(variants); v++) {
-        const struct error_stats stats = measure_errors(variants[v].rsqrt);
+        const struct error_stats stats =
+            measure_errors(variants[v].rsqrt, first, last);
 
-        printf("%-8s %11.4g%% %12.9g %11.4g%% %+11.4g%% %+11.4g%%\n",
+        printf("%-8s %11.4g%% %14.9g %11.4g%% %+11.4g%% %+11.4g%%\n",
                variants[v].name, 100.0 * stats.worst, stats.worst_x,
                100.0 * stats.mean,
                100.0 * stats.lowest, 100.0 * stats.highest);
+        /* Show each row as soon as it is ready, as a long run is slow. */
+        fflush(stdout);
     }
 }
 
@@ -278,15 +285,18 @@ static void print_usage(FILE *stream, const char *program)
             "Usage: %s          compare at sample inputs and summarize "
             "the errors\n"
             "       %s X...     compare at the given inputs only\n"
+            "       %s -a       summarize the errors over every supported "
+            "input (slow; also --all)\n"
             "       %s -h       show this usage (also --help)\n"
             "Each X must be a positive, normal, finite float "
             "(%.9g to %.9g).\n",
-            program, program, program, FLT_MIN, FLT_MAX);
+            program, program, program, program, FLT_MIN, FLT_MAX);
 }
 
-static bool is_help_option(const char *arg)
+static bool is_option(const char *arg, const char *short_name,
+                      const char *long_name)
 {
-    return strcmp(arg, "-h") == 0 || strcmp(arg, "--help") == 0;
+    return strcmp(arg, short_name) == 0 || strcmp(arg, long_name) == 0;
 }
 
 /* Compares the variants at the inputs given as text. Every input is checked
@@ -333,8 +343,10 @@ int main(int argc, char **argv)
 {
     const char *program = argc > 0 ? argv[0] : "rsqrt";
 
-    if (argc == 2 && is_help_option(argv[1])) {
+    if (argc == 2 && is_option(argv[1], "-h", "--help")) {
         print_usage(stdout, program);
+    } else if (argc == 2 && is_option(argv[1], "-a", "--all")) {
+        print_error_summaries(FLT_MIN, FLT_MAX);
     } else if (argc > 1) {
         if (!print_given_samples(argc - 1, argv + 1)) {
             print_usage(stderr, program);
@@ -342,7 +354,11 @@ int main(int argc, char **argv)
         }
     } else {
         print_default_samples();
-        print_error_summaries();
+        putchar('\n');
+        /* For the approximations, the relative error repeats each time x is
+         * multiplied by 4 (apart from rounding effects at the extremes), so
+         * the floats in [1, 4) cover the whole pattern. */
+        print_error_summaries(1.0F, nextafterf(4.0F, 0.0F));
     }
 
     return finish_output();
