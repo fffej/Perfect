@@ -36,7 +36,7 @@ A summer’s day sounds like high praise, but for this speaker it is not nearly 
 | 9–12 | *EFEF* | **The turn** | But *your* summer will not fade, and Death will never claim you, because you will live in poetry. |
 | 13–14 | *GG* | **The promise** | As long as there are people to read this poem, you will live in it. |
 
-The turn, or *volta*, arrives with “But” at line 9, where an Italian (Petrarchan) sonnet also typically pivots. The couplet then clinches the case.
+The turn, or *volta*, arrives with “But” at line 9, the place where an Italian (Petrarchan) sonnet typically pivots. The couplet then clinches the case.
 
 ## Words to Know
 
@@ -64,6 +64,7 @@ The turn, or *volta*, arrives with “But” at line 9, where an Italian (Petrar
 - **Summer changes owners.** It begins as an outside standard. By line 9 it belongs to the beloved: “*thy* eternal summer.”
 - **The language of property.** “Lease,” “date,” “possession” and “ow’st” treat time and beauty as things held on terms. Summer’s lease runs out; the beloved’s never will.
 - **“Fair” lost and kept.** In line 7, every “fair” eventually declines. In line 10, the beloved keeps “that fair” after all.
+- **Sun and shade.** The sun may be too hot or too dim, but the only shade that could truly darken the beloved is Death’s.
 - **Piling up, then pushing back.** “And” opens lines 4, 6 and 7, heaping one loss on another. “But” halts the slide, and a repeated “Nor” holds it off.
 - **From one eye to many.** The changeable “eye of heaven” gives way to the human “eyes” of line 13. The beloved’s survival now rests with readers.
 - **A locking couplet.** “So long” and “this” are each repeated, and every word has just one syllable, so the largest claim is made in the simplest language. Even while celebrating its own power, the poem ends on “thee.”
