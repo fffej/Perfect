@@ -63,8 +63,9 @@ def _next_bernoulli(earlier: Sequence[Fraction]) -> Fraction:
     """
     n = len(earlier) + 1
 
-    # The published table inverts the division used to build A0 (operation 4),
-    # often called the first computer bug. This is the corrected order.
+    # The published table gives the division in operation 4 (used to build A0)
+    # the wrong way round, often called the first published computer bug.
+    # This is the corrected order.
     a0 = Fraction(-(2 * n - 1), 2 * (2 * n + 1))
 
     known_terms = (
@@ -110,13 +111,20 @@ def main(argv: Sequence[str] | None = None) -> None:
     args = parser.parse_args(argv)
 
     # Large Bernoulli numbers can exceed Python's default limit on the number
-    # of digits when converting an integer to text, so lift it before printing.
+    # of digits when converting an integer to text, so lift it while printing.
+    # The limit applies to the whole process, so restore it afterwards.
+    old_limit = None
     if hasattr(sys, "set_int_max_str_digits"):
+        old_limit = sys.get_int_max_str_digits()
         sys.set_int_max_str_digits(0)
 
-    values = islice(_bernoulli_numbers(), args.count)
-    for index, value in zip(count(1, 2), values):
-        print(f"B{index} = {value}", flush=True)
+    try:
+        values = islice(_bernoulli_numbers(), args.count)
+        for index, value in zip(count(1, 2), values):
+            print(f"B{index} = {value}", flush=True)
+    finally:
+        if old_limit is not None:
+            sys.set_int_max_str_digits(old_limit)
 
 
 if __name__ == "__main__":
