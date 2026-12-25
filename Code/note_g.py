@@ -3,7 +3,7 @@
 Note G is one of the notes Lovelace appended to her 1843 translation of Luigi
 Menabrea's memoir on Charles Babbage's Analytical Engine. It gives a program
 for computing Bernoulli numbers under a subscript convention shifted from the
-modern one: Ada's B_k is the modern B_{2k}, so Ada's B_1 is the modern B_2,
+modern one: Ada's B_k is the modern B_{2k}. So Ada's B_1 is the modern B_2,
 Ada's B_2 is the modern B_4, and so on.
 
 Internally this module uses the modern convention, with B_1 = -1/2. Under it,
@@ -86,8 +86,8 @@ def _next_bernoulli(m: int, values: Sequence[Fraction]) -> Fraction:
     Fraction(-1, 2)
     >>> _next_bernoulli(2, [Fraction(1), Fraction(-1, 2)])
     Fraction(1, 6)
-    >>> _next_bernoulli(3, [Fraction(1), Fraction(-1, 2), Fraction(1, 6)])
-    Fraction(0, 1)
+    >>> _next_bernoulli(3, [Fraction(1), Fraction(-1, 2), Fraction(1, 6)]) == 0
+    True
     >>> _next_bernoulli(0, [Fraction(1)])
     Traceback (most recent call last):
     ...
@@ -160,8 +160,8 @@ def note_g(n: int) -> list[Fraction]:
     """Return the first n Note G values: Ada's B_1, ..., B_n.
 
     These are the modern B_2, B_4, ..., B_{2n}. Each depends on every
-    lower-indexed value, so the modern table is built through B_{2n} and its
-    even-indexed entries from B_2 onward are returned. Numerators and
+    lower-indexed value, so the modern table is built through B_{2n}, and
+    its even-indexed entries from B_2 onward are returned. Numerators and
     denominators grow quickly with n, so this is practical only for modest n.
 
     >>> [str(b) for b in note_g(3)]
@@ -233,8 +233,8 @@ def _format_decimal(value: Fraction, digits: int = DEFAULT_DIGITS) -> str:
     scale = 10**digits
     magnitude = abs(value)
 
-    # floor(|value| * scale + 1/2), computed exactly in integers. Doubling
-    # the numerator and denominator keeps the 1/2 in integer form.
+    # Computes floor(|value| * scale + 1/2) exactly. Writing the 1/2 as
+    # denominator / (2 * denominator) keeps everything in integer arithmetic.
     rounded = (
         2 * magnitude.numerator * scale + magnitude.denominator
     ) // (2 * magnitude.denominator)
