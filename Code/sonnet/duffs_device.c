@@ -36,6 +36,10 @@
 #  define FALLTHROUGH ((void)0)
 #endif
 
+/* Copies per full pass of duff_copy(). The case labels there are written out by
+ * hand, so changing this value means changing them too. */
+enum { UNROLL = 8 };
+
 /* Copy `count` shorts from `from` to `to`. Both regions must hold at least
  * `count` elements and must not overlap. If `count` is zero, neither pointer is
  * used, so both may be null. */
@@ -47,15 +51,16 @@ static void duff_copy(short *restrict to, const short *restrict from,
 
     assert(to != NULL && from != NULL);
 
-    /* Round up without the overflow that (count + 7) / 8 could cause. */
-    size_t passes = (count - 1) / 8 + 1;
+    /* Round up without the overflow that (count + UNROLL - 1) / UNROLL could
+     * cause. */
+    size_t passes = (count - 1) / UNROLL + 1;
 
     /* The first pass enters partway through the loop body. Later passes jump
      * back to the top of the `do`, and the case labels have no effect on them.
      * A remainder of zero means that the first pass is a full one. For example,
      * a count of 20 enters at case 4 and copies 4 + 8 + 8 elements, while a
      * count of 16 enters at case 0 and copies 8 + 8. */
-    switch (count % 8) {
+    switch (count % UNROLL) {
     case 0: do { *to++ = *from++; FALLTHROUGH;
     case 7:      *to++ = *from++; FALLTHROUGH;
     case 6:      *to++ = *from++; FALLTHROUGH;
@@ -69,7 +74,6 @@ static void duff_copy(short *restrict to, const short *restrict from,
 }
 
 enum {
-    UNROLL = 8,           /* copies per full pass of duff_copy() */
     MAX_LEN = 5 * UNROLL, /* covers each remainder several times */
     GUARD = UNROLL,       /* room to detect a whole pass of stray writes */
     BUF_LEN = GUARD + MAX_LEN + GUARD,
