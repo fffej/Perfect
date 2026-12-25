@@ -5,7 +5,7 @@
  * with a few variants, using 1.0f / sqrtf(x) as a baseline. The approximations
  * support only positive, normal, finite floats, not zero, negative, subnormal,
  * infinite or NaN inputs. float must be an IEEE 754 binary32 value with the
- * same byte order as uint32_t.
+ * same byte order as uint32_t, which is checked at startup.
  *
  * Errors are relative to 1/sqrt(x) computed in double precision. Fused
  * multiply-add would change the rounding of the variants, so it is disabled
@@ -92,6 +92,14 @@ static inline float float_from_bits(uint32_t bits)
     return x;
 }
 
+/* Checks what the static assertions cannot: that the bits of a float, read as
+ * a uint32_t, have the sign, exponent and significand where expected. */
+static bool float_layout_is_supported(void)
+{
+    return float_bits(1.0F) == UINT32_C(0x3f800000) &&
+           float_bits(-2.5F) == UINT32_C(0xc0200000);
+}
+
 /* Read as an integer, the bit pattern of a positive, normal float x is roughly
  * 2^23 * (log2(x) + 127). Since log2(1/sqrt(x)) = -log2(x) / 2, the bits of
  * the result are roughly 1.5 * 127 * 2^23 minus half the bits of x. That
@@ -138,8 +146,8 @@ static float classic2_rsqrt(float x)
 }
 
 /* Same structure and number of arithmetic operations as the original, but the
- * magic number and the coefficients of the refinement step are tuned together,
- * which makes the worst error about 2.7 times smaller. */
+ * magic number and the coefficients of the refinement step, due to Jan Kadlec,
+ * are tuned together, which makes the worst error about 2.7 times smaller. */
 static float tuned_rsqrt(float x)
 {
     const float y = initial_guess(x, TUNED_MAGIC);
@@ -420,9 +428,9 @@ static void print_usage(const char *program)
          "mean column\n"
          "averages error magnitudes, and RMS is the root mean square error.\n"
          "Long measurements report their progress on standard error.\n");
-    printf("Exit status: %d on success, %d if the output could not be "
-           "written,\n"
-           "%d for invalid arguments.\n",
+    printf("Exit status: %d on success, %d if the output could not be written "
+           "or the\n"
+           "float format is unsupported, %d for invalid arguments.\n",
            EXIT_SUCCESS, EXIT_FAILURE, EXIT_USAGE);
 }
 
@@ -551,6 +559,11 @@ static int finish_output(void)
 int main(int argc, char **argv)
 {
     const char *program = argc > 0 ? argv[0] : "rsqrt";
+
+    if (!float_layout_is_supported()) {
+        fputs("unsupported float representation\n", stderr);
+        return EXIT_FAILURE;
+    }
 
     if (!run(argc, argv, program)) {
         /* A short hint keeps the error messages from scrolling away. */
