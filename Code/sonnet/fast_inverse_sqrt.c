@@ -17,7 +17,7 @@
  * For illustration only: on modern hardware, 1.0f / sqrtf(x) or a dedicated
  * reciprocal square root estimate instruction is usually the better choice.
  *
- * Build: cc -std=c11 -O2 -Wall -Wextra rsqrt.c -o rsqrt -lm
+ * Build: cc -std=c11 -O2 -Wall -Wextra -Wpedantic rsqrt.c -o rsqrt -lm
  * Usage: ./rsqrt --help
  */
 #include <float.h>
@@ -340,7 +340,7 @@ static void measure_errors(float first, uint32_t count,
         }
 
         if (i > 0 && i % step == 0) {
-            fprintf(stderr, "measured about %" PRIu32 "%%\n",
+            fprintf(stderr, "measured about %" PRIu32 "%% of the floats\n",
                     10 * (i / step));
         }
     }
