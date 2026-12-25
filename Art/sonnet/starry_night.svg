@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 400 300" role="img" aria-labelledby="title desc">
   <title id="title">The Starry Night, after Van Gogh</title>
-  <desc id="desc">A swirling night sky with glints of light riding its currents, a dusting of faint stars, twinkling stars, shooting stars and a glowing crescent moon veiled by drifting wisps of cloud, above layered blue mountains, a turning windmill, pine-crested hills dotted with orchards and sleeping sheep, a winding river shimmering with moonlight, carrying a lantern-lit rowboat beneath a stone bridge, a lamplit village with a cat on a rooftop, a painter in a straw hat working at his easel while moths circle his lantern, wind-stirred grasses and wildflowers, drifting fireflies and a tall cypress swaying in the wind.</desc>
+  <desc id="desc">A swirling night sky with glints of light riding its currents, a dusting of faint stars, twinkling stars, shooting stars and a glowing crescent moon veiled by drifting wisps of cloud, above layered blue mountains, flitting bats, a turning windmill, pine-crested hills dotted with orchards and sleeping sheep, a winding river shimmering with moonlight, carrying a lantern-lit rowboat beneath a stone bridge, a pale lane leading to a lamplit village with a cat on a rooftop, a painter in a straw hat working at his easel while moths circle his lantern, wind-stirred grasses and wildflowers, drifting fireflies and a tall cypress swaying in the wind, where a small owl blinks from a branch.</desc>
   <style>
     @media (prefers-reduced-motion: no-preference) {
       .f10 { animation: f10 2.4s linear infinite; }
@@ -31,6 +31,9 @@
       .moon-spin { transform-origin: 350px 50px; }
       .drift { animation: drift 8s ease-in-out var(--delay, 0s) infinite alternate; }
       .blink { animation: blink 2.3s ease-in-out var(--delay, 0s) infinite alternate; }
+      .flit { animation: flit 9s ease-in-out var(--delay, 0s) infinite alternate; }
+      .flap { animation: flap 0.42s ease-in-out var(--delay, 0s) infinite alternate; transform-box: fill-box; transform-origin: 50% 50%; }
+      .wink { animation: wink 5.5s linear infinite; transform-box: fill-box; transform-origin: 50% 50%; }
     }
     @keyframes f10 { to { stroke-dashoffset: -10; } }
     @keyframes f15 { to { stroke-dashoffset: -15; } }
@@ -56,6 +59,14 @@
       100% { transform: translate(7px, -3px); }
     }
     @keyframes blink { 0%, 20% { opacity: 0.15; } 100% { opacity: 1; } }
+    @keyframes flit {
+      0% { transform: translate(0, 0); }
+      35% { transform: translate(14px, -9px); }
+      70% { transform: translate(27px, 3px); }
+      100% { transform: translate(43px, -12px); }
+    }
+    @keyframes flap { from { transform: scaleY(1); } to { transform: scaleY(-0.45); } }
+    @keyframes wink { 0%, 91%, 97%, 100% { transform: scaleY(1); } 94% { transform: scaleY(0.1); } }
     @keyframes shoot {
       0% { stroke-dashoffset: 24; opacity: 0; }
       2% { opacity: 0.9; }
@@ -460,6 +471,20 @@
     </g>
 
     <g filter="url(#fine)">
+      <!-- Bats flitting over the mountains -->
+      <g fill="#0a1430">
+        <g transform="translate(292 112)">
+          <g class="flit">
+            <path class="flap" d="M-8,-2 Q-4,-5 -1,-1 L0,-3 L1,-1 Q4,-5 8,-2 Q5,-2 4,1 Q2,-1 0,2 Q-2,-1 -4,1 Q-5,-2 -8,-2 Z"/>
+          </g>
+        </g>
+        <g transform="translate(316 127) scale(0.65)">
+          <g class="flit" style="--delay:-4s">
+            <path class="flap" style="--delay:-0.2s" d="M-8,-2 Q-4,-5 -1,-1 L0,-3 L1,-1 Q4,-5 8,-2 Q5,-2 4,1 Q2,-1 0,2 Q-2,-1 -4,1 Q-5,-2 -8,-2 Z"/>
+          </g>
+        </g>
+      </g>
+
       <!-- Pines bristling along the near ridge -->
       <use href="#pines" transform="translate(134 216) scale(0.7)"/>
       <use href="#pines" transform="translate(147 219) scale(0.5)"/>
@@ -499,6 +524,12 @@
       <use href="#sheep" transform="translate(136 250) scale(-0.85 0.85)"/>
       <use href="#sheep" transform="translate(311 231) scale(0.7)"/>
       <use href="#sheep" transform="translate(322 228) scale(-0.6 0.6)"/>
+
+      <!-- A pale lane winding from the bridge down into the village -->
+      <g fill="none" stroke-linecap="round">
+        <path d="M287,226 C299,228 307,234 303,240 C299,247 318,252 317,266" stroke="#557393" stroke-width="3.2" opacity="0.8"/>
+        <path d="M287,225.5 C299,227.5 307,234 303,240 C299,247 318,252 317,266" stroke="#d9dfb0" stroke-width="0.8" stroke-dasharray="4 4" opacity="0.65"/>
+      </g>
 
       <!-- Little stone bridge -->
       <path d="M259,227 Q273,211 289,222 L288,226 L280,225 Q273,215 267,228 Z" fill="#46608a" stroke="#0a1430" stroke-width="0.9" stroke-linejoin="round"/>
@@ -660,6 +691,19 @@
           <path stroke="#4c7446" stroke-width="1.3" stroke-dasharray="7 8" d="M50,285 C45,265 68,255 55,235 M76,260 C88,240 68,228 80,205 M58,180 C50,160 72,150 64,130 M82,160 C92,140 70,128 80,105 M70,80 C66,65 75,55 74,30"/>
           <!-- Cool moonlit edge -->
           <path stroke="#5f8f86" stroke-width="3.5" stroke-dasharray="9 4" opacity="0.7" d="M75,6 C80,26 84,40 82,56 C96,74 82,86 90,102 C104,118 86,132 96,148 C102,162 88,168 94,180 M106,128 C108,150 118,164 110,186 C104,202 122,214 108,234 C102,250 130,268 118,310"/>
+        </g>
+        <!-- A small owl keeping watch from a branch -->
+        <path d="M87,182 Q96,178 106,179" fill="none" stroke="#09160e" stroke-width="2.4" stroke-linecap="round"/>
+        <g transform="translate(99 172)">
+          <path d="M-4,-5 L-4,-9 L-1.5,-6.5 H1.5 L4,-9 L4,-5 C6,0 4,7 0,7 C-4,7 -6,0 -4,-5 Z" fill="#2b2a33" stroke="#8fb3c8" stroke-width="0.7" stroke-linejoin="round"/>
+          <path d="M-2.5,1 q1,1.5 2,0 q1,1.5 2,0 M-1.5,3.5 q1.5,1.5 3,0" fill="none" stroke="#b9c9c2" stroke-width="0.6" stroke-linecap="round"/>
+          <g class="wink">
+            <circle cx="-1.9" cy="-3.4" r="1.6" fill="#ffd34d"/>
+            <circle cx="1.9" cy="-3.4" r="1.6" fill="#ffd34d"/>
+            <circle cx="-1.9" cy="-3.4" r="0.65" fill="#09160e"/>
+            <circle cx="1.9" cy="-3.4" r="0.65" fill="#09160e"/>
+          </g>
+          <path d="M-0.7,-2 L0,-0.4 L0.7,-2 Z" fill="#f08a1c"/>
         </g>
       </g>
       <!-- Shorter companion spire -->
