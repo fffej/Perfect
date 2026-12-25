@@ -2,14 +2,14 @@
 
 I filled it past the line, for two,
 and waited in my stocking feet.
-It ticked, it muttered, and it grew
+It ticked and muttered till it grew
 to shuddering on its ring of heat.
 
 Its breath went climbing up the pane
 and rubbed out gate and bin and lane.
 I drowned two bags and watched them bleed
 from amber into harness brown.
-My thumb, before my eyes could read,
+My thumb, that has no need to read,
 had found your chip and turned it round,
 and while the window hid the town,
 too hot to taste, I gulped mine down.
