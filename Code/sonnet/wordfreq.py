@@ -9,6 +9,7 @@ import errno
 import functools
 import heapq
 import io
+import itertools
 import os
 import re
 import sys
@@ -117,12 +118,14 @@ def find_words(text: str) -> list[str]:
     return pattern.findall(text)
 
 
+def iter_words(lines: Iterable[str]) -> Iterator[str]:
+    """Yield the normalized words of each line in turn."""
+    return itertools.chain.from_iterable(map(find_words, lines))
+
+
 def count_words(lines: Iterable[str]) -> Counter[str]:
     """Count words, ignoring case and canonical differences in character encoding."""
-    counts: Counter[str] = Counter()
-    for line in lines:
-        counts.update(find_words(line))
-    return counts
+    return Counter(iter_words(lines))
 
 
 def word_length(word: str) -> int:
@@ -206,11 +209,6 @@ def read_lines(paths: Iterable[str]) -> Iterator[str]:
             raise ReadError(
                 f"cannot read {describe_source(path)}: {describe_error(e)}"
             ) from e
-
-
-def read_words(paths: Iterable[str]) -> set[str]:
-    """Collect the distinct words found in the inputs."""
-    return {word for line in read_lines(paths) for word in find_words(line)}
 
 
 def most_common(
@@ -397,7 +395,7 @@ def run(argv: Sequence[str] | None) -> None:
 
     try:
         # Read the stop words first, to report any problem before the slower counting.
-        ignored = read_words(args.stop_words).union(args.ignore)
+        ignored = set(iter_words(read_lines(args.stop_words))).union(args.ignore)
         counts = count_words(read_lines(args.paths))
     except ReadError as e:
         fail(parser, str(e))
