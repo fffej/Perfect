@@ -6,13 +6,13 @@
 
 **The big question:** what lasts, and who decides how we are remembered?
 
-**Before you read:** picture a statue built to make people afraid. What would its face look like? What might be written underneath? Jot down your answers so you can return to them.
+**Before you read:** picture a statue built to make people afraid. What would its face look like? What might be written underneath? Jot down your answers. You will return to them at the end.
 
 ---
 
 ## The poem
 
-**First reading:** read it aloud, following the punctuation instead of pausing at the end of every line. Notice where your voice changes. (*Ozymandias* is usually said *oz-ee-MAN-dee-us*.)
+**First reading:** read it aloud, following the punctuation instead of pausing at the end of every line. Notice where your voice changes. (*Ozymandias* is often said *oz-ee-MAN-dee-us*.)
 
 I met a traveller from an antique land,\
 Who said—“Two vast and trunkless legs of stone\
@@ -111,7 +111,7 @@ Sum up the poem in one sentence. Then trace where your eye is led, and compare y
 
 ### Untangling lines 6–8
 
-The grammar here is famously knotted. Try to work out three things: what is doing the telling, *what* survives, and *whose* are the “hand” and the “heart”? If you get stuck, try reading *survive* as “outlive”.
+The grammar here is famously knotted. Try to work out three things: what is doing the telling, what *survives* what, and *whose* are the “hand” and the “heart”? If you get stuck, try reading *survive* as “outlive”.
 
 <details>
 <summary>Untie the knot</summary>
@@ -142,7 +142,9 @@ A **sonnet** is a fourteen-line poem. This one is mainly in **iambic pentameter*
 
 > the **LONE** | and **LEV** | el **SANDS** | stretch **FAR** | a**WAY**
 
-Its **rhyme scheme** (the pattern of line endings, with a new letter for each new rhyme) is *ABABACDCEDEFEF*. This interlocking pattern follows neither the Italian (Petrarchan) nor the English (Shakespearean) form but recalls both:
+After the disruptions earlier in the poem, this steady line sounds calm and unhurried, as flat and even as the sands it describes.
+
+The poem’s **rhyme scheme** (the pattern of line endings, with a new letter for each new rhyme) is *ABABACDCEDEFEF*. This interlocking pattern follows neither the Italian (Petrarchan) nor the English (Shakespearean) form but recalls both:
 
 | Rhyme | Lines | Words |
 |---|---|---|
@@ -190,7 +192,7 @@ The older inscription is proud, but it still imagines a contest that someone mig
 
 </details>
 
-**The statue.** When Shelley wrote, the British Museum was expecting a colossal bust of Ramesses II, known as the “Younger Memnon”, and the news was attracting interest. However, the bust did not reach England until 1818, after the poem was written, and Shelley never visited Egypt. The sonnet is a work of imagination, not an eyewitness description.
+**The statue.** When Shelley wrote, there was public interest in the British Museum’s expected arrival: a colossal bust of Ramesses II, known as the “Younger Memnon”. However, the bust did not reach England until 1818, after the poem was written, and Shelley never visited Egypt. The sonnet is a work of imagination, not an eyewitness description.
 
 ---
 
