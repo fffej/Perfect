@@ -1,11 +1,11 @@
 # The Kettle
 
-I set the kettle on at eight,
-then stood and watched it, restless, late.
-It shivered, sighed, and started to climb,
-and I dropped the teabag in just in time.
+I set the kettle on at eight
+and stood there watching, restless, late.
+It shuddered, sighed, then rose to boil,
+and in went the bag, just as it coiled.
 
-The steam drifted toward the pale light,
-the window still clung to the fading night.
-I poured it out, the colour deep as amber,
-and cupped it close, and drank my sleep.
+The steam unspooled toward the pale-grey light,
+the window still holding on to night.
+I poured the tea, deep amber, clear,
+and cupped it close, and drank the year.
