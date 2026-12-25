@@ -36,7 +36,7 @@ A summer’s day sounds like high praise. For this speaker, it isn’t nearly hi
 | 9–12 | *EFEF* | **The turn** | But *your* summer will not fade, and Death will never claim you, because you will live in poetry. |
 | 13–14 | *GG* | **The promise** | As long as there are people to read this poem, you will live in it. |
 
-This is an English, or Shakespearean, sonnet: three quatrains and a couplet. Its main turn, or *volta*, arrives with “But” at line 9, where an Italian (Petrarchan) sonnet usually places it. The couplet then clinches the case.
+This is an English, or Shakespearean, sonnet: three quatrains and a couplet. Its main turn, or *volta*, arrives with “But” at line 9, the point where an Italian (Petrarchan) sonnet usually turns. The couplet then clinches the case.
 
 ## Words to Know
 
@@ -62,20 +62,20 @@ This is an English, or Shakespearean, sonnet: three quatrains and a couplet. Its
 
 ### The argument
 
-- **A question that undoes itself.** The speaker asks whether to make a comparison, shows why it falls short, and builds the poem on it anyway.
+- **A question that answers itself.** The speaker asks whether to make a comparison, shows why it falls short, and builds the poem on it anyway.
 - **Summer changes owners.** It begins as an outside standard. By line 9 it belongs to the beloved: “*thy* eternal summer.”
 - **Piling up, then pushing back.** “And” opens lines 4, 6 and 7, heaping one loss on another. “But” halts the slide, and a repeated “Nor” holds it off.
 
 ### The imagery
 
 - **The language of property.** “Lease,” “date,” “possession” and “ow’st” treat time and beauty as things held on terms. Summer’s lease runs out; the beloved’s hold on beauty never will.
-- **Death denied a boast.** Death appears as a braggart who will never get to claim this prize. His “shade” also answers the blazing and dimming sun of lines 5 and 6.
+- **Death denied a boast.** Death appears as a braggart who will never get to claim this prize. His “shade” also contrasts with the blazing sun of line 5.
 - **From one eye to many.** The changeable “eye of heaven” gives way to the human “eyes” of line 13. The beloved’s survival now rests with readers.
 
 ### The ending
 
 - **Eternal, twice over.** The word describes the beloved’s summer (line 9) and then the poet’s lines (line 12). The first depends on the second.
-- **A locking couplet.** “So long” and “this” are each repeated, and every word has just one syllable, so the largest claim is made in the simplest language. In the last line, “lives” turns into “life,” passing from the poem to the beloved. The final word is not “this” but “thee.”
+- **A locking couplet.** “So long” and “this” are each repeated, and every word has just one syllable, so the largest claim is made in the simplest language. In the last line, “lives” turns into “life,” passing from the poem to the beloved. The poem’s final word is “thee.”
 
 ## Hearing the Meter
 
