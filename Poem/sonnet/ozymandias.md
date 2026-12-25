@@ -21,18 +21,27 @@ The lone and level sands stretch far away.”
 
 ### Notes
 
-- **Ozymandias (line 10):** a Greek name for the pharaoh Ramesses II.
+- **Antique (line 1):** ancient.
 - **Trunkless (line 2):** without a torso.
 - **Visage (line 4):** face.
-- **Lines 6–8:** the passions have outlived (*survive*) both the sculptor’s *hand* that *mocked* them and the king’s *heart* that *fed* them.
-- **Mocked (line 8):** can mean both “imitated” and “ridiculed”.
-- **Line 11:** the king meant that rivals should despair of matching his works. Amid the ruins, the words suggest that even the greatest power will not last.
+- **Lines 6–8:** the sculptor read the king’s passions well, and those passions, preserved in stone, have outlived (*survive*) both the sculptor’s *hand* and the king’s *heart*.
+- **Mocked (line 8):** imitated, with a suggestion of “ridiculed”. The sculptor may have exposed his ruler’s arrogance even while portraying him.
+- **The heart that fed (line 8):** the king’s heart, which nourished those passions.
+- **Ozymandias (line 10):** a Greek name for the pharaoh Ramesses II.
+- **Line 11:** the king meant that rivals should despair of matching his works. Amid the ruins, the words take on an ironic second meaning: even the greatest power will not last.
+- **Nothing beside remains (line 12):** nothing else is left.
 
 ### Form
 
-A sonnet in iambic pentameter, with an unconventional, interlocking rhyme scheme (*ABABACDCEDEFEF*). Some of the rhymes are only approximate, such as *stone* / *frown* and *appear* / *despair*.
+The poem is a sonnet, written mainly in iambic pentameter, with an unconventional, interlocking rhyme scheme (*ABABACDCEDEFEF*). Some of the rhymes are only approximate, such as *stone* / *frown* and *appear* / *despair*. It blends elements of the Italian sonnet, with its division into eight and six lines, and the English sonnet, with its alternating rhymes, without following either pattern.
 
-The poem also nests one voice inside another: the speaker reports the words of a traveller, who in turn reads out the words of the king.
+It also nests one voice inside another: the speaker reports the words of a traveller, who in turn reads out the words of the king, while the sculptor’s view of his subject comes through in the carved face.
+
+### Themes
+
+- **The impermanence of power:** the king’s boast survives, but the works it refers to have vanished.
+- **The endurance of art:** the sculptor’s portrait has lasted longer than the empire, although it too is broken.
+- **Time and nature:** the closing lines widen the view from the ruin to the empty desert surrounding it.
 
 ### Background
 
@@ -40,4 +49,4 @@ Shelley wrote the poem in a friendly competition with Horace Smith, who produced
 
 ### Publication
 
-First published in *The Examiner* on 11 January 1818, under the pen name “Glirastes”, and later collected in *Rosalind and Helen* (1819).
+The poem first appeared in *The Examiner* on 11 January 1818, under the pen name “Glirastes”, and was later collected in *Rosalind and Helen* (1819).
