@@ -21,7 +21,7 @@ The lone and level sands stretch far away.”
 
 ## In brief
 
-In the desert stand two vast stone legs, with a shattered face half buried nearby. An inscription orders other rulers to look on the king’s works and despair. No works remain: only a broken statue and empty sand.
+A traveller describes a ruined statue in the desert: two vast legs of stone and, nearby, a shattered, sneering face. The pedestal tells the mighty to look on the king’s works and despair. But there are no works to see, only wreckage and sand.
 
 ## How the poem moves
 
@@ -51,7 +51,7 @@ In the desert stand two vast stone legs, with a shattered face half buried nearb
 
 ## Three close readings
 
-**Untangling lines 6–8.** The grammar is famously knotted. In plain order: *the sculptor read those passions well, and they still survive, stamped on lifeless stone, having outlived both the hand that mocked them and the heart that fed them.* The hand is the sculptor’s and the heart is the king’s. Artist and subject are both dead, but the sneer lives on. “Mocked” matters here: in faithfully copying his ruler, the sculptor may also have been exposing him.
+**Untangling lines 6–8.** The grammar is famously knotted. In plain order: *the sculptor read those passions well, and, stamped on lifeless stone, they have outlived both the hand that mocked them and the heart that fed them.* The hand is the sculptor’s and the heart is the king’s. Artist and subject are gone, but the sneer lives on. “Mocked” matters here: in faithfully copying his ruler, the sculptor may also have been exposing him.
 
 **The irony of line 11.** The king meant that rival rulers should despair of ever equalling his works. Amid the ruins, the same words suggest a different reason for despair: the rivals’ own works will fare no better. Not a word of the inscription has changed, but its surroundings have transformed its meaning.
 
@@ -59,15 +59,15 @@ In the desert stand two vast stone legs, with a shattered face half buried nearb
 
 ## Form and style
 
-**A restless sonnet.** The poem has fourteen lines, mainly in iambic pentameter, with an unusual interlocking rhyme scheme (*ABABACDCEDEFEF*). Some rhymes are only approximate, such as *stone* / *frown* and *appear* / *despair*. The scheme follows neither the Italian nor the English pattern but recalls both. As in an Italian sonnet, there is a turn at line 9, from the face to the inscription. The alternating rhymes suggest the English form, though there is no closing couplet. Rhyme also carries across the break between the octave (lines 1–8) and the sestet (lines 9–14), binding the two together.
+**A restless sonnet.** The poem has fourteen lines, mainly in iambic pentameter (five pairs of syllables, usually stressed on the second), with an unusual interlocking rhyme scheme (*ABABACDCEDEFEF*). Some rhymes are only approximate, such as *stone* / *frown* and *appear* / *despair*. The scheme follows neither the Italian nor the English pattern but recalls both. As in an Italian sonnet, there is a turn at line 9, from the face to the inscription. The alternating rhymes suggest the English form, though there is no closing couplet. Rhyme also carries across the break between the first eight lines and the last six, binding the two together.
 
 **Voices within voices.** The speaker reports the words of a traveller, who in turn quotes the inscription. Even our picture of the king’s face comes by way of the sculptor. The once-mighty ruler reaches us only at several removes.
 
-**Sound and pacing.** The hard *c* sounds of “cold command” give the king’s expression a harsh edge. Later, the blunt sentence “Nothing beside remains” punctures his boast. It stops short in the middle of line 12, and the next sentence then flows across the line endings to the close. The paired alliteration of “boundless and bare” and “lone and level” draws out these final lines, evoking an unbroken expanse.
+**Sound and rhythm.** Several lines break the expected beat by opening on a stressed syllable: “**Stand** in the desert,” “**Look** on my Works,” “**Noth**ing beside remains.” The hard *c* sounds of “cold command” give the king’s expression a harsh edge. The short sentence “Nothing beside remains” punctures his boast, stopping in the middle of line 12. The next sentence then flows across the line endings to the close, where the alliteration of “boundless and bare” and “lone and level” draws out an unbroken expanse.
 
 ## Themes
 
-- **The impermanence of power:** the king expected his works to proclaim his greatness, but they now testify to its end.
+- **The impermanence of power:** the works meant to proclaim the king’s greatness now testify to its end.
 - **The endurance and limits of art:** the sculpture has outlasted the king’s power, yet it too lies broken. The poem, made of words rather than stone, is still being read.
 - **Pride:** the “sneer of cold command” and the inscription present a ruler certain of his supremacy, a certainty the ruins expose as hollow.
 - **Time and nature:** the desert dwarfs all that is left of him.
@@ -78,9 +78,19 @@ Shelley wrote the poem in late 1817 in a friendly competition with the writer Ho
 
 News that the British Museum was to receive a colossal bust of Ramesses II, known as the “Younger Memnon”, was also attracting interest at the time. However, the bust did not reach England until 1818, after the poem was written, so the sonnet should not be read as an eyewitness description of it.
 
+## A companion poem
+
+Smith’s sonnet opens like this:
+
+> In Egypt’s sandy silence, all alone,\
+> Stands a gigantic Leg, which far off throws\
+> The only shadow that the Desert knows:—
+
+Smith takes us straight to the ruin, while Shelley places a traveller between us and the statue. Smith later imagines a future hunter coming across a similar fragment where London once stood, making the warning to his own readers explicit. Shelley leaves us to draw it for ourselves.
+
 ## Publication
 
-The poem first appeared in *The Examiner* on 11 January 1818, under the pen name “Glirastes”, and was later collected in *Rosalind and Helen* (1819). Smith’s sonnet appeared in *The Examiner* on 1 February 1818.
+Shelley’s poem first appeared in *The Examiner* on 11 January 1818, under the pen name “Glirastes”, and was later collected in *Rosalind and Helen* (1819). Smith’s sonnet appeared in *The Examiner* on 1 February 1818.
 
 ## Questions for discussion
 
@@ -89,3 +99,4 @@ The poem first appeared in *The Examiner* on 11 January 1818, under the pen name
 3. Why might Shelley place the inscription after the description of the broken statue? How would the effect change if it came first?
 4. Who holds the most power by the end of the poem: the ruler, the sculptor, the poet or time?
 5. What would be lost if the poem ended at line 11, with the inscription?
+6. Is it more effective to state a warning, as Smith does, or to leave it implied?
