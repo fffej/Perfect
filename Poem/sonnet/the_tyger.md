@@ -7,7 +7,7 @@ What immortal hand or eye
 Could frame thy fearful symmetry?
 
 Under what root, what drownèd stone,
-Lay banked thine eyes, that smouldering shone?
+Lay banked those eyes before they shone?
 Who reached bare-armed into the black
 And bore them, spitting, blistering, back?
 
@@ -18,8 +18,8 @@ What hammer, hearing it, fell dumb?
 
 Who honed the hooks, and sheathed them deep
 In paws as innocent as sleep?
-Who plunged thee, hissing, in the stream,
-And drew thee, dripping, striped with steam?
+Who quenched thee, hissing, in the stream,
+And drew thee out, still striped with steam?
 
 When all the stars stood sentry-still
 And frost came feeling down the hill,
