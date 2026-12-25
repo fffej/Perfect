@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="400" height="300" viewBox="0 0 400 300" role="img" aria-labelledby="title desc">
   <title id="title">Cottage from golden hour to twilight</title>
-  <desc id="desc">A cozy ivy-clad cottage with candlelit windows, a fanlit door, twinkling string lights, a swinging rooster weathervane and a smoking chimney, beside a lantern-lit path and nodding sunflowers. Dew sparkles on the lawn by day. The sun slowly sets, the clouds blush pink, the snowy peaks catch a rosy alpenglow, the sky flushes rose and violet, and the scene deepens into a starry, lamp-lit twilight with a rising moon, the Milky Way, fireworks that tint the sky, snow and pond with their colours and end in a small finale, village windows, glowing balloon burners, rising sky lanterns, chimney sparks, a neighbour waving from the window, fireflies, bats, a shooting star and moonlight on the roof, tree and pond before a misty dawn. A moth circles the porch lamp. A robin sings on the fence, near a cat on a red cushion that opens its eyes after dark, a listening rabbit, a turning hedgehog, a blinking owl above a child on a tree swing, and a duck with her duckling on a rippling pond where a frog sits, a dragonfly darts and a fish leaps. Sheep graze by a little village church, a lamb hops and a windmill turns on hedged hills before snow-capped mountains, while geese flap across the sky in formation and hot air balloons drift by.</desc>
+  <desc id="desc">A cozy cottage clad in ivy and climbing roses, with candlelit windows, a fanlit door, twinkling string lights, a swinging rooster weathervane and a smoking chimney, beside a lantern-lit path and nodding sunflowers. By day, cloud shadows glide over the meadows and dew sparkles on the lawn. The sun slowly sets, the clouds blush pink, the snowy peaks catch a rosy alpenglow, the sky flushes rose and violet, and the scene deepens into a starry, lamp-lit twilight with an aurora, a rising moon, the Milky Way, fireworks that tint the sky, snow and pond with their colours and end in a small finale, village windows, glowing balloon burners, rising sky lanterns, chimney sparks, a neighbour waving from the window, fireflies, bats, a shooting star and moonlight on the roof, tree and pond before a misty dawn. A moth circles the porch lamp. A robin sings on the fence, near a cat on a red cushion that opens its eyes after dark, a listening rabbit, a turning hedgehog, a blinking owl above a child on a tree swing, and a duck with her duckling on a rippling pond where a frog sits, a dragonfly darts and a fish leaps. Sheep graze by a little village church, a lamb hops and a windmill turns on hedged hills before snow-capped mountains, while geese flap across the sky in formation and hot air balloons drift by.</desc>
   <defs>
     <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0" stop-color="#1f3774"/>
@@ -22,6 +22,12 @@
       <stop offset="0.3" stop-color="#1d2861"/>
       <stop offset="0.55" stop-color="#58568f"/>
       <stop offset="0.7" stop-color="#a7779c"/>
+    </linearGradient>
+    <linearGradient id="aurora" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#9a7cff" stop-opacity="0"/>
+      <stop offset="0.45" stop-color="#63d9d0" stop-opacity="0.22"/>
+      <stop offset="0.8" stop-color="#8dffb0" stop-opacity="0.42"/>
+      <stop offset="1" stop-color="#8dffb0" stop-opacity="0"/>
     </linearGradient>
     <linearGradient id="far" x1="0" y1="105" x2="0" y2="215" gradientUnits="userSpaceOnUse">
       <stop offset="0" stop-color="#5f74aa"/>
@@ -69,6 +75,10 @@
       <stop offset="0" stop-color="#fff" stop-opacity="0"/>
       <stop offset="1" stop-color="#fff"/>
     </linearGradient>
+    <radialGradient id="cloudshade">
+      <stop offset="0.2" stop-color="#1d4c4a" stop-opacity="0.24"/>
+      <stop offset="1" stop-color="#1d4c4a" stop-opacity="0"/>
+    </radialGradient>
     <radialGradient id="milky">
       <stop offset="0" stop-color="#cdd6ff" stop-opacity="0.3"/>
       <stop offset="0.5" stop-color="#b7a6e8" stop-opacity="0.15"/>
@@ -133,6 +143,10 @@
     <g id="bush">
       <path d="M-15 6 Q-18 -3 -8 -3 Q-6 -12 3 -8 Q12 -11 12 -2 Q19 -1 15 6 Z" fill="#3d8a3c"/>
       <path d="M-7 0 h0 M2 -4 h0 M9 2 h0" stroke="#fff0f5" stroke-width="3" stroke-linecap="round"/>
+    </g>
+    <g id="rose">
+      <circle r="3" fill="#e8567a"/>
+      <path d="M-1.5 0 Q0 -2.5 1.5 0 Q0 1.5 -1 0.3" fill="none" stroke="#ffc1d0" stroke-width="0.8" stroke-linecap="round"/>
     </g>
     <g id="sheep">
       <path d="M-4 3 V8 M3 3 V8" stroke="#3e2b36" stroke-width="1.3"/>
@@ -283,6 +297,7 @@
   <!-- Mountains -->
   <path d="M0 184 L55 122 L105 174 L196 108 L266 182 L338 128 L400 178 V240 H0 Z" fill="url(#far)"/>
   <path d="M55 122 L0 184 V200 L40 176 L48 148 Z M196 108 L105 174 L130 196 L182 154 Z M338 128 L266 182 L290 196 L326 162 Z" fill="#465d91" opacity="0.28"/>
+  <path d="M55 122 L105 174 L84 164 L66 142 Z M196 108 L266 182 L238 168 L212 140 Z M338 128 L400 178 L376 170 L352 148 Z" fill="#ffd2b0" opacity="0.22"/>
   <!-- Snow caps, catching the alpenglow and then the moon -->
   <path d="M40 139 L55 122 L71 139 L63 136 L57 143 L52 135 L47 139 Z M176 122 L196 108 L215 128 L205 124 L199 133 L193 123 L185 126 L182 120 Z M321 141 L338 128 L355 142 L346 140 L340 147 L334 138 L328 141 Z" fill="#fff6f0">
     <animate attributeName="fill" values="#fff6f0;#fff6f0;#ffb3b8;#d5dcff;#d5dcff;#ffd0c4;#fff6f0" keyTimes="0;0.28;0.45;0.62;0.8;0.91;1" dur="48s" repeatCount="indefinite"/>
@@ -364,6 +379,17 @@
   <path d="M0 214 Q110 194 220 216 T400 210" fill="none" stroke="#e8f08a" stroke-width="1.5" opacity="0.55"/>
   <path d="M0 262 Q90 236 190 270 T400 256 V300 H0 Z" fill="#1f5a2c" opacity="0.18"/>
 
+  <!-- Cloud shadows gliding over the meadows by day -->
+  <g fill="url(#cloudshade)">
+    <animate attributeName="opacity" values="1;1;0;0;1" keyTimes="0;0.3;0.46;0.88;1" dur="48s" repeatCount="indefinite"/>
+    <ellipse cx="-90" cy="228" rx="85" ry="24">
+      <animate attributeName="cx" values="-90;490" dur="31s" begin="-9s" repeatCount="indefinite"/>
+    </ellipse>
+    <ellipse cx="-70" cy="190" rx="60" ry="13">
+      <animate attributeName="cx" values="-70;470" dur="43s" begin="-30s" repeatCount="indefinite"/>
+    </ellipse>
+  </g>
+
   <!-- Path -->
   <path d="M129 232 H151 C155 254 224 266 218 300 H112 C160 270 123 254 129 232 Z" fill="#e8d3a2" stroke="#b99c6b" stroke-width="1.5"/>
   <g fill="#c4a976">
@@ -384,6 +410,8 @@
   </path>
 
   <!-- Chimney -->
+  <rect x="174" y="76" width="10" height="8" fill="#b8623f"/>
+  <path d="M172.5 76 H185.5" stroke="#5d4037" stroke-width="2.5" stroke-linecap="round"/>
   <rect x="170" y="87" width="18" height="40" fill="#9a5136"/>
   <path d="M170 97 H188 M170 106 H188 M179 90 V97 M175 97 V106 M183 106 V115" stroke="#6f3826"/>
   <path d="M187 90 V125" stroke="#ffc078" stroke-width="2"/>
@@ -392,34 +420,34 @@
 
   <!-- Rising smoke -->
   <g fill="url(#puff)">
-    <circle cx="179" cy="80" r="5" opacity="0">
+    <circle cx="179" cy="74" r="4" opacity="0">
       <animate attributeName="cx" values="179;186;170;140" dur="7.5s" repeatCount="indefinite"/>
-      <animate attributeName="cy" values="80;62;45;34" dur="7.5s" repeatCount="indefinite"/>
-      <animate attributeName="r" values="5;9;12;16" dur="7.5s" repeatCount="indefinite"/>
+      <animate attributeName="cy" values="74;60;45;34" dur="7.5s" repeatCount="indefinite"/>
+      <animate attributeName="r" values="4;9;12;16" dur="7.5s" repeatCount="indefinite"/>
       <animate attributeName="opacity" values="0.95;0.8;0.55;0" dur="7.5s" repeatCount="indefinite"/>
     </circle>
-    <circle cx="179" cy="80" r="5" opacity="0">
+    <circle cx="179" cy="74" r="4" opacity="0">
       <animate attributeName="cx" values="179;186;170;140" dur="7.5s" begin="-1.5s" repeatCount="indefinite"/>
-      <animate attributeName="cy" values="80;62;45;34" dur="7.5s" begin="-1.5s" repeatCount="indefinite"/>
-      <animate attributeName="r" values="5;9;12;16" dur="7.5s" begin="-1.5s" repeatCount="indefinite"/>
+      <animate attributeName="cy" values="74;60;45;34" dur="7.5s" begin="-1.5s" repeatCount="indefinite"/>
+      <animate attributeName="r" values="4;9;12;16" dur="7.5s" begin="-1.5s" repeatCount="indefinite"/>
       <animate attributeName="opacity" values="0.95;0.8;0.55;0" dur="7.5s" begin="-1.5s" repeatCount="indefinite"/>
     </circle>
-    <circle cx="179" cy="80" r="5" opacity="0">
+    <circle cx="179" cy="74" r="4" opacity="0">
       <animate attributeName="cx" values="179;186;170;140" dur="7.5s" begin="-3s" repeatCount="indefinite"/>
-      <animate attributeName="cy" values="80;62;45;34" dur="7.5s" begin="-3s" repeatCount="indefinite"/>
-      <animate attributeName="r" values="5;9;12;16" dur="7.5s" begin="-3s" repeatCount="indefinite"/>
+      <animate attributeName="cy" values="74;60;45;34" dur="7.5s" begin="-3s" repeatCount="indefinite"/>
+      <animate attributeName="r" values="4;9;12;16" dur="7.5s" begin="-3s" repeatCount="indefinite"/>
       <animate attributeName="opacity" values="0.95;0.8;0.55;0" dur="7.5s" begin="-3s" repeatCount="indefinite"/>
     </circle>
-    <circle cx="179" cy="80" r="5" opacity="0">
+    <circle cx="179" cy="74" r="4" opacity="0">
       <animate attributeName="cx" values="179;186;170;140" dur="7.5s" begin="-4.5s" repeatCount="indefinite"/>
-      <animate attributeName="cy" values="80;62;45;34" dur="7.5s" begin="-4.5s" repeatCount="indefinite"/>
-      <animate attributeName="r" values="5;9;12;16" dur="7.5s" begin="-4.5s" repeatCount="indefinite"/>
+      <animate attributeName="cy" values="74;60;45;34" dur="7.5s" begin="-4.5s" repeatCount="indefinite"/>
+      <animate attributeName="r" values="4;9;12;16" dur="7.5s" begin="-4.5s" repeatCount="indefinite"/>
       <animate attributeName="opacity" values="0.95;0.8;0.55;0" dur="7.5s" begin="-4.5s" repeatCount="indefinite"/>
     </circle>
-    <circle cx="179" cy="80" r="5" opacity="0">
+    <circle cx="179" cy="74" r="4" opacity="0">
       <animate attributeName="cx" values="179;186;170;140" dur="7.5s" begin="-6s" repeatCount="indefinite"/>
-      <animate attributeName="cy" values="80;62;45;34" dur="7.5s" begin="-6s" repeatCount="indefinite"/>
-      <animate attributeName="r" values="5;9;12;16" dur="7.5s" begin="-6s" repeatCount="indefinite"/>
+      <animate attributeName="cy" values="74;60;45;34" dur="7.5s" begin="-6s" repeatCount="indefinite"/>
+      <animate attributeName="r" values="4;9;12;16" dur="7.5s" begin="-6s" repeatCount="indefinite"/>
       <animate attributeName="opacity" values="0.95;0.8;0.55;0" dur="7.5s" begin="-6s" repeatCount="indefinite"/>
     </circle>
   </g>
@@ -447,6 +475,15 @@
   <path d="M79 229 Q86 214 80 201 Q74 188 81 174 Q86 163 79 152 M81 205 Q89 201 92 205" fill="none" stroke="#3b6b30" stroke-width="1.2"/>
   <path d="M77 224h0 M84 218h0 M83 208h0 M77 196h0 M82 191h0 M78 182h0 M83 172h0 M79 158h0 M89 203h0 M93 206h0" stroke="#4c8f3b" stroke-width="5" stroke-linecap="round"/>
   <path d="M82 222h0 M79 212h0 M80 186h0 M81 165h0 M86 202h0" stroke="#86bd4f" stroke-width="3" stroke-linecap="round"/>
+
+  <!-- Climbing roses on the sunny corner -->
+  <path d="M201 229 Q196 214 201 200 Q206 186 200 172 Q196 160 201 150 Q196 144 186 147" fill="none" stroke="#3b6b30" stroke-width="1.3"/>
+  <path d="M198 220h0 M203 209h0 M198 197h0 M204 187h0 M198 177h0 M197 163h0 M203 154h0 M193 148h0" stroke="#4c8f3b" stroke-width="5" stroke-linecap="round"/>
+  <use href="#rose" x="200" y="214"/>
+  <use href="#rose" x="202" y="193"/>
+  <use href="#rose" transform="translate(199 168) scale(0.85)"/>
+  <use href="#rose" x="200" y="150"/>
+  <use href="#rose" transform="translate(188 147) scale(0.75)"/>
 
   <!-- Rooster weathervane, swinging in the breeze -->
   <g stroke="#3e2b36" stroke-width="1.3" stroke-linecap="round" fill="#3e2b36">
@@ -482,6 +519,7 @@
   <!-- Door, fanlight, wreath, lamp and step -->
   <path d="M125 230 V190 Q125 174 140 174 Q155 174 155 190 V230 Z" fill="#35675c" stroke="#fff3e0" stroke-width="3"/>
   <path d="M133 188 V229 M147 188 V229" stroke="#274e46"/>
+  <path d="M136 210 h8 v15 h-8 Z" fill="none" stroke="#274e46"/>
   <g id="fanlight">
     <path d="M131 187 Q131 178 140 178 Q149 178 149 187 Z" fill="url(#glass)" stroke="#fff3e0" stroke-width="1.5"/>
     <path d="M140 178 V187 M140 187 L134 181 M140 187 L146 181" stroke="#fff3e0" stroke-width="0.8"/>
@@ -925,6 +963,13 @@
   <!-- Lamps, windows and stars shine through the dusk -->
   <g opacity="0">
     <animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;0.3;0.55;0.8;1" dur="48s" repeatCount="indefinite"/>
+    <!-- Aurora rippling high above the peaks -->
+    <g>
+      <animate attributeName="opacity" values="0;0;1;0.6;1;0;0" keyTimes="0;0.5;0.6;0.68;0.76;0.86;1" dur="48s" repeatCount="indefinite"/>
+      <path d="M0 24 Q60 2 120 28 T240 24 T400 8 V62 Q320 92 240 70 T120 78 T0 70 Z" fill="url(#aurora)">
+        <animate attributeName="d" values="M0 24 Q60 2 120 28 T240 24 T400 8 V62 Q320 92 240 70 T120 78 T0 70 Z;M0 14 Q60 32 120 14 T240 36 T400 18 V74 Q320 68 240 86 T120 66 T0 80 Z;M0 24 Q60 2 120 28 T240 24 T400 8 V62 Q320 92 240 70 T120 78 T0 70 Z" dur="11s" repeatCount="indefinite"/>
+      </path>
+    </g>
     <!-- Milky Way -->
     <g transform="rotate(-11 210 38)">
       <ellipse cx="210" cy="38" rx="200" ry="28" fill="url(#milky)"/>
@@ -932,6 +977,7 @@
     </g>
     <g>
       <circle cx="124" cy="22" r="28" fill="url(#moonhalo)"/>
+      <circle cx="122.5" cy="23" r="10.8" fill="#aab6e8" opacity="0.18"/>
       <animateTransform attributeName="transform" type="translate" values="-14 30;-14 30;0 0;5 -3;-14 30" keyTimes="0;0.3;0.65;0.82;1" dur="48s" repeatCount="indefinite"/>
     </g>
     <use href="#moon"/>
@@ -1046,11 +1092,11 @@
     <!-- Sparks from the hearth -->
     <g fill="#ffb457">
       <circle r="1.1" opacity="0">
-        <animateMotion path="M177 82 q6 -10 1 -18 t-5 -20" dur="3.7s" repeatCount="indefinite"/>
+        <animateMotion path="M177 75 q6 -10 1 -18 t-5 -20" dur="3.7s" repeatCount="indefinite"/>
         <animate attributeName="opacity" values="0;1;0.7;0" dur="3.7s" repeatCount="indefinite"/>
       </circle>
       <circle r="0.8" opacity="0">
-        <animateMotion path="M181 82 q-4 -9 3 -16 t-3 -18" dur="2.9s" begin="-1.3s" repeatCount="indefinite"/>
+        <animateMotion path="M181 75 q-4 -9 3 -16 t-3 -18" dur="2.9s" begin="-1.3s" repeatCount="indefinite"/>
         <animate attributeName="opacity" values="0;1;0.6;0" dur="2.9s" begin="-1.3s" repeatCount="indefinite"/>
       </circle>
     </g>
