@@ -8,18 +8,18 @@ Could frame thy fearful symmetry?
 
 In what deeps, what starless skies,
 Smouldered first thy lantern eyes?
-On what wings did he aspire,
-Cupping in his palms that fire?
+Who went down on naked wing,
+Cupped the coal, and felt it sting?
 
 And what shoulder, & what art,
 Could twist the sinews of thy heart?
 When it beat its first red drum,
-Did thy maker's own fall dumb?
+Did the hand that made it numb?
 
 Who the bellows bent to blow
 Till thy brain began to glow?
 Who, with tongs and smoking hand,
-Quenched it hissing, black and grand?
+Quenched it hissing in the sand?
 
 When the stars threw down their spears
 And salted heaven with their tears,
