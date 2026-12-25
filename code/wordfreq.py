@@ -6,14 +6,19 @@ import os
 import re
 import sys
 from collections import Counter
-from collections.abc import Iterable
+from collections.abc import Iterable, Sequence
+from typing import TextIO
 
-# A run of letters/digits in any script, optionally joined by apostrophes ("don't").
-# \w includes underscore, so it is excluded explicitly.
+# A run of letters or digits in any script, optionally joined by apostrophes
+# ("don't", "o'clock"). \w would include underscore, so [^\W_] excludes it.
 WORD_PATTERN = re.compile(r"[^\W_]+(?:'[^\W_]+)*")
 
-# Map typographic single quotes to the straight apostrophe.
+# Normalize typographic apostrophes so "don’t" and "don't" count as one word.
 APOSTROPHES = str.maketrans({"\u2018": "'", "\u2019": "'"})
+
+EXIT_OK = 0
+EXIT_ERROR = 1
+EXIT_INTERRUPTED = 130
 
 
 def count_words(text: str) -> Counter[str]:
@@ -27,9 +32,11 @@ def top_words(counts: Counter[str], n: int) -> list[tuple[str, int]]:
     return heapq.nsmallest(n, counts.items(), key=lambda item: (-item[1], item[0]))
 
 
-def format_rows(rows: Iterable[tuple[str, int]]) -> str:
-    """Format (word, count) pairs as tab-separated lines."""
-    return "\n".join(f"{word}\t{count}" for word, count in rows)
+def write_rows(rows: Iterable[tuple[str, int]], out: TextIO) -> None:
+    """Write (word, count) pairs to `out` as tab-separated lines."""
+    for word, count in rows:
+        out.write(f"{word}\t{count}\n")
+    out.flush()
 
 
 def positive_int(value: str) -> int:
@@ -43,7 +50,7 @@ def positive_int(value: str) -> int:
     return n
 
 
-def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
+def parse_args(argv: Sequence[str] | None = None) -> argparse.Namespace:
     parser = argparse.ArgumentParser(
         description="Print the most frequent words in a text file."
     )
@@ -62,38 +69,42 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
 
 
 def read_text(path: str) -> str:
-    """Read UTF-8 text from a file path, or from stdin if path is '-'."""
+    """Read UTF-8 text from a file path, or from stdin if path is '-'.
+
+    Invalid byte sequences are replaced rather than raising, so a stray
+    byte in a large file doesn't abort the whole count.
+    """
     if path == "-":
         return sys.stdin.buffer.read().decode("utf-8", errors="replace")
     with open(path, encoding="utf-8", errors="replace") as f:
         return f.read()
 
 
-def main(argv: list[str] | None = None) -> int:
+def silence_stdout() -> None:
+    """Redirect stdout to devnull so the interpreter doesn't fail while
+    flushing at exit after the reader has closed the pipe (e.g. `| head`)."""
+    devnull = os.open(os.devnull, os.O_WRONLY)
+    os.dup2(devnull, sys.stdout.fileno())
+
+
+def main(argv: Sequence[str] | None = None) -> int:
     args = parse_args(argv)
     try:
         text = read_text(args.file)
     except OSError as e:
         print(f"error: {e}", file=sys.stderr)
-        return 1
+        return EXIT_ERROR
 
     rows = top_words(count_words(text), args.top)
-    if not rows:
-        return 0
-
     try:
-        print(format_rows(rows))
-        sys.stdout.flush()
+        write_rows(rows, sys.stdout)
     except BrokenPipeError:
-        # The reader closed early (e.g. `| head`). Point stdout at devnull so
-        # the interpreter doesn't raise again while flushing at exit.
-        devnull = os.open(os.devnull, os.O_WRONLY)
-        os.dup2(devnull, sys.stdout.fileno())
-    return 0
+        silence_stdout()
+    return EXIT_OK
 
 
 if __name__ == "__main__":
     try:
         sys.exit(main())
     except KeyboardInterrupt:
-        sys.exit(130)
+        sys.exit(EXIT_INTERRUPTED)
