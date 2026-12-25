@@ -19,6 +19,9 @@ from typing import NoReturn, TextIO
 
 STDIN_PATH = "-"
 
+# Matches the words in normalized ASCII text, without the cost of the Unicode pattern.
+ASCII_WORD = re.compile(r"[a-z0-9]+(?:'[a-z0-9]+)*")
+
 # Zero-width (non-)joiners occur inside words in Persian and several Indic scripts.
 JOINERS = "\u200c\u200d"
 
@@ -37,8 +40,8 @@ class ReadError(Exception):
 
 
 @functools.cache
-def word_pattern() -> re.Pattern[str]:
-    """Build the regular expression matching a word, on first use only."""
+def unicode_word_pattern() -> re.Pattern[str]:
+    """Build the regular expression matching any word, on first use only."""
     # Combining marks (accents, vowel signs) are part of a word, but \w leaves them out.
     # Scan the basic and supplementary multilingual planes, plus the variation selectors.
     marks = "".join(
@@ -68,12 +71,18 @@ def normalize(text: str) -> str:
     return unicodedata.normalize("NFC", text)
 
 
+def find_words(text: str) -> list[str]:
+    """Split text into normalized words."""
+    text = normalize(text)
+    pattern = ASCII_WORD if text.isascii() else unicode_word_pattern()
+    return pattern.findall(text)
+
+
 def count_words(lines: Iterable[str]) -> Counter[str]:
     """Count words, ignoring case and canonical differences in character encoding."""
-    pattern = word_pattern()
     counts: Counter[str] = Counter()
     for line in lines:
-        counts.update(pattern.findall(normalize(line)))
+        counts.update(find_words(line))
     return counts
 
 
