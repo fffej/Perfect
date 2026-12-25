@@ -18,8 +18,9 @@ MOODS: Final[tuple[Mood, ...]] = get_args(Mood)
 MIN_SIZE: Final[int] = 1
 MAX_SIZE: Final[int] = 9
 DEFAULT_COUNT: Final[int] = 5
+BAR_CHAR: Final[str] = "#"
 
-_DEFAULT_RNG: Final = random.Random()
+_DEFAULT_RNG: Final[random.Random] = random.Random()
 
 
 def _resolve_rng(rng: random.Random | None) -> random.Random:
@@ -50,7 +51,7 @@ class Moon:
     def render(self) -> str:
         """Return a two-line description with the size bar centered."""
         indent = " " * ((MAX_SIZE - self.size) // 2)
-        bar = "#" * self.size
+        bar = BAR_CHAR * self.size
         return f"{self.name} is a {self.mood} moon\n{indent}({bar})"
 
 
@@ -84,6 +85,7 @@ def main(count: int = DEFAULT_COUNT, rng: random.Random | None = None) -> None:
 
 
 def _non_negative_int(value: str) -> int:
+    """Parse a command-line argument as a non-negative integer."""
     try:
         number = int(value)
     except ValueError:
@@ -93,13 +95,14 @@ def _non_negative_int(value: str) -> int:
     return number
 
 
-def _cli(argv: Sequence[str] | None = None) -> None:
+def _build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(description="Print random moons.")
     parser.add_argument(
         "-n",
         "--count",
         type=_non_negative_int,
         default=DEFAULT_COUNT,
+        metavar="N",
         help="number of moons to print (default: %(default)s)",
     )
     parser.add_argument(
@@ -108,7 +111,11 @@ def _cli(argv: Sequence[str] | None = None) -> None:
         default=None,
         help="seed for reproducible output",
     )
-    args = parser.parse_args(argv)
+    return parser
+
+
+def _cli(argv: Sequence[str] | None = None) -> None:
+    args = _build_parser().parse_args(argv)
     rng = random.Random(args.seed) if args.seed is not None else None
     main(args.count, rng)
 
