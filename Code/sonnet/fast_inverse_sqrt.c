@@ -8,16 +8,17 @@
  * same byte order as uint32_t, which is checked at startup.
  *
  * Errors are relative to 1/sqrt(x) computed in double precision. Fused
- * multiply-add would change the rounding of the variants, so it is disabled
- * for Clang below, and GCC does not use it across operations in -std=c11 mode.
- * With other compilers or modes, the last digits can differ. Do not build with
- * -ffast-math or -ffinite-math-only, which let the compiler assume that there
- * are no infinities or NaNs.
+ * multiply-add would change the rounding of the variants, so the build command
+ * below disables it. Without that option, some compilers and modes use it, and
+ * the last digits can differ. Do not build with -ffast-math or
+ * -ffinite-math-only, which let the compiler assume that there are no
+ * infinities or NaNs.
  *
  * For illustration only: on modern hardware, 1.0f / sqrtf(x) or a dedicated
  * reciprocal square root estimate instruction is usually the better choice.
  *
- * Build: cc -std=c11 -O2 -Wall -Wextra -Wpedantic rsqrt.c -o rsqrt -lm
+ * Build: cc -std=c11 -O2 -ffp-contract=off -Wall -Wextra -Wpedantic \
+ *           rsqrt.c -o rsqrt -lm
  * Usage: ./rsqrt --help
  */
 #include <float.h>
@@ -36,8 +37,9 @@
 #error "build without -ffast-math or -ffinite-math-only"
 #endif
 
-/* Clang fuses multiplications and additions by default. GCC does not
- * implement this pragma and would warn about it. */
+/* Clang fuses multiplications and additions by default, so disable that even
+ * if the build command omits the option. GCC does not implement this pragma
+ * and would warn about it. */
 #ifdef __clang__
 #pragma STDC FP_CONTRACT OFF
 #endif
