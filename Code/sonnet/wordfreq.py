@@ -1,5 +1,7 @@
 """Print the most common words in text files."""
 
+from __future__ import annotations
+
 import argparse
 import contextlib
 import functools
@@ -10,6 +12,7 @@ import re
 import sys
 import unicodedata
 from collections import Counter
+from collections.abc import Iterable, Mapping, Sequence
 
 # Zero-width (non-)joiners occur inside words in Persian and several Indic scripts.
 JOINERS = "\u200c\u200d"
@@ -20,7 +23,7 @@ IGNORED = dict.fromkeys(map(ord, "\u00ad\u2060\ufeff"))
 
 
 @functools.cache
-def word_pattern():
+def word_pattern() -> re.Pattern[str]:
     """Build the regular expression matching a word, on first use only."""
     # Combining marks (accents, vowel signs) are part of a word, but \w leaves them out.
     # Scan the basic and supplementary multilingual planes, plus the variation selectors.
@@ -38,7 +41,7 @@ def word_pattern():
     return re.compile(rf"{segment}(?:['{JOINERS}]{segment})*")
 
 
-def positive_int(value):
+def positive_int(value: str) -> int:
     """Parse a command-line argument as a whole number of at least 1."""
     try:
         number = int(value)
@@ -49,20 +52,28 @@ def positive_int(value):
     return number
 
 
-def count_words(lines):
+def normalize(text: str) -> str:
+    """Remove differences in case and character encoding which don't change a word."""
+    # ASCII text only needs lowercasing, so skip the slower Unicode steps.
+    if text.isascii():
+        return text.lower()
+
+    text = text.translate(IGNORED)
+    # Normalize before and after case folding, as either order alone can miss matches.
+    text = unicodedata.normalize("NFD", text).casefold()
+    return unicodedata.normalize("NFC", text).replace("’", "'")
+
+
+def count_words(lines: Iterable[str]) -> Counter[str]:
     """Count words, ignoring case and canonical differences in character encoding."""
     pattern = word_pattern()
-    counts = Counter()
+    counts: Counter[str] = Counter()
     for line in lines:
-        line = line.translate(IGNORED)
-        # Normalize before and after case folding, as either order alone can miss matches.
-        text = unicodedata.normalize("NFD", line).casefold()
-        text = unicodedata.normalize("NFC", text)
-        counts.update(pattern.findall(text.replace("’", "'")))
+        counts.update(pattern.findall(normalize(line)))
     return counts
 
 
-def read_counts(path):
+def read_counts(path: str) -> Counter[str]:
     """Count the words in a UTF-8 file, or in standard input if path is "-"."""
     if path != "-":
         with open(path, encoding="utf-8-sig") as f:
@@ -84,12 +95,12 @@ def read_counts(path):
         stdin.detach()  # leave sys.stdin open
 
 
-def most_common(counts, limit):
+def most_common(counts: Mapping[str, int], limit: int) -> list[tuple[str, int]]:
     """Return the most frequent words, listing ties in code point order."""
     return heapq.nsmallest(limit, counts.items(), key=lambda item: (-item[1], item[0]))
 
 
-def write_counts(items):
+def write_counts(items: Iterable[tuple[str, int]]) -> None:
     """Print each word and its count to standard output as UTF-8."""
     # Python sets sys.stdout to None if it was closed before startup.
     if sys.stdout is None:
@@ -105,7 +116,7 @@ def write_counts(items):
     sys.stdout.flush()  # report any failure now, not during interpreter shutdown
 
 
-def discard_output():
+def discard_output() -> None:
     """Point standard output at the null device, so that exiting can't fail again."""
     # A closed or replacement stream may have no file descriptor to redirect.
     with contextlib.suppress(AttributeError, OSError):
@@ -116,7 +127,7 @@ def discard_output():
             os.close(devnull)
 
 
-def main(argv=None):
+def main(argv: Sequence[str] | None = None) -> None:
     """Run the command line interface, using sys.argv if argv is None."""
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
@@ -126,11 +137,17 @@ def main(argv=None):
         metavar="path",
         help='UTF-8 text files to count together; "-" means standard input (the default)',
     )
-    parser.add_argument("-n", "--top", type=positive_int, default=10, help="number of words to show (default: %(default)s)")
+    parser.add_argument(
+        "-n",
+        "--top",
+        type=positive_int,
+        default=10,
+        help="number of words to show (default: %(default)s)",
+    )
     args = parser.parse_args(argv)
 
     try:
-        counts = Counter()
+        counts: Counter[str] = Counter()
         for path in args.paths:
             # Say what is happening, rather than appearing to hang.
             if path == "-" and sys.stdin is not None and sys.stdin.isatty():
