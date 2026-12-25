@@ -212,6 +212,16 @@ static bool parse_input(const char *text, float *x)
     return true;
 }
 
+/* Tells a mistyped or misplaced option apart from a negative number. */
+static bool looks_like_option(const char *text)
+{
+    char *end;
+
+    (void)strtof(text, &end);
+
+    return text[0] == '-' && end == text;
+}
+
 struct error_stats {
     double lowest;  /* most negative signed error */
     double highest; /* most positive signed error */
@@ -312,7 +322,7 @@ static bool is_option(const char *arg, const char *short_name,
 
 /* Compares the variants at the inputs given as text. Every input is checked
  * before anything is printed, to avoid a partial report. Returns false, after
- * describing all the bad inputs, if any of them is unsupported. */
+ * describing all the bad arguments, if any of them is unsupported. */
 static bool print_given_samples(int count, char **texts)
 {
     float x = 0.0F;
@@ -320,8 +330,11 @@ static bool print_given_samples(int count, char **texts)
 
     for (int i = 0; i < count; i++) {
         if (!parse_input(texts[i], &x)) {
-            fprintf(stderr, "not a positive, normal, finite float: '%s'\n",
-                    texts[i]);
+            const char *problem = looks_like_option(texts[i])
+                ? "unknown option, or option not used alone"
+                : "not a positive, normal, finite float";
+
+            fprintf(stderr, "%s: '%s'\n", problem, texts[i]);
             all_valid = false;
         }
     }
