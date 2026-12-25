@@ -38,7 +38,7 @@ import threading
 from collections.abc import Iterable, Sequence
 from fractions import Fraction
 from math import comb, floor
-from typing import Final
+from typing import Final, TextIO
 
 __all__ = [
     "DEFAULT_COUNT",
@@ -186,8 +186,9 @@ def note_g(n: int) -> list[Fraction]:
     """Return the first n Note G values: Ada's B_1, ..., B_n.
 
     These are the modern B_2, B_4, ..., B_{2n}. Each modern value depends on
-    all lower-indexed values, so the modern table is built through B_{2n}.
-    Cost and the size of the numerators and denominators grow quickly with n.
+    all lower-indexed values, so the whole modern table up to B_{2n} is built
+    (and cached). Cost and the size of the numerators and denominators grow
+    quickly with n.
 
     >>> [str(b) for b in note_g(3)]
     ['1/6', '-1/30', '1/42']
@@ -263,6 +264,8 @@ def _format_decimal(value: Fraction, digits: int = DEFAULT_DIGITS) -> str:
     # which is the same as rounding half away from zero.
     scaled = floor(abs(value) * scale + _HALF)
     int_part, frac_part = divmod(scaled, scale)
+    # Check the rounded magnitude, not the sign of value, so that a value
+    # rounding to zero is never printed as "-0.000000".
     sign = "-" if value < 0 and scaled else ""
     return f"{sign}{int_part}.{frac_part:0{digits}d}"
 
@@ -398,10 +401,14 @@ def _build_parser() -> argparse.ArgumentParser:
     return parser
 
 
-def main(argv: Sequence[str] | None = None) -> None:
+def main(
+    argv: Sequence[str] | None = None,
+    stream: TextIO | None = None,
+) -> None:
     """Print Note G values with Ada's subscript and the modern subscript.
 
-    If argv is None, arguments are read from sys.argv. Output goes to stdout.
+    If argv is None, arguments are read from sys.argv. If stream is None,
+    output goes to sys.stdout.
 
     >>> main(["3"])
     Ada B_1 = modern B_2 = 1/6  (~0.166667)
@@ -420,7 +427,7 @@ def main(argv: Sequence[str] | None = None) -> None:
     args = _build_parser().parse_args(argv)
 
     for line in format_rows(note_g(args.n), args.digits):
-        print(line)
+        print(line, file=stream)
 
 
 if __name__ == "__main__":
