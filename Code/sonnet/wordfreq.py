@@ -241,6 +241,16 @@ def word_length(word: str) -> int:
     return sum(char not in JOINERS and not is_mark(char) for char in word)
 
 
+def is_long_enough(word: str, min_length: int) -> bool:
+    """Check whether a word has at least the minimum number of characters."""
+    # Every word has at least one character, so only measure for longer minimums.
+    if min_length <= 1:
+        return True
+    # A word can't be long enough if it has too few code points, which is much
+    # quicker to check.
+    return len(word) >= min_length and word_length(word) >= min_length
+
+
 def rank(item: tuple[str, int]) -> tuple[int, str]:
     """Order by descending count, then by word in code point order."""
     word, count = item
@@ -262,13 +272,7 @@ def most_common(
         for word, count in counts.items()
         if count >= min_count
         and word not in excluded
-        # Every word has at least one character, so only measure for longer minimums.
-        # A word can't be long enough if it has too few code points, which is
-        # much quicker to check.
-        and (
-            min_length <= 1
-            or (len(word) >= min_length and word_length(word) >= min_length)
-        )
+        and is_long_enough(word, min_length)
     )
     if limit is None:
         return sorted(eligible, key=rank)
@@ -679,14 +683,21 @@ def run(argv: Sequence[str] | None) -> None:
     parser = build_parser()
     args = parse_arguments(parser, argv)
 
+    selected = None
     try:
-        results, total = select_words(args)
+        selected = select_words(args)
     except ReadError as error:
         fail(parser, str(error))
     except MemoryError:
+        # Report this after leaving the handler. Until then, the traceback keeps
+        # the counts alive, leaving little memory for writing the message.
+        pass
+
+    if selected is None:
         # Very varied or endless input can need more memory than is available.
         fail(parser, "not enough memory to count the words")
 
+    results, total = selected
     with handle_output_errors(parser):
         write_counts(results, sys.stdout, total=total if args.percent else None)
 
