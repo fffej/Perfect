@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 400 300" role="img" aria-labelledby="title desc">
   <title id="title">The Starry Night, after Van Gogh</title>
-  <desc id="desc">A swirling night sky with glints of light riding its currents, a dusting of faint stars, twinkling stars, shooting stars and a glowing crescent moon above layered blue mountains, a turning windmill, pine-crested hills dotted with orchards and sleeping sheep, a winding river shimmering with moonlight and crossed by a lantern-lit stone bridge, a lamplit village with a cat on a rooftop, a painter in a straw hat working at his easel by lantern light, wind-stirred grasses and wildflowers, drifting fireflies and a tall cypress swaying in the wind.</desc>
+  <desc id="desc">A swirling night sky with glints of light riding its currents, a dusting of faint stars, twinkling stars, shooting stars and a glowing crescent moon veiled by drifting wisps of cloud, above layered blue mountains, a turning windmill, pine-crested hills dotted with orchards and sleeping sheep, a winding river shimmering with moonlight, carrying a lantern-lit rowboat beneath a stone bridge, a lamplit village with a cat on a rooftop, a painter in a straw hat working at his easel while moths circle his lantern, wind-stirred grasses and wildflowers, drifting fireflies and a tall cypress swaying in the wind.</desc>
   <style>
     @media (prefers-reduced-motion: no-preference) {
       .f10 { animation: f10 2.4s linear infinite; }
@@ -14,6 +14,7 @@
       .spin { animation: spin 36s linear infinite; }
       .counter { animation: spin 52s linear infinite reverse; }
       .mill { animation: spin 14s linear infinite; }
+      .moth { animation: spin 2.8s linear infinite; }
       .pulse { animation: pulse 4.5s ease-in-out var(--delay, 0s) infinite alternate; }
       .flicker { animation: flicker 2.7s ease-in-out infinite alternate; }
       .flicker-b { animation: flicker 3.9s ease-in-out -1.2s infinite alternate; }
@@ -23,6 +24,8 @@
       .breeze { animation: breeze 4.2s ease-in-out var(--delay, 0s) infinite alternate; transform-box: fill-box; transform-origin: 50% 100%; }
       .tail { animation: tail 3.6s ease-in-out infinite alternate; transform-origin: 196px 251px; }
       .dab { animation: dab 3.2s ease-in-out infinite alternate; transform-origin: -2px -16px; }
+      .bob { animation: bob 3.4s ease-in-out infinite alternate; }
+      .cloud { animation: cloud 34s ease-in-out var(--delay, 0s) infinite alternate; }
       .shoot { animation: shoot 11s ease-in 3s infinite; }
       .shoot-b { animation: shoot 17s ease-in 9.5s infinite; }
       .moon-spin { transform-origin: 350px 50px; }
@@ -44,6 +47,8 @@
     @keyframes breeze { from { transform: rotate(-4deg); } to { transform: rotate(6deg); } }
     @keyframes tail { from { transform: rotate(-9deg); } to { transform: rotate(12deg); } }
     @keyframes dab { from { transform: rotate(-7deg); } to { transform: rotate(5deg); } }
+    @keyframes bob { from { transform: translate(-1px, 0.4px) rotate(-3deg); } to { transform: translate(1px, -0.4px) rotate(3deg); } }
+    @keyframes cloud { from { transform: translateX(-18px); } to { transform: translateX(16px); } }
     @keyframes drift {
       0% { transform: translate(0, 0); }
       33% { transform: translate(5px, -6px); }
@@ -401,6 +406,19 @@
         <path d="M352,31 C368,40 371,58 360,66" stroke="#fff6b8" stroke-width="1.4" stroke-dasharray="7 3"/>
       </g>
 
+      <!-- Wisps of cloud sliding across the moon -->
+      <g fill="none" stroke-linecap="round">
+        <g class="cloud">
+          <path d="M308,69 C324,60 338,73 356,67 S380,62 394,66" stroke="#33569c" stroke-width="5" opacity="0.72"/>
+          <path d="M312,65.5 C326,58 340,69 356,64 S378,59 390,62" stroke="#e9e6b0" stroke-width="1.1" stroke-dasharray="9 4" opacity="0.85"/>
+          <path d="M326,74 C340,70 352,77 374,72" stroke="#7ba7d6" stroke-width="1.6" stroke-dasharray="7 5" opacity="0.8"/>
+        </g>
+        <g class="cloud" style="--delay:-21s">
+          <path d="M296,93 C314,86 330,97 350,90 S372,87 382,91" stroke="#3a62ad" stroke-width="3.5" opacity="0.65"/>
+          <path d="M300,90 C316,84 332,93 350,87 S370,84 378,87" stroke="#cfe2df" stroke-width="0.9" stroke-dasharray="8 5" opacity="0.75"/>
+        </g>
+      </g>
+
       <!-- Pale light gathering along the horizon -->
       <ellipse cx="210" cy="190" rx="170" ry="34" fill="url(#haze)"/>
 
@@ -436,6 +454,8 @@
         <path class="f15" stroke="#f0e27a" stroke-width="1.3" stroke-dasharray="3 12" d="M310,208 C292,213 272,216 276,224 C280,232 274,235 254,242 C228,249 208,254 192,273"/>
         <!-- Broken reflection of the moon -->
         <path class="flicker" stroke="#ffe36a" stroke-width="1.4" d="M267,236 h7 M258,240 h12 M253,244 h9 M261,238 h4"/>
+        <!-- The bridge lantern, mirrored in the water -->
+        <path class="flicker-c" stroke="#ffc94a" stroke-width="1" d="M270.5,229 h5 M272,231.5 h3 M270,234 h4"/>
       </g>
     </g>
 
@@ -487,6 +507,19 @@
       <circle class="flicker-c" cx="273" cy="209" r="7" fill="url(#lamp)"/>
       <path d="M273,217 V210" fill="none" stroke="#0a1430" stroke-width="0.9" stroke-linecap="round"/>
       <circle class="flicker-c" cx="273" cy="209" r="1.6" fill="#ffd34d" stroke="#8a5a1e" stroke-width="0.6"/>
+
+      <!-- A rowboat drifting below the bridge -->
+      <g transform="translate(281 234)">
+        <g class="bob">
+          <circle class="flicker" cx="4" cy="-4" r="6" fill="url(#lamp)"/>
+          <path d="M-7,0 Q0,2 7,-1 Q5,4 0,4 Q-5,4 -7,0 Z" fill="#56361f" stroke="#0a1430" stroke-width="0.8" stroke-linejoin="round"/>
+          <path d="M-2,0 Q-3,-5 -1,-5 Q1,-5 1,0 Z" fill="#0a1430"/>
+          <circle cx="-1" cy="-6" r="1.4" fill="#0a1430"/>
+          <path d="M-1,-2 L-7,4 M4,0 V-4" fill="none" stroke="#0a1430" stroke-width="0.7" stroke-linecap="round"/>
+          <circle class="flicker" cx="4" cy="-4" r="1.3" fill="#ffd34d"/>
+        </g>
+        <path d="M-11,4 h5 M7,4 h6 M-4,6 h9" fill="none" stroke="#cfe2df" stroke-width="0.7" stroke-linecap="round" opacity="0.8"/>
+      </g>
 
       <!-- Trees behind the village -->
       <use href="#bush" transform="translate(134 262)"/>
@@ -605,11 +638,9 @@
         <path d="M-2,-23 Q3,-22 0,-19 Q-3,-19 -3,-21 Z" fill="#b5561f"/>
         <ellipse cx="-3" cy="-25.3" rx="6" ry="1.5" fill="#d9a93c"/>
         <path d="M-6,-26 Q-3,-31 0,-26 Z" fill="#e8bd4e"/>
-        <g transform="translate(0 0)">
-          <g class="dab">
-            <path d="M-2,-16 L4,-14 L9,-18" fill="none" stroke="#2b477c" stroke-width="2.4"/>
-            <path d="M9,-18 L13,-20" fill="none" stroke="#e6d3a3" stroke-width="0.8"/>
-          </g>
+        <g class="dab">
+          <path d="M-2,-16 L4,-14 L9,-18" fill="none" stroke="#2b477c" stroke-width="2.4"/>
+          <path d="M9,-18 L13,-20" fill="none" stroke="#e6d3a3" stroke-width="0.8"/>
         </g>
         <path d="M-8,-12 Q-8,-17 -4,-19" fill="none" stroke="#d9a93c" stroke-width="0.6" opacity="0.6"/>
         <!-- Lantern -->
@@ -642,6 +673,14 @@
     <rect width="400" height="300" fill="url(#moonlight)" style="mix-blend-mode:screen"/>
     <rect width="400" height="300" filter="url(#impasto)" opacity="0.34" style="mix-blend-mode:multiply"/>
     <rect width="400" height="300" fill="url(#vignette)"/>
+
+    <!-- Moths circling the painter's lantern -->
+    <g transform="translate(255 294)" fill="#fff6d0">
+      <g class="moth">
+        <circle cx="7" cy="0" r="0.8"/>
+        <circle cx="-4" cy="-4" r="0.6"/>
+      </g>
+    </g>
 
     <!-- Fireflies, painted last so they stay bright -->
     <g fill="#f4ff9a">
