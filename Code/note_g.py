@@ -63,8 +63,8 @@ def bernoulli_up_to(m_max: int) -> list[Fraction]:
 
         B_m = -(sum_{j<m} C(m+1, j) * B_j) / (m + 1).
 
-    At m = 1 this reads 1 + 2*B_1 = 0, so it forces B_1 = -1/2. The sign
-    convention follows from the identity rather than being a separate choice.
+    At m = 1 this reads 1 + 2*B_1 = 0, so it forces B_1 = -1/2. That is the
+    sign convention used here.
 
     Odd B_m with m >= 3 are set to zero directly, without running the sum.
 
@@ -73,7 +73,10 @@ def bernoulli_up_to(m_max: int) -> list[Fraction]:
     >>> [str(b) for b in bernoulli_up_to(0)]
     ['1']
     >>> b = bernoulli_up_to(8)
-    >>> all(sum(comb(m + 1, j) * b[j] for j in range(m + 1)) == 0 for m in range(1, 9))
+    >>> all(
+    ...     sum(comb(m + 1, j) * b[j] for j in range(m + 1)) == 0
+    ...     for m in range(1, 9)
+    ... )
     True
     >>> bernoulli_up_to(-1)
     Traceback (most recent call last):
