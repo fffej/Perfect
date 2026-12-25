@@ -36,12 +36,12 @@ Should I compare you to a summer’s day? You are lovelier and gentler than that
 | 1 | *thee* | you (as is *thou*; *thy* means “your”) |
 | 2 | *temperate* | mild; also even-tempered and self-controlled |
 | 3 | *darling* | dearly loved, precious |
-| 3 | *May* | in the calendar then used in England, May ran into what is now June |
+| 3 | *May* | by the calendar then used in England, May ran into what is now June |
 | 4 | *lease* | allotted term |
 | 4 | *date* | duration, especially the fixed term of a lease |
 | 5 | *Sometime* | sometimes |
 | 5 | *eye of heaven* | the sun |
-| 6 | *his* | the sun’s; also the usual word then for “its” |
+| 6 | *his* | the sun’s (*his* was also the usual word then for “its”) |
 | 6 | *complexion* | face, appearance; also temperament |
 | 7 | *fair from fair* | every beautiful thing (the first *fair*) declines from its beauty (the second) |
 | 8 | *untrimm’d* | stripped of ornament; possibly also a nautical image of untrimmed sails |
@@ -59,14 +59,15 @@ Should I compare you to a summer’s day? You are lovelier and gentler than that
 | 1–4 | **The comparison fails** | The speaker proposes a likeness and at once finds it inadequate: summer is too rough and too brief. |
 | 5–8 | **Everything fades** | The complaint widens from summer to all beautiful things, undone by accident or by the course of nature. |
 | 9–12 | **The turn** | “But” makes the beloved an exception, whose beauty will not fade and whom Death cannot claim. |
-| 13–14 | **The promise** | The couplet makes the source of this immortality plain: the poem will keep the beloved alive. |
+| 13–14 | **The promise** | The couplet states the terms of this immortality: the poem will keep the beloved alive as long as it has readers. |
 
 ## Things to Notice
 
-- **A transformed image.** Summer begins as an outside standard of comparison. By line 9 it is something the beloved owns: “*thy* eternal summer.”
+- **A transformed image.** Summer begins as an outside standard of comparison. By line 9 it is something the beloved possesses: “*thy* eternal summer.”
 - **A rule and its exception.** Line 7 says that *every* “fair” declines. Line 10 picks up the same word to insist that this one will not.
 - **The language of property.** “Lease,” “date,” “possession,” and “ow’st” treat beauty as something held for a term. Summer’s lease is short, but the beloved’s has no end.
 - **Excess and balance.** Summer’s lease is “all *too* short,” and the sun is sometimes “*too* hot.” The beloved is “temperate.”
+- **One word, twice.** The “eternal summer” of line 9 depends on the “eternal lines” of line 12. The beauty lasts because the verse does.
 - **Repetition.** “Nor … Nor” builds the defiance of lines 10–11, while “So long … So long” and “this … this” give the couplet its certainty.
 - **Plain words.** Every word in the couplet has just one syllable. The poem’s largest claim is made in its simplest language.
 - **The last word.** A poem that boasts of its own power still ends on “thee.”
@@ -89,7 +90,7 @@ This is the underlying pattern, though a natural reading would probably put less
 
 ## Questions to Consider
 
-1. Is the poem more a tribute to the beloved or to the poet’s own skill?
+1. Is the poem more a tribute to the beloved or to the poet’s own skill? Which lines support your view?
 2. What kind of life can a poem give someone it never names?
 3. The speaker opens with a modest question and ends with a promise of immortality. At what point does the confidence take over?
 4. The promise holds only “So long as men can breathe, or eyes can see.” How eternal is that?
