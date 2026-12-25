@@ -25,6 +25,10 @@ When in eternal lines to time thou grow’st:
 
 ---
 
+## The Poem in Brief
+
+Should I compare you to a summer’s day? You are lovelier and gentler than that. Summer is rough and short, and all beautiful things fade. But you will not, because you will live on in this poem for as long as there are people to read it.
+
 ## Words to Know
 
 | Line | Word or phrase | Meaning |
@@ -34,19 +38,18 @@ When in eternal lines to time thou grow’st:
 | 3 | *May* | in the calendar England then used, May ran into what is now early June |
 | 4 | *lease*, *date* | a term of tenancy, and how long it lasts |
 | 5 | *Sometime* | sometimes |
+| 5 | *eye of heaven* | the sun |
 | 6 | *his* | the sun’s (*his* could also mean “its”) |
 | 6 | *complexion* | face or appearance; also temperament, which links back to *temperate* |
 | 7 | *fair from fair* | every beautiful thing (the first *fair*) declines from its beauty (the second) |
 | 8 | *untrimm’d* | stripped of ornament; possibly also suggesting sails not adjusted to the wind |
-| 10 | *thou ow’st* | you own (with a possible hint of “owe”) |
+| 10 | *that fair thou ow’st* | that beauty you own (with a possible hint of “owe”) |
 | 11 | *shade* | shadow; the realm of the dead, perhaps echoing the “shadow of death” in Psalm 23 |
 | 12 | *lines* | lines of verse; possibly also lines of descent or the threads of life |
 | 12 | *to time thou grow’st* | you are grafted onto time and become inseparable from it |
 | 14 | *this* | this poem |
 
 ## How the Argument Moves
-
-Should I compare you to a summer’s day? No: you are lovelier and gentler than that. Summer fades, as all beautiful things do, but you will not, because you live in this poem.
 
 | Lines | Step | What happens |
 | :--- | :--- | :--- |
@@ -61,7 +64,7 @@ Should I compare you to a summer’s day? No: you are lovelier and gentler than 
 - **Summer changes owners.** It begins as an outside standard that the beloved surpasses. By line 9 it belongs to the beloved: “*thy* eternal summer.”
 - **Faces for the sky and for Death.** The sun has an “eye” and a “complexion,” and Death can “brag.” Imagined as a person, Death becomes a rival who can be beaten.
 - **The language of property.** “Lease,” “date,” “possession” and “ow’st” treat beauty as something held for a term. Summer’s lease runs out; the beloved’s never does.
-- **Piling up, then pushing back.** “And” opens lines 4, 6 and 7, heaping one loss on another. “But” halts the slide, and two uses of “Nor” hold it off.
+- **Piling up, then pushing back.** “And” opens lines 4, 6 and 7, heaping one loss on another. “But” halts the slide, and “Nor,” used twice, holds it off.
 - **“Eternal,” twice.** The beloved’s “eternal summer” (line 9) depends on the poet’s “eternal lines” (line 12).
 - **Eyes above and below.** The fickle “eye of heaven” in line 5 gives way to the human “eyes” of line 13. The beloved’s survival now rests with readers.
 - **A locking couplet.** “So long” is repeated, “this” meets “this,” and the *l* sounds run from “long” to “lives” to “life.” Every word has just one syllable, so the largest claim is made in the simplest language. Even while boasting of its own power, the poem ends on “thee.”
@@ -74,7 +77,7 @@ The meter is iambic pentameter: five two-syllable feet per line, each typically 
 
 > Shall **I** | com**pare** | thee **to** | a **sum** | mer’s **day**?
 
-This is the underlying pattern, not a script for performance: most readers put little weight on “to.” Line 3 departs from it in the opposite direction, adding a stress where none is expected:
+This is the underlying pattern, not a script for performance: most readers put little weight on “to.” Line 3 departs from the pattern by stressing its very first syllable:
 
 > **Rough winds** | do **shake** | the **dar** | ling **buds** | of **May**
 
