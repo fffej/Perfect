@@ -6,12 +6,12 @@ I met a traveller from an antique land,\
 Who said—“Two vast and trunkless legs of stone\
 Stand in the desert.&nbsp;.&nbsp;.&nbsp;. Near them, on the sand,\
 Half sunk a shattered visage lies, whose frown,\
-And wrinkled lip, and sneer of cold command,\
+And wrinkled lip, and sneer of cold command,&emsp;<sup>5</sup>\
 Tell that its sculptor well those passions read\
 Which yet survive, stamped on these lifeless things,\
 The hand that mocked them, and the heart that fed;\
 And on the pedestal, these words appear:\
-‘My name is Ozymandias, King of Kings;\
+‘My name is Ozymandias, King of Kings;&emsp;<sup>10</sup>\
 Look on my Works, ye Mighty, and despair!’\
 Nothing beside remains. Round the decay\
 Of that colossal Wreck, boundless and bare\
@@ -21,7 +21,7 @@ The lone and level sands stretch far away.”
 
 ## In brief
 
-A traveller describes a broken statue in the desert. Its inscription orders the mighty to look on the king’s works and despair, but there are no works left to see.
+A traveller describes a broken statue in the desert. Its inscription tells the mighty to look on the king’s works and despair, but no works are left to see. A monument built to display power has become evidence of its loss.
 
 ## How the poem moves
 
@@ -41,13 +41,14 @@ A traveller describes a broken statue in the desert. Its inscription orders the 
 | 2 | *trunkless* | without a torso |
 | 4 | *visage* | face |
 | 6 | *read* | perceived, understood |
-| 7 | *survive* | outlive (a verb whose objects arrive in line 8) |
+| 7 | *survive* | outlive (its objects arrive in line 8) |
 | 8 | *mocked* | imitated, with a suggestion of “ridiculed” |
 | 8 | *fed* | nourished (the passions) |
 | 10 | *Ozymandias* | a Greek name for the pharaoh Ramesses II, derived from part of his throne name |
 | 11 | *ye Mighty* | other powerful rulers |
 | 12 | *Nothing beside* | nothing else |
 | 13 | *colossal* | gigantic |
+| 13 | *Wreck* | ruin |
 
 ## Three close readings
 
