@@ -17,6 +17,8 @@
       .sail { animation: sail 24s ease-in-out infinite; }
       .splash { animation: splash 3s ease-in-out infinite; }
       .row { animation: row 3s ease-in-out infinite; }
+      .lean { animation: lean 3s ease-in-out infinite; }
+      .spume { animation: splash 6s ease-in-out -1s infinite; }
       .stream { animation: stream 1.8s linear infinite; }
       .stream-face { animation: stream-face 1.5s linear infinite; }
       .glint { animation: glint 6s ease-in-out infinite; }
@@ -38,6 +40,7 @@
     @keyframes sail { 50% { transform: translate(-7px, 0); } }
     @keyframes splash { 50% { opacity: 0.35; } }
     @keyframes row { 50% { transform: translate(-1.8px, -1.2px); } }
+    @keyframes lean { 50% { transform: translate(-1.5px, 0.6px); } }
     @keyframes stream { to { stroke-dashoffset: -7.1; } }
     @keyframes stream-face { to { stroke-dashoffset: -5.6; } }
     @keyframes glint { to { stroke-dashoffset: -400; } }
@@ -183,6 +186,8 @@
     <path d="M259,177 L273,192 L267,189 L265,197 L262,187 Z" fill="#cfd8da"/>
     <path d="M247,195 L242,204 M256,198 L255,209 M265,197 L271,206" stroke="#e8e4d6" stroke-width="0.7" stroke-linecap="round" opacity="0.7"/>
     <path d="M250,200 C240,209 228,216 214,221 M262,201 C274,212 290,219 310,223" fill="none" stroke="#10243d" stroke-width="0.6" stroke-linecap="round" opacity="0.45"/>
+    <!-- Pale light along the windward slope -->
+    <path d="M190,223 C216,213 233,200 242,189" fill="none" stroke="#b9d0dc" stroke-width="0.7" stroke-linecap="round" opacity="0.6"/>
     <ellipse cx="260" cy="224" rx="100" ry="10" fill="url(#mist)"/>
 
     <!-- Far swell -->
@@ -341,6 +346,8 @@
           <use href="#claw" transform="translate(144,55) rotate(24) scale(0.6)"/>
           <use href="#claw" transform="translate(116,56) rotate(12) scale(0.5)"/>
         </g>
+        <!-- Fine spume torn from the tips of the claws -->
+        <path class="spume" d="M158,8 h0.1 M172,11 h0.1 M181,7 h0.1 M199,16 h0.1 M213,19 h0.1 M224,28 h0.1 M235,41 h0.1 M241,55 h0.1 M247,70 h0.1 M238,80 h0.1 M245,103 h0.1 M233,117 h0.1" fill="none" stroke="#fbf7ea" stroke-width="1.4" stroke-linecap="round"/>
       </g>
     </g>
     <!-- Spray, drifting down toward Fuji like snow -->
@@ -362,7 +369,7 @@
         <circle cx="220" cy="106" r="0.7"/><circle cx="195" cy="88" r="0.7"/><circle cx="282" cy="112" r="0.7"/>
         <circle cx="292" cy="141" r="0.6"/><circle cx="181" cy="112" r="0.6"/><circle cx="244" cy="163" r="0.5"/>
         <circle cx="196" cy="24" r="0.8"/><circle cx="161" cy="10" r="0.7"/><circle cx="186" cy="13" r="1"/>
-        <circle cx="221" dy="0" cy="19" r="0.6"/><circle cx="244" cy="35" r="0.7"/>
+        <circle cx="221" cy="19" r="0.6"/><circle cx="244" cy="35" r="0.7"/>
       </g>
       <!-- Loose flecks shaken from the lip -->
       <g class="fall">
@@ -380,11 +387,13 @@
       <path d="M110,238 C132,266 176,272 213,247 C184,280 126,278 110,238 Z" fill="#0a203b" opacity="0.55"/>
       <path d="M104,221 C130,245 172,251 218,233 L211,246 C174,266 130,261 112,238 Z" fill="#bd965f" stroke="#4a321c" stroke-width="1.2" stroke-linejoin="round"/>
       <path d="M104,221 L98,212 Q105,215 113,227 Z" fill="#1d3552" stroke="#10243d" stroke-width="0.6" stroke-linejoin="round"/>
-      <use href="#rower" transform="translate(140,240) rotate(16) scale(0.85)"/>
-      <use href="#rower-duck" transform="translate(155,244) rotate(8) scale(0.85)"/>
-      <use href="#rower" transform="translate(170,245) scale(0.85)"/>
-      <use href="#rower-duck" transform="translate(185,243) rotate(-10) scale(0.85)"/>
-      <use href="#rower" transform="translate(200,239) rotate(-18) scale(0.85)"/>
+      <g class="lean">
+        <use href="#rower" transform="translate(140,240) rotate(16) scale(0.85)"/>
+        <use href="#rower-duck" transform="translate(155,244) rotate(8) scale(0.85)"/>
+        <use href="#rower" transform="translate(170,245) scale(0.85)"/>
+        <use href="#rower-duck" transform="translate(185,243) rotate(-10) scale(0.85)"/>
+        <use href="#rower" transform="translate(200,239) rotate(-18) scale(0.85)"/>
+      </g>
       <!-- Near side of the hull -->
       <path d="M108,227 C134,249 174,253 215,237 L211,246 C174,266 130,261 112,238 Z" fill="#bd965f"/>
       <path d="M114,238 C133,258 173,262 209,245" fill="none" stroke="#6b4a26" stroke-width="3" stroke-linecap="round" opacity="0.35"/>
@@ -399,13 +408,15 @@
       <path d="M220,224 L231,233 L226,236 Z M392,214 L379,223 L386,227 Z" fill="#1d3552"/>
       <path d="M220,224 L213,214 Q221,217 230,230 Z" fill="#1d3552" stroke="#10243d" stroke-width="0.7" stroke-linejoin="round"/>
       <!-- Each rower is placed on the gunwale and tilted with it -->
-      <use href="#rower" transform="translate(250,242) rotate(18)"/>
-      <use href="#rower-duck" transform="translate(268,247) rotate(10)"/>
-      <use href="#rower" transform="translate(286,248) rotate(2)"/>
-      <use href="#rower" transform="translate(304,247) rotate(-8)"/>
-      <use href="#rower-duck" transform="translate(322,244) rotate(-16)"/>
-      <use href="#rower" transform="translate(340,238) rotate(-22)"/>
-      <use href="#rower-duck" transform="translate(357,231) rotate(-27)"/>
+      <g class="lean">
+        <use href="#rower" transform="translate(250,242) rotate(18)"/>
+        <use href="#rower-duck" transform="translate(268,247) rotate(10)"/>
+        <use href="#rower" transform="translate(286,248) rotate(2)"/>
+        <use href="#rower" transform="translate(304,247) rotate(-8)"/>
+        <use href="#rower-duck" transform="translate(322,244) rotate(-16)"/>
+        <use href="#rower" transform="translate(340,238) rotate(-22)"/>
+        <use href="#rower-duck" transform="translate(357,231) rotate(-27)"/>
+      </g>
       <!-- Near side of the hull -->
       <path d="M224,230 C253,254 320,261 389,219 L384,232 C330,272 258,268 230,244 Z" fill="#d1ab72"/>
       <path d="M232,244 C262,265 326,267 382,232" fill="none" stroke="#6b4a26" stroke-width="3.5" stroke-linecap="round" opacity="0.35"/>
