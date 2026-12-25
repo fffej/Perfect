@@ -58,7 +58,7 @@ static void duff_copy(short *restrict to, const short *restrict from,
 
 enum {
     MAX_LEN = 40,
-    GUARD = 8,
+    GUARD = 8, /* one full pass, to catch an extra trip around the loop */
     BUF_LEN = GUARD + MAX_LEN + GUARD,
     SENTINEL = -1 /* must not occur in the source data */
 };
@@ -77,7 +77,7 @@ static bool check_length(const short *from, size_t len)
 
     for (size_t i = 0; i < BUF_LEN; i++) {
         const bool in_copy = i >= GUARD && i < GUARD + len;
-        const short expected = in_copy ? from[i - GUARD] : SENTINEL;
+        const short expected = in_copy ? from[i - GUARD] : (short)SENTINEL;
 
         if (buf[i] != expected) {
             fprintf(stderr,
@@ -90,7 +90,7 @@ static bool check_length(const short *from, size_t len)
 }
 
 /* Check every length from 0 to MAX_LEN, which covers each remainder several
- * times. */
+ * times. All failing lengths are reported, to help reveal any pattern. */
 int main(void)
 {
     short from[MAX_LEN];
@@ -98,9 +98,15 @@ int main(void)
     for (size_t i = 0; i < MAX_LEN; i++)
         from[i] = (short)i;
 
+    int failures = 0;
     for (size_t len = 0; len <= MAX_LEN; len++) {
         if (!check_length(from, len))
-            return EXIT_FAILURE;
+            failures++;
+    }
+
+    if (failures > 0) {
+        fprintf(stderr, "%d of %d lengths failed\n", failures, MAX_LEN + 1);
+        return EXIT_FAILURE;
     }
 
     printf("OK: lengths 0 to %d copied correctly\n", MAX_LEN);
