@@ -9,9 +9,9 @@
  *     y1 = y0 * (1.5 - 0.5 * x * y0 * y0)
  *
  * The worst-case relative error over all positive normal floats is about
- * 0.175%. main() checks special-case behavior, then exhaustively tests every
- * positive normal float (about 2.1 billion values; tens of seconds on a
- * typical machine).
+ * 0.175%. main() checks special-case behavior, prints a few sample values,
+ * then exhaustively tests every positive normal float (about 2.1 billion
+ * values; tens of seconds on a typical machine).
  *
  * Requires C11 and IEEE 754 binary32 floats (checked at compile time).
  *
@@ -86,7 +86,7 @@ static float Q_rsqrt(float x)
         return 0.0F;
 
     const float    half = 0.5F * x;
-    const uint32_t i    = RSQRT_MAGIC - (float_to_bits(x) >> 1);
+    const uint32_t i    = (uint32_t)RSQRT_MAGIC - (float_to_bits(x) >> 1);
     const float    y    = bits_to_float(i);
 
     return y * (1.5F - half * y * y);
@@ -140,35 +140,40 @@ static void print_samples(void)
     }
 }
 
+typedef struct {
+    double   max_rel;
+    uint32_t worst_bits;
+} SweepResult;
+
 /*
  * Exhaustive sweep over all positive normal floats. Their bit patterns are
  * contiguous from FIRST_NORMAL_BITS to LAST_NORMAL_BITS, so each is visited
- * exactly once. The loop checks for the last pattern before incrementing,
+ * exactly once. The loop tests for the last pattern before incrementing,
  * so the counter never overflows.
  */
-static void sweep(double *max_rel_out, uint32_t *worst_bits_out)
+static SweepResult sweep(void)
 {
-    double   max_rel    = 0.0;
-    uint32_t worst_bits = FIRST_NORMAL_BITS;
+    SweepResult r = { 0.0, FIRST_NORMAL_BITS };
+    uint32_t    b = FIRST_NORMAL_BITS;
 
     fprintf(stderr, "sweeping");
-    for (uint32_t b = FIRST_NORMAL_BITS; ; b++) {
+    for (;;) {
         const float  x   = bits_to_float(b);
         const double rel = fabs(rel_error(x, Q_rsqrt(x)));
 
-        if (rel > max_rel) {
-            max_rel    = rel;
-            worst_bits = b;
+        if (rel > r.max_rel) {
+            r.max_rel    = rel;
+            r.worst_bits = b;
         }
         if ((b & ((UINT32_C(1) << PROGRESS_SHIFT) - 1)) == 0)
             fputc('.', stderr);
         if (b == LAST_NORMAL_BITS)
             break;
+        b++;
     }
     fputc('\n', stderr);
 
-    *max_rel_out    = max_rel;
-    *worst_bits_out = worst_bits;
+    return r;
 }
 
 int main(void)
@@ -186,22 +191,19 @@ int main(void)
     printf("magic: 0x%08" PRIx32 "\n\n", (uint32_t)RSQRT_MAGIC);
     print_samples();
 
-    double   max_rel;
-    uint32_t worst_bits;
-    sweep(&max_rel, &worst_bits);
+    const SweepResult r = sweep();
 
-    const float worst_x      = bits_to_float(worst_bits);
+    const float worst_x      = bits_to_float(r.worst_bits);
     const float worst_approx = Q_rsqrt(worst_x);
 
-    printf("\ntested %" PRIu64 " positive normal floats\n",
-           (uint64_t)NORMAL_COUNT);
-    printf("max relative error: %.4e (%.4f%%)\n", max_rel, max_rel * 100.0);
+    printf("\ntested %" PRIu64 " positive normal floats\n", NORMAL_COUNT);
+    printf("max relative error: %.4e (%.4f%%)\n", r.max_rel, r.max_rel * 100.0);
     printf("worst case: x = %.9g (bits 0x%08" PRIx32 "), "
            "Q_rsqrt(x) = %.9g, 1/sqrt(x) = %.9g\n",
-           (double)worst_x, worst_bits,
+           (double)worst_x, r.worst_bits,
            (double)worst_approx, 1.0 / sqrt((double)worst_x));
 
-    if (max_rel > MAX_REL_ERR) {
+    if (r.max_rel > MAX_REL_ERR) {
         fprintf(stderr, "FAIL: maximum error exceeds bound of %.1e\n",
                 MAX_REL_ERR);
         return EXIT_FAILURE;
