@@ -1,8 +1,9 @@
 /*
  * Duff's device (Tom Duff, 1983): a loop unrolled eight times, with a switch
- * that jumps into the middle of it to handle the remainder. It works because
- * case labels may appear almost anywhere inside the body of their switch,
- * including inside a nested loop.
+ * that jumps into the middle of it to handle the remainder. Unrolling means the
+ * loop condition is tested once per eight copies instead of once per copy. The
+ * jump works because case labels may appear almost anywhere inside the body of
+ * their switch, including inside a nested loop.
  *
  * Duff's original wrote every value to a single memory-mapped output register,
  * so `to` was never incremented. This version is a memory-to-memory copy.
@@ -36,7 +37,8 @@
 #endif
 
 /* Copy `count` shorts from `from` to `to`. Both must be valid for `count`
- * elements, and the two regions must not overlap. */
+ * elements, and the two regions must not overlap. If `count` is zero, neither
+ * pointer is dereferenced. */
 static void duff_copy(short *restrict to, const short *restrict from,
                       size_t count)
 {
@@ -81,17 +83,18 @@ static bool check_length(const short *from, size_t len)
     for (size_t i = 0; i < BUF_LEN; i++)
         buf[i] = SENTINEL;
 
-    duff_copy(buf + GUARD, from, len);
+    short *const to = buf + GUARD;
+    duff_copy(to, from, len);
 
-    for (size_t i = 0; i < BUF_LEN; i++) {
-        const bool in_copy = i >= GUARD && i < GUARD + len;
-        const short expected = in_copy ? from[i - GUARD] : (short)SENTINEL;
+    /* Offsets are relative to the start of the destination, so a negative
+     * value means an underrun. */
+    for (int offset = -GUARD; offset < MAX_LEN + GUARD; offset++) {
+        const bool in_copy = offset >= 0 && (size_t)offset < len;
+        const short expected = in_copy ? from[offset] : (short)SENTINEL;
 
-        if (buf[i] != expected) {
-            /* The offset is relative to the start of the destination, so a
-             * negative value means an underrun. */
+        if (to[offset] != expected) {
             fprintf(stderr, "FAIL: len=%zu, offset=%d: got %d, want %d\n",
-                    len, (int)i - GUARD, buf[i], expected);
+                    len, offset, to[offset], expected);
             return false; /* the first mismatch is enough for this length */
         }
     }
@@ -105,7 +108,7 @@ int main(void)
     short from[MAX_LEN];
 
     /* Every value is distinct, so misplaced or repeated elements show up. */
-    for (size_t i = 0; i < MAX_LEN; i++)
+    for (int i = 0; i < MAX_LEN; i++)
         from[i] = (short)i;
 
     int failures = 0;
