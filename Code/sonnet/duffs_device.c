@@ -54,7 +54,8 @@ static void duff_copy(short *restrict to, const short *restrict from,
     /* The first pass copies count % 8 elements, or eight if that is zero. The
      * switch does this by choosing where to enter the loop. Later passes jump
      * back to the `do`, ignoring the case labels. For example, a count of 20
-     * enters at case 4 and copies 4 + 8 + 8 elements. */
+     * has a remainder of 4, so it enters at case 4 and makes three passes,
+     * copying 4 + 8 + 8 elements. */
     switch (count % 8) {
     case 0: do { *to++ = *from++; FALLTHROUGH;
     case 7:      *to++ = *from++; FALLTHROUGH;
