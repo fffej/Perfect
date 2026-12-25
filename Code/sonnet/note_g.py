@@ -2,7 +2,7 @@
 """Ada Lovelace's Note G (1843): Bernoulli numbers on the Analytical Engine.
 
 The output uses Lovelace's numbering: her B1, B3, B5, ... are the numbers
-now usually called B2, B4, B6, ...
+now usually called B2, B4, B6, ... Results are exact fractions.
 """
 
 # To run the examples in the docstrings: python3 -m doctest -v <this file>
@@ -16,6 +16,9 @@ from collections.abc import Iterator, Sequence
 from contextlib import contextmanager
 from fractions import Fraction
 from itertools import count, islice
+
+# Four numbers ends at B7, the one Lovelace's program targets.
+_DEFAULT_COUNT = 4
 
 
 def note_g(how_many: int) -> list[Fraction]:
@@ -57,16 +60,19 @@ def _bernoulli_numbers() -> Iterator[Fraction]:
 
         A0 = -1/2 * (2n-1)/(2n+1)
 
-    and the other coefficients come from `_coefficients`. For example, when
-    n = 2 the relation is 0 = -3/10 + 2*(1/6) + B3, so B3 = -1/30.
+    and the other coefficients come from `_coefficients`. When n = 1 the
+    relation is just 0 = -1/6 + B1, so B1 = 1/6. When n = 2 it is
+    0 = -3/10 + 2*(1/6) + B3, so B3 = -1/30.
 
-    Fractions keep the results exact, with no floating-point rounding.
+    >>> [str(b) for b in islice(_bernoulli_numbers(), 2)]
+    ['1/6', '-1/30']
     """
     earlier: list[Fraction] = []
     for n in count(1):
         # Operation 4 of the published table, a step towards A0, divides the
-        # wrong way round: it gives (2n+1)/(2n-1). This is often called the
-        # first published computer bug. The order used here is the correct one.
+        # wrong way round: it gives (2n+1)/(2n-1) instead of (2n-1)/(2n+1).
+        # This is often called the first published computer bug. The order
+        # used here is the correct one.
         a0 = Fraction(-(2 * n - 1), 2 * (2 * n + 1))
 
         known_terms = (a * b for a, b in zip(_coefficients(n), earlier))
@@ -164,9 +170,8 @@ def main(argv: Sequence[str] | None = None) -> None:
         metavar="COUNT",
         nargs="?",
         type=_non_negative_int,
-        default=4,
-        help="how many Bernoulli numbers to print (default: %(default)s, "
-        "which ends at B7, the one Lovelace's program targets)",
+        default=_DEFAULT_COUNT,
+        help="how many Bernoulli numbers to print (default: %(default)s)",
     )
     args = parser.parse_args(argv)
 
