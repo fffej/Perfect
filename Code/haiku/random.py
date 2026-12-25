@@ -63,7 +63,7 @@ class Moon:
             )
 
     def render(self) -> str:
-        """Return a two-line description with the size bar centered."""
+        """Return a two-line description with the size bar centered under the title."""
         indent = " " * ((MAX_SIZE - self.size) // 2)
         bar = BAR_CHAR * self.size
         return f"{self.name} is a {self.mood} moon\n{indent}({bar})"
@@ -131,7 +131,7 @@ def _build_parser() -> argparse.ArgumentParser:
 
 
 def _cli(argv: Sequence[str] | None = None) -> int:
-    """Parse command-line arguments, print the requested moons, and return an exit status."""
+    """Parse arguments, print the requested moons, and return an exit status."""
     args = _build_parser().parse_args(argv)
     # random.Random(None) seeds from OS entropy, so no branch is needed.
     main(args.count, random.Random(args.seed))
