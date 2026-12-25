@@ -6,10 +6,10 @@ In the forests of the night;
 What immortal hand or eye
 Could frame thy fearful symmetry?
 
-Beneath what seas, what sunless skies,
-Lay banked the furnace of thine eyes?
+Under what root, what drownèd stone,
+Lay banked those eyes, and burned alone?
 Who reached bare-armed into the black
-And bore it, spitting, blistering, back?
+And bore them, spitting, blistering, back?
 
 Who bent the ribs to cage that heat?
 Who strung the hocks and hushed the feet?
@@ -33,5 +33,5 @@ While something purred to be let in?
 
 Tyger Tyger, burning bright,
 In the forests of the night:
-Does he who slipped thy iron chain
-Lie wakeful for thy step again?
+Did he who barred the door with care
+Lift the latch, and leave it there?
