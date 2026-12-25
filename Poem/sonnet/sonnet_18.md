@@ -63,7 +63,7 @@ This is an English, or Shakespearean, sonnet: three quatrains and a couplet. Yet
 - **The language of property.** “Lease,” “date,” “possession” and “ow’st” treat time and beauty as things held on terms. Summer’s lease runs out, but the beloved’s possession of beauty never will.
 - **Piling up, then pushing back.** “And” opens lines 4, 6 and 7, heaping one loss on another. “But” halts the slide, and a repeated “Nor” holds it off.
 - **From one eye to many.** The changeable “eye of heaven” gives way to the human “eyes” of line 13. The beloved’s survival now rests with readers.
-- **A locking couplet.** “So long” and “this” are each repeated, and every word has just one syllable, so the largest claim is made in the simplest language. Even while celebrating its own power, the poem ends on “thee.”
+- **A locking couplet.** “So long” and “this” are each repeated, and every word has just one syllable, so the largest claim is made in the simplest language. “This” is the poem itself, yet even while celebrating its own power, it ends on “thee.”
 
 ## Hearing the Meter
 
