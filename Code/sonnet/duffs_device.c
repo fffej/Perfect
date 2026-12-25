@@ -6,9 +6,14 @@
  *
  * Duff wrote to a memory-mapped output register, so his destination pointer was
  * never incremented, and his version required a positive count. This one copies
- * memory to memory and accepts a count of zero. It demonstrates the technique.
- * In real code, use memcpy(), which is clearer and which compilers and C
- * libraries can optimize for the target machine.
+ * memory to memory and accepts a count of zero. It has the same effect as
+ *
+ *     while (count-- > 0)
+ *         *to++ = *from++;
+ *
+ * but tests the loop condition only once for every 8 elements. It demonstrates
+ * the technique. In real code, use memcpy(), which is clearer and which
+ * compilers and C libraries can optimize for the target machine.
  *
  * Requires C99 or later. The program tests itself and exits with a nonzero
  * status on failure. To also check for invalid memory accesses and undefined
