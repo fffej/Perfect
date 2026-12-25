@@ -29,9 +29,10 @@ JOINERS = "\u200c\u200d"
 TRANSLATION = str.maketrans(
     # Typographic, modifier letter and full-width apostrophes all mean the same thing.
     dict.fromkeys("\u2019\u02bc\uff07", "'")
-    # Invisible characters which never separate words: the soft hyphen, the word joiner
-    # and the zero-width no-break space (a byte order mark left over from joining files).
-    | dict.fromkeys("\u00ad\u2060\ufeff")
+    # Invisible characters which never separate words: the soft hyphen, the word joiner,
+    # the zero-width no-break space (a byte order mark left over from joining files)
+    # and the directional marks often found in text mixing Arabic or Hebrew with Latin.
+    | dict.fromkeys("\u00ad\u2060\ufeff\u061c\u200e\u200f")
 )
 
 
