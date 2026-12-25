@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 400 300" role="img" aria-labelledby="title desc">
   <title id="title">The Starry Night, after Van Gogh</title>
-  <desc id="desc">A swirling night sky with glowing stars and a crescent moon above blue hills, a lamplit village and a tall dark cypress.</desc>
+  <desc id="desc">A swirling night sky with twinkling stars and a glowing crescent moon above moonlit blue hills, a lamplit village and a tall cypress swaying in the wind.</desc>
   <style>
     @media (prefers-reduced-motion: no-preference) {
       .f10 { animation: f10 2.4s linear infinite; }
@@ -12,8 +12,13 @@
       .f25 { animation: f25 3.4s linear infinite; }
       .spin { animation: spin 36s linear infinite; }
       .counter { animation: spin 52s linear infinite reverse; }
-      .pulse { animation: pulse 4.5s ease-in-out infinite alternate; }
+      .pulse { animation: pulse 4.5s ease-in-out var(--delay, 0s) infinite alternate; }
       .flicker { animation: flicker 2.7s ease-in-out infinite alternate; }
+      .flicker-b { animation: flicker 3.9s ease-in-out -1.2s infinite alternate; }
+      .flicker-c { animation: flicker 3.3s ease-in-out -2.1s infinite alternate; }
+      .sway { animation: sway 7s ease-in-out infinite alternate; transform-origin: 55px 310px; }
+      .sway-small { animation: sway 5.4s ease-in-out -2s infinite alternate; transform-origin: 30px 310px; }
+      .shoot { animation: shoot 11s ease-in 3s infinite; }
       .moon-spin { transform-origin: 350px 50px; }
     }
     @keyframes f10 { to { stroke-dashoffset: -10; } }
@@ -24,15 +29,31 @@
     @keyframes f22 { to { stroke-dashoffset: -22; } }
     @keyframes f25 { to { stroke-dashoffset: -25; } }
     @keyframes spin { to { transform: rotate(360deg); } }
-    @keyframes pulse { from { opacity: 0.72; } to { opacity: 1; } }
-    @keyframes flicker { from { opacity: 0.82; } to { opacity: 1; } }
+    @keyframes pulse { from { opacity: 0.66; } to { opacity: 1; } }
+    @keyframes flicker { from { opacity: 0.72; } to { opacity: 1; } }
+    @keyframes sway { from { transform: rotate(-0.5deg); } to { transform: rotate(0.7deg); } }
+    @keyframes shoot {
+      0% { stroke-dashoffset: 24; opacity: 0; }
+      2% { opacity: 0.9; }
+      10% { stroke-dashoffset: -100; opacity: 0; }
+      100% { stroke-dashoffset: -100; opacity: 0; }
+    }
   </style>
   <defs>
     <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#080d33"/>
-      <stop offset="0.3" stop-color="#172c78"/>
-      <stop offset="0.58" stop-color="#2f60ac"/>
-      <stop offset="0.8" stop-color="#9cc3d2"/>
+      <stop offset="0" stop-color="#060a2b"/>
+      <stop offset="0.28" stop-color="#142672"/>
+      <stop offset="0.55" stop-color="#2c5cab"/>
+      <stop offset="0.8" stop-color="#a6ccd4"/>
+    </linearGradient>
+    <linearGradient id="far-hill" x1="0" y1="130" x2="0" y2="270" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#3b66a8"/>
+      <stop offset="0.45" stop-color="#294a8a"/>
+      <stop offset="1" stop-color="#14285a"/>
+    </linearGradient>
+    <linearGradient id="near-hill" x1="0" y1="185" x2="0" y2="290" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#274a6c"/>
+      <stop offset="1" stop-color="#101f3b"/>
     </linearGradient>
     <radialGradient id="glow">
       <stop offset="0" stop-color="#fffbd0"/>
@@ -46,14 +67,19 @@
       <stop offset="0.7" stop-color="#8fbbd8" stop-opacity="0.35"/>
       <stop offset="1" stop-color="#8fbbd8" stop-opacity="0"/>
     </radialGradient>
+    <radialGradient id="haze">
+      <stop offset="0" stop-color="#f3efc0" stop-opacity="0.75"/>
+      <stop offset="0.55" stop-color="#bfe0cf" stop-opacity="0.35"/>
+      <stop offset="1" stop-color="#bfe0cf" stop-opacity="0"/>
+    </radialGradient>
     <radialGradient id="lamp">
-      <stop offset="0" stop-color="#ffc94a" stop-opacity="0.6"/>
+      <stop offset="0" stop-color="#ffc94a" stop-opacity="0.65"/>
       <stop offset="1" stop-color="#ffc94a" stop-opacity="0"/>
     </radialGradient>
 
     <!-- Golden star -->
     <g id="star" fill="none" stroke-linecap="round">
-      <circle class="pulse" r="28" fill="url(#glow)"/>
+      <circle class="pulse" r="30" fill="url(#glow)"/>
       <g class="counter">
         <circle r="26.5" stroke="#8fbbd8" stroke-width="1.2" stroke-dasharray="2 8" opacity="0.65"/>
         <circle r="23" stroke="#4f82c4" stroke-width="2" stroke-dasharray="5 6" opacity="0.7"/>
@@ -69,7 +95,7 @@
     </g>
     <!-- Cooler, whiter star -->
     <g id="star-pale" fill="none" stroke-linecap="round">
-      <circle class="pulse" r="26" fill="url(#pale-glow)"/>
+      <circle class="pulse" r="27" fill="url(#pale-glow)"/>
       <g class="counter">
         <circle r="24.5" stroke="#7ba7d6" stroke-width="1.2" stroke-dasharray="2 7" opacity="0.6"/>
         <circle r="21" stroke="#5d91c8" stroke-width="2" stroke-dasharray="6 5" opacity="0.75"/>
@@ -104,7 +130,7 @@
     <!-- Raised, lit canvas texture -->
     <filter id="impasto" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
       <feTurbulence type="fractalNoise" baseFrequency="0.25 0.4" numOctaves="3" seed="3" result="t"/>
-      <feDiffuseLighting in="t" surfaceScale="2.2" diffuseConstant="1.18" lighting-color="#fffaf0">
+      <feDiffuseLighting in="t" surfaceScale="2.2" diffuseConstant="1.2" lighting-color="#fffaf0">
         <feDistantLight azimuth="225" elevation="55"/>
       </feDiffuseLighting>
     </filter>
@@ -245,23 +271,26 @@
         </g>
       </g>
 
-      <!-- Stars, varied in color, size and stroke direction -->
+      <!-- An occasional shooting star (hidden when motion is reduced) -->
+      <path class="shoot" d="M236,6 Q272,14 306,38" pathLength="100" fill="none" stroke="#fffbe2" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="24 200" opacity="0"/>
+
+      <!-- Stars, each twinkling on its own beat -->
       <use href="#star" transform="translate(30 34) rotate(20)"/>
-      <use href="#star-pale" transform="translate(101 22) rotate(115) scale(0.68)"/>
-      <use href="#star" transform="translate(146 31) rotate(230) scale(1.05)"/>
-      <use href="#star-pale" transform="translate(196 13) rotate(45) scale(0.42)"/>
-      <use href="#star-pale" transform="translate(228 28) rotate(70) scale(0.85)"/>
-      <use href="#star" transform="translate(277 66) rotate(165) scale(1.2)"/>
-      <use href="#star-pale" transform="translate(64 66) rotate(200) scale(0.45)"/>
-      <use href="#star" transform="translate(24 106) rotate(305) scale(0.85)"/>
-      <use href="#star" transform="translate(12 164) rotate(80) scale(0.5)"/>
-      <use href="#star-pale" transform="translate(387 108) rotate(290) scale(0.5)"/>
+      <use href="#star-pale" style="--delay:-1.1s" transform="translate(101 22) rotate(115) scale(0.68)"/>
+      <use href="#star" style="--delay:-2.7s" transform="translate(146 31) rotate(230) scale(1.05)"/>
+      <use href="#star-pale" style="--delay:-3.8s" transform="translate(196 13) rotate(45) scale(0.42)"/>
+      <use href="#star-pale" style="--delay:-0.6s" transform="translate(228 28) rotate(70) scale(0.85)"/>
+      <use href="#star" style="--delay:-4.4s" transform="translate(277 66) rotate(165) scale(1.2)"/>
+      <use href="#star-pale" style="--delay:-2s" transform="translate(64 66) rotate(200) scale(0.45)"/>
+      <use href="#star" style="--delay:-3.2s" transform="translate(24 106) rotate(305) scale(0.85)"/>
+      <use href="#star" style="--delay:-1.6s" transform="translate(12 164) rotate(80) scale(0.5)"/>
+      <use href="#star-pale" style="--delay:-5s" transform="translate(387 108) rotate(290) scale(0.5)"/>
       <!-- Venus, the brightest, beside the cypress -->
       <use href="#star-pale" transform="translate(126 172) scale(1.5)"/>
       <circle cx="126" cy="172" r="7.5" fill="#fffbe2"/>
 
       <!-- Crescent moon -->
-      <circle class="pulse" cx="350" cy="50" r="66" fill="url(#glow)"/>
+      <circle class="pulse" cx="350" cy="50" r="70" fill="url(#glow)"/>
       <g fill="none" stroke-linecap="round">
         <g class="counter moon-spin">
           <circle cx="350" cy="50" r="59" stroke="#7ba7d6" stroke-width="1.6" stroke-dasharray="3 9" opacity="0.65"/>
@@ -282,16 +311,21 @@
         <path d="M352,31 C368,40 371,58 360,66" stroke="#fff6b8" stroke-width="1.4" stroke-dasharray="7 3"/>
       </g>
 
+      <!-- Pale light gathering along the horizon -->
+      <ellipse cx="210" cy="190" rx="170" ry="34" fill="url(#haze)"/>
+
       <!-- Mountains, climbing toward the right -->
-      <path d="M-10,208 C45,190 80,158 130,184 C165,203 200,196 232,183 C258,172 276,147 304,153 C330,159 344,129 370,132 C388,133 396,148 410,143 L410,310 L-10,310 Z" fill="#294a8a"/>
+      <path d="M-10,208 C45,190 80,158 130,184 C165,203 200,196 232,183 C258,172 276,147 304,153 C330,159 344,129 370,132 C388,133 396,148 410,143 L410,310 L-10,310 Z" fill="url(#far-hill)"/>
       <g fill="none" stroke-linecap="round" stroke-dasharray="11 4">
         <path stroke="#0b1840" stroke-width="3" d="M-10,208 C45,190 80,158 130,184 C165,203 200,196 232,183 C258,172 276,147 304,153 C330,159 344,129 370,132 C388,133 396,148 410,143"/>
         <path stroke="#82abd3" stroke-width="2.5" d="M-10,215 C45,197 80,166 130,192 S200,204 232,191 S280,155 304,161 S350,138 370,140 S398,156 410,152"/>
         <path stroke="#426cae" stroke-width="4" d="M-10,224 C45,206 80,176 130,201 S205,212 238,199 S284,164 307,170 S352,148 372,150 S400,166 410,163"/>
         <path stroke="#172e62" stroke-width="3" d="M140,213 C185,220 230,207 265,188 S325,178 365,163 S398,178 410,176"/>
         <path stroke="#5f8fc0" stroke-width="1.6" d="M150,206 Q190,210 225,199 M262,176 Q285,160 302,166 M338,155 Q362,140 386,156 M318,188 Q350,171 374,176 M382,190 Q396,184 410,188"/>
+        <!-- Moonlight catching the crests -->
+        <path stroke="#d6e6c8" stroke-width="1.1" opacity="0.8" d="M278,162 Q290,151 305,155 M340,143 Q354,131 372,134 Q386,136 394,146 M92,173 Q108,171 126,183"/>
       </g>
-      <path d="M-10,234 C80,192 150,230 220,214 C290,198 340,180 410,192 L410,310 L-10,310 Z" fill="#1d3459"/>
+      <path d="M-10,234 C80,192 150,230 220,214 C290,198 340,180 410,192 L410,310 L-10,310 Z" fill="url(#near-hill)"/>
       <g fill="none" stroke-linecap="round" stroke-width="3" stroke-dasharray="9 5">
         <path stroke="#5f8fc0" d="M-10,240 C80,199 150,237 220,221 S340,187 410,200"/>
         <path stroke="#3f7468" d="M-10,250 C80,213 150,248 220,232 S340,202 410,214"/>
@@ -315,12 +349,12 @@
         <path fill="#2a4573" d="M149,252 V245 H161 V252 Z M188,240 V234 H198 V240 Z M272,247 V239 H286 V247 Z M341,237 V231 H351 V237 Z M376,250 V242 H390 V250 Z"/>
         <path fill="#4a6fa8" d="M147,246 L155,239 L163,246 Z M186,235 L193,229 L200,235 Z M270,240 L279,233 L288,240 Z M339,232 L346,226 L353,232 Z M374,243 L383,236 L392,243 Z"/>
       </g>
-      <path class="flicker" fill="#ffd34d" d="M153,247 h3 v3 h-3 Z M192,236 h2 v3 h-2 Z M277,241 h3 v4 h-3 Z M345,233 h2 v3 h-2 Z M381,244 h3 v3 h-3 Z"/>
+      <path class="flicker-b" fill="#ffd34d" d="M153,247 h3 v3 h-3 Z M192,236 h2 v3 h-2 Z M277,241 h3 v4 h-3 Z M345,233 h2 v3 h-2 Z M381,244 h3 v3 h-3 Z"/>
 
       <!-- Village glow -->
-      <ellipse cx="190" cy="270" rx="36" ry="22" fill="url(#lamp)"/>
-      <ellipse cx="290" cy="273" rx="44" ry="22" fill="url(#lamp)"/>
-      <ellipse cx="362" cy="272" rx="36" ry="20" fill="url(#lamp)"/>
+      <ellipse cx="190" cy="270" rx="38" ry="24" fill="url(#lamp)"/>
+      <ellipse cx="290" cy="273" rx="46" ry="24" fill="url(#lamp)"/>
+      <ellipse cx="362" cy="272" rx="38" ry="22" fill="url(#lamp)"/>
 
       <!-- Chimney smoke, drifting with the wind -->
       <path class="f10" fill="none" stroke="#a9c4dc" stroke-width="1.8" stroke-linecap="round" stroke-dasharray="6 4" opacity="0.55" d="M195.5,242 C193,235 204,235 202,228 S211,222 215,217 M297.5,244 C295,237 306,236 304,230 S314,225 319,220 M345.5,237 C343,230 354,230 352,224 S361,218 366,214"/>
@@ -347,12 +381,20 @@
         <path fill="#162750" d="M232,250 V220 H244 V250 Z"/>
         <path fill="#0f1b3b" d="M230,221 L238,160 L246,221 Z"/>
       </g>
+      <path d="M238,161 V153 M235,156 H241" fill="none" stroke="#0a1430" stroke-width="1.1" stroke-linecap="round"/>
       <path d="M237,169 L232,219 M165,259 L185,242 M259,263 L285,247 M317,257 L336,239 M137,268 L150,256 M355,269 L373,256" fill="none" stroke="#8fb3dc" stroke-width="1.3" stroke-linecap="round"/>
 
-      <!-- Windows and the light they spill -->
-      <path class="flicker" fill="#ffd34d" stroke="#e8861e" stroke-width="1" d="M145,272 h5 v6 h-5 Z M174,264 h7 v8 h-7 Z M189,264 h7 v8 h-7 Z M211,271 h6 v7 h-6 Z M229,264 h5 v9 h-5 Z M245,264 h5 v9 h-5 Z M236,229 h4 v7 h-4 Z M270,269 h7 v7 h-7 Z M291,269 h7 v7 h-7 Z M326,263 h7 v8 h-7 Z M341,263 h6 v8 h-6 Z M370,274 h6 v6 h-6 Z"/>
+      <!-- Doors -->
+      <path fill="#0c1530" d="M182,284 v-7 q3,-4 6,0 v7 Z M281,286 v-8 q3.5,-4 7,0 v8 Z M335,285 v-8 q3,-4 6,0 v8 Z"/>
+
+      <!-- Windows and the light they spill, flickering out of step -->
+      <g stroke="#e8861e" stroke-width="1">
+        <path class="flicker" fill="#ffd34d" d="M145,272 h5 v6 h-5 Z M189,264 h7 v8 h-7 Z M236,229 h4 v7 h-4 Z M291,269 h7 v7 h-7 Z M341,263 h6 v8 h-6 Z"/>
+        <path class="flicker-b" fill="#ffd34d" d="M174,264 h7 v8 h-7 Z M229,264 h5 v9 h-5 Z M270,269 h7 v7 h-7 Z M370,274 h6 v6 h-6 Z"/>
+        <path class="flicker-c" fill="#ffc43a" d="M211,271 h6 v7 h-6 Z M245,264 h5 v9 h-5 Z M326,263 h7 v8 h-7 Z"/>
+      </g>
       <path fill="none" stroke="#8a5a1e" stroke-width="0.8" d="M177.5,264 v8 M192.5,264 v8 M273.5,269 v7 M294.5,269 v7 M329.5,263 v8"/>
-      <path class="flicker" fill="none" stroke="#e9a93a" stroke-width="1.5" stroke-linecap="round" opacity="0.7" d="M173,286 h9 M189,287 h8 M269,289 h10 M290,289 h9 M325,288 h9 M229,287 h6"/>
+      <path class="flicker-c" fill="none" stroke="#e9a93a" stroke-width="1.5" stroke-linecap="round" opacity="0.7" d="M173,287 h9 M189,288 h8 M269,289 h10 M290,289 h9 M325,288 h9 M229,287 h6"/>
 
       <!-- Olive trees -->
       <path d="M-10,310 L-10,272 Q15,252 35,270 Q60,250 95,268 Q110,252 128,270 Q142,276 158,280 Q180,272 200,286 Q230,276 255,288 Q290,274 320,288 Q350,276 372,286 Q388,268 410,272 L410,310 Z" fill="#112927"/>
@@ -363,19 +405,23 @@
         <path stroke="#7fa3a0" stroke-width="1" d="M140,282 Q149,277 156,284 M222,290 Q233,283 244,292 M330,291 Q338,286 345,294 M388,281 Q396,275 403,282"/>
       </g>
 
-      <!-- Cypress -->
-      <use href="#cypress-shape" fill="#09160e" stroke="#09160e" stroke-width="2" stroke-linejoin="round"/>
-      <!-- Flickering tongues that break up its outline -->
-      <path fill="none" stroke="#0c1c12" stroke-width="3" stroke-linecap="round" d="M62,88 Q52,78 60,62 M50,132 Q38,122 46,108 M40,186 Q28,174 36,160 M30,234 Q17,222 24,208 M86,86 Q96,76 90,64 M94,136 Q106,126 100,112 M110,178 Q122,168 116,154 M114,228 Q126,216 118,204"/>
-      <g clip-path="url(#cypress-clip)" fill="none" stroke-linecap="round">
-        <path stroke="#2f5a3a" stroke-width="3.5" stroke-dasharray="18 4" d="M55,305 C36,262 74,245 58,215 C46,195 76,180 63,155 C56,135 80,120 68,95 C63,75 80,55 75,15 M82,305 C102,265 66,250 85,225 C99,205 64,190 78,168 C89,150 64,135 77,112 C86,96 74,80 76,50 M32,305 C20,275 55,265 42,240 C32,222 55,212 45,195 M100,305 C112,280 80,265 96,242 C112,222 90,205 104,185 C114,170 100,155 106,135"/>
-        <path stroke="#7a5a2a" stroke-width="2" stroke-dasharray="10 6" d="M68,300 C56,262 84,240 68,220 C60,205 76,195 68,180 C60,165 76,150 68,135 M42,295 C34,275 52,268 46,248 M94,292 C100,270 84,262 92,246"/>
-        <path stroke="#1d432a" stroke-width="3" stroke-dasharray="12 3" d="M45,290 C68,260 30,240 56,215 C70,195 42,185 54,165 M98,295 C78,270 112,250 90,232 C74,215 104,200 84,182 C70,170 96,150 80,135 M60,150 C50,130 75,120 62,105 M76,110 C92,90 70,75 75,40"/>
-        <path stroke="#4c7446" stroke-width="1.3" stroke-dasharray="7 8" d="M50,285 C45,265 68,255 55,235 M76,260 C88,240 68,228 80,205 M58,180 C50,160 72,150 64,130 M82,160 C92,140 70,128 80,105 M70,80 C66,65 75,55 74,30"/>
+      <!-- Cypress, swaying in the same wind that stirs the sky -->
+      <g class="sway">
+        <use href="#cypress-shape" fill="#09160e" stroke="#09160e" stroke-width="2" stroke-linejoin="round"/>
+        <!-- Flickering tongues that break up its outline -->
+        <path fill="none" stroke="#0c1c12" stroke-width="3" stroke-linecap="round" d="M62,88 Q52,78 60,62 M50,132 Q38,122 46,108 M40,186 Q28,174 36,160 M30,234 Q17,222 24,208 M86,86 Q96,76 90,64 M94,136 Q106,126 100,112 M110,178 Q122,168 116,154 M114,228 Q126,216 118,204"/>
+        <g clip-path="url(#cypress-clip)" fill="none" stroke-linecap="round">
+          <path stroke="#2f5a3a" stroke-width="3.5" stroke-dasharray="18 4" d="M55,305 C36,262 74,245 58,215 C46,195 76,180 63,155 C56,135 80,120 68,95 C63,75 80,55 75,15 M82,305 C102,265 66,250 85,225 C99,205 64,190 78,168 C89,150 64,135 77,112 C86,96 74,80 76,50 M32,305 C20,275 55,265 42,240 C32,222 55,212 45,195 M100,305 C112,280 80,265 96,242 C112,222 90,205 104,185 C114,170 100,155 106,135"/>
+          <path stroke="#7a5a2a" stroke-width="2" stroke-dasharray="10 6" d="M68,300 C56,262 84,240 68,220 C60,205 76,195 68,180 C60,165 76,150 68,135 M42,295 C34,275 52,268 46,248 M94,292 C100,270 84,262 92,246"/>
+          <path stroke="#1d432a" stroke-width="3" stroke-dasharray="12 3" d="M45,290 C68,260 30,240 56,215 C70,195 42,185 54,165 M98,295 C78,270 112,250 90,232 C74,215 104,200 84,182 C70,170 96,150 80,135 M60,150 C50,130 75,120 62,105 M76,110 C92,90 70,75 75,40"/>
+          <path stroke="#4c7446" stroke-width="1.3" stroke-dasharray="7 8" d="M50,285 C45,265 68,255 55,235 M76,260 C88,240 68,228 80,205 M58,180 C50,160 72,150 64,130 M82,160 C92,140 70,128 80,105 M70,80 C66,65 75,55 74,30"/>
+        </g>
       </g>
       <!-- Shorter companion spire -->
-      <path fill="#07120c" d="M-2,310 C0,272 20,262 16,232 C12,212 28,198 26,178 C28,166 33,160 33,144 C38,166 46,178 40,196 C54,214 38,232 50,250 C62,272 48,288 60,310 Z"/>
-      <path fill="none" stroke="#294d33" stroke-width="2" stroke-linecap="round" stroke-dasharray="10 4" d="M14,305 C8,275 34,262 26,235 C20,215 40,200 32,165 M38,305 C50,280 26,265 38,240 C46,222 28,210 34,190"/>
+      <g class="sway-small">
+        <path fill="#07120c" d="M-2,310 C0,272 20,262 16,232 C12,212 28,198 26,178 C28,166 33,160 33,144 C38,166 46,178 40,196 C54,214 38,232 50,250 C62,272 48,288 60,310 Z"/>
+        <path fill="none" stroke="#294d33" stroke-width="2" stroke-linecap="round" stroke-dasharray="10 4" d="M14,305 C8,275 34,262 26,235 C20,215 40,200 32,165 M38,305 C50,280 26,265 38,240 C46,222 28,210 34,190"/>
+      </g>
     </g>
 
     <rect width="400" height="300" filter="url(#impasto)" opacity="0.34" style="mix-blend-mode:multiply"/>
