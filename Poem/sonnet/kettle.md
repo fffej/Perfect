@@ -7,7 +7,7 @@ and rocked its heels against the heat.
 
 Its breath went climbing up the pane
 and rubbed away the yard, the rain.
-I drowned the teabag, watched it bloom
+I drowned the teabag, watched it bleed
 from amber into saddle brown,
-then, palms around that little room
-of warmth, I drank the morning down.
+then, palms around the only heat
+I'd need, I drank the morning down.
