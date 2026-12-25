@@ -11,6 +11,9 @@ Usage:
 
     N is the number of Note G values to print (default: 4).
 
+Run the doctests with:
+    python -m doctest -v note_g.py
+
 Doctests:
     >>> [str(b) for b in note_g(5)]
     ['1/6', '-1/30', '1/42', '-1/30', '5/66']
@@ -34,6 +37,15 @@ DEFAULT_COUNT = 4
 DEFAULT_DIGITS = 6
 
 
+def _is_zero_index(m: int) -> bool:
+    """Return True if the Bernoulli number B_m is zero (odd m >= 3).
+
+    >>> [m for m in range(8) if _is_zero_index(m)]
+    [3, 5, 7]
+    """
+    return m > 1 and m % 2 == 1
+
+
 def bernoulli_up_to(m_max: int) -> list[Fraction]:
     """Return [B_0, B_1, ..., B_m_max] as exact Fractions.
 
@@ -42,12 +54,12 @@ def bernoulli_up_to(m_max: int) -> list[Fraction]:
 
         B_m = -(sum_{j<m} C(m+1, j) * B_j) / (m + 1).
 
-    This convention yields B_1 = -1/2. The sign of B_1 does not affect any
-    B_n with n >= 2, so the values Note G uses are the same under either
-    convention.
+    This convention yields B_1 = -1/2. The B_n for n >= 2 are the same under
+    either sign convention for B_1, so the values Note G uses do not depend
+    on this choice.
 
-    Odd-indexed values B_m with m >= 3 are zero, so they are set directly
-    rather than computed.
+    Odd-indexed values B_m with m >= 3 are zero. They are skipped in the sum
+    and set directly rather than computed.
 
     >>> [str(b) for b in bernoulli_up_to(4)]
     ['1', '-1/2', '1/6', '0', '-1/30']
@@ -63,12 +75,11 @@ def bernoulli_up_to(m_max: int) -> list[Fraction]:
 
     b: list[Fraction] = [Fraction(1)]  # B_0
     for m in range(1, m_max + 1):
-        if m > 1 and m % 2 == 1:
+        if _is_zero_index(m):
             b.append(Fraction(0))
             continue
-        # Terms with odd j >= 3 are zero, so skip them.
         total = sum(
-            (comb(m + 1, j) * b[j] for j in range(m) if j < 2 or j % 2 == 0),
+            (comb(m + 1, j) * b[j] for j in range(m) if not _is_zero_index(j)),
             Fraction(0),
         )
         b.append(-total / (m + 1))
