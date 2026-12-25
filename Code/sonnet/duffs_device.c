@@ -74,7 +74,7 @@ enum {
 };
 
 /* Copy `len` elements into the middle of a sentinel-filled buffer, then check
- * that they arrived and that the elements on both sides are untouched.
+ * that they arrived and that every other element is untouched.
  * `len` must not exceed MAX_LEN. */
 static bool check_length(const short *from, size_t len)
 {
@@ -83,18 +83,17 @@ static bool check_length(const short *from, size_t len)
     for (size_t i = 0; i < BUF_LEN; i++)
         buf[i] = SENTINEL;
 
-    short *const to = buf + GUARD;
-    duff_copy(to, from, len);
+    duff_copy(buf + GUARD, from, len);
 
-    /* Offsets are relative to the start of the destination, so a negative
-     * value means an underrun. */
-    for (int offset = -GUARD; offset < MAX_LEN + GUARD; offset++) {
-        const bool in_copy = offset >= 0 && (size_t)offset < len;
-        const short expected = in_copy ? from[offset] : (short)SENTINEL;
+    for (size_t i = 0; i < BUF_LEN; i++) {
+        const bool in_copy = i >= GUARD && i - GUARD < len;
+        const short expected = in_copy ? from[i - GUARD] : (short)SENTINEL;
 
-        if (to[offset] != expected) {
+        if (buf[i] != expected) {
+            /* Report the position relative to the start of the destination,
+             * so that a negative offset means an underrun. */
             fprintf(stderr, "FAIL: len=%zu, offset=%d: got %d, want %d\n",
-                    len, offset, to[offset], expected);
+                    len, (int)i - GUARD, buf[i], expected);
             return false; /* the first mismatch is enough for this length */
         }
     }
