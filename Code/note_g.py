@@ -3,8 +3,8 @@
 Note G, one of the notes appended to Lovelace's translation of Menabrea's memoir
 on the Analytical Engine, describes a program for computing Bernoulli numbers.
 Its subscripts are shifted relative to the modern convention: Note G's B_1, B_3,
-B_5, ... are the modern B_2, B_4, B_6, ... All values are computed with exact
-rational arithmetic (fractions.Fraction), so they carry no floating-point error.
+B_5, ... are the modern B_2, B_4, B_6, ... All values use exact rational
+arithmetic (fractions.Fraction), so there is no floating-point error.
 
 Usage:
     python note_g.py [N]
@@ -42,8 +42,8 @@ DEFAULT_DIGITS: Final = 6
 def _is_forced_zero(m: int) -> bool:
     """Return True if the modern Bernoulli number B_m is zero by definition.
 
-    B_m is zero for every odd m >= 3. B_1 is excluded because it is -1/2 and
-    is produced by the recurrence like any other value.
+    B_m is zero for every odd m >= 3. B_1 is not forced: it equals -1/2 and
+    comes out of the recurrence like any other value.
 
     >>> [m for m in range(8) if _is_forced_zero(m)]
     [3, 5, 7]
@@ -54,7 +54,7 @@ def _is_forced_zero(m: int) -> bool:
 def bernoulli_up_to(m_max: int) -> list[Fraction]:
     """Return [B_0, B_1, ..., B_m_max] as exact Fractions.
 
-    Uses the recurrence that follows from the identity
+    The values come from the identity
 
         sum_{j=0}^{m} C(m+1, j) * B_j = 0     (m >= 1, with B_0 = 1)
 
@@ -62,12 +62,11 @@ def bernoulli_up_to(m_max: int) -> list[Fraction]:
 
         B_m = -(sum_{j<m} C(m+1, j) * B_j) / (m + 1).
 
-    The m = 1 step of the identity reads 1 + 2*B_1 = 0, so it forces
-    B_1 = -1/2. The sign convention is a consequence of the identity rather
-    than an extra choice.
+    At m = 1 this reads 1 + 2*B_1 = 0, so it forces B_1 = -1/2. The sign
+    convention follows from the identity rather than being a separate choice.
 
-    Values B_m with m >= 3 and m odd are zero, so they are set directly.
-    Zero terms contribute nothing to the sum, so they are skipped there too.
+    Odd B_m with m >= 3 are set to zero directly. Zero terms add nothing to
+    the sum, so they are skipped there as well.
 
     >>> [str(b) for b in bernoulli_up_to(4)]
     ['1', '-1/2', '1/6', '0', '-1/30']
@@ -100,9 +99,9 @@ def bernoulli_up_to(m_max: int) -> list[Fraction]:
 def note_g(n: int) -> list[Fraction]:
     """Return the first n Note G values: modern B_2, B_4, ..., B_{2n}.
 
-    The recurrence needs every lower index, so this computes B_0 through B_{2n}
-    and keeps the even-indexed values from B_2 onward. Numerators and
-    denominators grow quickly with n, so this is intended for modest n.
+    The recurrence needs every lower index, so this computes B_0 through
+    B_{2n} and keeps the even-indexed values from B_2 onward. Numerators and
+    denominators grow quickly with n, so this suits modest n.
 
     >>> [str(b) for b in note_g(3)]
     ['1/6', '-1/30', '1/42']
@@ -115,15 +114,14 @@ def note_g(n: int) -> list[Fraction]:
     """
     if n < 0:
         raise ValueError("n must be non-negative")
-    # Starting at index 2 with step 2 keeps B_2, B_4, ..., B_{2n}.
     return bernoulli_up_to(2 * n)[2::2]
 
 
 def _format_decimal(value: Fraction, digits: int = DEFAULT_DIGITS) -> str:
     """Return value as a decimal string rounded to `digits` places.
 
-    Ties round away from zero. The rounding uses integer arithmetic only, so
-    it introduces no floating-point error and works for any size of value.
+    Ties round away from zero. Rounding uses integer arithmetic only, so it
+    adds no floating-point error and works for values of any size.
 
     >>> _format_decimal(Fraction(-1, 30))
     '-0.033333'
@@ -146,13 +144,13 @@ def _format_decimal(value: Fraction, digits: int = DEFAULT_DIGITS) -> str:
         raise ValueError("digits must be at least 1")
 
     scale = 10**digits
-    # floor(|value| * scale + 1/2), computed exactly as an integer division.
-    # Adding 1/2 before flooring is what rounds ties away from zero.
+    # floor(|value| * scale + 1/2), computed exactly with integer division.
+    # Adding 1/2 before flooring is what sends ties away from zero.
     numerator = abs(value.numerator) * scale
     rounded = (2 * numerator + value.denominator) // (2 * value.denominator)
 
     int_part, frac_part = divmod(rounded, scale)
-    # Drop the sign when the rounded result is zero, so "-0.000000" never appears.
+    # Omit the sign when the result rounds to zero, so "-0.000000" never appears.
     sign = "-" if value < 0 and rounded != 0 else ""
     return f"{sign}{int_part}.{frac_part:0{digits}d}"
 
@@ -160,7 +158,7 @@ def _format_decimal(value: Fraction, digits: int = DEFAULT_DIGITS) -> str:
 def format_row(k: int, value: Fraction) -> str:
     """Format the k-th Note G value with both Ada's and the modern subscript.
 
-    k is 1-based: k=1 gives Ada's B_1, which is the modern B_2.
+    k is 1-based: k=1 is Ada's B_1, which is the modern B_2.
 
     >>> print(format_row(1, Fraction(1, 6)))
     Ada B_1 = standard B_2 = 1/6  (~0.166667)
