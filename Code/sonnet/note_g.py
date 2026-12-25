@@ -4,8 +4,10 @@ from __future__ import annotations
 
 import argparse
 import sys
-from collections.abc import Sequence
+from collections.abc import Iterator, Sequence
 from fractions import Fraction
+from itertools import count as count_from
+from itertools import islice
 from math import comb
 
 
@@ -25,11 +27,16 @@ def note_g(count: int) -> list[Fraction]:
     """
     if count < 0:
         raise ValueError("count must be non-negative")
+    return list(islice(_bernoulli_numbers(), count))
 
-    bernoulli: list[Fraction] = []
-    for n in range(1, count + 1):
-        bernoulli.append(_next_bernoulli(n, bernoulli))
-    return bernoulli
+
+def _bernoulli_numbers() -> Iterator[Fraction]:
+    """Yield B1, B3, B5, ... without end, each built from those before it."""
+    earlier: list[Fraction] = []
+    for n in count_from(1):
+        value = _next_bernoulli(n, earlier)
+        earlier.append(value)
+        yield value
 
 
 def _next_bernoulli(n: int, earlier: Sequence[Fraction]) -> Fraction:
@@ -76,6 +83,8 @@ def _non_negative_int(text: str) -> int:
 def main(argv: Sequence[str] | None = None) -> None:
     """Print Bernoulli numbers, taking arguments from `argv` or the command line.
 
+    Each number is printed as soon as it has been computed.
+
     >>> main(["2"])
     B1 = 1/6
     B3 = -1/30
@@ -91,8 +100,9 @@ def main(argv: Sequence[str] | None = None) -> None:
     )
     args = parser.parse_args(argv)
 
-    for n, value in enumerate(note_g(args.count), start=1):
-        print(f"B{2 * n - 1} = {value}")
+    values = islice(_bernoulli_numbers(), args.count)
+    for n, value in enumerate(values, start=1):
+        print(f"B{2 * n - 1} = {value}", flush=True)
 
 
 if __name__ == "__main__":
@@ -100,4 +110,7 @@ if __name__ == "__main__":
     # of digits when converting an integer to text, so lift it for this script.
     if hasattr(sys, "set_int_max_str_digits"):
         sys.set_int_max_str_digits(0)
-    main()
+    try:
+        main()
+    except KeyboardInterrupt:
+        sys.exit(130)  # Stop quietly if a long run is interrupted.
