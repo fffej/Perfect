@@ -45,7 +45,8 @@ static void duff_copy(short *restrict to, const short *restrict from,
     if (count == 0)
         return;
 
-    assert(to != NULL && from != NULL);
+    assert(to != NULL);
+    assert(from != NULL);
 
     /* Divide by 8, rounding up. The usual (count + 7) / 8 could wrap around. */
     size_t passes = (count - 1) / 8 + 1;
@@ -102,7 +103,8 @@ static bool check_length(size_t len)
         from[i] = expected[GUARD + i] = (short)i;
 
     /* With nothing to copy, the destination may be null too. */
-    duff_copy(len > 0 ? actual + GUARD : NULL, from, len);
+    short *to = len > 0 ? actual + GUARD : NULL;
+    duff_copy(to, from, len);
     free(from);
 
     for (size_t i = 0; i < BUF_LEN; i++) {
