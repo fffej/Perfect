@@ -1,8 +1,8 @@
 /*
  * Duff's device (Tom Duff, 1983): a loop unrolled eight times, with a switch
- * that jumps into the middle of it to handle the remainder. This works because
- * case labels may appear almost anywhere inside the body of their switch,
- * including inside a nested loop.
+ * that jumps into the middle of it to handle the remainder. It works because
+ * case labels may appear inside statements nested within their switch,
+ * including the body of a loop.
  *
  * Duff's original wrote every value to one memory-mapped output register, so it
  * never incremented `to`. This version copies memory to memory, to show the
@@ -52,9 +52,10 @@ static void duff_copy(short *restrict to, const short *restrict from,
     size_t passes = (count - 1) / 8 + 1;
 
     /* The switch enters the loop partway through, so that the first pass copies
-     * count % 8 elements (or eight if that is zero). Later passes jump back to
-     * the `do`, ignoring the case labels. For example, a count of 20 enters at
-     * case 4 and makes three passes, copying 4 + 8 + 8 elements. */
+     * count % 8 elements (or eight if that is zero). Later passes start at the
+     * top of the loop body, where the case labels have no effect. For example,
+     * a count of 20 enters at case 4 and makes three passes, copying
+     * 4 + 8 + 8 elements. */
     switch (count % 8) {
     case 0: do { *to++ = *from++; FALLTHROUGH;
     case 7:      *to++ = *from++; FALLTHROUGH;
@@ -140,8 +141,10 @@ int main(void)
 {
     /* Keep going after a failure to show which lengths are affected. */
     bool ok = check_empty_with_valid_pointers();
-    for (size_t len = 0; len <= MAX_LEN; len++)
-        ok = check_length(len) && ok; /* call first, so every length runs */
+    for (size_t len = 0; len <= MAX_LEN; len++) {
+        if (!check_length(len))
+            ok = false;
+    }
 
     if (!ok)
         return EXIT_FAILURE;
