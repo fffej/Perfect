@@ -31,12 +31,12 @@ A summer’s day sounds like high praise. For this speaker, it isn’t nearly hi
 
 | Lines | Rhyme | Step | In plain English |
 | :--- | :--- | :--- | :--- |
-| 1–4 | *ABAB* | **The comparison** | You are lovelier and gentler than summer, which can be rough and is soon over. |
+| 1–4 | *ABAB* | **The comparison** | Shall I compare you to summer? You are lovelier and gentler. Summer can be rough, and it is soon over. |
 | 5–8 | *CDCD* | **The loss** | The sun can scorch or cloud over, and everything beautiful fades sooner or later. |
 | 9–12 | *EFEF* | **The turn** | But *your* summer will not fade, and Death will never boast of having you, because you will live in poetry. |
 | 13–14 | *GG* | **The promise** | As long as there are people to read this poem, you will live in it. |
 
-This is an English, or Shakespearean, sonnet: three quatrains and a couplet. Its main turn, or *volta*, arrives with “But” at line 9, where an Italian (Petrarchan) sonnet usually turns. The couplet then clinches the case.
+This is an English, or Shakespearean, sonnet: three quatrains and a closing couplet. Its main turn, or *volta*, arrives with “But” at line 9. That is the usual place for the turn in the older Italian (Petrarchan) form, so Shakespeare gets a decisive reversal there and still has a couplet in reserve to clinch the case.
 
 ## Words to Know
 
@@ -45,7 +45,7 @@ This is an English, or Shakespearean, sonnet: three quatrains and a couplet. Its
 | 1 | *thee* (also *thou*, *thy*) | familiar forms of “you” and “your,” which could express intimacy |
 | 2 | *temperate* | mild; also self-controlled |
 | 3 | *darling* | dearly loved |
-| 3 | *May* | in the calendar England then used, May ran into what is now early June |
+| 3 | *May* | in the calendar England then used, May ran into what is now June |
 | 4 | *lease*, *date* | a term of tenancy, and when it expires |
 | 5 | *Sometime* | sometimes |
 | 5 | *eye of heaven* | the sun |
@@ -63,7 +63,6 @@ This is an English, or Shakespearean, sonnet: three quatrains and a couplet. Its
 ### The argument
 
 - **A question that answers itself.** The speaker asks whether to make a comparison, shows why it falls short, and builds the poem on it anyway.
-- **Two claims, then the proof.** Line 2 calls the beloved “more lovely and more temperate.” Shaken buds and a too-hot sun show where summer falls short.
 - **A widening view.** The poem opens on a single day, stretches to a season and then to “every fair,” and ends with the whole span of human life.
 - **Summer changes owners.** It begins as an outside standard. By line 9 it belongs to the beloved: “*thy* eternal summer.”
 - **Piling up, then pushing back.** “And” opens lines 4, 6 and 7, heaping one loss on another. “But” halts the slide, and a repeated “Nor” holds it off.
@@ -91,7 +90,7 @@ This is the underlying pattern, not a script for performance: most readers put l
 
 The paired stresses make the line begin with a buffet, like the wind it describes.
 
-The apostrophes help with the count, keeping “ow’st” and “grow’st” to one syllable and “wander’st” to two. “Temperate,” often said today with two syllables, needs all three in line 2 to fill out the meter.
+The apostrophes help with the count, keeping “ow’st” and “grow’st” to one syllable and “wander’st” to two. “Temperate,” often said today with two syllables, can be given all three in line 2 to fill out the meter.
 
 **Try it aloud.** Read the poem once stressing the meter heavily, then again as if speaking to someone across a table. Where do the two readings disagree, and what do those places emphasize?
 
