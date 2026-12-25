@@ -324,19 +324,21 @@ static void print_error_summaries(float first, float last)
 
 static void print_usage(FILE *stream, const char *program)
 {
+    fprintf(stream, "Usage: %s [X... | -r A B | -a | -h]\n", program);
+    fputs("  (no arguments)   compare at sample inputs and summarize the "
+          "errors\n"
+          "  X...             compare at the given inputs only\n"
+          "  -r, --range A B  summarize the errors over every float from "
+          "A to B\n"
+          "  -a, --all        summarize the errors over every supported "
+          "input (slow)\n"
+          "  -h, --help       show this usage\n",
+          stream);
     fprintf(stream,
-            "Usage: %s          compare at sample inputs and summarize "
-            "the errors\n"
-            "       %s X...     compare at the given inputs only\n"
-            "       %s -r A B   summarize the errors over every float from "
-            "A to B (also --range)\n"
-            "       %s -a       summarize the errors over every supported "
-            "input (slow; also --all)\n"
-            "       %s -h       show this usage (also --help)\n"
             "Each X, A and B must be a positive, normal, finite float "
             "(%.9g to %.9g),\n"
             "and A must not exceed B.\n",
-            program, program, program, program, program, FLT_MIN, FLT_MAX);
+            FLT_MIN, FLT_MAX);
 }
 
 static bool is_option(const char *arg, const char *short_name,
@@ -351,11 +353,10 @@ static bool is_option(const char *arg, const char *short_name,
 static bool print_given_samples(int count, char **texts)
 {
     bool all_valid = true;
+    float x = 0.0F;
 
     for (int i = 0; i < count; i++) {
-        float unused;
-
-        if (!read_input(texts[i], &unused)) {
+        if (!read_input(texts[i], &x)) {
             all_valid = false;
         }
     }
@@ -365,8 +366,10 @@ static bool print_given_samples(int count, char **texts)
 
     print_sample_header();
     for (int i = 0; i < count; i++) {
-        /* Every input was checked above, so it converts cleanly. */
-        print_sample(strtof(texts[i], NULL));
+        /* Every input passed the check above, so this always succeeds. */
+        if (read_input(texts[i], &x)) {
+            print_sample(x);
+        }
     }
 
     return true;
