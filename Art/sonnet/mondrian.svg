@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="544" height="576" viewBox="-72 -72 544 576" role="img" aria-labelledby="title desc">
   <title id="title">Composition with Red, Blue and Yellow, after Mondrian</title>
-  <desc id="desc">A painting in a pale wooden strip frame, hanging on a gallery wall under a brass picture lamp, with a small label card below. A large red square at the upper right, a smaller blue square at the lower left and a narrow yellow rectangle at the lower right are divided by black bars on off-white.</desc>
+  <desc id="desc">A painting in a pale wooden strip frame, hanging on a gallery wall under a brass picture lamp that throws a soft fan of light, with a small pinned label card below. A large red square at the upper right, a smaller blue square at the lower left and a narrow yellow rectangle at the lower right are divided by black bars on off-white.</desc>
   <defs>
     <clipPath id="canvas">
       <rect width="400" height="400"/>
@@ -11,6 +11,10 @@
     </clipPath>
     <clipPath id="stiles">
       <path d="M0,0 L200,200 L0,400 Z M400,0 L200,200 L400,400 Z"/>
+    </clipPath>
+    <!-- The flat of the frame, outside the canvas, where colour can bounce -->
+    <clipPath id="frame-flat">
+      <path clip-rule="evenodd" d="M8,8 H392 V392 H8 Z M28,28 V372 H372 V28 Z"/>
     </clipPath>
     <!-- The black bars by direction, so each is brushed along its length -->
     <clipPath id="upright-bars">
@@ -113,6 +117,12 @@
     <filter id="lamp-shadow" filterUnits="userSpaceOnUse" x="90" y="-50" width="220" height="80">
       <feGaussianBlur stdDeviation="4"/>
     </filter>
+    <filter id="beam-soft" filterUnits="userSpaceOnUse" x="-72" y="-72" width="544" height="576">
+      <feGaussianBlur stdDeviation="11"/>
+    </filter>
+    <filter id="bounce" filterUnits="userSpaceOnUse" x="-20" y="-20" width="440" height="440">
+      <feGaussianBlur stdDeviation="9"/>
+    </filter>
     <!-- Very gentle light from above and a little to the left -->
     <linearGradient id="light" x1="0" y1="0" x2="0.6" y2="1">
       <stop offset="0" stop-color="#fff6e0" stop-opacity="0.11"/>
@@ -124,11 +134,17 @@
       <stop offset="0.35" stop-color="#3a3020" stop-opacity="0"/>
       <stop offset="1" stop-color="#3a3020" stop-opacity="0.12"/>
     </linearGradient>
+    <!-- The fan of light spilling from the hood onto the wall -->
+    <linearGradient id="beam" gradientUnits="userSpaceOnUse" x1="0" y1="-30" x2="0" y2="330">
+      <stop offset="0" stop-color="#fff1cf" stop-opacity="0.42"/>
+      <stop offset="0.4" stop-color="#fff1cf" stop-opacity="0.18"/>
+      <stop offset="1" stop-color="#fff1cf" stop-opacity="0"/>
+    </linearGradient>
     <!-- Gallery wall, falling into shade away from the picture -->
     <radialGradient id="wall" gradientUnits="userSpaceOnUse" cx="200" cy="120" r="440">
       <stop offset="0" stop-color="#d8d5cd"/>
-      <stop offset="0.55" stop-color="#bbb8b1"/>
-      <stop offset="1" stop-color="#85837d"/>
+      <stop offset="0.55" stop-color="#b7b4ad"/>
+      <stop offset="1" stop-color="#77756f"/>
     </radialGradient>
     <!-- Warm pool thrown by the picture lamp -->
     <radialGradient id="lamp">
@@ -161,11 +177,14 @@
     </radialGradient>
   </defs>
 
-  <!-- Wall, with the lamp's pool of light and a fine plaster texture -->
+  <!-- Wall, with the lamp's pool and fan of light and a fine plaster texture -->
   <g style="isolation:isolate">
     <rect x="-72" y="-72" width="544" height="576" fill="url(#wall)"/>
     <ellipse cx="200" cy="80" rx="290" ry="270" fill="url(#lamp)"/>
+    <path d="M138,-30 H262 C345,10 425,140 452,340 H-52 C-25,140 55,10 138,-30 Z" fill="url(#beam)" filter="url(#beam-soft)"/>
     <ellipse cx="200" cy="-12" rx="150" ry="44" fill="url(#lamp)"/>
+    <!-- Light escaping upward from the back of the hood -->
+    <ellipse cx="200" cy="-46" rx="74" ry="12" fill="url(#lamp)" opacity="0.55"/>
     <rect x="-72" y="-72" width="544" height="576" filter="url(#grain)" opacity="0.16" style="mix-blend-mode:soft-light"/>
   </g>
   <!-- Shadows of the hung frame: broad, directional and contact -->
@@ -195,6 +214,14 @@
         <rect width="400" height="400" filter="url(#brush-down)"/>
       </g>
     </g>
+    <!-- Faint colour thrown back onto the pale wood by the painted edges -->
+    <g clip-path="url(#frame-flat)">
+      <g opacity="0.2" filter="url(#bounce)">
+        <rect x="372" y="34" width="10" height="244" fill="#d9291a"/>
+        <rect x="372" y="338" width="10" height="34" fill="#f2c80f"/>
+        <rect x="34" y="372" width="68" height="10" fill="#164a91"/>
+      </g>
+    </g>
     <path fill="none" stroke="#6f6859" stroke-opacity="0.3" stroke-width="0.7" d="M0,0 L28,28 M400,0 L372,28 M0,400 L28,372 M400,400 L372,372"/>
     <rect width="400" height="400" fill="url(#light)"/>
     <!-- Crisp arrises on the outer edge of the frame -->
@@ -213,6 +240,19 @@
   <path fill="#0f3161" d="M28,372 H103.7 L106.7,375 H31 Z"/>
   <path fill="#a98b0b" d="M353.1,372 H372 L375,375 H356.1 Z"/>
   <path fill="#0b0b0a" d="M103.7,372 H112.3 L115.3,375 H106.7 Z M344.5,372 H353.1 L356.1,375 H347.5 Z"/>
+  <!-- Tack heads holding the canvas to the stretcher -->
+  <g fill="#4a4235" opacity="0.7">
+    <circle cx="373.5" cy="62" r="0.8"/>
+    <circle cx="373.5" cy="131" r="0.8"/>
+    <circle cx="373.5" cy="199" r="0.8"/>
+    <circle cx="373.5" cy="268" r="0.8"/>
+    <circle cx="373.5" cy="355" r="0.8"/>
+    <circle cx="65" cy="373.5" r="0.8"/>
+    <circle cx="133" cy="373.5" r="0.8"/>
+    <circle cx="201" cy="373.5" r="0.8"/>
+    <circle cx="269" cy="373.5" r="0.8"/>
+    <circle cx="335" cy="373.5" r="0.8"/>
+  </g>
 
   <!-- The painting, drawn on a 400-unit square and fitted into the frame -->
   <g transform="translate(28 28) scale(0.86)">
@@ -229,7 +269,7 @@
       <!-- Uneven density of the paint -->
       <rect width="400" height="400" filter="url(#mottle)" opacity="0.16" style="mix-blend-mode:soft-light" pointer-events="none"/>
       <!-- Brush direction changes from plane to plane; the joins sit under the bars -->
-      <g pointer-events="none" opacity="0.3" style="mix-blend-mode:soft-light">
+      <g pointer-events="none" opacity="0.34" style="mix-blend-mode:soft-light">
         <rect x="93" y="0" width="307" height="303" filter="url(#brush-across)"/>
         <rect x="0" y="133" width="93" height="170" filter="url(#brush-across)"/>
         <rect x="93" y="303" width="280" height="97" filter="url(#brush-across)"/>
@@ -300,14 +340,22 @@
     <circle cx="271" cy="-34.5" r="2.2"/>
   </g>
   <path stroke="#4d3916" stroke-opacity="0.8" stroke-width="0.8" d="M138.4,-41 V-28 M261.6,-41 V-28"/>
+  <!-- Glints on the polished hood -->
+  <path stroke="#fffbe8" stroke-linecap="round" stroke-width="1" opacity="0.85" d="M152,-37.2 H181 M186,-37.2 H190"/>
   <rect x="142" y="-28.6" width="116" height="1.8" rx="0.9" fill="#fff7df"/>
+  <ellipse cx="200" cy="-26" rx="66" ry="4" fill="url(#lamp)"/>
 
-  <!-- Gallery label -->
-  <rect x="118" y="443" width="166" height="34" fill="#24211b" opacity="0.28" filter="url(#contact)"/>
-  <rect x="117" y="440" width="166" height="34" rx="0.8" fill="#f1efe8"/>
-  <rect x="117" y="440" width="166" height="34" rx="0.8" fill="url(#light)"/>
+  <!-- Gallery label, held by two small brass pins -->
+  <rect x="114" y="440" width="172" height="44" fill="#24211b" opacity="0.28" filter="url(#contact)"/>
+  <rect x="113" y="437" width="172" height="44" rx="0.8" fill="#f1efe8"/>
+  <rect x="113" y="437" width="172" height="44" rx="0.8" fill="url(#light)"/>
+  <g fill="url(#brass)">
+    <circle cx="118" cy="442" r="1.7"/>
+    <circle cx="280" cy="442" r="1.7"/>
+  </g>
   <g font-family="Helvetica Neue, Helvetica, Arial, sans-serif" text-anchor="middle">
-    <text x="200" y="454" font-size="7.2" font-weight="bold" fill="#24221e" textLength="146" lengthAdjust="spacingAndGlyphs">Composition with Red, Blue and Yellow</text>
-    <text x="200" y="465.5" font-size="6.4" fill="#5d5a53">after Piet Mondrian, 1930</text>
+    <text x="199" y="451.5" font-size="7.2" font-weight="bold" fill="#24221e" textLength="146" lengthAdjust="spacingAndGlyphs">Composition with Red, Blue and Yellow</text>
+    <text x="199" y="463" font-size="6.4" fill="#4b4842">after Piet Mondrian (1872–1944)</text>
+    <text x="199" y="473.5" font-size="5.8" fill="#6b675f">Original: 1930, oil on canvas</text>
   </g>
 </svg>
