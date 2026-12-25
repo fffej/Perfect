@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" viewBox="-80 -84 560 720" role="group" aria-labelledby="title" aria-describedby="desc">
   <title id="title">Composition with Red, Blue and Yellow, after Mondrian</title>
-  <desc id="desc">A painting in a pale wooden frame on a deep grey gallery wall, lit by a brass picture lamp, with a museum label below, an oak floor and a crimson rope barrier. A large red square sits at the upper right, a smaller blue square at the lower left and a small yellow rectangle at the lower right, divided by black bars on off-white. Dust drifts in the lamplight and now and then a moth visits. Point at, tap or focus the painting to look closely, the label to read it, or the lamp to switch it off and see the gallery by moonlight, when a cat comes to sit before the painting. Tap the wall or floor to return.</desc>
+  <desc id="desc">A painting in a pale wooden frame on a deep grey gallery wall, lit by a brass picture lamp, with a museum label below, an oak floor and a crimson rope barrier. A large red square sits at the upper right, a smaller blue square at the lower left and a small yellow rectangle at the lower right, divided by black bars on off-white. Dust drifts in the lamplight and now and then a moth visits. Point at, tap or focus the painting to look closely and see its brushwork and fine cracks, the label to read it, or the lamp to switch it off and see the gallery by moonlight, when a cat comes to sit before the painting. Tap the wall or floor to return.</desc>
   <style>
     /* The picture lamp comes up once, like a filament warming: the hood first,
        then the light on the painting, then the dust it catches. Each lit element
@@ -69,7 +69,12 @@
       74%, 82% { transform: scaleX(0.7); }
       78% { transform: scaleX(0.95); }
     }
-    /* The night visitor: its tail flicks, and now and then it looks round */
+    /* The night visitor: it breathes, its tail flicks, and now and then it looks round */
+    .cat-body { animation: breathe 4.2s ease-in-out infinite; }
+    @keyframes breathe {
+      0%, 100% { transform: scale(1, 1); }
+      45% { transform: scale(1.008, 1.016); }
+    }
     .cat-tail { transform-origin: 12px -3px; animation: flick 7s ease-in-out infinite; }
     @keyframes flick {
       0%, 58%, 90%, 100% { transform: rotate(0deg); }
@@ -77,7 +82,7 @@
       74% { transform: rotate(3deg); }
       82% { transform: rotate(-6deg); }
     }
-    .cat-eyes { animation: glance 13s linear infinite; }
+    .cat-eyes { opacity: 0; animation: glance 13s linear infinite; }
     @keyframes glance {
       0%, 30% { opacity: 0; }
       33%, 50% { opacity: 1; }
@@ -101,6 +106,9 @@
     #lamp-switch { cursor: pointer; }
     .hush { opacity: 0; transition: opacity 0.9s ease; }
     #look:hover + .hush, #look:focus + .hush { opacity: 1; transition-delay: 0.15s; }
+    /* ...a raking light picks out the brushwork and the cracks of age... */
+    .rake { opacity: 0; transition: opacity 1.4s ease; }
+    #look:hover ~ .rake, #look:focus ~ .rake { opacity: 1; transition-delay: 0.35s; }
     /* ...and one slow glint crosses the varnish, as when a viewer shifts their weight */
     .glint { opacity: 0; }
     #look:hover ~ .glint .band, #look:focus ~ .glint .band { animation: sweep 2.2s cubic-bezier(0.4, 0, 0.3, 1) 0.35s both; }
@@ -146,9 +154,9 @@
     .ring { opacity: 0; }
     .card:focus-visible .ring { opacity: 1; }
     @media (prefers-reduced-motion: reduce) {
-      .mote, .moth, .wings, .resting, .lit, .ember, .sway, .cloud, .cat-tail, .cat-eyes { animation: none; }
+      .mote, .moth, .wings, .resting, .lit, .ember, .sway, .cloud, .cat-body, .cat-tail, .cat-eyes { animation: none; }
       svg:has(#lamp-switch:hover) .ember, svg:has(#lamp-switch:focus) .ember { animation: none; }
-      .lit, .dusk, .drain, .hush, .card, .card-dim, .pull { transition: none; }
+      .lit, .dusk, .drain, .hush, .rake, .card, .card-dim, .pull { transition: none; }
       svg:has(#lamp-switch:hover) .drain, svg:has(#lamp-switch:focus) .drain { transition: none; }
       .moon, svg:has(#lamp-switch:hover) .moon, svg:has(#lamp-switch:focus) .moon { transition: none; }
       .glint { display: none; }
@@ -397,6 +405,8 @@
       <path stroke="#6d5d42" stroke-width="1.6" d="M0,-2 V3"/>
       <path fill="none" stroke="#6d5d42" stroke-width="0.5" d="M-0.4,-2.5 Q-1,-5 -3,-6 M0.4,-2.5 Q1,-5 3,-6"/>
     </g>
+    <!-- A seated cat seen from behind, its base at the origin -->
+    <path id="cat-shape" d="M-17,0 C-21,-14 -14,-29 -8,-35 C-12,-39 -12,-45 -10,-49 L-11,-59 L-4,-53 Q0,-54.5 4,-53 L11,-59 L10,-49 C12,-45 12,-39 8,-35 C14,-29 21,-14 17,0 Z"/>
     <!-- Rounded brass of the lamp hood -->
     <linearGradient id="brass" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0" stop-color="#6e5526"/>
@@ -776,11 +786,16 @@
 
   <!-- After hours a cat slips under the rope and sits to look at the painting -->
   <g class="moon" transform="translate(326 608)" pointer-events="none">
+    <!-- Its moon shadow stretches away from the window, and the floor mirrors it faintly -->
+    <use href="#cat-shape" transform="skewX(65) scale(1 -0.25)" fill="#05060a" opacity="0.35" filter="url(#contact)"/>
+    <use href="#cat-shape" transform="scale(1 -0.45)" fill="#05060a" opacity="0.3" filter="url(#contact)"/>
     <ellipse cx="10" cy="0" rx="28" ry="4.5" fill="#05060a" opacity="0.6" filter="url(#contact)"/>
     <path class="cat-tail" fill="none" stroke="#0c0d12" stroke-width="5" stroke-linecap="round" d="M12,-3 C27,0 36,-4 34,-15"/>
-    <path fill="#0c0d12" d="M-17,0 C-21,-14 -14,-29 -8,-35 C-12,-39 -12,-45 -10,-49 L-11,-59 L-4,-53 Q0,-54.5 4,-53 L11,-59 L10,-49 C12,-45 12,-39 8,-35 C14,-29 21,-14 17,0 Z"/>
-    <!-- Moonlight along the side that faces the window -->
-    <path fill="none" stroke="#c9d8fa" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" opacity="0.8" d="M-17,-1 C-21,-14 -14,-29 -8,-35 C-12,-39 -12,-45 -10,-49 L-11,-59 L-4,-53"/>
+    <g class="cat-body">
+      <use href="#cat-shape" fill="#0c0d12"/>
+      <!-- Moonlight along the side that faces the window -->
+      <path fill="none" stroke="#c9d8fa" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" opacity="0.8" d="M-17,-1 C-21,-14 -14,-29 -8,-35 C-12,-39 -12,-45 -10,-49 L-11,-59 L-4,-53"/>
+    </g>
   </g>
 
   <!-- Rope barrier in the foreground, slung low enough to leave the label clear -->
@@ -823,6 +838,20 @@
   <!-- An unseen target over the painting; the shade it summons must stay directly after it -->
   <rect id="look" tabindex="0" role="img" aria-label="The painting: red, blue and yellow planes divided by black bars on off-white" width="405" height="405" fill="none" pointer-events="all"/>
   <rect class="hush" x="-720" y="-384" width="1840" height="1520" fill="url(#hush)" pointer-events="none"/>
+  <!-- Raking light for close looking: the ridges of the brush and the craquelure stand out -->
+  <g class="rake" clip-path="url(#picture)" style="mix-blend-mode:soft-light" pointer-events="none">
+    <g transform="translate(28 28) scale(0.86)">
+      <g opacity="0.4">
+        <rect x="93" y="0" width="307" height="303" filter="url(#brush-across)"/>
+        <rect x="0" y="133" width="93" height="170" filter="url(#brush-across)"/>
+        <rect x="93" y="303" width="280" height="97" filter="url(#brush-across)"/>
+        <rect x="0" y="0" width="93" height="133" filter="url(#brush-down)"/>
+        <rect x="0" y="303" width="93" height="97" filter="url(#brush-down)"/>
+        <rect x="373" y="303" width="27" height="97" filter="url(#brush-down)"/>
+      </g>
+      <rect width="400" height="400" filter="url(#cracks)" opacity="0.3"/>
+    </g>
+  </g>
   <!-- The glint starts just left of the canvas and crosses it once -->
   <g class="glint" clip-path="url(#picture)" style="mix-blend-mode:screen" pointer-events="none">
     <g class="band">
@@ -887,12 +916,14 @@
 
   <!-- The cat's eyes, above the evening shade, when it looks round -->
   <g class="moon" transform="translate(326 608)" pointer-events="none">
-    <g class="cat-eyes">
-      <g fill="#d9e88a">
-        <ellipse cx="-4" cy="-46" rx="2" ry="1.4"/>
-        <ellipse cx="4" cy="-46" rx="2" ry="1.4"/>
+    <g class="cat-body">
+      <g class="cat-eyes">
+        <g fill="#d9e88a">
+          <ellipse cx="-4" cy="-46" rx="2" ry="1.4"/>
+          <ellipse cx="4" cy="-46" rx="2" ry="1.4"/>
+        </g>
+        <path stroke="#10120c" stroke-width="0.8" d="M-4,-47.3 V-44.7 M4,-47.3 V-44.7"/>
       </g>
-      <path stroke="#10120c" stroke-width="0.8" d="M-4,-47.3 V-44.7 M4,-47.3 V-44.7"/>
     </g>
   </g>
 
