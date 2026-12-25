@@ -3,88 +3,99 @@
   <desc id="desc">A towering woodblock-style wave curls its clawed crest over three boats, with Mount Fuji small on the horizon, rendered in indigo and cream.</desc>
   <defs>
     <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#f6eedb"/>
-      <stop offset="0.7" stop-color="#ecdcb6"/>
-      <stop offset="1" stop-color="#e2cc9a"/>
+      <stop offset="0" stop-color="#f7f0dc"/>
+      <stop offset="0.65" stop-color="#eedcb3"/>
+      <stop offset="1" stop-color="#e3c995"/>
     </linearGradient>
     <linearGradient id="far" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#9bbcd4"/>
+      <stop offset="0" stop-color="#a6c6dc"/>
       <stop offset="1" stop-color="#3f6f98"/>
     </linearGradient>
     <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#2f6696"/>
-      <stop offset="0.6" stop-color="#1d4870"/>
+      <stop offset="0" stop-color="#3a74a3"/>
+      <stop offset="0.45" stop-color="#215580"/>
       <stop offset="1" stop-color="#112e4c"/>
+    </linearGradient>
+    <linearGradient id="curl" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2b5f8c" stop-opacity="0"/>
+      <stop offset="1" stop-color="#0c2238" stop-opacity="0.55"/>
     </linearGradient>
     <linearGradient id="swell" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0" stop-color="#1b4469"/>
-      <stop offset="1" stop-color="#0f2b47"/>
+      <stop offset="1" stop-color="#0c2440"/>
     </linearGradient>
     <linearGradient id="foam" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0" stop-color="#ffffff"/>
-      <stop offset="1" stop-color="#cfe2ee"/>
+      <stop offset="1" stop-color="#c9ddeb"/>
     </linearGradient>
     <pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse">
       <path d="M0,3 H6" stroke="#ffffff" stroke-width="0.7" opacity="0.14"/>
     </pattern>
-    <path id="wave" d="M0,280 L0,118 C34,72 92,26 152,24 C192,22 220,48 224,88 C226,110 216,126 202,124 C190,122 182,108 186,98 C190,86 176,78 168,88 C158,100 162,120 172,136 C182,162 214,178 252,174 C302,168 352,150 400,148 L400,280 Z"/>
+    <path id="wave" d="M0,280 L0,120 C30,76 88,28 150,22 C196,18 226,50 228,92 C230,118 216,132 202,128 C188,124 182,110 188,98 C194,86 180,76 168,86 C156,98 160,122 172,138 C184,164 216,180 254,176 C304,170 352,152 400,150 L400,280 Z"/>
   </defs>
 
   <!-- Sky -->
   <rect width="400" height="280" fill="url(#sky)"/>
 
-  <!-- Distant sea and Mount Fuji -->
-  <rect y="170" width="400" height="110" fill="url(#far)"/>
-  <path d="M262,176 Q300,134 326,108 Q340,122 352,132 Q372,150 396,176 Z" fill="#7d9bb8" opacity="0.85"/>
-  <path d="M306,134 L316,124 L322,119 L326,108 L332,118 L340,126 L350,132 Q330,128 306,134 Z" fill="#ffffff" opacity="0.92"/>
+  <!-- Distant sea -->
+  <rect y="168" width="400" height="112" fill="url(#far)"/>
+
+  <!-- Mount Fuji -->
+  <path d="M246,178 Q292,122 320,104 Q332,116 340,122 Q366,140 404,178 Z" fill="#7d9bb8" opacity="0.9"/>
+  <path d="M300,136 L312,124 L320,104 L330,118 L340,126 L352,136 Q330,130 316,138 Q306,132 300,136 Z" fill="#ffffff" opacity="0.95"/>
 
   <!-- Distant boat -->
-  <path d="M168,196 L184,196 L180,200 L172,200 Z" fill="#1b3d5f"/>
+  <path d="M166,196 L186,196 L181,201 L171,201 Z" fill="#1b3d5f"/>
+  <path d="M176,196 L177,184 L179,184 L178,196 Z" fill="#1b3d5f"/>
 
-  <!-- Main wave body with woodblock-style texture -->
+  <!-- Main wave body with woodblock texture -->
   <use href="#wave" fill="url(#sea)"/>
   <use href="#wave" fill="url(#hatch)"/>
-  <g fill="none" stroke="#9cc3e0" stroke-width="1" opacity="0.18" stroke-linecap="round">
-    <path d="M24,200 C60,186 90,192 124,182"/>
-    <path d="M40,226 C80,212 110,220 150,208"/>
-    <path d="M20,160 C56,146 84,152 110,142"/>
-    <path d="M290,196 C318,186 344,190 378,178"/>
+  <use href="#wave" fill="url(#curl)"/>
+  <g fill="none" stroke="#9cc3e0" stroke-width="1" opacity="0.2" stroke-linecap="round">
+    <path d="M22,206 C58,190 90,196 126,184"/>
+    <path d="M38,232 C78,216 112,224 152,210"/>
+    <path d="M18,166 C54,150 84,156 112,144"/>
+    <path d="M292,198 C318,188 346,192 380,180"/>
+    <path d="M120,150 C140,142 156,146 166,158"/>
   </g>
 
   <!-- Crest rim highlight -->
-  <path d="M0,118 C34,72 92,26 152,24 C192,22 220,48 224,88" fill="none" stroke="#e4eef5" stroke-width="3" stroke-linecap="round" opacity="0.85"/>
-  <path d="M10,122 C40,84 96,40 152,36 C184,34 204,54 208,84" fill="none" stroke="#ffffff" stroke-width="1" opacity="0.4"/>
+  <path d="M0,120 C30,76 88,28 150,22 C196,18 226,50 228,92" fill="none" stroke="#e4eef5" stroke-width="3" stroke-linecap="round" opacity="0.85"/>
+  <path d="M10,124 C40,86 96,38 150,34 C184,32 206,54 210,86" fill="none" stroke="#ffffff" stroke-width="1" opacity="0.4"/>
 
-  <!-- Clawed foam fingers at the curl -->
-  <g fill="url(#foam)">
-    <path d="M204,64 C222,72 230,96 222,120 C220,100 210,86 194,80 Z"/>
-    <path d="M196,96 C210,106 214,124 206,138 C204,122 196,112 184,108 Z"/>
-    <path d="M182,110 C192,120 194,132 186,144 C182,132 174,126 166,124 Z"/>
+  <!-- Clawed foam fingers along the curl -->
+  <g fill="url(#foam)" stroke="#dcebf5" stroke-width="0.6">
+    <path d="M206,58 C226,66 236,92 228,122 C226,100 216,84 198,76 Z"/>
+    <path d="M194,84 C214,96 220,118 212,140 C210,122 200,108 184,102 Z"/>
+    <path d="M180,106 C196,118 198,134 190,150 C188,136 178,126 166,124 Z"/>
+    <path d="M164,126 C176,138 176,150 168,162 C166,152 158,144 150,142 Z"/>
   </g>
 
-  <!-- Spray droplets -->
-  <g fill="#ffffff" opacity="0.95">
-    <circle cx="150" cy="18" r="3"/>
-    <circle cx="172" cy="12" r="2.5"/>
-    <circle cx="196" cy="40" r="4"/>
-    <circle cx="232" cy="66" r="3"/>
-    <circle cx="238" cy="104" r="2"/>
-    <circle cx="214" cy="150" r="2.5"/>
-    <circle cx="244" cy="142" r="2"/>
+  <!-- Spray -->
+  <g fill="#ffffff">
+    <circle cx="146" cy="16" r="2.8" opacity="0.95"/>
+    <circle cx="170" cy="9" r="2.2" opacity="0.9"/>
+    <circle cx="192" cy="34" r="3.6" opacity="0.95"/>
+    <circle cx="232" cy="62" r="2.8" opacity="0.95"/>
+    <circle cx="242" cy="102" r="2" opacity="0.9"/>
+    <circle cx="222" cy="152" r="2.4" opacity="0.9"/>
+    <circle cx="250" cy="142" r="1.8" opacity="0.9"/>
+    <circle cx="158" cy="170" r="1.6" opacity="0.8"/>
   </g>
 
   <!-- Boats in the trough -->
   <g>
     <!-- Far small boat -->
-    <path d="M150,236 Q160,240 172,234 L168,242 Q160,244 154,241 Z" fill="#1b3d5f"/>
+    <path d="M148,236 Q158,240 170,234 L166,242 Q158,244 152,241 Z" fill="#1b3d5f"/>
 
     <!-- Boat A -->
-    <path d="M212,218 Q236,226 258,214 L250,226 Q232,232 218,228 Z" fill="#1b3d5f"/>
+    <path d="M210,218 Q234,226 258,214 L250,227 Q232,233 216,229 Z" fill="#1b3d5f"/>
     <path d="M236,218 L238,190 L241,190 L240,218 Z" fill="#1b3d5f"/>
     <path d="M242,192 Q256,202 242,214 Z" fill="#f6eedb"/>
 
     <!-- Boat B -->
-    <path d="M270,224 Q284,230 302,220 L296,232 Q282,236 274,230 Z" fill="#1b3d5f"/>
+    <path d="M268,224 Q282,230 302,220 L296,233 Q282,237 272,231 Z" fill="#1b3d5f"/>
     <path d="M286,222 L287,204 L289,204 L288,222 Z" fill="#1b3d5f"/>
     <path d="M290,206 Q302,214 291,224 Z" fill="#f6eedb"/>
   </g>
