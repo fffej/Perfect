@@ -31,6 +31,7 @@
  *                         which takes much longer (also --all)
  *        ./rsqrt -h       show the usage and describe the variants
  *                         (also --help)
+ * Long measurements report their progress on standard error.
  * Exit status: 0 on success, 1 if the output could not be written, 2 for
  * invalid arguments.
  */
@@ -51,6 +52,9 @@
 
 /* Large enough for any float written by format_float. */
 #define FLOAT_TEXT_SIZE 32
+
+/* Measurements over at least this many floats report their progress. */
+#define PROGRESS_THRESHOLD (UINT32_C(1) << 28)
 
 /* The magic number of the original first guess. */
 #define QUAKE_MAGIC UINT32_C(0x5f3759df)
@@ -264,14 +268,18 @@ static inline void add_error(struct error_stats *stats, float x, double error)
 }
 
 /* Measures the errors of every variant over the count consecutive floats
- * starting at first, filling one element of stats per variant. All of those
- * floats must be positive and finite. Consecutive positive floats have
- * consecutive bit patterns, so counting through the bits visits each one.
- * All variants share one pass, so each reference value is computed only once. */
+ * starting at first, filling one element of stats per variant. The count must
+ * not be zero, and all of those floats must be positive and finite.
+ * Consecutive positive floats have consecutive bit patterns, so counting
+ * through the bits visits each one. All variants share one pass, so each
+ * reference value is computed only once. */
 static void measure_errors(float first, uint32_t count,
                            struct error_stats *stats)
 {
     const uint32_t begin = float_bits(first);
+    /* Report about every tenth of a long measurement. For a short one, the
+     * step is too large for any report. */
+    const uint32_t step = count >= PROGRESS_THRESHOLD ? count / 10 + 1 : count;
 
     for (size_t v = 0; v < ARRAY_LEN(variants); v++) {
         stats[v] = (struct error_stats){
@@ -288,6 +296,11 @@ static void measure_errors(float first, uint32_t count,
         for (size_t v = 0; v < ARRAY_LEN(variants); v++) {
             add_error(&stats[v], x,
                       relative_error(variants[v].rsqrt(x), exact));
+        }
+
+        if (i > 0 && i % step == 0) {
+            fprintf(stderr, "measured about %" PRIu32 "%%\n",
+                    10 * (i / step));
         }
     }
 }
