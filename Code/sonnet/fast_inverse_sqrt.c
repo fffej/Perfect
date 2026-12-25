@@ -30,8 +30,11 @@
  *        ./rsqrt -a       summarize the errors over every supported input,
  *                         which takes much longer (also --all)
  *        ./rsqrt -h       show the usage (also --help)
+ * Exit status: 0 on success, 1 if the output could not be written, 2 for
+ * invalid arguments.
  */
 #include <float.h>
+#include <inttypes.h>
 #include <math.h>
 #include <stdbool.h>
 #include <stddef.h>
@@ -41,6 +44,9 @@
 #include <string.h>
 
 #define ARRAY_LEN(a) (sizeof (a) / sizeof (a)[0])
+
+/* Exit status for invalid arguments, distinct from EXIT_FAILURE. */
+#define EXIT_USAGE 2
 
 _Static_assert(sizeof(float) == sizeof(uint32_t), "float must be 32 bits");
 _Static_assert(FLT_RADIX == 2 && FLT_MANT_DIG == 24 && FLT_MAX_EXP == 128,
@@ -255,17 +261,15 @@ static inline void add_error(struct error_stats *stats, float x, double error)
     stats->highest = fmax(stats->highest, error);
 }
 
-/* Measures the errors of every variant over every float from first to last,
- * inclusive, filling one element of stats per variant. Both ends must be
- * positive and finite, with first <= last. Consecutive positive floats have
+/* Measures the errors of every variant over the count consecutive floats
+ * starting at first, filling one element of stats per variant. All of those
+ * floats must be positive and finite. Consecutive positive floats have
  * consecutive bit patterns, so counting through the bits visits each one.
- * All variants share one pass, so each reference value is computed only once.
- * Returns the number of floats visited. */
-static uint32_t measure_errors(float first, float last,
-                               struct error_stats *stats)
+ * All variants share one pass, so each reference value is computed only once. */
+static void measure_errors(float first, uint32_t count,
+                           struct error_stats *stats)
 {
     const uint32_t begin = float_bits(first);
-    const uint32_t end = float_bits(last) + 1;
 
     for (size_t v = 0; v < ARRAY_LEN(variants); v++) {
         stats[v] = (struct error_stats){
@@ -275,8 +279,8 @@ static uint32_t measure_errors(float first, float last,
         };
     }
 
-    for (uint32_t bits = begin; bits < end; bits++) {
-        const float x = float_from_bits(bits);
+    for (uint32_t i = 0; i < count; i++) {
+        const float x = float_from_bits(begin + i);
         const double exact = reference_rsqrt(x);
 
         for (size_t v = 0; v < ARRAY_LEN(variants); v++) {
@@ -284,22 +288,25 @@ static uint32_t measure_errors(float first, float last,
                       relative_error(variants[v].rsqrt(x), exact));
         }
     }
-
-    return end - begin;
 }
 
-/* The mean error gives each float equal weight. Floats are twice as dense in
+/* Summarizes the errors over every float from first to last, inclusive. Both
+ * must be positive and finite, with first <= last.
+ *
+ * The mean error gives each float equal weight. Floats are twice as dense in
  * [1, 2) as in [2, 4), for example, so this differs from a mean over evenly
  * spaced values of x. */
 static void print_error_summaries(float first, float last)
 {
+    const uint32_t count = float_bits(last) - float_bits(first) + 1;
     struct error_stats stats[ARRAY_LEN(variants)];
 
-    printf("Relative error over every float from %.9g to %.9g:\n",
-           first, last);
+    printf("Relative error over every float from %.9g to %.9g "
+           "(%" PRIu32 " in total):\n",
+           first, last, count);
     /* Show the heading before the measurement, which can be slow. */
     fflush(stdout);
-    const uint32_t count = measure_errors(first, last, stats);
+    measure_errors(first, count, stats);
 
     printf("%-8s %12s %6s %14s %12s %12s %12s\n",
            "variant", "worst", "bits", "worst at x", "mean", "lowest",
@@ -416,12 +423,12 @@ int main(int argc, char **argv)
     } else if (argc == 4 && is_option(argv[1], "-r", "--range")) {
         if (!print_given_range(argv[2], argv[3])) {
             print_usage(stderr, program);
-            return EXIT_FAILURE;
+            return EXIT_USAGE;
         }
     } else if (argc > 1) {
         if (!print_given_samples(argc - 1, argv + 1)) {
             print_usage(stderr, program);
-            return EXIT_FAILURE;
+            return EXIT_USAGE;
         }
     } else {
         print_default_samples();
