@@ -8,23 +8,23 @@ Could frame thy fearful symmetry?
 
 In what deeps, what starless skies,
 Smouldered first thy lantern eyes?
-Who on blistered wings rose higher,
-Closed a naked fist on fire?
+What wings, blistering, bore him higher?
+What bare fist closed upon the fire?
 
 And what shoulder, & what art,
 Could twist the sinews of thy heart?
-When it beat its first red drum,
-Did he tremble? stand he dumb?
+When it struck its first red drum,
+Did his own great heart fall dumb?
 
 What the hammer? what the chain?
 In what furnace seethed thy brain?
-What the anvil? what dread grip
-Held thee writhing, lest thou slip?
+What the anvil? what dread clasp
+Held thee writhing in its grasp?
 
 When the stars threw down their spears
 And salted heaven with their tears,
-Did he smile, his labour done?
-Forged he lamb and thee as one?
+Did he who shaped the lamb's soft fleece
+Look on thee, and smile in peace?
 
 Tyger Tyger, burning bright,
 In the forests of the night:
