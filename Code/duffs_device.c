@@ -13,10 +13,9 @@
  *     sides, so any write outside the destination range is caught by value
  *     checks.
  *   - Source values are all distinct, so a copy from the wrong place fails.
- *   - Each source is a separate heap block of exactly soff + n shorts, so any
+ *   - Each source is its own heap block of exactly soff + n shorts, so any
  *     read past the copied range is out of bounds. Value checks cannot see
- *     overreads, but AddressSanitizer can. Heap buffers also let it catch
- *     writes that leave the destination buffer entirely.
+ *     overreads, but AddressSanitizer can.
  *   - After each copy, the whole source block is checked for modification.
  *
  * Build and run:
@@ -34,9 +33,9 @@
 enum {
     UNROLL      = 8,
     MAX_LEN     = 40,
-    GUARD       = 8,                                /* sentinel words on each side */
-    BUF_LEN     = GUARD + UNROLL + MAX_LEN + GUARD, /* room for every dst offset */
-    SRC_MAX     = (UNROLL - 1) + MAX_LEN,           /* longest source block */
+    GUARD       = 8,                                /* sentinel words on each side of dst */
+    BUF_LEN     = GUARD + (UNROLL - 1) + MAX_LEN + GUARD,
+    SRC_MAX     = (UNROLL - 1) + MAX_LEN,           /* largest soff + n */
     MAX_REPORTS = 20,                               /* diagnostics printed at most */
 
     SRC_STEP    = 3,
@@ -174,8 +173,9 @@ static bool destination_ok(const short *buf, size_t head, const copy_case *c)
                 return false;
             }
         } else if (buf[i] != SENTINEL) {
-            report_case(c, "%s (buf[%zu])\n",
-                        i < head ? "wrote before start" : "wrote past end", i);
+            report_case(c, "%s: buf[%zu] = %hd, expected sentinel %d\n",
+                        i < head ? "wrote before dst" : "wrote past dst",
+                        i, buf[i], SENTINEL);
             return false;
         }
     }
@@ -192,8 +192,8 @@ static bool check_copy(const copy_case *c)
     /* Index of dst[0] within buf. */
     const size_t head = GUARD + c->doff;
 
-    /* Allocate at least one element, so an empty block is never a NULL
-     * pointer. */
+    /* Allocate at least one element. malloc(0) may return NULL, which would
+     * be mistaken for an allocation failure. */
     short *src_mem = malloc((src_len ? src_len : 1) * sizeof *src_mem);
     short *buf = malloc(BUF_LEN * sizeof *buf);
     bool ok = false;
