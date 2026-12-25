@@ -4,9 +4,9 @@
  * case labels may appear inside statements nested within their switch,
  * including the body of a loop.
  *
- * Duff's original wrote every value to one memory-mapped output register, so it
- * never incremented `to`. This version copies memory to memory, to show the
- * technique. In real code, use memcpy(), which is clearer and which compilers
+ * Duff wrote every value to one memory-mapped output register, so his `to` was
+ * never incremented. This version copies memory to memory. It demonstrates the
+ * technique; in real code, use memcpy(), which is clearer and which compilers
  * and C libraries can optimize for the target machine.
  *
  * Requires C99 or later. The program tests itself and exits with a nonzero
@@ -51,11 +51,10 @@ static void duff_copy(short *restrict to, const short *restrict from,
     /* Divide by 8, rounding up. The usual (count + 7) / 8 could wrap around. */
     size_t passes = (count - 1) / 8 + 1;
 
-    /* The switch enters the loop partway through, so that the first pass copies
-     * count % 8 elements (or eight if that is zero). Later passes start at the
-     * top of the loop body, where the case labels have no effect. For example,
-     * a count of 20 enters at case 4 and makes three passes, copying
-     * 4 + 8 + 8 elements. */
+    /* The first pass enters partway through the loop and copies count % 8
+     * elements, or eight if that is zero. Later passes start at the top, where
+     * the case labels have no effect. For example, a count of 20 enters at
+     * case 4 and makes three passes, copying 4 + 8 + 8 elements. */
     switch (count % 8) {
     case 0: do { *to++ = *from++; FALLTHROUGH;
     case 7:      *to++ = *from++; FALLTHROUGH;
