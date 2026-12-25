@@ -18,15 +18,15 @@ What hammer, hearing it, fell dumb?
 
 Who honed the hooks, and sheathed them deep
 In paws as innocent as sleep?
-Who plunged thee, roaring, in the stream,
-And drew thee, striped with smoke and steam?
+Who plunged thee, screaming, in the stream,
+And drew thee out, all stripe and steam?
 
 When every star stood sentry-still
 And frost came feeling down the hill,
 Did he who knelt where lambs are born
 Hear breathing underneath the thorn?
 
-And did he rise and bar the door,
+And did he rise, and bar the door,
 And count his lambs, and count once more,
 And hold the least beneath his chin
 While something purred to be let in?
