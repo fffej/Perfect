@@ -15,6 +15,8 @@ from collections import Counter
 from collections.abc import Iterable, Iterator, Mapping, Sequence
 from typing import NoReturn, TextIO
 
+STDIN_PATH = "-"
+
 # Zero-width (non-)joiners occur inside words in Persian and several Indic scripts.
 JOINERS = "\u200c\u200d"
 
@@ -73,41 +75,46 @@ def count_words(lines: Iterable[str]) -> Counter[str]:
     return counts
 
 
-def read_stdin() -> Counter[str]:
-    """Count the words in standard input."""
+def show_stdin_hint() -> None:
+    """Tell someone typing at a terminal what to do, rather than appearing to hang."""
+    # If stderr were None, print would write the hint to standard output.
+    if not sys.stdin.isatty() or sys.stderr is None:
+        return
+
+    end_keys = "Ctrl-Z then Enter" if os.name == "nt" else "Ctrl-D"
+    # Failing to show this hint is no reason to give up on reading.
+    with contextlib.suppress(OSError, ValueError):
+        print(
+            f"Reading from standard input; finish with {end_keys} on a new line.",
+            file=sys.stderr,
+        )
+
+
+@contextlib.contextmanager
+def open_input(path: str) -> Iterator[Iterable[str]]:
+    """Open a UTF-8 file, or standard input if path is "-", as lines of text."""
+    if path != STDIN_PATH:
+        with open(path, encoding="utf-8-sig") as file:
+            yield file
+        return
+
     # Python sets sys.stdin to None if it was closed before startup.
     if sys.stdin is None or sys.stdin.closed:
         raise OSError("it is closed")
 
-    # Say what is happening, rather than appearing to hang.
-    # (If stderr were None, print would write the notice to standard output.)
-    if sys.stdin.isatty() and sys.stderr is not None:
-        end_keys = "Ctrl-Z then Enter" if os.name == "nt" else "Ctrl-D"
-        # Failing to show this notice is no reason to give up on reading.
-        with contextlib.suppress(OSError, ValueError):
-            print(
-                f"Reading from standard input; finish with {end_keys} on a new line.",
-                file=sys.stderr,
-            )
+    show_stdin_hint()
 
     # A replacement stream, such as io.StringIO, is already decoded.
     if not hasattr(sys.stdin, "buffer"):
-        return count_words(sys.stdin)
+        yield sys.stdin
+        return
 
     # Decode standard input the same way as files, whatever the locale says.
     stdin = io.TextIOWrapper(sys.stdin.buffer, encoding="utf-8-sig")
     try:
-        return count_words(stdin)
+        yield stdin
     finally:
         stdin.detach()  # leave sys.stdin open
-
-
-def read_counts(path: str) -> Counter[str]:
-    """Count the words in a UTF-8 file, or in standard input if path is "-"."""
-    if path == "-":
-        return read_stdin()
-    with open(path, encoding="utf-8-sig") as f:
-        return count_words(f)
 
 
 def describe_error(error: Exception) -> str:
@@ -119,9 +126,10 @@ def count_paths(paths: Iterable[str]) -> Counter[str]:
     """Count the words in all the inputs together."""
     counts: Counter[str] = Counter()
     for path in paths:
-        source = "standard input" if path == "-" else path
+        source = "standard input" if path == STDIN_PATH else path
         try:
-            counts.update(read_counts(path))
+            with open_input(path) as lines:
+                counts.update(count_words(lines))
         except UnicodeError as e:
             # The codec's byte position is relative to an internal buffer, so omit it.
             raise ReadError(f"cannot read {source}: not valid UTF-8 text") from e
@@ -208,7 +216,7 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument(
         "paths",
         nargs="*",
-        default=["-"],
+        default=[STDIN_PATH],
         metavar="path",
         help='UTF-8 text files to count together; "-" means standard input (the default)',
     )
