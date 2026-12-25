@@ -10,6 +10,7 @@
       .breathe { animation: breathe 7s ease-in-out infinite; transform-box: view-box; transform-origin: 330px 60px; }
       .sway { animation: sway 11s ease-in-out infinite; transform-box: view-box; transform-origin: 66px 300px; }
       .lamp { animation: lamp 3.6s ease-in-out var(--delay, 0s) infinite; }
+      .shimmer { animation: shimmer 5s ease-in-out infinite; }
       @keyframes twinkle {
         0%, 100% { opacity: 1; }
         50% { opacity: 0.45; }
@@ -34,6 +35,10 @@
       @keyframes lamp {
         0%, 100% { opacity: 1; }
         50% { opacity: 0.65; }
+      }
+      @keyframes shimmer {
+        0%, 100% { opacity: 0.35; }
+        50% { opacity: 0.6; }
       }
     }
   </style>
@@ -271,11 +276,11 @@
     <path d="M190,270 C210,266 230,268 250,265" stroke-width="1.5" opacity="0.35"/>
   </g>
 
-  <!-- Moon reflection on the ground -->
-  <g fill="none" stroke="#f7e27a" stroke-linecap="round" filter="url(#reflect)" opacity="0.35">
-    <path d="M318,274 C324,273 332,273 342,274" stroke-width="2.5"/>
-    <path d="M322,281 C328,280 336,280 346,281" stroke-width="2"/>
-    <path d="M316,288 C324,287 332,287 340,288" stroke-width="1.5" opacity="0.7"/>
+  <!-- Moon reflection on the ground, gently shimmering -->
+  <g fill="none" stroke="#f7e27a" stroke-linecap="round" filter="url(#reflect)">
+    <path class="shimmer" d="M318,274 C324,273 332,273 342,274" stroke-width="2.5" opacity="0.35"/>
+    <path class="shimmer" style="animation-delay:-1.5s" d="M322,281 C328,280 336,280 346,281" stroke-width="2" opacity="0.35"/>
+    <path class="shimmer" style="animation-delay:-3s" d="M316,288 C324,287 332,287 340,288" stroke-width="1.5" opacity="0.35"/>
   </g>
 
   <!-- Cypress, flame-shaped -->
