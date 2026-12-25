@@ -88,6 +88,19 @@ def _is_known_zero(m: int) -> bool:
     return m >= 3 and m % 2 == 1
 
 
+def _check_digits(digits: int) -> None:
+    """Raise ValueError if digits cannot be used as a precision.
+
+    >>> _check_digits(1)
+    >>> _check_digits(0)
+    Traceback (most recent call last):
+    ...
+    ValueError: digits must be at least 1
+    """
+    if digits < 1:
+        raise ValueError("digits must be at least 1")
+
+
 def _next_bernoulli(m: int, values: Sequence[Fraction]) -> Fraction:
     """Return the modern B_m from the previous values B_0, ..., B_{m-1}.
 
@@ -256,8 +269,7 @@ def _format_decimal(value: Fraction, digits: int = DEFAULT_DIGITS) -> str:
     ...
     ValueError: digits must be at least 1
     """
-    if digits < 1:
-        raise ValueError("digits must be at least 1")
+    _check_digits(digits)
 
     scale = 10**digits
     # Adding one half and taking the floor rounds the magnitude half-up,
@@ -295,6 +307,7 @@ def format_row(k: int, value: Fraction, digits: int = DEFAULT_DIGITS) -> str:
     """
     if k < 1:
         raise ValueError("k must be at least 1")
+    _check_digits(digits)
 
     return (
         f"Ada B_{k} = modern B_{_modern_index(k)} = {value}"
@@ -317,7 +330,13 @@ def format_rows(
     ['Ada B_1 = modern B_2 = 1/6  (~0.17)']
     >>> format_rows([])
     []
+    >>> format_rows([], 0)
+    Traceback (most recent call last):
+    ...
+    ValueError: digits must be at least 1
     """
+    _check_digits(digits)
+
     return [
         format_row(k, value, digits)
         for k, value in enumerate(values, start=1)
