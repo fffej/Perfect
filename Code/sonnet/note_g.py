@@ -79,12 +79,19 @@ def _bernoulli_numbers() -> Iterator[Fraction]:
 
     and the other coefficients come from `_coefficients`. For example:
 
-        n = 1:  0 = -1/6 + B1                             so B1 = 1/6
-        n = 2:  0 = -3/10 + 2*(1/6) + B3                  so B3 = -1/30
-        n = 3:  0 = -5/14 + 3*(1/6) + 5*(-1/30) + B5      so B5 = 1/42
+        n = 1:  0 = -1/6 + B1
+                so B1 = 1/6
+        n = 2:  0 = -3/10 + 2*B1 + B3
+                so B3 = -1/30
+        n = 3:  0 = -5/14 + 3*B1 + 5*B3 + B5
+                so B5 = 1/42
+        n = 4:  0 = -7/18 + 4*B1 + 14*B3 + (28/3)*B5 + B7
+                so B7 = -1/30
 
-    >>> [str(b) for b in islice(_bernoulli_numbers(), 3)]
-    ['1/6', '-1/30', '1/42']
+    The last of these is the calculation set out in Lovelace's table.
+
+    >>> [str(b) for b in islice(_bernoulli_numbers(), 4)]
+    ['1/6', '-1/30', '1/42', '-1/30']
     """
     earlier: list[Fraction] = []
     for n in count(1):
