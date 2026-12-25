@@ -2,59 +2,67 @@
   <title>The Starry Night, after Van Gogh</title>
   <defs>
     <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#17306f"/>
-      <stop offset="1" stop-color="#2a5399"/>
+      <stop offset="0" stop-color="#14286a"/>
+      <stop offset="0.6" stop-color="#22498a"/>
+      <stop offset="1" stop-color="#2d5a9e"/>
     </linearGradient>
     <radialGradient id="halo" cx="0.5" cy="0.5" r="0.5">
-      <stop offset="0" stop-color="#f7e27a" stop-opacity="0.7"/>
-      <stop offset="0.5" stop-color="#f7e27a" stop-opacity="0.2"/>
+      <stop offset="0" stop-color="#f7e27a" stop-opacity="0.8"/>
+      <stop offset="0.35" stop-color="#f7e27a" stop-opacity="0.3"/>
       <stop offset="1" stop-color="#f7e27a" stop-opacity="0"/>
     </radialGradient>
     <radialGradient id="glow" cx="0.5" cy="0.5" r="0.5">
-      <stop offset="0" stop-color="#fff3b0" stop-opacity="0.6"/>
+      <stop offset="0" stop-color="#fff3b0" stop-opacity="0.7"/>
       <stop offset="1" stop-color="#fff3b0" stop-opacity="0"/>
     </radialGradient>
     <linearGradient id="hill" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0" stop-color="#2d5289"/>
-      <stop offset="1" stop-color="#1c3864"/>
+      <stop offset="1" stop-color="#1a3360"/>
+    </linearGradient>
+    <linearGradient id="ground" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#16305c"/>
+      <stop offset="1" stop-color="#0d1d3a"/>
     </linearGradient>
   </defs>
 
   <!-- Sky -->
   <rect width="400" height="300" fill="url(#sky)"/>
 
-  <!-- Swirling sky bands -->
+  <!-- Swirling sky bands, layered back to front -->
   <g fill="none" stroke-linecap="round">
-    <path d="M-10,95 C40,70 90,60 140,80 C190,100 170,50 220,35 C260,22 300,40 330,20 C355,5 380,10 410,0" stroke="#4a78b8" stroke-width="9"/>
-    <path d="M0,160 C50,110 110,150 160,105 C205,65 250,95 235,135 C222,168 185,140 198,118 C210,98 240,110 270,95 C310,75 350,95 410,70" stroke="#7fa7d9" stroke-width="10"/>
-    <path d="M20,190 C70,145 120,195 180,165 C230,140 260,180 320,155 C350,143 375,145 410,135" stroke="#3a63a8" stroke-width="12"/>
+    <path d="M-10,100 C40,72 90,60 140,82 C190,104 168,52 220,36 C262,22 302,42 332,20 C356,6 380,12 410,2" stroke="#3d6cb0" stroke-width="10" opacity="0.9"/>
+    <path d="M0,162 C50,112 110,152 160,106 C205,66 250,96 236,136 C223,170 186,142 199,119 C211,99 241,111 271,96 C311,76 351,96 410,71" stroke="#6f9dd6" stroke-width="11"/>
+    <path d="M20,192 C70,146 120,196 180,166 C230,141 260,182 320,156 C350,144 375,146 410,136" stroke="#33599f" stroke-width="13" opacity="0.9"/>
     <path d="M120,40 C160,20 200,50 190,80 C182,104 150,96 158,76 C164,62 182,68 186,80" stroke="#a9c8ea" stroke-width="5"/>
     <path d="M250,120 C280,105 320,112 345,128" stroke="#a9c8ea" stroke-width="4" opacity="0.7"/>
     <path d="M200,200 C230,185 260,192 290,180" stroke="#5b8bc9" stroke-width="6" opacity="0.8"/>
+    <path d="M60,250 C90,235 120,240 150,228" stroke="#4a78b8" stroke-width="5" opacity="0.5"/>
   </g>
 
   <!-- Moon halo and moon -->
-  <circle cx="330" cy="60" r="75" fill="url(#halo)"/>
+  <circle cx="330" cy="60" r="80" fill="url(#halo)"/>
   <circle cx="330" cy="60" r="26" fill="#f7d046"/>
   <circle cx="324" cy="54" r="6" fill="#e8b92e" opacity="0.5"/>
   <circle cx="338" cy="68" r="4" fill="#e8b92e" opacity="0.5"/>
 
   <!-- Stars -->
   <g fill="url(#glow)">
-    <circle cx="40" cy="40" r="18"/><circle cx="160" cy="45" r="20"/>
-    <circle cx="275" cy="85" r="18"/><circle cx="30" cy="110" r="14"/>
+    <circle cx="40" cy="40" r="20"/><circle cx="160" cy="45" r="22"/>
+    <circle cx="275" cy="85" r="20"/><circle cx="30" cy="110" r="15"/>
+    <circle cx="100" cy="30" r="12"/><circle cx="235" cy="35" r="14"/>
   </g>
   <g fill="#f7e27a">
     <circle cx="40" cy="40" r="6"/><circle cx="100" cy="30" r="4.5"/><circle cx="160" cy="45" r="7"/>
     <circle cx="235" cy="35" r="5"/><circle cx="275" cy="85" r="7"/><circle cx="30" cy="110" r="5"/>
     <circle cx="205" cy="68" r="3.5"/><circle cx="375" cy="170" r="3.5"/><circle cx="120" cy="120" r="3"/>
+    <circle cx="350" cy="195" r="2.5"/><circle cx="18" cy="170" r="2.5"/>
   </g>
 
   <!-- Distant hills -->
   <path d="M0,215 C60,175 130,205 200,192 C270,180 335,165 400,185 L400,300 L0,300 Z" fill="url(#hill)"/>
 
   <!-- Village -->
-  <g fill="#14233f">
+  <g fill="#10203a">
     <rect x="165" y="240" width="38" height="32"/>
     <polygon points="160,240 184,218 208,240"/>
     <rect x="215" y="232" width="30" height="40"/>
@@ -75,12 +83,13 @@
   </g>
 
   <!-- Foreground ground -->
-  <path d="M0,265 C90,250 160,270 240,262 C300,256 350,268 400,258 L400,300 L0,300 Z" fill="#14294f"/>
+  <path d="M0,265 C90,250 160,270 240,262 C300,256 350,268 400,258 L400,300 L0,300 Z" fill="url(#ground)"/>
 
   <!-- Cypress tree -->
-  <path d="M30,300 C18,245 44,205 44,150 C44,112 54,88 62,66 C72,98 84,130 84,172 C86,212 104,250 94,300 Z" fill="#0f2418"/>
+  <path d="M30,300 C18,245 44,205 44,150 C44,112 54,88 62,66 C72,98 84,130 84,172 C86,212 104,250 94,300 Z" fill="#0b1f14"/>
   <g fill="none" stroke="#1f4a33" stroke-width="3" stroke-linecap="round" opacity="0.8">
     <path d="M58,120 C60,160 58,200 62,240"/>
     <path d="M70,110 C72,150 74,190 80,230"/>
+    <path d="M50,140 C52,180 50,220 54,260" stroke-width="2" opacity="0.6"/>
   </g>
 </svg>
