@@ -107,10 +107,14 @@ def _next_bernoulli(m: int, values: Sequence[Fraction]) -> Fraction:
     if _is_known_zero(m):
         return _ZERO
 
-    total = _ZERO
-    for j in range(m):
-        if not _is_known_zero(j):
-            total += comb(m + 1, j) * values[j]
+    total = sum(
+        (
+            comb(m + 1, j) * values[j]
+            for j in range(m)
+            if not _is_known_zero(j)
+        ),
+        _ZERO,
+    )
     return -total / (m + 1)
 
 
@@ -162,7 +166,7 @@ def bernoulli_up_to(m_max: int) -> list[Fraction]:
 def note_g(n: int) -> list[Fraction]:
     """Return the first n Note G values: Ada's B_1, ..., B_n.
 
-    These are the modern B_2, B_4, ..., B_{2n}. Each depends on all lower-
+    These are the modern B_2, B_4, ..., B_{2n}. Each depends on all lower
     indexed values, so the modern table is built through B_{2n} and its
     even-indexed entries from B_2 onward are returned. Numerators and
     denominators grow quickly with n, so this is practical only for modest n.
