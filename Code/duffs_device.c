@@ -4,29 +4,28 @@
  * duff_copy(to, from, count) copies `count` shorts from `from` to `to`, unrolled
  * UNROLL ways. A switch on count % UNROLL jumps into the middle of a do-while
  * loop. The first pass copies the remainder, or a full UNROLL when the remainder
- * is zero. Every later pass copies a full UNROLL. The source and destination must
- * not overlap, as the `restrict` qualifiers promise.
+ * is zero. Every later pass copies a full UNROLL. The source and destination
+ * must not overlap, as the `restrict` qualifiers promise.
  *
  * The test runs every count in [0, MAX_LEN] from every source offset in
  * [0, UNROLL) to every destination offset in [0, UNROLL): TOTAL_CASES cases.
  * Each case checks three things:
  *
- *   - Destination: a heap buffer surrounded by sentinel shorts. The copied
- *     range must match, and every other slot must still hold SENTINEL, so a
- *     stray write anywhere in the buffer is caught.
- *   - Source: each source is a separate heap block of exactly soff + n shorts,
- *     so an overread is out of bounds and AddressSanitizer reports it. Value
- *     checks cannot see overreads. The source values are re-checked after the
- *     copy, to catch writes into the source. The one exception is a source of
- *     length zero (soff == 0 and n == 0), which is given a spare short because
- *     malloc(0) may return NULL. Overreads of that source are not detected.
+ *   - Destination: the copy lands in a heap buffer surrounded by sentinel
+ *     shorts. The copied range must match the source, and every other slot
+ *     must still hold SENTINEL, so a stray write anywhere is caught.
+ *   - Source: each source is its own heap block of exactly soff + n shorts, so
+ *     an overread is out of bounds and AddressSanitizer reports it. Value
+ *     checks cannot see overreads, so the source is also re-checked after the
+ *     copy to catch writes into it. Exception: a zero-length source (soff == 0
+ *     and n == 0) gets one spare short, because malloc(0) may return NULL. A
+ *     copy that reads from such a source is not caught.
  *   - Values: source values are all distinct, so copying from the wrong place
  *     fails.
  *
- * Before the real run, four deliberately broken copies and two copies that
- * write outside the copied range must each be rejected in exactly the cases
- * where they are wrong, and accepted everywhere else. This shows that the
- * harness can fail, and that it fails in the right places.
+ * Before the real run, six deliberately broken copies must each be rejected in
+ * exactly the cases where they are wrong, and accepted everywhere else. This
+ * shows that the harness can fail, and that it fails in the right places.
  *
  * Build and run:
  *   cc -std=c11 -Wall -Wextra -Werror -g -fsanitize=address,undefined duff_test.c -o duff_test
@@ -57,6 +56,7 @@ enum {
 };
 
 #define TOTAL_CASES ((size_t)UNROLL * (MAX_LEN + 1) * UNROLL)
+#define ARRAY_LEN(a) (sizeof(a) / sizeof((a)[0]))
 
 /* duff_copy()'s case labels are written out for exactly UNROLL == 8. */
 static_assert(UNROLL == 8, "duff_copy's case labels are written for UNROLL == 8");
@@ -72,8 +72,8 @@ static_assert(GUARD >= 1, "GUARD must hold the out-of-bounds writes of the mutan
 /* Source values must be distinct, so the step must be positive. */
 static_assert(SRC_STEP > 0, "source values must be distinct");
 
-/* Source values must fit in a short. Because the step is positive, the
- * smallest is SRC_OFFSET and the largest is SRC_TOP. */
+/* Source values must fit in a short. The step is positive, so the smallest
+ * value is SRC_OFFSET and the largest is SRC_TOP. */
 static_assert(SRC_OFFSET >= SHRT_MIN && SRC_TOP <= SHRT_MAX,
               "source values must fit in a short");
 
@@ -90,7 +90,7 @@ static_assert(CLOBBER != SENTINEL,
               "CLOBBER must differ from SENTINEL, or a clobber would go unseen");
 
 /* If the compiler does not support the attribute, -Wimplicit-fallthrough may
- * still warn, and -Werror will turn that into a build failure. */
+ * still warn, and -Werror turns that into a build failure. */
 #if defined(__has_attribute)
 #  if __has_attribute(fallthrough)
 #    define FALL_THROUGH __attribute__((fallthrough))
@@ -113,8 +113,6 @@ static_assert(CLOBBER != SENTINEL,
 #  define HAVE_ASAN 0
 #endif
 
-#define ARRAY_LEN(a) (sizeof(a) / sizeof((a)[0]))
-
 /* One test case: copy n shorts from source offset soff to destination offset doff. */
 typedef struct {
     size_t soff;
@@ -128,18 +126,18 @@ typedef void (*copy_fn)(short *restrict to, const short *restrict from, size_t c
 /* Says whether the harness must reject a case. */
 typedef bool (*reject_pred)(const copy_case *c);
 
-/* Outcome of one suite run. */
-typedef struct {
-    size_t rejected;    /* cases the harness rejected */
-    size_t mismatches;  /* cases whose outcome differed from the prediction */
-} suite_result;
-
 /* A broken copy routine, paired with the predicate that says where it is wrong. */
 typedef struct {
     const char *name;
     copy_fn copy;
     reject_pred should_reject;
 } mutant;
+
+/* Outcome of one suite run. */
+typedef struct {
+    size_t rejected;    /* cases the harness rejected */
+    size_t mismatches;  /* cases whose outcome differed from the prediction */
+} suite_result;
 
 /* Value stored at index i of the source. Exits if i is out of range. This is
  * an explicit check rather than assert(), so it holds under NDEBUG too. */
@@ -175,9 +173,8 @@ static void duff_copy(short *restrict to, const short *restrict from, size_t cou
 
     const size_t rem = count % UNROLL;
 
-    /* Number of passes through the loop, counting a partial pass as one.
-     * Computed this way rather than as (count + UNROLL - 1) / UNROLL, which
-     * can overflow. */
+    /* Number of passes, counting a partial pass as one. Computed this way
+     * rather than as (count + UNROLL - 1) / UNROLL, which can overflow. */
     size_t passes = count / UNROLL + (rem != 0);
 
     switch (rem) {
@@ -255,42 +252,34 @@ static void write_before_dst(short *restrict to, const short *restrict from, siz
     to[-1] = CLOBBER;
 }
 
-/* Predicate: the real copy must never be rejected. */
+/* Predicates: where each copy must be rejected. */
 static bool never_rejected(const copy_case *c)
 {
     (void)c;
     return false;
 }
 
-/* Predicate: the broken copy must be rejected in every case. */
 static bool always_rejected(const copy_case *c)
 {
     (void)c;
     return true;
 }
 
-/* Predicate: drop_last_short must be rejected exactly when it copies data. */
 static bool rejected_when_data_copied(const copy_case *c)
 {
     return c->n >= 1;
 }
 
-/* Predicate: drop_partial_pass must be rejected exactly when the count has a
- * remainder. */
 static bool rejected_when_remainder(const copy_case *c)
 {
     return c->n % UNROLL != 0;
 }
 
-/* Predicate: zero_remainder_drops_one must be rejected exactly when the count
- * is a nonzero multiple of UNROLL. */
 static bool rejected_when_full_passes(const copy_case *c)
 {
     return c->n > 0 && c->n % UNROLL == 0;
 }
 
-/* Predicate: partial_after_full_drops_one must be rejected exactly when the
- * count needs a partial pass after at least one full pass. */
 static bool rejected_when_partial_after_full(const copy_case *c)
 {
     return c->n > UNROLL && c->n % UNROLL != 0;
