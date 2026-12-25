@@ -60,7 +60,7 @@ This is an English, or Shakespearean, sonnet: three quatrains and a couplet. Yet
 
 - **A question that answers itself.** The speaker asks whether to make a comparison, shows why it falls short, and builds the poem on it anyway.
 - **Summer changes owners.** It begins as an outside standard. By line 9 it belongs to the beloved: “*thy* eternal summer.”
-- **The language of property.** “Lease,” “date,” “possession” and “ow’st” treat time and beauty as things held on terms. Summer’s lease runs out, but the beloved’s possession of beauty never will.
+- **The language of property.** “Lease,” “date,” “possession” and “ow’st” treat time and beauty as things held on terms. Summer’s lease runs out; the beloved’s possession of beauty never will.
 - **Piling up, then pushing back.** “And” opens lines 4, 6 and 7, heaping one loss on another. “But” halts the slide, and a repeated “Nor” holds it off.
 - **From one eye to many.** The changeable “eye of heaven” gives way to the human “eyes” of line 13. The beloved’s survival now rests with readers.
 - **A locking couplet.** “So long” and “this” are each repeated, and every word has just one syllable, so the largest claim is made in the simplest language. “This” is the poem itself, yet even while celebrating its own power, it ends on “thee.”
@@ -96,3 +96,9 @@ The promise has come true in an odd way. The verse has lasted more than four cen
 3. Does the speaker’s confidence ever sound less than secure? Consider how much of the poem dwells on loss.
 4. The promise holds only “So long as men can breathe, or eyes can see.” How eternal is that?
 5. Choose your own comparison for someone you admire. Where does it fall short, and what does that reveal about them?
+
+## Read Next
+
+- **Sonnet 55**, “Not marble, nor the gilded monuments”: the promise of immortality through verse, made even more boldly.
+- **Sonnet 60**, “Like as the waves make towards the pebbled shore”: time’s destruction at length, with verse offered as a hope against it.
+- **Sonnet 130**, “My mistress’ eyes are nothing like the sun”: a playful refusal of flattering comparisons, and a fine foil to this poem.
