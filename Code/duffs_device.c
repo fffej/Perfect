@@ -15,8 +15,10 @@
  *     Stray writes inside the buffer are caught by value checks.
  *   - Source values are all distinct, so a copy from the wrong place fails.
  *   - Each source is its own heap block of exactly soff + n shorts, so any
- *     overread is out of bounds. Value checks cannot see overreads, but
- *     AddressSanitizer can.
+ *     overread of a non-empty source is out of bounds. Value checks cannot see
+ *     overreads, but AddressSanitizer can. A zero-length source must still be
+ *     allocated (malloc(0) may return NULL), so it gets one spare short, and
+ *     overreads of an empty source are not detectable.
  *   - After each copy, the source is checked for modification.
  *   - Before the real run, deliberately broken copies must each be rejected in
  *     exactly the cases where they are wrong, and accepted everywhere else.
@@ -335,8 +337,10 @@ static bool run_case(diag_state *d, const copy_case *c, copy_fn copy)
     const size_t head = GUARD + c->doff;
 
     /* malloc(0) may return NULL, which would look like an allocation failure,
-     * so always request at least one element. */
-    short *src_mem = malloc((src_len ? src_len : 1) * sizeof *src_mem);
+     * so an empty source gets one spare short. Its overreads are not detectable. */
+    const size_t src_alloc = src_len ? src_len : 1;
+
+    short *src_mem = malloc(src_alloc * sizeof *src_mem);
     short *buf = malloc(BUF_LEN * sizeof *buf);
 
     /* Running out of memory says nothing about the copy, so stop the run
@@ -393,7 +397,8 @@ static suite_result run_suite(copy_fn copy, reject_pred should_reject, diag_stat
         }
     }
 
-    /* Checked explicitly, not with assert(), so it holds even under NDEBUG. */
+    /* Checked explicitly, not with assert(), so it holds even under NDEBUG.
+     * Catches an edit to the loop bounds that would silently change coverage. */
     if (total != (size_t)TOTAL_CASES) {
         fprintf(stderr, "internal error: ran %zu cases, expected %zu\n",
                 total, (size_t)TOTAL_CASES);
