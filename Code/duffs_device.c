@@ -8,8 +8,8 @@
  * ranges must not overlap, which the `restrict` qualifiers promise.
  *
  * The test runs every length in [0, MAX_LEN] from every source offset in
- * [0, UNROLL) to every destination offset in [0, UNROLL): UNROLL * (MAX_LEN + 1)
- * * UNROLL cases in all.
+ * [0, UNROLL) to every destination offset in [0, UNROLL), which is
+ * UNROLL * (MAX_LEN + 1) * UNROLL cases in all.
  *
  *   - The destination lives in a heap buffer with sentinel shorts around it.
  *     Stray writes inside the buffer are caught by value checks.
@@ -41,7 +41,7 @@
 enum {
     UNROLL      = 8,
     MAX_LEN     = 40,                          /* largest count tested */
-    GUARD       = 8,                           /* minimum sentinel shorts on each side of dst */
+    GUARD       = 8,                           /* sentinel shorts on each side of dst, at least */
     MAX_HEAD    = GUARD + UNROLL - 1,          /* largest index of dst[0] within buf */
     BUF_LEN     = MAX_HEAD + MAX_LEN + GUARD,  /* fits the largest head, count, and trailing guard */
     SRC_MAX     = UNROLL - 1 + MAX_LEN,        /* upper bound on soff + n */
@@ -57,6 +57,10 @@ enum {
 /* The case labels in duff_copy() are written out for exactly UNROLL == 8. */
 static_assert(UNROLL == 8, "duff_copy's case labels are written for UNROLL == 8");
 
+/* Lengths of at least two full passes must be tested, so the loop body runs
+ * more than once for some remainders. */
+static_assert(MAX_LEN >= 2 * UNROLL, "MAX_LEN must cover several passes");
+
 /* Source values must be distinct, so the step must be positive. */
 static_assert(SRC_STEP > 0, "source values must be distinct");
 
@@ -70,9 +74,10 @@ static_assert(SENTINEL <= SHRT_MAX && SENTINEL > SRC_TOP,
               "SENTINEL must fit in a short and lie above the source range");
 
 /* No source value may be zero, so a zero-filled buffer can never pass as copied
- * data. Zero is a source value only if it lies in the range and is hit exactly
- * by a step: SRC_OFFSET + SRC_STEP * i == 0 for some i. */
-static_assert(SRC_OFFSET > 0 || SRC_TOP < 0 || (-SRC_OFFSET) % SRC_STEP != 0,
+ * data. Zero is a source value exactly when the range [SRC_OFFSET, SRC_TOP]
+ * contains 0 and 0 lies on the step, that is, when -SRC_OFFSET is a multiple of
+ * SRC_STEP. */
+static_assert(!(SRC_OFFSET <= 0 && SRC_TOP >= 0 && (-SRC_OFFSET) % SRC_STEP == 0),
               "source values must not include zero");
 
 #if defined(__has_attribute)
@@ -166,7 +171,8 @@ static short source_value(size_t i)
  * body, which is why they are not indented like ordinary switch cases. */
 static void duff_copy(short *restrict to, const short *restrict from, size_t count)
 {
-    /* Zero is handled first. Otherwise the do-while body would run once. */
+    /* Zero is handled first. Otherwise the do-while body would copy a full
+     * UNROLL. */
     if (count == 0)
         return;
 
@@ -350,9 +356,9 @@ static suite_result run_suite(copy_fn copy, reject_pred should_reject, diag_stat
     d->left = MAX_REPORTS;
     d->dropped = 0;
 
-    /* Every length at every source and destination offset. Each length covers
-     * all UNROLL remainders over several passes, and alignment varies on
-     * both sides. */
+    /* Every source offset, every length, and every destination offset. The
+     * lengths cover every remainder mod UNROLL, and the longer ones cover
+     * several passes through the loop. */
     for (size_t soff = 0; soff < UNROLL; soff++) {
         for (size_t n = 0; n <= MAX_LEN; n++) {
             for (size_t doff = 0; doff < UNROLL; doff++) {
