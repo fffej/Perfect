@@ -17,10 +17,10 @@
  *   - Source: each source is its own heap block of exactly soff + n shorts, so
  *     an overread is out of bounds and AddressSanitizer reports it. Value
  *     checks cannot see overreads, so the source is also re-checked after the
- *     copy to catch writes into it. A zero-length copy has no source data, so
- *     its block holds one spare short set to SENTINEL, and the copy's source
- *     pointer is one past the end of that block. Any read is then out of
- *     bounds, and any write to the spare short is caught by the re-check.
+ *     copy to catch writes into it. A zero-length copy reads nothing, so its
+ *     source pointer is one past the end of its block. The block always holds
+ *     at least one short, so that pointer is well defined, and any read through
+ *     it is out of bounds. Any write to a spare short is caught by the re-check.
  *   - Values: source values are all distinct, so copying from the wrong place
  *     fails.
  *
@@ -369,13 +369,13 @@ static bool run_case(const copy_case *c, copy_fn copy, char *why)
     const size_t src_len = c->soff + c->n;
 
     /* malloc(0) may return NULL, which would look like an allocation failure,
-     * so an empty source gets one spare short. */
+     * so an empty source block gets at least one short. */
     const size_t src_alloc = src_len ? src_len : 1;
 
     /* Where the copy reads from. An empty copy reads nothing, so it is given
-     * a pointer one past the end of the block. Any read through it is out of
+     * a pointer one past the end of its block. Any read through it is out of
      * bounds. */
-    const size_t src_from = src_len ? c->soff : src_alloc;
+    const size_t src_from = c->n ? c->soff : src_alloc;
 
     short *src_mem = malloc(src_alloc * sizeof *src_mem);
     short *buf     = malloc(BUF_LEN * sizeof *buf);
@@ -388,7 +388,7 @@ static bool run_case(const copy_case *c, copy_fn copy, char *why)
     }
 
     for (size_t i = 0; i < src_alloc; i++)
-        src_mem[i] = (short)(i < src_len ? source_value(i) : SENTINEL);
+        src_mem[i] = (src_len && i < src_len) ? source_value(i) : SENTINEL;
 
     for (size_t i = 0; i < BUF_LEN; i++)
         buf[i] = SENTINEL;
