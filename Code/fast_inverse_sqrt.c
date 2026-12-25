@@ -91,7 +91,7 @@ static float Q_rsqrt(float x)
         return 0.0F;
 
     const float    half = 0.5F * x;
-    const uint32_t i    = (uint32_t)(RSQRT_MAGIC) - (float_to_bits(x) >> 1);
+    const uint32_t i    = (uint32_t)RSQRT_MAGIC - (float_to_bits(x) >> 1);
     const float    y    = bits_to_float(i);
 
     return y * (1.5F - half * y * y);
@@ -210,7 +210,7 @@ int main(void)
     if (!check_special_cases())
         return EXIT_FAILURE;
 
-    printf("magic: 0x%08" PRIx32 "\n\n", (uint32_t)(RSQRT_MAGIC));
+    printf("magic: 0x%08" PRIx32 "\n\n", (uint32_t)RSQRT_MAGIC);
     print_samples();
 
     const SweepResult r = sweep();
