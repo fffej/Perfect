@@ -1,9 +1,8 @@
 #!/usr/bin/env python3
 """Ada Lovelace's Note G (1843): Bernoulli numbers on the Analytical Engine.
 
-Bernoulli numbers are a sequence of fractions that appear throughout
-mathematics, for example in formulas for sums of powers such as
-1^k + 2^k + ... + n^k.
+Bernoulli numbers are fractions that appear throughout mathematics, for example
+in formulas for sums of powers such as 1^k + 2^k + ... + n^k.
 
 Note G includes a table of operations showing how Charles Babbage's proposed
 machine could compute one of these numbers from the earlier ones. This program
@@ -11,9 +10,8 @@ follows the same mathematical method, but not the table step by step.
 
 By default the output uses Lovelace's numbering: her B1, B3, B5, ... are the
 numbers now usually called B2, B4, B6, ... Use --modern to label them the
-modern way. (The modern sequence also has B0 = 1, B1 = -1/2 or +1/2 depending
-on the convention, and B3, B5, B7, ..., which are all zero. This program
-prints none of these.) Results are exact fractions.
+modern way. The other modern Bernoulli numbers (B0, B1 and the odd-numbered
+ones, which are zero from B3 onwards) are not printed.
 
 Requires Python 3.8 or later. To print the first seven numbers, or to run the
 examples in the docstrings:
@@ -62,8 +60,7 @@ def note_g(how_many: int) -> list[Fraction]:
         ...
     ValueError: how_many must be non-negative, not -1
 
-    The results agree with the usual modern recurrence, which also produces
-    the odd-numbered Bernoulli numbers:
+    The results agree with the usual modern recurrence:
 
     >>> from math import comb
     >>> modern = [Fraction(1)]
@@ -72,10 +69,6 @@ def note_g(how_many: int) -> list[Fraction]:
     ...     modern.append(-total / (m + 1))
     >>> note_g(20) == modern[2::2]
     True
-    >>> any(modern[3::2])
-    False
-
-    (The `math.comb` function used in this check needs Python 3.8.)
     """
     if how_many < 0:
         raise ValueError(f"how_many must be non-negative, not {how_many}")
@@ -97,17 +90,14 @@ def _bernoulli_numbers() -> Iterator[Fraction]:
         n = 3:  0 = -5/14 + 3*B1 + 5*B3 + B5               so B5 = 1/42
         n = 4:  0 = -7/18 + 4*B1 + 14*B3 + (28/3)*B5 + B7  so B7 = -1/30
 
-    The last of these is the calculation set out in Lovelace's table:
-
-    >>> b1, b3, b5, b7 = islice(_bernoulli_numbers(), 4)
-    >>> Fraction(-7, 18) + 4 * b1 + 14 * b3 + Fraction(28, 3) * b5 + b7 == 0
-    True
+    The last of these is the calculation set out in Lovelace's table.
 
     As published, operation 4 of the table divides the wrong way round,
     giving (2n+1)/(2n-1) instead of (2n-1)/(2n+1). This is often called
     the first published computer bug. It is corrected here. Left in place,
     it would turn A0 into -9/14 and spoil the result for B7:
 
+    >>> b1, b3, b5 = islice(_bernoulli_numbers(), 3)
     >>> misprinted_a0 = Fraction(-9, 14)
     >>> str(-(misprinted_a0 + 4 * b1 + 14 * b3 + Fraction(28, 3) * b5))
     '139/630'
