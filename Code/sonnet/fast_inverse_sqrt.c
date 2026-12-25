@@ -423,8 +423,12 @@ static bool print_given_samples(int count, char **texts)
     print_sample_header();
     /* Stop early if the output fails; the caller reports the failure. */
     for (int i = 0; i < count && !ferror(stdout); i++) {
-        /* Already validated above, so a plain conversion is enough. */
-        print_sample(strtof(texts[i], NULL));
+        float x;
+
+        /* Convert exactly as during validation, which this input passed. */
+        if (read_input(texts[i], &x)) {
+            print_sample(x);
+        }
     }
 
     return true;
