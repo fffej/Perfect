@@ -1,11 +1,13 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="800" height="560" viewBox="0 0 400 280" role="img" aria-labelledby="print-title print-desc">
   <title id="print-title">The Great Wave off Kanagawa, after Hokusai</title>
-  <desc id="print-desc">A towering wave with claws of foam curls over three rowing boats, flinging spray as it breaks into churning surf at its foot, with snow-capped Mount Fuji small in the distance against a dark sky touched by dawn, beneath banks of pale cloud and drifting mist, while a small flight of plovers crosses the sky.</desc>
+  <desc id="print-desc">A towering wave with flickering claws of foam curls over three rowing boats, flinging spray as it breaks into churning surf at its foot, with snow-capped Mount Fuji small in the distance, one flank in shadow, against a dark sky warmed by a rising dawn, beneath banks of pale cloud and drifting mist, while a small flight of plovers crosses the sky.</desc>
   <style>
-    /* A slow swell: the great wave gathers and its claws reach, spray bursts from the lip at the height of each surge, the boats pitch and row, the clouds, mist and plovers slide */
+    /* A slow swell: the great wave gathers and its claws reach and flicker, spray bursts from the lip at the height of each surge, the boats pitch and row, the clouds, mist and plovers slide */
     @media (prefers-reduced-motion: no-preference) {
       .surge { animation: surge 6s ease-in-out -1s infinite; transform-origin: 0px 280px; }
       .grasp { animation: grasp 6s ease-in-out -0.4s infinite; transform-origin: 140px 90px; }
+      .flick { animation: flick 2s ease-in-out infinite; }
+      .flick-late { animation-delay: -1s; }
       .churn { animation: churn 3s ease-in-out -0.8s infinite; }
       .bob { animation: bob 6s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
       .bob-near { animation-delay: -1.5s; }
@@ -36,6 +38,7 @@
     .glint { stroke-dasharray: 26 400; stroke-dashoffset: 26; }
     @keyframes surge { 50% { transform: scale(1.012, 1.018); } }
     @keyframes grasp { 50% { transform: rotate(0.9deg); } }
+    @keyframes flick { 50% { transform: translate(0.8px, 1.1px); } }
     @keyframes churn { 50% { transform: translate(1.2px, -1.4px); } }
     @keyframes bob {
       0%, 100% { transform: translate(0, 0) rotate(-0.7deg); }
@@ -69,15 +72,15 @@
     <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0" stop-color="#f1e6c9"/>
       <stop offset="0.3" stop-color="#ead7ae"/>
-      <stop offset="0.5" stop-color="#d3bd97"/>
+      <stop offset="0.5" stop-color="#d9b995"/>
       <stop offset="0.7" stop-color="#737d7f"/>
       <stop offset="0.82" stop-color="#cfc3a4"/>
       <stop offset="1" stop-color="#eee2c2"/>
     </linearGradient>
     <!-- Bokashi: the graded band of ink along the top of the print -->
     <linearGradient id="bokashi" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#2f4357" stop-opacity="0.7"/>
-      <stop offset="0.45" stop-color="#3d4c59" stop-opacity="0.3"/>
+      <stop offset="0" stop-color="#1f3650" stop-opacity="0.82"/>
+      <stop offset="0.45" stop-color="#344a60" stop-opacity="0.32"/>
       <stop offset="1" stop-color="#3d4c59" stop-opacity="0"/>
     </linearGradient>
     <!-- Storm darkness gathered behind Fuji, so the snow cap stands out -->
@@ -88,18 +91,24 @@
     </radialGradient>
     <!-- A faint warm blush low in the sky -->
     <radialGradient id="blush">
-      <stop offset="0" stop-color="#d98f6a" stop-opacity="0.34"/>
+      <stop offset="0" stop-color="#d9825f" stop-opacity="0.42"/>
       <stop offset="1" stop-color="#d98f6a" stop-opacity="0"/>
     </radialGradient>
     <!-- First light catching the air around the summit -->
     <radialGradient id="daybreak">
-      <stop offset="0" stop-color="#f6d3a0" stop-opacity="0.55"/>
+      <stop offset="0" stop-color="#f9d29a" stop-opacity="0.7"/>
       <stop offset="1" stop-color="#f6d3a0" stop-opacity="0"/>
     </radialGradient>
+    <!-- Thin streaks of rose cloud lit from below -->
+    <linearGradient id="rose" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#c9775f" stop-opacity="0"/>
+      <stop offset="0.5" stop-color="#c9775f" stop-opacity="0.5"/>
+      <stop offset="1" stop-color="#c9775f" stop-opacity="0"/>
+    </linearGradient>
     <!-- The billowing cloud bank, fading into the haze below -->
     <linearGradient id="cumulus" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#fbf3de"/>
-      <stop offset="0.45" stop-color="#efe2c0" stop-opacity="0.82"/>
+      <stop offset="0" stop-color="#fdf1db"/>
+      <stop offset="0.45" stop-color="#efdcbc" stop-opacity="0.82"/>
       <stop offset="1" stop-color="#e6d7b3" stop-opacity="0"/>
     </linearGradient>
     <!-- The open sea running back to the horizon -->
@@ -148,9 +157,9 @@
     <!-- Prussian blue -->
     <linearGradient id="deep" x1="0" y1="0" x2="0.3" y2="1">
       <stop offset="0" stop-color="#2f74a8"/>
-      <stop offset="0.4" stop-color="#1b4a7c"/>
-      <stop offset="0.75" stop-color="#113256"/>
-      <stop offset="1" stop-color="#081b34"/>
+      <stop offset="0.4" stop-color="#184877"/>
+      <stop offset="0.75" stop-color="#0f2e52"/>
+      <stop offset="1" stop-color="#06172e"/>
     </linearGradient>
     <linearGradient id="swell" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0" stop-color="#3a719b"/>
@@ -274,7 +283,13 @@
     <rect width="400" height="280" fill="url(#sky)"/>
     <rect width="400" height="230" filter="url(#woodgrain)" opacity="0.4"/>
     <rect width="400" height="72" fill="url(#bokashi)"/>
-    <ellipse cx="330" cy="138" rx="150" ry="34" fill="url(#blush)"/>
+    <ellipse cx="300" cy="140" rx="180" ry="42" fill="url(#blush)"/>
+    <!-- Rose-tinted streaks low in the dawn -->
+    <g class="kasumi" fill="url(#rose)">
+      <rect x="236" y="128" width="150" height="2.4" rx="1.2"/>
+      <rect x="280" y="134" width="132" height="1.4" rx="0.7"/>
+      <rect x="190" y="141" width="96" height="1.2" rx="0.6" opacity="0.7"/>
+    </g>
     <!-- Thin high cloud, balancing the weight of the wave -->
     <g class="kasumi" fill="url(#band)">
       <rect x="276" y="34" width="118" height="3.2" rx="1.6" opacity="0.6"/>
@@ -300,16 +315,18 @@
 
     <!-- Mount Fuji, small and distant -->
     <ellipse cx="258" cy="200" rx="128" ry="56" fill="url(#gloom)"/>
-    <ellipse class="dawn" cx="257" cy="180" rx="40" ry="20" fill="url(#daybreak)"/>
+    <ellipse class="dawn" cx="244" cy="182" rx="54" ry="26" fill="url(#daybreak)"/>
     <path d="M178,227 C213,216 236,199 251,176 Q253,173.5 256,175 Q259,173 261,176 C276,199 303,217 344,227 Z" fill="url(#fuji)" stroke="#10243d" stroke-width="0.6"/>
+    <!-- The flank turned away from the sunrise -->
+    <path d="M258,175 L261,176 C276,199 303,217 344,227 L292,227 C280,208 268,191 258,175 Z" fill="#06172e" opacity="0.3"/>
     <path d="M240,191 L251,176 Q253,173.5 256,175 Q259,173 261,176 L273,192 L267,189 L265,197 L260,188 L256,198 L252,189 L247,195 L246,188 Z" fill="#fbf7ea"/>
     <path d="M259,177 L273,192 L267,189 L265,197 L262,187 Z" fill="#cfd8da"/>
-    <!-- Rosy first light on the eastern face of the snow -->
-    <path class="dawn" d="M240,191 L251,176 Q253,173.5 256,175 L252,189 L247,195 L246,188 Z" fill="#e9a983" opacity="0.35"/>
+    <!-- Rosy first light on the sunward face of the snow -->
+    <path class="dawn" d="M240,191 L251,176 Q253,173.5 256,175 L252,189 L247,195 L246,188 Z" fill="#e9a983" opacity="0.55"/>
     <path d="M247,195 L242,204 M256,198 L255,209 M265,197 L271,206 M240,191 L233,199 M273,192 L280,200" stroke="#e8e4d6" stroke-width="0.7" stroke-linecap="round" opacity="0.7"/>
     <path d="M250,200 C240,209 228,216 214,221 M262,201 C274,212 290,219 310,223" fill="none" stroke="#10243d" stroke-width="0.6" stroke-linecap="round" opacity="0.45"/>
     <!-- Pale light along the windward slope -->
-    <path d="M190,223 C216,213 233,200 242,189" fill="none" stroke="#b9d0dc" stroke-width="0.7" stroke-linecap="round" opacity="0.6"/>
+    <path d="M190,223 C216,213 233,200 242,189" fill="none" stroke="#e9c3a8" stroke-width="0.7" stroke-linecap="round" opacity="0.75"/>
     <!-- Open water beneath the mountain -->
     <path d="M140,227 C200,225.5 300,228 404,225 L404,262 L140,262 Z" fill="url(#offing)"/>
     <ellipse cx="260" cy="224" rx="100" ry="10" fill="url(#mist)"/>
@@ -416,6 +433,7 @@
             <path d="M48,142 q7,-19 22,-30 m-15,15 q-3,-8 0,-14 m9,6 q8,-1 12,-6"/>
             <path d="M88,104 q11,-15 28,-20 m-20,9 q-1,-8 4,-12 m9,6 q7,2 12,-1"/>
             <path d="M28,212 q0,-16 8,-28 m-6,15 q-5,-5 -5,-11"/>
+            <path d="M62,194 q3,-17 14,-29 m-10,16 q-5,-6 -4,-12 m8,3 q6,-2 9,-7"/>
           </g>
           <ellipse cx="180" cy="86" rx="72" ry="36" fill="url(#hollow)" stroke="none"/>
           <!-- Green light showing through the thin underside of the lip -->
@@ -522,17 +540,21 @@
           <use href="#claw" transform="translate(201,43) rotate(28) scale(1.4)"/>
           <use href="#claw-long" transform="translate(218,65) rotate(46) scale(1.2)"/>
           <use href="#claw" transform="translate(225,89) rotate(66) scale(1.1)"/>
-          <!-- Claws upon claws: little ones breaking from the big ones -->
-          <use href="#claw" transform="translate(137,19) rotate(-30) scale(0.3)"/>
-          <use href="#claw-long" transform="translate(165,18) rotate(-12) scale(0.36)"/>
-          <use href="#claw" transform="translate(195,28) rotate(2) scale(0.45)"/>
-          <use href="#claw-long" transform="translate(220,46) rotate(20) scale(0.42)"/>
-          <use href="#claw" transform="translate(234,72) rotate(34) scale(0.4)"/>
-          <use href="#claw-long" transform="translate(212,80) rotate(72) scale(0.6)"/>
-          <use href="#claw" transform="translate(196,70) rotate(48) scale(0.8)"/>
-          <use href="#claw-long" transform="translate(170,61) rotate(34) scale(0.65)"/>
-          <use href="#claw" transform="translate(144,55) rotate(24) scale(0.6)"/>
-          <use href="#claw" transform="translate(116,56) rotate(12) scale(0.5)"/>
+          <!-- Claws upon claws: little ones breaking from the big ones, flickering out of step -->
+          <g class="flick">
+            <use href="#claw" transform="translate(137,19) rotate(-30) scale(0.3)"/>
+            <use href="#claw" transform="translate(195,28) rotate(2) scale(0.45)"/>
+            <use href="#claw" transform="translate(234,72) rotate(34) scale(0.4)"/>
+            <use href="#claw" transform="translate(196,70) rotate(48) scale(0.8)"/>
+            <use href="#claw" transform="translate(144,55) rotate(24) scale(0.6)"/>
+          </g>
+          <g class="flick flick-late">
+            <use href="#claw-long" transform="translate(165,18) rotate(-12) scale(0.36)"/>
+            <use href="#claw-long" transform="translate(220,46) rotate(20) scale(0.42)"/>
+            <use href="#claw-long" transform="translate(212,80) rotate(72) scale(0.6)"/>
+            <use href="#claw-long" transform="translate(170,61) rotate(34) scale(0.65)"/>
+            <use href="#claw" transform="translate(116,56) rotate(12) scale(0.5)"/>
+          </g>
           <!-- The smallest hooks of all, at the very tips -->
           <use href="#claw" transform="translate(160,27) rotate(48) scale(0.18)"/>
           <use href="#claw-long" transform="translate(191,39) rotate(64) scale(0.2)"/>
@@ -703,7 +725,8 @@
         <use href="#claw-long" transform="translate(393,241) rotate(-20) scale(0.28)"/>
         <path d="M0,270 C50,254 90,274 140,268 C190,262 220,279 280,274 C330,269 360,263 400,266" fill="none" stroke="#8fb4cf" stroke-width="1.8"/>
       </g>
-      <!-- Spray lifting off the small peak -->
+      <!-- Mist and spray lifting off the small peak -->
+      <ellipse class="veil" cx="92" cy="200" rx="36" ry="13" fill="url(#veil)"/>
       <path class="spume" d="M70,200 h0.1 M79,194 h0.1 M90,190 h0.1 M101,193 h0.1 M112,200 h0.1 M119,210 h0.1 M62,210 h0.1" fill="none" stroke="#fbf7ea" stroke-width="1.2" stroke-linecap="round"/>
       <!-- Broken reflections of the near hull, and foam running over the water -->
       <path class="shimmer" d="M252,277 h14 M276,275 h22 M308,276 h9 M326,272 h19 M352,266 h12 M370,260 h10" fill="none" stroke="#d1ab72" stroke-width="1.1" stroke-linecap="round" opacity="0.45"/>
@@ -722,8 +745,8 @@
           <text x="22.5" y="19">神</text><text x="22.5" y="28">奈</text><text x="22.5" y="37">川</text><text x="22.5" y="46">沖</text>
           <text x="14.5" y="29">浪</text><text x="14.5" y="38">裏</text>
         </g>
-        <!-- Signature -->
-        <g font-size="5">
+        <!-- Signature, set against the darkened sky in a lighter ink halo -->
+        <g font-size="5" stroke="#f4ead0" stroke-width="1.2" stroke-linejoin="round" paint-order="stroke">
           <text x="3" y="13">北</text><text x="3" y="18.5">斎</text><text x="3" y="24">改</text><text x="3" y="29.5">為</text><text x="3" y="35">一</text><text x="3" y="40.5">筆</text>
         </g>
       </g>
