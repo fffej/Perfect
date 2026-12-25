@@ -70,43 +70,52 @@ static const short SENTINEL = -1; /* does not occur in the source data */
 /* Copy `len` elements into the middle of a sentinel-filled buffer, then check
  * that they arrived and that every other element is untouched.
  * `len` must not exceed MAX_LEN. */
-static bool check_length(const short *from, size_t len)
+static bool check_length(size_t len)
 {
-    short buf[BUF_LEN];
+    /* An exact-size allocation lets a sanitizer catch reads on either side of
+     * the source. A null source checks that an empty copy never reads it. */
+    short *from = NULL;
+    if (len > 0) {
+        from = malloc(len * sizeof *from);
+        if (from == NULL) {
+            fprintf(stderr, "FAIL: len=%zu: out of memory\n", len);
+            return false;
+        }
+    }
 
+    /* Distinct values expose misplaced or repeated elements. */
+    for (size_t i = 0; i < len; i++)
+        from[i] = (short)i;
+
+    short buf[BUF_LEN];
     for (size_t i = 0; i < BUF_LEN; i++)
         buf[i] = SENTINEL;
 
     duff_copy(buf + GUARD, from, len);
 
-    for (size_t i = 0; i < BUF_LEN; i++) {
+    bool ok = true;
+    for (size_t i = 0; i < BUF_LEN && ok; i++) {
         const bool in_copy = i >= GUARD && i - GUARD < len;
         const short expected = in_copy ? from[i - GUARD] : SENTINEL;
 
         if (buf[i] != expected) {
             /* A negative offset means a write before the destination. */
-            fprintf(stderr, "FAIL: len=%zu, offset=%d: got %d, want %d\n",
-                    len, (int)i - GUARD, buf[i], expected);
-            return false;
+            fprintf(stderr, "FAIL: len=%zu, offset=%td: got %d, want %d\n",
+                    len, (ptrdiff_t)i - GUARD, buf[i], expected);
+            ok = false;
         }
     }
-    return true;
+
+    free(from);
+    return ok;
 }
 
 int main(void)
 {
-    short from[MAX_LEN];
-
-    /* Distinct values expose misplaced or repeated elements. */
-    for (int i = 0; i < MAX_LEN; i++)
-        from[i] = (short)i;
-
     /* Test every length, covering each remainder several times. */
     int failures = 0;
     for (size_t len = 0; len <= MAX_LEN; len++) {
-        /* Take the last `len` elements, so that a sanitizer can catch any read
-         * past the end of the source. */
-        if (!check_length(from + (MAX_LEN - len), len))
+        if (!check_length(len))
             failures++;
     }
 
