@@ -97,6 +97,15 @@ The king addresses the “Mighty” directly, yet others now decide how he is he
 
 </details>
 
+**Notice what is missing:** the speaker introduces the traveller but never comes back. What is the effect of ending inside the traveller’s words?
+
+<details>
+<summary>One way to answer</summary>
+
+No one steps in to comment or explain. The last thing we hear is a description of empty sand, so we are left looking at the scene and must decide for ourselves what it means.
+
+</details>
+
 **Follow your eye:** where does the poem direct your attention, and in what order?
 
 <details>
@@ -175,8 +184,6 @@ The grandest claim in the poem is followed at once by its barest statement: “N
 The full stop in the middle of line 12 is a **caesura** (a pause within a line). It cuts the statement off, as if there were nothing more to show. The next sentence then runs across line endings (**enjambment**) to the close, and the eye travels with it over sand that seems to have no end. Repeated opening sounds (**alliteration**) in “boundless and bare” and “lone and level” help to draw out the expanse.
 
 “Wreck” seems to answer “Works”: what the king points to with pride, the traveller finds in pieces. Capital letters vary between editions, so treat the visual link as support for this contrast rather than proof of it.
-
-Neither the traveller nor the speaker states a moral.
 
 </details>
 
@@ -323,6 +330,15 @@ Find two similarities and two differences, then compare them with the notes belo
 | **The warning to readers** | Implied | Made explicit through London’s imagined fall |
 
 Smith carries the lesson forward to his readers’ own city. Shelley leaves us in the sand to draw the connection ourselves.
+
+</details>
+
+**Compare the boasts:** Smith’s king speaks of “The wonders of my hand”. Shelley’s cries “Look on my Works, ye Mighty, and despair!” How does each king come across?
+
+<details>
+<summary>One way to answer</summary>
+
+Smith’s king points to what he has made and invites admiration. Shelley’s gives orders (“Look”, “despair”) and addresses other powerful people as if they were beneath him. The exclamation mark adds to the sense that he is used to being obeyed.
 
 </details>
 
