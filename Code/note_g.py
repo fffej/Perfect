@@ -34,6 +34,7 @@ Example:
 from __future__ import annotations
 
 import argparse
+import threading
 from collections.abc import Iterable, Sequence
 from fractions import Fraction
 from math import comb, floor
@@ -58,8 +59,10 @@ _ZERO: Final = Fraction(0)
 _HALF: Final = Fraction(1, 2)
 
 # Modern B_0, B_1, ... computed so far. The list only grows, so each value is
-# computed at most once per process. Callers never receive this list itself.
+# computed at most once per process, even when called from several threads.
+# Callers never receive this list itself.
 _MODERN_VALUES: list[Fraction] = [Fraction(1)]
+_CACHE_LOCK: Final = threading.Lock()
 
 
 def _modern_index(k: int) -> int:
@@ -127,10 +130,11 @@ def _modern_table(m_max: int) -> list[Fraction]:
     holds. Slicing returns a new list, so callers may modify the result
     without affecting later calls.
     """
-    while len(_MODERN_VALUES) <= m_max:
-        m = len(_MODERN_VALUES)
-        _MODERN_VALUES.append(_next_bernoulli(m, _MODERN_VALUES))
-    return _MODERN_VALUES[: m_max + 1]
+    with _CACHE_LOCK:
+        while len(_MODERN_VALUES) <= m_max:
+            m = len(_MODERN_VALUES)
+            _MODERN_VALUES.append(_next_bernoulli(m, _MODERN_VALUES))
+        return _MODERN_VALUES[: m_max + 1]
 
 
 def bernoulli_up_to(m_max: int) -> list[Fraction]:
