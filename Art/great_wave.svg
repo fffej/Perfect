@@ -3,12 +3,12 @@
   <desc id="desc">A towering woodblock-style wave curls its clawed crest over three boats, with Mount Fuji small on the horizon, rendered in indigo and cream.</desc>
   <defs>
     <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#f7f0dc"/>
-      <stop offset="0.65" stop-color="#eedcb3"/>
-      <stop offset="1" stop-color="#e3c995"/>
+      <stop offset="0" stop-color="#f8f2e0"/>
+      <stop offset="0.65" stop-color="#efdcb4"/>
+      <stop offset="1" stop-color="#e4c893"/>
     </linearGradient>
     <linearGradient id="far" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#a6c6dc"/>
+      <stop offset="0" stop-color="#a9cadf"/>
       <stop offset="1" stop-color="#3f6f98"/>
     </linearGradient>
     <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1">
@@ -18,23 +18,23 @@
     </linearGradient>
     <linearGradient id="curl" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0" stop-color="#2b5f8c" stop-opacity="0"/>
-      <stop offset="1" stop-color="#0c2238" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#0c2238" stop-opacity="0.6"/>
     </linearGradient>
     <linearGradient id="hollow" x1="1" y1="0" x2="0" y2="0.6">
-      <stop offset="0" stop-color="#0a1d30" stop-opacity="0.5"/>
+      <stop offset="0" stop-color="#0a1d30" stop-opacity="0.55"/>
       <stop offset="1" stop-color="#0a1d30" stop-opacity="0"/>
     </linearGradient>
     <linearGradient id="swell" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#1b4469"/>
+      <stop offset="0" stop-color="#1d4a73"/>
       <stop offset="1" stop-color="#0c2440"/>
     </linearGradient>
     <linearGradient id="foam" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0" stop-color="#ffffff"/>
-      <stop offset="1" stop-color="#c9ddeb"/>
+      <stop offset="1" stop-color="#c3d9e8"/>
     </linearGradient>
     <linearGradient id="fuji" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#8fb0cc"/>
-      <stop offset="1" stop-color="#5d82a6"/>
+      <stop offset="0" stop-color="#94b5d0"/>
+      <stop offset="1" stop-color="#5a7fa3"/>
     </linearGradient>
     <pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse">
       <path d="M0,3 H6" stroke="#ffffff" stroke-width="0.7" opacity="0.14"/>
@@ -47,6 +47,9 @@
       <feColorMatrix in="noise" type="saturate" values="0"/>
     </filter>
     <path id="wave" d="M0,280 L0,120 C30,76 88,28 150,22 C196,18 226,50 228,92 C230,118 216,132 202,128 C188,124 182,110 188,98 C194,86 180,76 168,86 C156,98 160,122 172,138 C184,164 216,180 254,176 C304,170 352,152 400,150 L400,280 Z"/>
+    <clipPath id="waveClip">
+      <use href="#wave"/>
+    </clipPath>
   </defs>
 
   <!-- Sky -->
@@ -57,7 +60,7 @@
   <rect y="167" width="400" height="1.5" fill="#2d5878" opacity="0.5"/>
   <rect y="172" width="400" height="30" fill="url(#ripples)"/>
 
-  <!-- Mount Fuji -->
+  <!-- Mount Fuji with snow cap -->
   <path d="M246,178 Q292,122 320,104 Q332,116 340,122 Q366,140 404,178 Z" fill="url(#fuji)" opacity="0.92"/>
   <path d="M300,136 L312,124 L320,104 L330,118 L340,126 L352,136 Q330,130 316,138 Q306,132 300,136 Z" fill="#ffffff" opacity="0.95"/>
 
@@ -66,13 +69,15 @@
   <path d="M176,196 L177,184 L179,184 L178,196 Z" fill="#1b3d5f"/>
   <path d="M179,185 L186,192 L179,192 Z" fill="#f6eedb" opacity="0.9"/>
 
-  <!-- Main wave body with woodblock texture -->
+  <!-- Main wave body, textures clipped to the wave silhouette -->
   <use href="#wave" fill="url(#sea)"/>
-  <use href="#wave" fill="url(#hatch)"/>
-  <use href="#wave" fill="url(#curl)"/>
-  <use href="#wave" fill="url(#hollow)"/>
+  <g clip-path="url(#waveClip)">
+    <rect width="400" height="280" fill="url(#hatch)"/>
+    <rect width="400" height="280" fill="url(#curl)"/>
+    <rect width="400" height="280" fill="url(#hollow)"/>
+  </g>
   <!-- Woodblock keyline -->
-  <use href="#wave" fill="none" stroke="#0a1d30" stroke-width="1" stroke-linejoin="round" opacity="0.45"/>
+  <use href="#wave" fill="none" stroke="#0a1d30" stroke-width="1" stroke-linejoin="round" opacity="0.5"/>
 
   <!-- Water striations -->
   <g fill="none" stroke="#9cc3e0" stroke-width="1" opacity="0.2" stroke-linecap="round">
@@ -89,12 +94,12 @@
   <path d="M10,124 C40,86 96,38 150,34 C184,32 206,54 210,86" fill="none" stroke="#ffffff" stroke-width="1" opacity="0.4"/>
 
   <!-- Clawed foam fingers along the curl -->
-  <g fill="url(#foam)" stroke="#dcebf5" stroke-width="0.6">
-    <path d="M206,58 C226,66 236,92 228,122 C226,100 216,84 198,76 Z"/>
-    <path d="M194,84 C214,96 220,118 212,140 C210,122 200,108 184,102 Z"/>
-    <path d="M180,106 C196,118 198,134 190,150 C188,136 178,126 166,124 Z"/>
-    <path d="M164,126 C176,138 176,150 168,162 C166,152 158,144 150,142 Z"/>
-    <path d="M152,150 C160,158 160,166 156,172 C154,166 150,162 144,160 Z" opacity="0.9"/>
+  <g fill="url(#foam)" stroke="#dcebf5" stroke-width="0.6" stroke-linejoin="round">
+    <path d="M206,58 C226,66 238,94 230,124 C228,102 218,86 198,76 Z"/>
+    <path d="M194,84 C214,96 222,120 214,142 C211,124 200,108 184,102 Z"/>
+    <path d="M180,106 C196,118 200,136 192,152 C189,138 178,126 166,124 Z"/>
+    <path d="M164,126 C176,138 178,152 170,164 C167,154 158,144 150,142 Z"/>
+    <path d="M152,150 C160,158 162,168 157,174 C155,167 150,162 144,160 Z" opacity="0.9"/>
   </g>
 
   <!-- Spray and droplets -->
@@ -145,5 +150,5 @@
   <path d="M326,242 L340,256 L334,262 L322,250 Z" fill="#c9a26b"/>
 
   <!-- Paper grain overlay -->
-  <rect width="400" height="280" filter="url(#grain)" opacity="0.06" style="mix-blend-mode:multiply"/>
+  <rect width="400" height="280" filter="url(#grain)" opacity="0.05" style="mix-blend-mode:multiply"/>
 </svg>
