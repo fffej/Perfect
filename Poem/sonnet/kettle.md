@@ -18,8 +18,8 @@ The yard came back in streaks and drops,
 the gate, the bin, next door's one light.
 The kettle, talked out for the night,
 still clicked, with longer, longer stops.
-And yours sat steaming, where it would
-on any night. No nudging knee
-found mine. I meant to let it be,
+And yours sat steaming where it would
+if you were here to knock my knee.
+I meant to leave it, let it be,
 but held it, longer than I should,
 till all its warmth had crossed to me.
