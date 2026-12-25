@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="400" height="300" viewBox="0 0 400 300" role="img" aria-labelledby="title desc">
   <title id="title">Cottage from golden hour to twilight</title>
-  <desc id="desc">A cozy cottage clad in ivy and climbing roses, with candlelit windows, a fanlit door, twinkling string lights, a swinging rooster weathervane and a smoking chimney, beside a lantern-lit path and nodding sunflowers. By day, cloud shadows glide over the meadows and dew sparkles on the lawn. The sun slowly sets, the clouds blush pink, the snowy peaks catch a rosy alpenglow, the sky flushes rose and violet, and the scene deepens into a starry, lamp-lit twilight with an aurora, a rising moon, the Milky Way, fireworks that tint the sky, snow and pond with their colours and end in a small finale, village windows, glowing balloon burners, rising sky lanterns, chimney sparks, a neighbour waving from the window, fireflies, bats, a shooting star and moonlight on the roof, tree and pond before a misty dawn. A moth circles the porch lamp. A robin sings on the fence, near a cat on a red cushion that opens its eyes after dark, a listening rabbit, a turning hedgehog, a blinking owl above a child on a tree swing, and a duck with her duckling on a rippling pond where a frog sits, a dragonfly darts and a fish leaps. Sheep graze by a little village church, a lamb hops and a windmill turns on hedged hills before snow-capped mountains, while geese flap across the sky in formation and hot air balloons drift by.</desc>
+  <desc id="desc">A cozy cottage clad in ivy and climbing roses, with candlelit windows, a fanlit door, twinkling string lights, a swinging rooster weathervane and a smoking chimney, beside a lantern-lit path and nodding sunflowers. By day, a soft rainbow fades over the hills, swallows swoop, cloud shadows glide over the meadows and dew sparkles on the lawn. The sun slowly sets, the clouds blush pink, the snowy peaks catch a rosy alpenglow, the sky flushes rose and violet, and the scene deepens into a starry, lamp-lit twilight with an aurora, a rising moon, the Milky Way, fireworks that tint the sky, roof, snow and pond with their colours and end in a small finale, village windows, glowing balloon burners, rising sky lanterns, chimney sparks, a neighbour waving from the window, fireflies, bats, a shooting star and moonlight on the roof, tree and pond before a misty dawn. A moth circles the porch lamp. A robin sings on the fence, near a cat on a red cushion that opens its eyes after dark, a listening rabbit, a turning hedgehog, a blinking owl above a child on a tree swing, and a duck with her duckling on a rippling pond where a frog sits, a dragonfly darts and a fish leaps. Sheep graze by a little village church, a lamb hops and a windmill turns on hedged hills before layered snow-capped mountains, while geese flap across the sky in formation and hot air balloons drift by.</desc>
   <defs>
     <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0" stop-color="#1f3774"/>
@@ -28,6 +28,10 @@
       <stop offset="0.45" stop-color="#63d9d0" stop-opacity="0.22"/>
       <stop offset="0.8" stop-color="#8dffb0" stop-opacity="0.42"/>
       <stop offset="1" stop-color="#8dffb0" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="farthest" x1="0" y1="112" x2="0" y2="195" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#8d9ac9"/>
+      <stop offset="1" stop-color="#e6c6c9"/>
     </linearGradient>
     <linearGradient id="far" x1="0" y1="105" x2="0" y2="215" gradientUnits="userSpaceOnUse">
       <stop offset="0" stop-color="#5f74aa"/>
@@ -181,6 +185,10 @@
         <path d="M-1.5 -1h0 M1.5 0h0 M-0.5 2h0" stroke="#b97a2c" stroke-width="1" stroke-linecap="round"/>
       </g>
     </g>
+    <g id="swallow">
+      <path d="M-6 -5 Q-1 -4 2 0 Q-1 4 -6 5 Q-3 1 -3 0 Q-3 -1 -6 -5 Z" fill="#243a5e"/>
+      <path d="M-7 -2 L-2 0 L-7 2 M-2 0 H4" fill="none" stroke="#243a5e" stroke-width="1.2" stroke-linecap="round"/>
+    </g>
   </defs>
 
   <!-- Sky: golden hour, then a rose afterglow, then night -->
@@ -244,6 +252,17 @@
     <animateTransform attributeName="transform" type="translate" values="0 0;0 0;0 96;0 96;0 0" keyTimes="0;0.3;0.55;0.8;1" dur="48s" repeatCount="indefinite"/>
   </g>
 
+  <!-- A soft rainbow left over from a morning shower, opposite the sun -->
+  <g fill="none" stroke-width="3" opacity="0.38">
+    <animate attributeName="opacity" values="0.38;0.38;0;0;0.38" keyTimes="0;0.14;0.28;0.9;1" dur="48s" repeatCount="indefinite"/>
+    <path d="M-27 226 A152 152 0 0 1 277 226" stroke="#ff6b6b"/>
+    <path d="M-24 226 A149 149 0 0 1 274 226" stroke="#ffad5a"/>
+    <path d="M-21 226 A146 146 0 0 1 271 226" stroke="#ffe66d"/>
+    <path d="M-18 226 A143 143 0 0 1 268 226" stroke="#8fe388"/>
+    <path d="M-15 226 A140 140 0 0 1 265 226" stroke="#6ec6ff"/>
+    <path d="M-12 226 A137 137 0 0 1 262 226" stroke="#a98bea"/>
+  </g>
+
   <!-- High wispy clouds -->
   <path d="M0 108 Q35 102 72 108 Q42 111 0 114 Z M118 74 Q152 68 188 73 Q158 76 126 78 Z M262 116 Q310 108 368 115 Q318 118 276 121 Z" fill="#ffe3d6" opacity="0.55">
     <animate attributeName="fill" values="#ffe3d6;#ffe3d6;#ff8fa3;#a98ac4;#a98ac4;#ffb8b0;#ffe3d6" keyTimes="0;0.28;0.44;0.6;0.8;0.91;1" dur="48s" repeatCount="indefinite"/>
@@ -293,6 +312,9 @@
     <rect x="233" y="83" width="4" height="3" fill="#6d4a32"/>
     <animateTransform attributeName="transform" type="translate" values="0 0;-6 5;0 0" dur="19s" calcMode="spline" keySplines="0.4 0 0.6 1;0.4 0 0.6 1" repeatCount="indefinite"/>
   </g>
+
+  <!-- Farthest range, pale with distance -->
+  <path d="M0 158 L28 136 L58 154 L132 124 L166 150 L240 117 L292 156 L372 112 L400 132 V200 H0 Z" fill="url(#farthest)"/>
 
   <!-- Mountains -->
   <path d="M0 184 L55 122 L105 174 L196 108 L266 182 L338 128 L400 178 V240 H0 Z" fill="url(#far)"/>
@@ -913,6 +935,15 @@
   <!-- Daytime visitors, off to bed at dusk -->
   <g>
     <animate attributeName="opacity" values="1;1;0;0;1" keyTimes="0;0.36;0.5;0.86;1" dur="48s" repeatCount="indefinite"/>
+    <!-- Swooping swallows -->
+    <g>
+      <use href="#swallow"/>
+      <animateMotion path="M96 100 C150 60 250 160 214 132 C180 106 130 176 98 150 C76 132 72 116 96 100 Z" rotate="auto" dur="9s" repeatCount="indefinite"/>
+    </g>
+    <g>
+      <use href="#swallow" transform="scale(0.75)"/>
+      <animateMotion path="M360 100 C330 70 250 96 252 126 C256 156 312 104 348 140 C374 164 390 126 360 100 Z" rotate="auto" dur="11s" begin="-4s" repeatCount="indefinite"/>
+    </g>
     <!-- Busy bee -->
     <g>
       <ellipse cx="-1" cy="-3" rx="2" ry="2.8" fill="#fff" opacity="0.8">
@@ -998,6 +1029,16 @@
     <circle cx="207" cy="50" r="72" fill="url(#flash-gold)" opacity="0">
       <animate attributeName="opacity" values="0;0;1;0;0" keyTimes="0;0.71;0.715;0.77;1" dur="48s" repeatCount="indefinite"/>
     </circle>
+    <!-- Their colours wash across the roof -->
+    <path d="M66 142 L140 78 L214 142 Z" fill="#ff8fb1" opacity="0">
+      <animate attributeName="opacity" values="0;0;0.28;0;0" keyTimes="0;0.64;0.647;0.695;1" dur="48s" repeatCount="indefinite"/>
+    </path>
+    <path d="M66 142 L140 78 L214 142 Z" fill="#8ff0e0" opacity="0">
+      <animate attributeName="opacity" values="0;0;0.22;0;0" keyTimes="0;0.675;0.682;0.73;1" dur="48s" repeatCount="indefinite"/>
+    </path>
+    <path d="M66 142 L140 78 L214 142 Z" fill="#ffd36b" opacity="0">
+      <animate attributeName="opacity" values="0;0;0.3;0;0" keyTimes="0;0.71;0.717;0.77;1" dur="48s" repeatCount="indefinite"/>
+    </path>
     <!-- Pink light on the near snow cap -->
     <path d="M40 139 L55 122 L71 139 L63 136 L57 143 L52 135 L47 139 Z" fill="#ff8fb1" opacity="0">
       <animate attributeName="opacity" values="0;0;0.8;0;0" keyTimes="0;0.64;0.645;0.695;1" dur="48s" repeatCount="indefinite"/>
