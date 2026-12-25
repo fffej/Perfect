@@ -6,9 +6,9 @@ for computing Bernoulli numbers under a subscript convention shifted from the
 modern one: Ada's B_k is the modern B_{2k}. So Ada's B_1 is the modern B_2,
 Ada's B_2 is the modern B_4, and so on.
 
-This module uses the modern convention, with B_1 = -1/2. Under it, every
-odd-indexed value B_m with m >= 3 is zero, so those values are skipped rather
-than computed.
+Internally this module uses the modern convention, with B_1 = -1/2. Under it,
+every odd-indexed B_m with m >= 3 is zero, so those values are skipped rather
+than computed. Public functions return values under Ada's subscripts.
 
 All arithmetic uses exact rational numbers (fractions.Fraction), so results
 have no floating-point error.
@@ -64,7 +64,7 @@ def _modern_index(k: int) -> int:
 
 
 def _is_known_zero(m: int) -> bool:
-    """Return True if the modern B_m is zero, so it need not be computed.
+    """Return True if the modern B_m is known to be zero.
 
     Every odd index m >= 3 has B_m = 0. B_1 is not zero: under the convention
     used here it is -1/2, so it is computed like any other value.
@@ -76,10 +76,10 @@ def _is_known_zero(m: int) -> bool:
 
 
 def _next_bernoulli(m: int, values: Sequence[Fraction]) -> Fraction:
-    """Return B_m given the previous values B_0, ..., B_{m-1}.
+    """Return the modern B_m given the previous values B_0, ..., B_{m-1}.
 
     Solves sum_{j=0}^{m} C(m+1, j) * B_j = 0 for B_m. Terms whose B_j is
-    known to be zero are skipped.
+    known to be zero are skipped; they would contribute nothing anyway.
 
     >>> _next_bernoulli(1, [Fraction(1)])
     Fraction(-1, 2)
@@ -115,7 +115,7 @@ def _next_bernoulli(m: int, values: Sequence[Fraction]) -> Fraction:
 
 
 def bernoulli_up_to(m_max: int) -> list[Fraction]:
-    """Return [B_0, B_1, ..., B_m_max] as exact Fractions.
+    """Return the modern [B_0, B_1, ..., B_m_max] as exact Fractions.
 
     Each value comes from the identity
 
@@ -160,10 +160,10 @@ def bernoulli_up_to(m_max: int) -> list[Fraction]:
 def note_g(n: int) -> list[Fraction]:
     """Return the first n Note G values: Ada's B_1, ..., B_n.
 
-    These are the modern B_2, B_4, ..., B_{2n}. Each value depends on all
-    lower indices, so this computes every B_0 through B_{2n} and keeps the
-    even-indexed values from B_2 onward. Numerators and denominators grow
-    quickly with n, so this is practical only for modest n.
+    These are the modern B_2, B_4, ..., B_{2n}. Computing B_{2n} requires
+    every lower-indexed value, so this builds the full table up to B_{2n} and
+    keeps the even-indexed entries from B_2 onward. Numerators and
+    denominators grow quickly with n, so this is practical only for modest n.
 
     >>> [str(b) for b in note_g(3)]
     ['1/6', '-1/30', '1/42']
