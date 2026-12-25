@@ -41,7 +41,8 @@ DEFAULT_DIGITS = 6
 def _is_odd_zero(m: int) -> bool:
     """Return True if the modern Bernoulli number B_m is zero by definition.
 
-    B_m vanishes for every odd m >= 3.
+    B_m vanishes for every odd m >= 3. B_1 is not included: it is -1/2 and is
+    produced by the recurrence like any other value.
 
     >>> [m for m in range(8) if _is_odd_zero(m)]
     [3, 5, 7]
@@ -54,15 +55,18 @@ def bernoulli_up_to(m_max: int) -> list[Fraction]:
 
     Uses the recurrence that follows from the identity
 
-        sum_{j=0}^{m} C(m+1, j) * B_j = 0     (m >= 1, with B_0 = 1, B_1 = -1/2)
+        sum_{j=0}^{m} C(m+1, j) * B_j = 0     (m >= 1, with B_0 = 1)
 
     Since C(m+1, m) = m + 1, solving for B_m gives
 
         B_m = -(sum_{j<m} C(m+1, j) * B_j) / (m + 1).
 
+    This identity fixes B_1 = -1/2 (the m = 1 step), so the convention is
+    determined rather than assumed. Changing B_1 to +1/2 would change the
+    even-indexed values, so this convention is the one Note G uses.
+
     Odd-indexed values B_m with m >= 3 are zero, so they are set directly and
-    skipped in the sum. The identity requires B_1 = -1/2. The values for even
-    m >= 2 do not depend on the sign convention for B_1.
+    skipped in the sum.
 
     >>> [str(b) for b in bernoulli_up_to(4)]
     ['1', '-1/2', '1/6', '0', '-1/30']
@@ -111,7 +115,7 @@ def note_g(n: int) -> list[Fraction]:
     """
     if n < 0:
         raise ValueError("n must be non-negative")
-    # Slicing from index 2 with step 2 keeps B_2, B_4, ..., B_{2n}.
+    # Starting at index 2 with step 2 keeps B_2, B_4, ..., B_{2n}.
     return bernoulli_up_to(2 * n)[2::2]
 
 
@@ -142,8 +146,8 @@ def _format_decimal(value: Fraction, digits: int = DEFAULT_DIGITS) -> str:
         raise ValueError("digits must be at least 1")
 
     scale = 10**digits
-    # Round |value| * scale to the nearest integer, ties going up in magnitude.
-    # This is floor(x + 1/2) computed as (2*num + den) // (2*den).
+    # Compute floor(|value| * scale + 1/2) exactly as (2*num + den) // (2*den),
+    # which rounds ties away from zero.
     numerator = abs(value.numerator) * scale
     rounded = (2 * numerator + value.denominator) // (2 * value.denominator)
 
