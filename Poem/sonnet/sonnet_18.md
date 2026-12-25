@@ -27,7 +27,7 @@ When in eternal lines to time thou grow’st:
 
 ## The Poem in Brief
 
-You are lovelier and gentler than a summer’s day. Summer can be windy, scorching or overcast, it is soon over, and every beautiful thing eventually fades. But *your* summer will not, because this poem will keep you alive for as long as there are people to read it.
+You are lovelier and gentler than a summer’s day. Summer can be rough, scorching or overcast, it is soon over, and everything beautiful eventually fades. *Your* summer will not, because this poem will keep you alive for as long as there are people to read it.
 
 ## Words to Know
 
@@ -62,7 +62,7 @@ You are lovelier and gentler than a summer’s day. Summer can be windy, scorchi
 
 ## Things to Notice
 
-- **The question answers itself.** Line 2 has already decided that summer falls short. The poem makes the comparison anyway.
+- **A question already answered.** Line 2 has decided that summer falls short, yet the poem goes on making the comparison.
 - **Nature gets a face.** The sun has an “eye” and a “complexion.” Summer is described in human terms just as a human is being measured against it.
 - **Summer changes owners.** It begins as an outside standard. By line 9 it belongs to the beloved: “*thy* eternal summer.”
 - **The language of property.** “Lease,” “date,” “possession” and “ow’st” treat beauty as something held for a term. Summer’s lease is short, but the beloved’s has no end.
@@ -72,7 +72,7 @@ You are lovelier and gentler than a summer’s day. Summer can be windy, scorchi
 
 ## Form and Sound
 
-This is an English (Shakespearean) sonnet: three quatrains and a closing couplet, rhymed *ABAB CDCD EFEF GG*. The turn (or *volta*) comes at line 9, much where an Italian (Petrarchan) sonnet typically pivots. The couplet then adds a second step, moving from the claim *that* the beloved will endure to an explanation of *how*.
+This is an English (Shakespearean) sonnet: three quatrains and a closing couplet, rhymed *ABAB CDCD EFEF GG*. The turn (or *volta*) comes at line 9, where an Italian (Petrarchan) sonnet typically pivots. The couplet then adds a second step, moving from the claim *that* the beloved will endure to an explanation of *how*.
 
 The meter is iambic pentameter: five two-syllable feet per line, each typically stressed on the second syllable (shown here in bold).
 
