@@ -25,7 +25,7 @@ import sys
 from collections.abc import Iterator, Sequence
 from contextlib import contextmanager
 from fractions import Fraction
-from itertools import count
+from itertools import count, islice
 
 __all__ = ["note_g", "main"]
 
@@ -63,8 +63,7 @@ def note_g(how_many: int) -> list[Fraction]:
     """
     if how_many < 0:
         raise ValueError(f"how_many must be non-negative, not {how_many}")
-    # Putting the range first stops zip from computing one number too many.
-    return [value for _, value in zip(range(how_many), _bernoulli_numbers())]
+    return list(islice(_bernoulli_numbers(), how_many))
 
 
 def _bernoulli_numbers() -> Iterator[Fraction]:
@@ -91,8 +90,7 @@ def _bernoulli_numbers() -> Iterator[Fraction]:
 
     The last of these is the calculation set out in Lovelace's table.
 
-    >>> numbers = _bernoulli_numbers()
-    >>> [str(next(numbers)) for _ in range(4)]
+    >>> [str(b) for b in islice(_bernoulli_numbers(), 4)]
     ['1/6', '-1/30', '1/42', '-1/30']
     """
     earlier: list[Fraction] = []
@@ -246,7 +244,8 @@ def main(argv: Sequence[str] | None = None) -> None:
 
     first_index = 2 if args.modern else 1
     with _unlimited_int_digits():
-        # As in note_g, the finite range goes first so that zip stops in time.
+        # The finite range goes first so that zip stops without computing
+        # one number too many.
         indices = range(first_index, first_index + 2 * args.how_many, 2)
         for index, value in zip(indices, _bernoulli_numbers()):
             print(f"B{index} = {value}", flush=True)
