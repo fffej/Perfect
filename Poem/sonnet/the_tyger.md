@@ -8,8 +8,8 @@ Could frame thy fearful symmetry?
 
 Beneath what seas, what sunless skies,
 First smouldered those twin furnace eyes?
-Who plunged bare-armed into the black
-And, blistering, bore their embers back?
+Who reached bare-armed into the black
+And bore them, blistered, blazing, back?
 
 Who bent the ribs to cage that heat?
 Who strung the hocks and hushed the feet?
@@ -22,9 +22,9 @@ Who quenched thee, hissing, in the stream,
 And drew thee, striped with smoke and steam?
 
 When the stars threw down their spears
-And salted all the dark with tears,
-Did he who knelt to fold the sheep
-Hear thee waking from thy sleep?
+And salted heaven with their tears,
+Did he who knelt where lambs are born
+Hear thee breathing in the corn?
 
 Did he bar the gate that night
 Against thy slow and amber light,
