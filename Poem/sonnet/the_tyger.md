@@ -12,9 +12,9 @@ Who reached bare-armed into the black
 And bore them, spitting, blistering, back?
 
 Who bent thy ribs to cage that heat?
-Who strung the hock and hushed the feet?
+Who strung thy hocks and hushed thy feet?
 And when thy heart began to drum,
-Whose hammer faltered and fell dumb?
+Whose hammer faltered, and fell dumb?
 
 Who honed the hooks, and sheathed them deep
 In paws that knead the moss in sleep?
