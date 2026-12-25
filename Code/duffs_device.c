@@ -19,8 +19,8 @@
  *     overread is out of bounds. Value checks cannot see overreads, but
  *     AddressSanitizer can.
  *   - After each copy, the whole source block is checked for modification.
- *   - Before the real run, a deliberately broken copy must be rejected in
- *     exactly the cases where it is wrong, and accepted in every other case.
+ *   - Before the real run, deliberately broken copies must each be rejected in
+ *     exactly the cases where they are wrong, and accepted in every other case.
  *     This shows the harness can fail, and that it fails in the right places.
  *
  * The test uses assert() for internal consistency checks, so do not define
@@ -111,6 +111,13 @@ typedef struct {
     size_t mismatches;  /* cases where the outcome differed from the prediction */
 } suite_result;
 
+/* A broken copy routine, paired with the predicate that says where it is wrong. */
+typedef struct {
+    const char *name;
+    copy_fn copy;
+    reject_pred should_reject;
+} mutant;
+
 /* Prints a diagnostic for one case to stderr, at most MAX_REPORTS per suite.
  * Later diagnostics are counted so the summary can mention them. */
 static void PRINTF_LIKE(3, 4) report(diag_state *d, const copy_case *c,
@@ -183,12 +190,27 @@ static void duff_copy(short *restrict to, const short *restrict from, size_t cou
     }
 }
 
-/* A deliberately wrong copy that drops the last short. It is wrong exactly
- * when count >= 1. */
+/* Broken copy: drops the last short. Wrong exactly when count >= 1. */
 static void drop_last_short(short *restrict to, const short *restrict from, size_t count)
 {
     if (count > 0)
         duff_copy(to, from, count - 1);
+}
+
+/* Broken copy: writes one short just past the end of the destination. Wrong in
+ * every case, including count == 0. */
+static void write_past_end(short *restrict to, const short *restrict from, size_t count)
+{
+    duff_copy(to, from, count);
+    to[count] = 0;
+}
+
+/* Broken copy: writes one short just before the destination. Wrong in every
+ * case. */
+static void write_before_dst(short *restrict to, const short *restrict from, size_t count)
+{
+    duff_copy(to, from, count);
+    to[-1] = 0;
 }
 
 /* Predicate: the real copy must never be rejected. */
@@ -196,6 +218,13 @@ static bool never_rejected(const copy_case *c)
 {
     (void)c;
     return false;
+}
+
+/* Predicate: the broken copy must be rejected in every case. */
+static bool always_rejected(const copy_case *c)
+{
+    (void)c;
+    return true;
 }
 
 /* Predicate: drop_last_short must be rejected exactly when it copies data. */
@@ -260,11 +289,13 @@ static bool run_case(diag_state *d, const copy_case *c, copy_fn copy)
     short *src_mem = malloc((src_len ? src_len : 1) * sizeof *src_mem);
     short *buf = malloc(BUF_LEN * sizeof *buf);
 
+    /* Running out of memory is not a verdict on the copy, so stop the run
+     * rather than count it as a rejection. */
     if (src_mem == NULL || buf == NULL) {
-        report(d, c, "out of memory\n");
+        fprintf(stderr, "out of memory\n");
         free(src_mem);
         free(buf);
-        return false;
+        exit(EXIT_FAILURE);
     }
 
     for (size_t i = 0; i < src_len; i++)
@@ -322,25 +353,35 @@ static suite_result run_suite(copy_fn copy, reject_pred should_reject, diag_stat
 
 int main(void)
 {
-    /* Self-check: the harness must reject drop_last_short in exactly the cases
-     * that copy data, and accept it everywhere else. Diagnostics stay off
-     * because rejection is expected. */
-    diag_state quiet = { .enabled = false };
-    const suite_result check = run_suite(drop_last_short, rejected_when_data_copied, &quiet);
+    static const mutant mutants[] = {
+        { "drop_last_short",  drop_last_short,  rejected_when_data_copied },
+        { "write_past_end",   write_past_end,   always_rejected },
+        { "write_before_dst", write_before_dst, always_rejected },
+    };
 
-    if (check.mismatches != 0) {
-        fprintf(stderr,
-                "harness self-check failed: broken copy was accepted or rejected wrongly in %zu cases\n",
-                check.mismatches);
-        return EXIT_FAILURE;
+    /* Self-checks: each broken copy must be rejected in exactly the cases where
+     * it is wrong, and accepted everywhere else. Diagnostics stay off because
+     * rejection is expected. */
+    for (size_t m = 0; m < sizeof mutants / sizeof mutants[0]; m++) {
+        diag_state quiet = { .enabled = false };
+        const suite_result check =
+            run_suite(mutants[m].copy, mutants[m].should_reject, &quiet);
+
+        if (check.mismatches != 0) {
+            fprintf(stderr,
+                    "harness self-check failed: %s was accepted or rejected wrongly in %zu cases\n",
+                    mutants[m].name, check.mismatches);
+            return EXIT_FAILURE;
+        }
+
+        printf("harness self-check: %s rejected in exactly the %zu cases where it is wrong\n",
+               mutants[m].name, check.rejected);
     }
 
     diag_state loud = { .enabled = true };
     const suite_result real = run_suite(duff_copy, never_rejected, &loud);
 
     if (real.mismatches == 0) {
-        printf("harness self-check: broken copy rejected in exactly the %zu cases that copy data\n",
-               check.rejected);
         printf("duff_copy: all %zu cases passed "
                "(source offsets 0..%d, sizes 0..%d, destination offsets 0..%d)\n",
                (size_t)TOTAL_CASES, UNROLL - 1, MAX_LEN, UNROLL - 1);
