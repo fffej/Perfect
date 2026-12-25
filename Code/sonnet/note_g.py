@@ -113,11 +113,13 @@ def _bernoulli_numbers() -> Iterator[Fraction]:
     """
     earlier: list[Fraction] = []  # B1, B3, ..., B(2n-3)
     for n in count(1):
-        # The products A1*B1, A3*B3, ..., A(2n-3)*B(2n-3).
-        products = (a * b for a, b in zip(_coefficients(n), earlier))
+        # A0 + A1*B1 + A3*B3 + ... + A(2n-3)*B(2n-3)
+        known_terms = _constant_term(n) + sum(
+            a * b for a, b in zip(_coefficients(n), earlier)
+        )
 
         # B(2n-1) has a coefficient of 1, so it is what balances the sum.
-        value = -sum(products, _constant_term(n))
+        value = -known_terms
         earlier.append(value)
         yield value
 
