@@ -39,11 +39,11 @@
 #include <string.h>
 
 #if defined(__FAST_MATH__)
-#error "Do not compile this program with -ffast-math"
+#  error "Do not compile this program with -ffast-math"
 #endif
 
 #if defined(__FINITE_MATH_ONLY__)
-#error "Do not compile this program with -ffinite-math-only"
+#  error "Do not compile this program with -ffinite-math-only"
 #endif
 
 static_assert(sizeof(float) == sizeof(uint32_t), "float must be 32 bits");
@@ -56,9 +56,9 @@ static_assert(FLT_EVAL_METHOD == 0,
 
 /* Magic constant for the initial guess. Override with -DRSQRT_MAGIC=... */
 #ifndef RSQRT_MAGIC
-#define RSQRT_MAGIC UINT32_C(0x5f3759df)
+#  define RSQRT_MAGIC 0x5f3759dfU
 #endif
-static const uint32_t magic = RSQRT_MAGIC;
+static const uint32_t magic = (uint32_t)RSQRT_MAGIC;
 
 /* Pass threshold, with headroom over the measured worst case (~1.75e-3). */
 #define MAX_REL_ERR 2.0e-3
@@ -100,12 +100,13 @@ static inline float bits_to_float(uint32_t u)
  */
 static float Q_rsqrt(float x)
 {
-    /* Written as !(x >= 0) so that NaN is caught along with negatives. */
+    /* Written as !(x >= 0) so that NaN is rejected along with negatives. */
     if (!(x >= 0.0F))
         return NAN;
+
+    /* The bit trick does not map 0 or +inf to the right answer, so handle them first. */
     if (x == 0.0F)
         return INFINITY;
-    /* Must be handled explicitly: the bit trick does not map +inf to 0. */
     if (isinf(x))
         return 0.0F;
 
@@ -130,7 +131,7 @@ static double rel_error(double approx, double exact)
 }
 
 /*
- * Reports msg to stderr if cond is false. Returns cond unchanged.
+ * Prints msg to stderr if cond is false. Returns cond unchanged.
  * Callers combine results with &=, so every check runs even after a failure.
  */
 static bool check(bool cond, const char *msg)
@@ -181,22 +182,22 @@ static void print_samples(void)
 }
 
 typedef struct {
-    uint64_t count;        /* inputs visited                                 */
-    uint64_t nonfinite;    /* inputs whose error was NaN or infinite         */
-    uint64_t finite;       /* inputs whose error was finite                  */
-    float    worst_x;      /* finite input with the largest |relative error| */
-    float    worst_approx; /* Q_rsqrt(worst_x)                               */
-    double   worst_rel;    /* signed relative error at worst_x               */
-    double   max_abs_rel;  /* |worst_rel|                                    */
-    double   min_rel;      /* most negative signed error seen                */
-    double   max_rel;      /* most positive signed error seen                */
+    uint64_t count;        /* inputs visited                                  */
+    uint64_t nonfinite;    /* inputs whose error was NaN or infinite          */
+    uint64_t finite;       /* inputs whose error was finite                   */
+    float    worst_x;      /* finite input with the largest |relative error|  */
+    float    worst_approx; /* Q_rsqrt(worst_x)                                */
+    double   worst_rel;    /* signed relative error at worst_x                */
+    double   max_abs_rel;  /* |worst_rel|                                     */
+    double   min_rel;      /* most negative signed error seen                 */
+    double   max_rel;      /* most positive signed error seen                 */
 } SweepResult;
 
 /*
  * Exhaustive sweep over all positive normal floats. Their bit patterns are
- * contiguous from FIRST_NORMAL_BITS to LAST_NORMAL_BITS, so each is visited
- * exactly once. The loop cannot overflow: after LAST_NORMAL_BITS the counter
- * reaches 0x7F800000 (+infinity), which fits in uint32_t and fails the test.
+ * contiguous, so iterating over the integer range visits each exactly once.
+ * The loop bound is LAST_NORMAL_BITS rather than UINT32_MAX, so bits++ never
+ * wraps.
  */
 static SweepResult sweep(void)
 {
