@@ -159,10 +159,10 @@
     <path d="M330,230 C340,226 350,227 358,232" stroke="#8fb6e4" stroke-width="1.5" opacity="0.35"/>
   </g>
 
-  <!-- Moon bloom, halo, rays and moon -->
-  <circle cx="330" cy="60" r="95" fill="url(#halo)"/>
-  <circle cx="330" cy="60" r="34" fill="#fff3b0" opacity="0.5" filter="url(#bloom)"/>
+  <!-- Moon: bloom, halo, rays and face, breathing together -->
   <g class="breathe">
+    <circle cx="330" cy="60" r="95" fill="url(#halo)"/>
+    <circle cx="330" cy="60" r="34" fill="#fff3b0" opacity="0.5" filter="url(#bloom)"/>
     <g stroke="#f7e27a" stroke-width="1.2" stroke-linecap="round" opacity="0.4">
       <line x1="330" y1="28" x2="330" y2="12"/>
       <line x1="330" y1="92" x2="330" y2="108"/>
@@ -183,19 +183,19 @@
   <g fill="url(#glow)">
     <circle class="tw" style="--dur:4s" cx="40" cy="40" r="22"/>
     <circle class="tw" style="--dur:5.5s;--delay:-1.7s" cx="160" cy="45" r="24"/>
-    <circle cx="275" cy="85" r="22"/>
+    <circle class="tw" style="--dur:4.4s;--delay:-3.1s" cx="275" cy="85" r="22"/>
     <circle class="tw" style="--dur:3.2s;--delay:-2.4s" cx="30" cy="110" r="16"/>
-    <circle cx="100" cy="30" r="13"/>
+    <circle class="tw" style="--dur:5s;--delay:-0.4s" cx="100" cy="30" r="13"/>
     <circle class="tw" style="--dur:5.5s;--delay:-1.7s" cx="235" cy="35" r="15"/>
-    <circle cx="120" cy="120" r="10"/>
-    <circle cx="375" cy="170" r="11"/>
-    <circle cx="205" cy="68" r="9"/>
+    <circle class="tw" style="--dur:4.8s;--delay:-2.2s" cx="120" cy="120" r="10"/>
+    <circle class="tw" style="--dur:3.6s;--delay:-0.7s" cx="375" cy="170" r="11"/>
+    <circle class="tw" style="--dur:4.2s;--delay:-1.4s" cx="205" cy="68" r="9"/>
     <circle class="tw" style="--dur:3.2s;--delay:-2.4s" cx="18" cy="170" r="8"/>
-    <circle cx="60" cy="150" r="7"/>
-    <circle cx="250" cy="20" r="8"/>
+    <circle class="tw" style="--dur:4.9s;--delay:-3.6s" cx="60" cy="150" r="7"/>
+    <circle class="tw" style="--dur:3.9s;--delay:-0.2s" cx="250" cy="20" r="8"/>
     <circle class="tw" style="--dur:4.6s;--delay:-0.9s" cx="200" cy="160" r="6"/>
     <circle class="tw" style="--dur:3.8s;--delay:-1.2s" cx="88" cy="190" r="7"/>
-    <circle cx="150" cy="8" r="6"/>
+    <circle class="tw" style="--dur:5.2s;--delay:-2.9s" cx="150" cy="8" r="6"/>
   </g>
   <g fill="#fff0a0">
     <circle cx="40" cy="40" r="6"/><circle cx="100" cy="30" r="4.5"/><circle cx="160" cy="45" r="7"/>
@@ -242,22 +242,24 @@
     <rect x="233" y="170" width="6" height="2"/>
   </g>
 
-  <!-- Window glows -->
+  <!-- Window glows and lit panes; panes share the glow's flicker timing -->
   <g fill="url(#windowGlow)">
     <circle class="lamp" style="--delay:0s" cx="178" cy="256" r="8"/>
     <circle class="lamp" style="--delay:-1.9s" cx="193" cy="256" r="8"/>
     <circle class="lamp" style="--delay:-0.8s" cx="226" cy="248" r="8"/>
-    <circle cx="268" cy="260" r="8"/>
+    <circle class="lamp" style="--delay:-2.9s" cx="268" cy="260" r="8"/>
     <circle class="lamp" style="--delay:-1.9s" cx="287" cy="260" r="8"/>
     <circle class="lamp" style="--delay:-0.8s" cx="323" cy="254" r="8"/>
     <circle class="lamp" style="--delay:-2.6s" cx="236" cy="212" r="5"/>
   </g>
   <g fill="#f7d046">
-    <rect x="175" y="252" width="6" height="8"/><rect x="190" y="252" width="6" height="8"/>
-    <rect x="223" y="244" width="6" height="8"/>
-    <rect x="265" y="256" width="6" height="8"/><rect x="284" y="256" width="6" height="8"/>
-    <rect x="320" y="250" width="6" height="8"/>
-    <rect x="235" y="208" width="2.5" height="5"/>
+    <rect class="lamp" style="--delay:0s" x="175" y="252" width="6" height="8"/>
+    <rect class="lamp" style="--delay:-1.9s" x="190" y="252" width="6" height="8"/>
+    <rect class="lamp" style="--delay:-0.8s" x="223" y="244" width="6" height="8"/>
+    <rect class="lamp" style="--delay:-2.9s" x="265" y="256" width="6" height="8"/>
+    <rect class="lamp" style="--delay:-1.9s" x="284" y="256" width="6" height="8"/>
+    <rect class="lamp" style="--delay:-0.8s" x="320" y="250" width="6" height="8"/>
+    <rect class="lamp" style="--delay:-2.6s" x="235" y="208" width="2.5" height="5"/>
   </g>
 
   <!-- Foreground ground -->
