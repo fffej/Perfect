@@ -20,6 +20,10 @@
       <stop offset="0" stop-color="#2b5f8c" stop-opacity="0"/>
       <stop offset="1" stop-color="#0c2238" stop-opacity="0.55"/>
     </linearGradient>
+    <linearGradient id="hollow" x1="1" y1="0" x2="0" y2="0.6">
+      <stop offset="0" stop-color="#0a1d30" stop-opacity="0.5"/>
+      <stop offset="1" stop-color="#0a1d30" stop-opacity="0"/>
+    </linearGradient>
     <linearGradient id="swell" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0" stop-color="#1b4469"/>
       <stop offset="1" stop-color="#0c2440"/>
@@ -28,30 +32,47 @@
       <stop offset="0" stop-color="#ffffff"/>
       <stop offset="1" stop-color="#c9ddeb"/>
     </linearGradient>
+    <linearGradient id="fuji" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#8fb0cc"/>
+      <stop offset="1" stop-color="#5d82a6"/>
+    </linearGradient>
     <pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse">
       <path d="M0,3 H6" stroke="#ffffff" stroke-width="0.7" opacity="0.14"/>
     </pattern>
+    <pattern id="ripples" width="24" height="10" patternUnits="userSpaceOnUse">
+      <path d="M0,6 Q6,2 12,6 T24,6" fill="none" stroke="#9cc3e0" stroke-width="0.8" opacity="0.22"/>
+    </pattern>
+    <filter id="grain" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="7" result="noise"/>
+      <feColorMatrix type="saturate" values="0"/>
+    </filter>
     <path id="wave" d="M0,280 L0,120 C30,76 88,28 150,22 C196,18 226,50 228,92 C230,118 216,132 202,128 C188,124 182,110 188,98 C194,86 180,76 168,86 C156,98 160,122 172,138 C184,164 216,180 254,176 C304,170 352,152 400,150 L400,280 Z"/>
   </defs>
 
   <!-- Sky -->
   <rect width="400" height="280" fill="url(#sky)"/>
 
-  <!-- Distant sea -->
+  <!-- Distant sea and horizon -->
   <rect y="168" width="400" height="112" fill="url(#far)"/>
+  <rect y="167" width="400" height="1.5" fill="#2d5878" opacity="0.5"/>
+  <rect y="172" width="400" height="30" fill="url(#ripples)"/>
 
   <!-- Mount Fuji -->
-  <path d="M246,178 Q292,122 320,104 Q332,116 340,122 Q366,140 404,178 Z" fill="#7d9bb8" opacity="0.9"/>
+  <path d="M246,178 Q292,122 320,104 Q332,116 340,122 Q366,140 404,178 Z" fill="url(#fuji)" opacity="0.92"/>
   <path d="M300,136 L312,124 L320,104 L330,118 L340,126 L352,136 Q330,130 316,138 Q306,132 300,136 Z" fill="#ffffff" opacity="0.95"/>
 
   <!-- Distant boat -->
   <path d="M166,196 L186,196 L181,201 L171,201 Z" fill="#1b3d5f"/>
   <path d="M176,196 L177,184 L179,184 L178,196 Z" fill="#1b3d5f"/>
+  <path d="M179,185 L186,192 L179,192 Z" fill="#f6eedb" opacity="0.9"/>
 
   <!-- Main wave body with woodblock texture -->
   <use href="#wave" fill="url(#sea)"/>
   <use href="#wave" fill="url(#hatch)"/>
   <use href="#wave" fill="url(#curl)"/>
+  <use href="#wave" fill="url(#hollow)"/>
+
+  <!-- Water striations -->
   <g fill="none" stroke="#9cc3e0" stroke-width="1" opacity="0.2" stroke-linecap="round">
     <path d="M22,206 C58,190 90,196 126,184"/>
     <path d="M38,232 C78,216 112,224 152,210"/>
@@ -70,9 +91,10 @@
     <path d="M194,84 C214,96 220,118 212,140 C210,122 200,108 184,102 Z"/>
     <path d="M180,106 C196,118 198,134 190,150 C188,136 178,126 166,124 Z"/>
     <path d="M164,126 C176,138 176,150 168,162 C166,152 158,144 150,142 Z"/>
+    <path d="M152,150 C160,158 160,166 156,172 C154,166 150,162 144,160 Z" opacity="0.9"/>
   </g>
 
-  <!-- Spray -->
+  <!-- Spray and droplets -->
   <g fill="#ffffff">
     <circle cx="146" cy="16" r="2.8" opacity="0.95"/>
     <circle cx="170" cy="9" r="2.2" opacity="0.9"/>
@@ -82,6 +104,9 @@
     <circle cx="222" cy="152" r="2.4" opacity="0.9"/>
     <circle cx="250" cy="142" r="1.8" opacity="0.9"/>
     <circle cx="158" cy="170" r="1.6" opacity="0.8"/>
+    <circle cx="136" cy="30" r="1.2" opacity="0.7"/>
+    <circle cx="256" cy="78" r="1.3" opacity="0.75"/>
+    <circle cx="176" cy="158" r="1" opacity="0.7"/>
   </g>
 
   <!-- Boats in the trough -->
@@ -93,11 +118,13 @@
     <path d="M210,218 Q234,226 258,214 L250,227 Q232,233 216,229 Z" fill="#1b3d5f"/>
     <path d="M236,218 L238,190 L241,190 L240,218 Z" fill="#1b3d5f"/>
     <path d="M242,192 Q256,202 242,214 Z" fill="#f6eedb"/>
+    <path d="M214,222 Q234,228 254,220" fill="none" stroke="#f6eedb" stroke-width="0.6" opacity="0.5"/>
 
     <!-- Boat B -->
     <path d="M268,224 Q282,230 302,220 L296,233 Q282,237 272,231 Z" fill="#1b3d5f"/>
     <path d="M286,222 L287,204 L289,204 L288,222 Z" fill="#1b3d5f"/>
     <path d="M290,206 Q302,214 291,224 Z" fill="#f6eedb"/>
+    <path d="M272,226 Q286,231 300,224" fill="none" stroke="#f6eedb" stroke-width="0.6" opacity="0.5"/>
   </g>
 
   <!-- Foreground swell -->
@@ -111,4 +138,7 @@
   <!-- Oar -->
   <path d="M248,226 L330,248" fill="none" stroke="#c9a26b" stroke-width="2.5" stroke-linecap="round"/>
   <path d="M326,242 L340,256 L334,262 L322,250 Z" fill="#c9a26b"/>
+
+  <!-- Paper grain overlay -->
+  <rect width="400" height="280" filter="url(#grain)" opacity="0.06" style="mix-blend-mode:multiply"/>
 </svg>
