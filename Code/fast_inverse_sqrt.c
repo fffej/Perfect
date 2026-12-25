@@ -23,10 +23,12 @@
  *          Reports the error for the chosen constant and exits with failure
  *          if it exceeds MAX_REL_ERR.
  */
-#include <assert.h>   /* static_assert (a macro in C11's <assert.h>) */
+
+#include <assert.h>   /* static_assert is a macro in C11's <assert.h> */
 #include <float.h>
 #include <inttypes.h>
 #include <math.h>
+#include <stdbool.h>
 #include <stddef.h>
 #include <stdint.h>
 #include <stdio.h>
@@ -49,7 +51,7 @@ static_assert(FLT_EVAL_METHOD == 0,
 
 /* Magic constant for the initial guess. Override with -DRSQRT_MAGIC=... */
 #ifndef RSQRT_MAGIC
-#define RSQRT_MAGIC 0x5f3759dfU
+#define RSQRT_MAGIC UINT32_C(0x5f3759df)
 #endif
 static const uint32_t magic = RSQRT_MAGIC;
 
@@ -122,24 +124,27 @@ static double rel_error(float x, float approx)
 }
 
 /* Prints msg to stderr if ok is false. Returns ok unchanged. */
-static int check(int ok, const char *msg)
+static bool check(bool ok, const char *msg)
 {
     if (!ok)
         fprintf(stderr, "FAIL: %s\n", msg);
     return ok;
 }
 
-/* Verifies the documented special-case behavior. Reports every failure. */
-static int check_special_cases(void)
+/*
+ * Verifies the documented special-case behavior. Reports every failure.
+ * Each check() runs before the && so that all failures are reported.
+ */
+static bool check_special_cases(void)
 {
-    int ok = 1;
+    bool ok = true;
 
-    ok &= check(isnan(Q_rsqrt(NAN)),        "Q_rsqrt(NaN) is not NaN");
-    ok &= check(isnan(Q_rsqrt(-1.0F)),      "Q_rsqrt(-1) is not NaN");
-    ok &= check(isnan(Q_rsqrt(-INFINITY)),  "Q_rsqrt(-inf) is not NaN");
-    ok &= check(Q_rsqrt(0.0F) == INFINITY,  "Q_rsqrt(+0) is not +inf");
-    ok &= check(Q_rsqrt(-0.0F) == INFINITY, "Q_rsqrt(-0) is not +inf");
-    ok &= check(Q_rsqrt(INFINITY) == 0.0F,  "Q_rsqrt(+inf) is not 0");
+    ok = check(isnan(Q_rsqrt(NAN)),        "Q_rsqrt(NaN) is not NaN")       && ok;
+    ok = check(isnan(Q_rsqrt(-1.0F)),      "Q_rsqrt(-1) is not NaN")        && ok;
+    ok = check(isnan(Q_rsqrt(-INFINITY)),  "Q_rsqrt(-inf) is not NaN")      && ok;
+    ok = check(Q_rsqrt(0.0F) == INFINITY,  "Q_rsqrt(+0) is not +inf")       && ok;
+    ok = check(Q_rsqrt(-0.0F) == INFINITY, "Q_rsqrt(-0) is not +inf")       && ok;
+    ok = check(Q_rsqrt(INFINITY) == 0.0F,  "Q_rsqrt(+inf) is not 0")        && ok;
 
     return ok;
 }
@@ -158,9 +163,10 @@ static void print_samples(void)
         const float  x      = samples[k];
         const float  approx = Q_rsqrt(x);
         const double exact  = exact_rsqrt((double)x);
+        const double err    = rel_error(x, approx);
 
         printf("%12.6g %14.9g %14.9g %+12.4e\n",
-               (double)x, (double)approx, exact, rel_error(x, approx));
+               (double)x, (double)approx, exact, err);
     }
 }
 
@@ -242,8 +248,8 @@ int main(void)
     }
 
     if (r.max_abs_rel > MAX_REL_ERR) {
-        fprintf(stderr, "FAIL: maximum error exceeds bound of %.1e\n",
-                MAX_REL_ERR);
+        fprintf(stderr, "FAIL: maximum error %.4e exceeds bound of %.1e\n",
+                r.max_abs_rel, MAX_REL_ERR);
         return EXIT_FAILURE;
     }
 
