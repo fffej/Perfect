@@ -208,10 +208,17 @@ def read_lines(paths: Iterable[str]) -> Iterator[str]:
             with open_input(path) as lines:
                 # Not "yield from", which could close a replacement standard input.
                 for line in lines:
+                    # Binary data, and UTF-16 without a byte order mark, can decode
+                    # as UTF-8 and would silently produce meaningless counts.
+                    if "\0" in line:
+                        raise ValueError(
+                            "it contains null characters, so it may be a binary "
+                            "or UTF-16 file"
+                        )
                     yield line
         except (OSError, ValueError) as e:
-            # ValueError covers decoding failures, and paths which open() rejects,
-            # such as those with a null.
+            # ValueError covers decoding failures, null characters, and paths which
+            # open() rejects.
             raise ReadError(
                 f"cannot read {describe_source(path)}: {describe_error(e)}"
             ) from e
@@ -432,6 +439,13 @@ def main(argv: Sequence[str] | None = None) -> None:
     try:
         run(argv)
     except KeyboardInterrupt:
+        # Ctrl-C may also have stopped the reader of a pipe. Flush now, so that
+        # any buffered output can't cause a second error during shutdown.
+        try:
+            if sys.stdout is not None:
+                sys.stdout.flush()
+        except (OSError, ValueError):
+            discard_output()
         sys.exit(130)  # the conventional status for Ctrl-C, without a traceback
 
 
