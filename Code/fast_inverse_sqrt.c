@@ -3,15 +3,16 @@
  *
  * Computes 1/sqrt(x) by reinterpreting the bits of a float as an integer to
  * get a rough initial guess, then refining it with one Newton-Raphson step.
- * The worst-case relative error is about 0.175%. main() verifies this by
+ * The worst-case relative error is about 0.175%. main() checks this by
  * testing every positive normal float (about 2^31 values, so expect a few
  * seconds of runtime).
  *
- * Requires C11, IEEE 754 binary32 floats (checked at compile time), and
- * linking with -lm.
+ * Requires C11 and IEEE 754 binary32 floats (checked at compile time).
+ * Link with -lm.
  */
 #include <float.h>
 #include <math.h>
+#include <stddef.h>
 #include <stdint.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -40,8 +41,8 @@ static float bits_to_float(uint32_t u)
 
 /*
  * Approximates 1/sqrt(x). Special cases: NaN and negative inputs give NaN,
- * zero gives +infinity, and infinity gives 0. Subnormal inputs are accepted,
- * but the error bound is only verified for normal floats.
+ * zero (including -0.0) gives +infinity, and +infinity gives 0. Subnormal
+ * inputs are accepted, but the error bound is only verified for normal floats.
  */
 static float Q_rsqrt(float x)
 {
@@ -59,6 +60,12 @@ static float Q_rsqrt(float x)
     return y * (1.5F - half * y * y);                    /* one Newton-Raphson step */
 }
 
+static double rel_error(float x, float approx)
+{
+    const double exact = 1.0 / sqrt((double)x);
+    return ((double)approx - exact) / exact;
+}
+
 int main(void)
 {
     static const float samples[] = {
@@ -70,37 +77,41 @@ int main(void)
     for (size_t k = 0; k < n; k++) {
         const float  x      = samples[k];
         const double exact  = 1.0 / sqrt((double)x);
-        const double approx = (double)Q_rsqrt(x);
+        const float  approx = Q_rsqrt(x);
 
         printf("%12.6g %14.8f %14.8f %+12.4e\n",
-               (double)x, approx, exact, (approx - exact) / exact);
+               (double)x, (double)approx, exact, rel_error(x, approx));
     }
 
     /*
      * Exhaustive sweep over all positive normal floats. Their bit patterns
-     * are contiguous from FLT_MIN (0x00800000) to FLT_MAX (0x7F7FFFFF), so
-     * iterating over the bits visits each one exactly once. Subnormals,
-     * infinity, and NaN are excluded.
+     * are contiguous from FLT_MIN to FLT_MAX, so iterating over the bits
+     * visits each one exactly once. Subnormals, infinity, and NaN are
+     * excluded.
      */
-    const uint32_t first = 0x00800000U;  /* FLT_MIN */
-    const uint32_t last  = 0x7F7FFFFFU;  /* FLT_MAX */
+    const uint32_t first = float_to_bits(FLT_MIN);
+    const uint32_t last  = float_to_bits(FLT_MAX);
 
-    double max_rel = 0.0;
-    float  worst_x = 0.0F;
+    double max_rel    = 0.0;
+    float  worst_x    = 0.0F;
+    float  worst_appr = 0.0F;
 
     for (uint32_t b = first; b <= last; b++) {
-        const float  x     = bits_to_float(b);
-        const double exact = 1.0 / sqrt((double)x);
-        const double rel   = fabs(((double)Q_rsqrt(x) - exact) / exact);
+        const float  x      = bits_to_float(b);
+        const float  approx = Q_rsqrt(x);
+        const double rel    = fabs(rel_error(x, approx));
 
         if (rel > max_rel) {
-            max_rel = rel;
-            worst_x = x;
+            max_rel    = rel;
+            worst_x    = x;
+            worst_appr = approx;
         }
     }
 
-    printf("\nmax relative error over all positive normal floats: %.4e (%.4f%%) at x = %.9g\n",
-           max_rel, max_rel * 100.0, (double)worst_x);
+    printf("\nmax relative error over all positive normal floats: %.4e (%.4f%%)\n",
+           max_rel, max_rel * 100.0);
+    printf("worst case: x = %.9g, Q_rsqrt(x) = %.9g, 1/sqrt(x) = %.9g\n",
+           (double)worst_x, (double)worst_appr, 1.0 / sqrt((double)worst_x));
 
     if (max_rel > MAX_REL_ERR) {
         fprintf(stderr, "FAIL: maximum error exceeds bound of %.1e\n", MAX_REL_ERR);
