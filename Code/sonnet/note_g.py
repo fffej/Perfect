@@ -11,8 +11,9 @@ follows the same mathematical method, but not the table step by step.
 
 By default the output uses Lovelace's numbering: her B1, B3, B5, ... are the
 numbers now usually called B2, B4, B6, ... Use --modern to label them the
-modern way. (In modern numbering, the odd-numbered values after B1 are all
-zero, and neither scheme lists them here.) Results are exact fractions.
+modern way. (The modern sequence also has B0 = 1, B1 = -1/2 or +1/2 depending
+on the convention, and B3, B5, B7, ..., which are all zero. This program
+prints none of these.) Results are exact fractions.
 
 Requires Python 3.8 or later. To print the first seven numbers, or to run the
 examples in the docstrings:
@@ -73,6 +74,8 @@ def note_g(how_many: int) -> list[Fraction]:
     True
     >>> any(modern[3::2])
     False
+
+    (The `math.comb` function used in this check needs Python 3.8.)
     """
     if how_many < 0:
         raise ValueError(f"how_many must be non-negative, not {how_many}")
