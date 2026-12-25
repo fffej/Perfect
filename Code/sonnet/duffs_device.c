@@ -36,15 +36,9 @@
 #  define FALLTHROUGH ((void)0)
 #endif
 
-enum {
-    /* Copy statements in duff_copy's loop. This is not a tuning knob: changing
-     * it also requires changing the case labels and copy statements. */
-    UNROLL = 8,
-    MAX_LEN = 5 * UNROLL,   /* every remainder, with one to five passes */
-    GUARD = UNROLL,         /* room to detect a whole pass of stray writes */
-    BUF_LEN = GUARD + MAX_LEN + GUARD,
-    SENTINEL = -1           /* does not occur in the source data */
-};
+/* Copy statements in duff_copy's loop. This is not a tuning knob: changing it
+ * also requires changing the case labels and copy statements. */
+enum { UNROLL = 8 };
 
 /* Copy `count` elements (not bytes) from `from` to `to`. Both regions must hold
  * at least `count` elements and must not overlap. If `count` is zero, neither
@@ -80,6 +74,14 @@ static void duff_copy(short *restrict to, const short *restrict from,
     }
 }
 
+/* Test dimensions, in elements. */
+enum {
+    MAX_LEN = 5 * UNROLL,   /* every remainder, with up to five passes */
+    GUARD = UNROLL,         /* room to detect a whole pass of stray writes */
+    BUF_LEN = GUARD + MAX_LEN + GUARD,
+    SENTINEL = -1           /* does not occur in the source data */
+};
+
 /* Copy `len` elements into the middle of a sentinel-filled buffer, then check
  * that they arrived and that the elements around them are untouched.
  * `len` must not exceed MAX_LEN. */
@@ -92,13 +94,13 @@ static bool check_length(size_t len)
     for (size_t i = 0; i < BUF_LEN; i++)
         actual[i] = expected[i] = SENTINEL;
 
-    /* An empty copy has no source data, so `from` stays null. */
-    short *from = NULL;
+    /* An empty copy has no source data, so `source` stays null. */
+    short *source = NULL;
     if (len > 0) {
         /* An exact-size allocation lets a sanitizer catch reads on either
          * side of the source. */
-        from = malloc(len * sizeof *from);
-        if (from == NULL) {
+        source = malloc(len * sizeof *source);
+        if (source == NULL) {
             fprintf(stderr, "FAIL: len=%zu: out of memory\n", len);
             return false;
         }
@@ -106,10 +108,10 @@ static bool check_length(size_t len)
 
     /* Distinct values expose misplaced or repeated elements. */
     for (size_t i = 0; i < len; i++)
-        from[i] = expected[GUARD + i] = (short)i;
+        source[i] = expected[GUARD + i] = (short)i;
 
-    duff_copy(actual + GUARD, from, len);
-    free(from);
+    duff_copy(actual + GUARD, source, len);
+    free(source);
 
     for (size_t i = 0; i < BUF_LEN; i++) {
         if (actual[i] != expected[i]) {
