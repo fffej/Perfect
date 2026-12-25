@@ -8,23 +8,23 @@ Could frame thy fearful symmetry?
 
 In what deeps, what starless skies,
 Smouldered first thy lantern eyes?
-Who on wings of smoke would dare
-Steal the fire that kindled there?
+Who on wings of smoke would rise,
+Cupping flame to such a size?
 
 And what shoulder, & what art,
 Could twist the sinews of thy heart?
-And when first it thundered red,
-Did its maker thrill, or dread?
+And when that heart first thundered red,
+Did thy maker thrill, or dread?
 
 What the hammer? what the chain?
 In what furnace seethed thy brain?
 What the anvil? what the tong
-Held thy terrors, white with song?
+Clenched its terrors, white and strong?
 
 When the stars threw down their spears
-And water'd heaven with their tears,
-Did he smile, his labour done?
-Were the Lamb and Tyger one?
+And salted heaven with their tears,
+Did he smile, or turn his face?
+Could one forge make wrath and grace?
 
 Tyger Tyger, burning bright,
 In the forests of the night:
