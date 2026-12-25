@@ -46,13 +46,13 @@ for ((i = 1; i <= max; i++)); do
   fi
 
   if cmp -s "$empty/next" "$file"; then
-    commit "make it better #$i: no change (fixed point)"
+    commit "make it better #$i (${file##*/}): no change (fixed point)"
     echo "fixed point at iteration $i"
     exit 0
   fi
 
   cp "$empty/next" "$file"
-  commit "make it better #$i"
+  commit "make it better #$i (${file##*/})"
   echo "iteration $i: $(wc -c <"$file") bytes"
 done
 echo "no fixed point after $max iterations"
