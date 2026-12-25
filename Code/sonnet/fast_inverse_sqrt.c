@@ -368,6 +368,10 @@ static void print_usage(const char *program)
            "(%s to %s),\n"
            "and A must not exceed B.\n",
            format_float(FLT_MIN, min_text), format_float(FLT_MAX, max_text));
+    printf("Examples:\n"
+           "  %s 2 10 0x1p-4\n"
+           "  %s --range 1 2\n",
+           program, program);
     puts("Variants compared:");
     for (size_t v = 0; v < ARRAY_LEN(variants); v++) {
         printf("  %-8s  %s\n", variants[v].name, variants[v].description);
@@ -394,9 +398,10 @@ static bool is_option(const char *arg, const char *short_name,
 static bool print_given_samples(int count, char **texts)
 {
     bool all_valid = true;
-    float x = 0.0F;
 
     for (int i = 0; i < count; i++) {
+        float x;
+
         /* Read first, so that every bad argument is reported. */
         all_valid = read_input(texts[i], &x) && all_valid;
     }
@@ -406,9 +411,8 @@ static bool print_given_samples(int count, char **texts)
 
     print_sample_header();
     for (int i = 0; i < count; i++) {
-        if (read_input(texts[i], &x)) {
-            print_sample(x);
-        }
+        /* Already validated above, so plain conversion is enough. */
+        print_sample(strtof(texts[i], NULL));
     }
 
     return true;
