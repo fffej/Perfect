@@ -6,7 +6,7 @@ In the forests of the night;
 What immortal hand or eye
 Could frame thy fearful symmetry?
 
-Under what root, what drownèd stone,
+Under what root, what sunless stone,
 Lay banked thine eyes before they shone?
 Who reached bare-armed into the black
 And bore them, spitting, blistering, back?
@@ -14,7 +14,7 @@ And bore them, spitting, blistering, back?
 Who bent those ribs to cage their heat?
 Who strung the hocks and hushed the feet?
 And when thy heart began to drum,
-Whose hammer faltered, and hung dumb?
+Whose hammer faltered, and fell dumb?
 
 Who honed the hooks, and sheathed them deep
 In paws that knead the moss in sleep?
