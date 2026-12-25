@@ -44,7 +44,6 @@ The lone and level sands stretch far away.”
 | 6 | *Tell* | show, make clear |
 | 6 | *read* | understood (past tense, said “red”) |
 | 7 | *yet* | still |
-| 7 | *survive* | continue to exist; also *outlive* |
 | 7 | *stamped* | pressed or carved into |
 | 8 | *mocked* | imitated or copied; also ridiculed |
 | 8 | *fed* | nourished |
@@ -116,7 +115,7 @@ The king addresses the “Mighty” directly, yet others now decide how he is he
 The grammar here is famously knotted. Take it one step at a time:
 
 1. What is doing the telling? (Look back to line 5 and earlier.)
-2. What *survives* what? (Try reading *survive* as “outlive”.)
+2. What *survives* what? (*Survive* can mean “outlive”.)
 3. Whose are the “hand” and the “heart”?
 
 <details>
