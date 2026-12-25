@@ -8,6 +8,10 @@ designed but never finished, could compute one of them from the earlier ones.
 This program uses the same mathematical method, without following her table
 step by step, and prints the results as exact fractions.
 
+Lovelace's B1, B3, B5, ... are the numbers now usually called B2, B4, B6, ...
+This program uses her labels unless you ask for --modern ones. Her table
+computes B7, the fourth number in the sequence.
+
 Usage (requires Python 3.8 or later, and only the standard library):
 
     python3 <this file>               # print the first four numbers
@@ -16,10 +20,6 @@ Usage (requires Python 3.8 or later, and only the standard library):
     python3 <this file> --working     # show how each one is found
     python3 <this file> --help        # list the options, with examples
     python3 -m doctest -v <this file> # check the examples in the docstrings
-
-Lovelace's B1, B3, B5, ... are the numbers now usually called B2, B4, B6, ...
-This program uses her labels unless you ask for --modern ones. Her table
-computes B7, the fourth number printed here.
 
 Running the program with no arguments does the same as this:
 
@@ -262,7 +262,9 @@ def _print_working(labels: Sequence[str], values: Sequence[Fraction]) -> None:
     steps = [_equation(labels)]
     if earlier:
         # The known terms and the new number add up to zero.
-        steps += [_equation(labels, earlier), f"0 = {-value} + {labels[-1]}"]
+        known_total = -value
+        steps.append(_equation(labels, earlier))
+        steps.append(f"0 = {known_total} + {labels[-1]}")
     for step in steps:
         print(f"    {step}")
 
