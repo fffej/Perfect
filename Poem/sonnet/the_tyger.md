@@ -17,13 +17,13 @@ And when thy heart began to drum,
 What hammer, hearing it, fell dumb?
 
 Who worked the bellows, long and low,
-Till all thy skull was one red glow?
+And whet thy teeth on moons of snow?
 Who drew thee, hissing, from the stream,
-Barred with shadow, plumed with steam?
+Barred with shadow, cloaked in steam?
 
 When the stars threw down their spears
 And salted all the dark with tears,
-Did he who curled the lamb's soft fleece
+Did he who knelt to fold the fleece
 Watch thee wake, and whisper *peace*?
 
 Tyger Tyger, burning bright,
