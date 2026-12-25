@@ -2,15 +2,15 @@
 
 Note G is one of the notes appended to Lovelace's translation of Luigi
 Menabrea's memoir on Charles Babbage's Analytical Engine. It gives a program
-for computing Bernoulli numbers, using subscripts shifted relative to the
-modern convention: Note G's B_1, B_2, B_3, ... are the modern B_2, B_4, B_6, ...
+for computing Bernoulli numbers under a subscript convention shifted from the
+modern one: Note G's B_k is the modern B_{2k}. So Ada's B_1 is the modern B_2,
+Ada's B_2 is the modern B_4, and so on.
 
-Note G uses the sign convention B_1 = -1/2. Under that convention every
-odd-indexed modern value B_m with m >= 3 is zero, so those values are never
-computed.
+This module uses the convention B_1 = -1/2. Under it, every odd-indexed modern
+value B_m with m >= 3 is zero, so those values are skipped rather than computed.
 
-All arithmetic uses exact rational numbers (fractions.Fraction), so the
-results have no floating-point error.
+All arithmetic uses exact rational numbers (fractions.Fraction), so results
+have no floating-point error.
 
 Usage:
     python note_g.py [N]
@@ -54,8 +54,8 @@ _ONE: Final = Fraction(1)
 def _is_known_zero(m: int) -> bool:
     """Return True if the modern B_m is known to be zero.
 
-    Every odd index m >= 3 has B_m = 0. B_1 is not zero: under the sign
-    convention used here it is -1/2, so it is computed like any other value.
+    Every odd index m >= 3 has B_m = 0. B_1 is not zero: under the convention
+    used here it is -1/2, so it is computed like any other value.
 
     >>> [_is_known_zero(m) for m in range(8)]
     [False, False, False, True, False, True, False, True]
@@ -193,6 +193,8 @@ def _format_decimal(value: Fraction, digits: int = DEFAULT_DIGITS) -> str:
     '-0.1'
     >>> _format_decimal(Fraction(1, 2000), 3)
     '0.001'
+    >>> _format_decimal(Fraction(9999995, 10**7))
+    '1.000000'
     >>> _format_decimal(Fraction(-1, 10**9))
     '0.000000'
     >>> _format_decimal(Fraction(1, 6), 0)
@@ -204,14 +206,16 @@ def _format_decimal(value: Fraction, digits: int = DEFAULT_DIGITS) -> str:
         raise ValueError("digits must be at least 1")
 
     scale = 10**digits
+    magnitude = abs(value)
 
-    # Computes floor(|value| * scale + 1/2) exactly, using integers only.
-    # Doubling the numerator and denominator keeps the 1/2 in integer form.
-    scaled = abs(value.numerator) * scale
-    rounded = (2 * scaled + value.denominator) // (2 * value.denominator)
+    # floor(|value| * scale + 1/2), computed exactly in integers. Doubling
+    # the numerator and denominator keeps the 1/2 in integer form.
+    rounded = (
+        2 * magnitude.numerator * scale + magnitude.denominator
+    ) // (2 * magnitude.denominator)
 
     int_part, frac_part = divmod(rounded, scale)
-    sign = "-" if value < 0 and rounded != 0 else ""
+    sign = "-" if value < 0 and rounded else ""
     return f"{sign}{int_part}.{frac_part:0{digits}d}"
 
 
@@ -233,8 +237,10 @@ def format_row(k: int, value: Fraction) -> str:
     if k < 1:
         raise ValueError("k must be at least 1")
 
+    ada_index = 2 * k - 1
+    standard_index = 2 * k
     return (
-        f"Ada B_{2 * k - 1} = standard B_{2 * k} = {value}"
+        f"Ada B_{ada_index} = standard B_{standard_index} = {value}"
         f"  (~{_format_decimal(value)})"
     )
 
@@ -280,6 +286,27 @@ def non_negative_int(text: str) -> int:
     return value
 
 
+def _build_parser() -> argparse.ArgumentParser:
+    """Return the command-line parser for this script.
+
+    >>> _build_parser().parse_args([]).n
+    4
+    """
+    parser = argparse.ArgumentParser(
+        prog="note_g.py",
+        description="Print the Bernoulli numbers from Ada Lovelace's Note G.",
+    )
+    parser.add_argument(
+        "n",
+        nargs="?",
+        type=non_negative_int,
+        default=DEFAULT_COUNT,
+        metavar="N",
+        help="how many values to print (default: %(default)s)",
+    )
+    return parser
+
+
 def main(argv: Sequence[str] | None = None) -> None:
     """Print Note G values with Ada's subscript and the modern subscript.
 
@@ -294,21 +321,9 @@ def main(argv: Sequence[str] | None = None) -> None:
     Ada B_3 = standard B_4 = -1/30  (~-0.033333)
     Ada B_5 = standard B_6 = 1/42  (~0.023810)
     Ada B_7 = standard B_8 = -1/30  (~-0.033333)
-    >>> main(["0"])
+    >>> main(["0"])  # prints nothing
     """
-    parser = argparse.ArgumentParser(
-        prog="note_g.py",
-        description="Print the Bernoulli numbers from Ada Lovelace's Note G.",
-    )
-    parser.add_argument(
-        "n",
-        nargs="?",
-        type=non_negative_int,
-        default=DEFAULT_COUNT,
-        metavar="N",
-        help="how many values to print (default: %(default)s)",
-    )
-    args = parser.parse_args(argv)
+    args = _build_parser().parse_args(argv)
 
     for line in format_rows(note_g(args.n)):
         print(line)
