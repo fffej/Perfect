@@ -21,11 +21,11 @@ The lone and level sands stretch far away.”
 
 ## In brief
 
-A traveller describes a shattered statue in an empty desert. The inscription on its pedestal tells the mighty to look on the king’s works and despair, but no works are left to see. A monument built to display power now displays its loss.
+A traveller describes a broken statue in an empty desert. Its inscription tells the mighty to look on the king’s works and despair, but there are no works left to see. A monument built to display power now displays its loss.
 
 ## How the poem moves
 
-The poem works like a camera: it closes in on the ruined face and its inscription, then suddenly pulls back.
+The poem works like a camera: it closes in on the ruined face and the inscription, then suddenly pulls back.
 
 | Lines | Focus | What happens |
 |---|---|---|
@@ -50,20 +50,30 @@ The poem works like a camera: it closes in on the ruined face and its inscriptio
 | 10 | *Ozymandias* | a Greek name for the pharaoh Ramesses II, derived from part of his throne name |
 | 11 | *ye Mighty* | other powerful people, especially rulers |
 | 12 | *Nothing beside* | nothing else |
-| 13 | *colossal* | gigantic |
-| 13 | *Wreck* | ruin |
 
 ## Three close readings
 
-**Untangling lines 6–8.** The grammar is famously knotted. In plain order: *the sculptor read those passions well; stamped on lifeless stone, they have outlived both the hand that mocked them and the heart that fed them.* The hand is usually taken to be the sculptor’s and the heart the king’s. Both men are gone, but the sneer remains. “Mocked” matters here: in faithfully copying his ruler, the sculptor may also have been exposing him.
+### Untangling lines 6–8
 
-**The irony of line 11.** The king meant that rivals should despair of ever equalling his works. Amid the ruins, the words suggest a different reason for despair: the rivals’ own works will fare no better. The inscription has not changed, but its surroundings have transformed its meaning.
+The grammar is famously knotted. In plain order:
 
-**The last three lines.** The barest statement in the poem, “Nothing beside remains,” follows immediately after the grandest. Neither the speaker nor the traveller states a moral. The eye simply moves outward, past the “colossal Wreck”, to sand that seems to have no end.
+> The sculptor read those passions well. Stamped on lifeless stone, they have outlived both the hand that mocked them and the heart that fed them.
+
+The hand is usually taken to be the sculptor’s and the heart the king’s. Both men are gone, but the sneer remains. “Mocked” matters here: in faithfully copying his ruler, the sculptor may also have been exposing him.
+
+### The irony of line 11
+
+The king meant that rivals should despair of ever equalling his works. Amid the ruins, the words suggest a different reason for despair: the rivals’ own works will fare no better. The inscription has not changed, but its surroundings have transformed its meaning.
+
+### The last three lines
+
+The barest statement in the poem, “Nothing beside remains,” follows immediately after the grandest. Neither the speaker nor the traveller states a moral. The eye simply moves outward, past the “colossal Wreck”, to sand that seems to have no end.
 
 ## Form and sound
 
-**A restless sonnet.** The poem has fourteen lines, mainly in iambic pentameter (five beats to a line, in an unstressed–stressed pattern). Its interlocking rhyme scheme, *ABABACDCEDEFEF*, follows neither the Italian nor the English pattern but recalls both:
+### A restless sonnet
+
+The poem has fourteen lines, mainly in iambic pentameter (five beats to a line, in an unstressed–stressed pattern). Its interlocking rhyme scheme, *ABABACDCEDEFEF*, follows neither the Italian nor the English pattern but recalls both:
 
 - As in many Italian sonnets, there is a turn (or *volta*) at line 9, here from the face to the inscription.
 - The alternating rhymes suggest the English form, though there is no closing couplet.
@@ -71,9 +81,16 @@ The poem works like a camera: it closes in on the ruined face and its inscriptio
 
 Some rhymes are only approximate, such as *stone* / *frown* and *appear* / *despair*.
 
-**Voices within voices.** The speaker reports the words of a traveller, who in turn quotes the inscription. Even our picture of the king’s face comes by way of the sculptor. The once-mighty ruler reaches us only at several removes.
+### Voices within voices
 
-**Sound and rhythm.** Several lines disturb the expected beat by opening on a stressed syllable: “**Stand** in the desert,” “**Look** on my Works,” “**Noth**ing beside remains.” The hard *c* sounds of “cold command” give the king’s expression a harsh edge. The short sentence “Nothing beside remains” punctures his boast and stops in the middle of line 12, creating a strong pause (a *caesura*). The next sentence then flows across the line endings to the close (*enjambment*), where the alliteration of “boundless and bare” and “lone and level” draws out an unbroken expanse.
+The speaker reports the words of a traveller, who in turn quotes the inscription. Even our picture of the king’s face comes by way of the sculptor. The once-mighty ruler reaches us only at several removes.
+
+### Sound and rhythm
+
+- **Stressed openings:** several lines disturb the expected beat by starting on a stressed syllable: “**Stand** in the desert,” “**Look** on my Works,” “**Noth**ing beside remains.”
+- **Harsh consonants:** the hard *c* sounds of “cold command” give the king’s expression a cutting edge.
+- **A sudden stop:** “Nothing beside remains” punctures the boast and ends in the middle of line 12, creating a strong pause (a *caesura*).
+- **A long release:** the next sentence flows across the line endings to the close (*enjambment*), while the alliteration of “boundless and bare” and “lone and level” draws out an unbroken expanse.
 
 ## Themes
 
@@ -110,7 +127,15 @@ Smith’s sonnet appeared in *The Examiner* on 1 February 1818:
 > What powerful but unrecorded race\
 > Once dwelt in that annihilated place.
 
-Smith takes us straight to the ruin, while Shelley places a traveller between us and the statue. Smith’s last six lines then imagine London reduced to wilderness, turning the warning directly on his own readers. Shelley leaves us to make that connection ourselves.
+### Two answers to one subject
+
+| | Shelley | Smith |
+|---|---|---|
+| **Who describes the ruin** | A traveller, quoted by the speaker | The poet directly |
+| **What survives** | Legs, a shattered face and a pedestal | A single leg |
+| **Attention to the sculptor** | Central to lines 6–8 | None |
+| **Where it ends** | In the desert | In a future wilderness where London stood |
+| **The warning to readers** | Implied | Made explicit through London’s imagined fall |
 
 ## Questions for discussion
 
