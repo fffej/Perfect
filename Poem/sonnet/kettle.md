@@ -21,6 +21,6 @@ still clicked, with long and longer stops.
 
 I set yours down beside your chair.
 *Wait,* you would say, and catch my sleeve,
-and blow, and eye me through the steam.
-It's cold. A skin has dulled the gleam.
+and blow, and watch me through the steam.
+It's cold. It wears a skin. No steam.
 I'm waiting. Look. I didn't leave.
