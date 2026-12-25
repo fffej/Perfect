@@ -4,11 +4,13 @@
 This program prints Bernoulli numbers as exact fractions. Note G includes a
 table showing how Charles Babbage's proposed machine could compute one of
 these numbers from the earlier ones. The program follows the same
-mathematical method, but not the table step by step.
+mathematical method, but not the table step by step: each number is found
+from an equation involving the numbers before it. Use --working to see those
+equations.
 
 Bernoulli numbers appear throughout mathematics, for example in formulas for
-sums of powers. The fourth powers of 1 to n can be added one at a time, or
-with a short formula:
+sums of powers. The fourth powers of the whole numbers from 1 to n can be
+added one at a time, or with a short formula:
 
     n**5/5 + n**4/2 + n**3/3 + B3*n
 
@@ -213,7 +215,8 @@ def _print_working(labels: Sequence[str], earlier: Sequence[Fraction]) -> None:
     """Show the steps that lead to the last number in `labels`.
 
     Show the equation with names. If there are any `earlier` values, then
-    show it with those filled in, and again with the known terms added up.
+    show it again with those filled in, and once more with the known terms
+    added up.
 
     >>> _print_working(["B1"], [])
         0 = -1/6 + B1
@@ -233,6 +236,8 @@ def _print_working(labels: Sequence[str], earlier: Sequence[Fraction]) -> None:
 def _non_negative_int(text: str) -> int:
     """Parse a command-line argument as an integer that is zero or more.
 
+    >>> _non_negative_int("7")
+    7
     >>> _non_negative_int("-1")
     Traceback (most recent call last):
         ...
@@ -341,6 +346,9 @@ def main(argv: Sequence[str] | None = None) -> None:
         0 = -3/10 + 2*(1/6) + B4
         0 = 1/30 + B4
     B4 = -1/30
+
+    Asking for no numbers prints nothing:
+
     >>> main(["0"])
 
     The equals signs line up when the labels differ in length:
