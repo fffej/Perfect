@@ -5,6 +5,7 @@ The output uses Lovelace's numbering: her B1, B3, B5, ... are the numbers
 now usually called B2, B4, B6, ... Results are exact fractions.
 """
 
+# Requires Python 3.8 or later.
 # To run the examples in the docstrings: python3 -m doctest -v <this file>
 
 from __future__ import annotations
@@ -23,6 +24,8 @@ _DEFAULT_COUNT = 4
 
 def note_g(how_many: int) -> list[Fraction]:
     """Return the first `how_many` Bernoulli numbers in Lovelace's numbering.
+
+    Raise ValueError if `how_many` is negative.
 
     >>> [str(b) for b in note_g(7)]
     ['1/6', '-1/30', '1/42', '-1/30', '5/66', '-691/2730', '7/6']
@@ -75,7 +78,7 @@ def _bernoulli_numbers() -> Iterator[Fraction]:
         # used here is the correct one.
         a0 = Fraction(-(2 * n - 1), 2 * (2 * n + 1))
 
-        # There are n-1 coefficients, one for each earlier number.
+        # There are n-1 earlier numbers, each paired with its coefficient.
         known_terms = (a * b for a, b in zip(_coefficients(n), earlier))
 
         # B(2n-1) has a coefficient of 1, so it is what balances the sum.
