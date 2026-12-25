@@ -149,9 +149,9 @@ def _bernoulli_numbers() -> Iterator[Fraction]:
     B7 = -1/30. The last is the calculation set out in Lovelace's table.
 
     As published, operation 4 of the table divides the wrong way round,
-    giving (2n+1)/(2n-1) instead of (2n-1)/(2n+1). This is often called
-    the first published computer bug. It is corrected here. Left in place,
-    it would turn A0 into -9/14 and spoil the result for B7:
+    giving (2n+1)/(2n-1) instead of (2n-1)/(2n+1). This error is often
+    called the first published computer bug. It is corrected here. Left in
+    place, it would turn A0 into -9/14 and spoil the result for B7:
 
     >>> b1, b3, b5 = note_g(3)
     >>> known_terms = 4 * b1 + 14 * b3 + Fraction(28, 3) * b5
@@ -338,11 +338,11 @@ def _build_parser() -> argparse.ArgumentParser:
         description=_DESCRIPTION,
         epilog=(
             "examples:\n"
-            f"  %(prog)s             print B1 through B{default_last}\n"
-            "  %(prog)s 7           print B1 through B13\n"
-            "  %(prog)s --modern 7  print the same values as B2 through B14\n"
-            "  %(prog)s --working   also show how each one is found\n"
-            "  %(prog)s -mw 2       show the working with modern labels\n"
+            f"  %(prog)s              print B1 through B{default_last}\n"
+            "  %(prog)s 7            print B1 through B13\n"
+            "  %(prog)s --modern 7   print the same values as B2 through B14\n"
+            "  %(prog)s --working 3  show how the first three are found\n"
+            "  %(prog)s -mw 2        show the working with modern labels\n"
             "\n"
             "Each number takes more work than the one before. Press Ctrl-C\n"
             "to stop a long run."
@@ -368,10 +368,7 @@ def _build_parser() -> argparse.ArgumentParser:
         "-w",
         "--working",
         action="store_true",
-        help=(
-            "before each result, show its equation: first with names, then "
-            "with any earlier values filled in, multiplied out and added up"
-        ),
+        help="show the steps of the calculation before each result",
     )
     return parser
 
