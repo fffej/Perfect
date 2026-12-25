@@ -24,7 +24,7 @@
  *          The program reports the error for the chosen constant and exits
  *          with failure if the error exceeds MAX_REL_ERR.
  */
-#include <assert.h>
+#include <assert.h>   /* provides the static_assert macro in C11 */
 #include <float.h>
 #include <inttypes.h>
 #include <math.h>
@@ -101,9 +101,11 @@ static float Q_rsqrt(float x)
     if (isinf(x))
         return 0.0F;
 
-    const float half = 0.5F * x;
-    const float y    = bits_to_float(magic - (float_to_bits(x) >> 1));
+    const float    half = 0.5F * x;
+    const uint32_t i    = magic - (float_to_bits(x) >> 1);
+    const float    y    = bits_to_float(i);
 
+    /* One Newton-Raphson step. */
     return y * (1.5F - half * y * y);
 }
 
@@ -164,10 +166,10 @@ static void print_samples(void)
 }
 
 typedef struct {
-    uint32_t worst_bits;   /* bit pattern of the finite input with the largest error */
-    double   worst_rel;    /* signed relative error at worst_bits                    */
-    double   max_abs_rel;  /* |worst_rel|                                            */
-    uint64_t nonfinite;    /* number of inputs whose error was NaN or infinite       */
+    uint32_t worst_bits;   /* bit pattern of the finite input with the largest |error| */
+    double   worst_rel;    /* signed relative error at worst_bits                      */
+    double   max_abs_rel;  /* |worst_rel|                                              */
+    uint64_t nonfinite;    /* number of inputs whose error was NaN or infinite         */
 } SweepResult;
 
 /*
@@ -182,9 +184,9 @@ static SweepResult sweep(void)
     fputs("sweeping", stderr);
 
     for (uint64_t i = 0; i < NORMAL_COUNT; i++) {
-        const uint32_t b   = FIRST_NORMAL_BITS + (uint32_t)i;
-        const float    x   = bits_to_float(b);
-        const double   rel = rel_error(x, Q_rsqrt(x));
+        const uint32_t bits = FIRST_NORMAL_BITS + (uint32_t)i;
+        const float    x    = bits_to_float(bits);
+        const double   rel  = rel_error(x, Q_rsqrt(x));
 
         /*
          * A NaN or infinite error never compares greater than the current
@@ -195,7 +197,7 @@ static SweepResult sweep(void)
         } else if (fabs(rel) > r.max_abs_rel) {
             r.max_abs_rel = fabs(rel);
             r.worst_rel   = rel;
-            r.worst_bits  = b;
+            r.worst_bits  = bits;
         }
 
         if ((i & PROGRESS_MASK) == 0)
