@@ -114,6 +114,9 @@ class ReadError(Exception):
     """An input could not be read or decoded."""
 
 
+# Text processing
+
+
 def is_mark(char: str) -> bool:
     """Check whether a character is a combining mark, such as an accent or vowel sign."""
     return unicodedata.category(char).startswith("M")
@@ -168,7 +171,37 @@ def word_length(word: str) -> int:
     """Count the characters in a word, not counting combining marks or joiners."""
     if word.isascii():
         return len(word)
-    return sum(c not in JOINERS and not is_mark(c) for c in word)
+    return sum(char not in JOINERS and not is_mark(char) for char in word)
+
+
+def rank(item: tuple[str, int]) -> tuple[int, str]:
+    """Order by descending count, then by word in code point order."""
+    word, count = item
+    return -count, word
+
+
+def most_common(
+    counts: Mapping[str, int],
+    limit: int | None,
+    *,
+    min_length: int = 1,
+    ignored: Collection[str] = (),
+) -> list[tuple[str, int]]:
+    """Return the most frequent eligible words, or all of them if limit is None."""
+    excluded = frozenset(ignored)
+    eligible = (
+        (word, count)
+        for word, count in counts.items()
+        # Every word has at least one character, so only measure for longer minimums.
+        if word not in excluded
+        and (min_length <= 1 or word_length(word) >= min_length)
+    )
+    if limit is None:
+        return sorted(eligible, key=rank)
+    return heapq.nsmallest(limit, eligible, key=rank)
+
+
+# Input
 
 
 def show_stdin_hint() -> None:
@@ -213,6 +246,13 @@ def open_input(path: str) -> Iterator[TextIO]:
         stdin.detach()  # leave sys.stdin open
 
 
+def split_point(chunk: str) -> int:
+    """Find where a chunk can be cut without splitting a word, or 0 if nowhere."""
+    if chunk.endswith("\n"):
+        return len(chunk)
+    return max(map(chunk.rfind, SEPARATORS)) + 1
+
+
 def read_pieces(stream: TextIO) -> Iterator[str]:
     """Yield the text of a stream in pieces which don't split any words."""
     pending: list[str] = []
@@ -225,14 +265,9 @@ def read_pieces(stream: TextIO) -> Iterator[str]:
                 "it contains null characters, so it may be a binary or UTF-16 file"
             )
 
-        # A long line arrives in several chunks. Split it only after a separator,
-        # and hold back the rest, which may be the start of a word.
-        if chunk.endswith("\n"):
-            end = len(chunk)
-        else:
-            end = max(map(chunk.rfind, SEPARATORS)) + 1
-
-        if end:
+        # A long line arrives in several chunks. Hold back whatever follows the
+        # last separator, which may be the start of a word.
+        if end := split_point(chunk):
             pending.append(chunk[:end])
             yield "".join(pending)
             pending = [chunk[end:]]
@@ -253,18 +288,18 @@ def describe_source(path: str) -> str:
 
 def describe_error(error: Exception) -> str:
     """Explain an error briefly, without the error number or file name."""
-    if isinstance(error, UnicodeDecodeError):
-        # Some tools write UTF-16 or UTF-32, usually starting with a byte order mark.
-        # Decoding such a file fails within its first three bytes.
-        if error.start <= 2:
-            for mark, encoding in UNSUPPORTED_MARKS:
-                if error.object.startswith(mark):
-                    return (
-                        f"it looks like {encoding} text; save it as UTF-8 and try again"
-                    )
-        # The codec's byte position is relative to an internal buffer, so omit it.
-        return "not valid UTF-8 text"
-    return getattr(error, "strerror", None) or str(error)
+    if not isinstance(error, UnicodeDecodeError):
+        return getattr(error, "strerror", None) or str(error)
+
+    # Some tools write UTF-16 or UTF-32, usually starting with a byte order mark.
+    # Decoding such a file fails within its first three bytes.
+    if error.start <= 2:
+        for mark, encoding in UNSUPPORTED_MARKS:
+            if error.object.startswith(mark):
+                return f"it looks like {encoding} text; save it as UTF-8 and try again"
+
+    # The codec's byte position is relative to an internal buffer, so omit it.
+    return "not valid UTF-8 text"
 
 
 def read_inputs(paths: Iterable[str]) -> Iterator[str]:
@@ -273,39 +308,15 @@ def read_inputs(paths: Iterable[str]) -> Iterator[str]:
         try:
             with open_input(path) as stream:
                 yield from read_pieces(stream)
-        except (OSError, ValueError) as e:
+        except (OSError, ValueError) as error:
             # ValueError covers decoding failures, null characters, and paths which
             # open() rejects.
             raise ReadError(
-                f"cannot read {describe_source(path)}: {describe_error(e)}"
-            ) from e
+                f"cannot read {describe_source(path)}: {describe_error(error)}"
+            ) from error
 
 
-def rank(item: tuple[str, int]) -> tuple[int, str]:
-    """Order by descending count, then by word in code point order."""
-    word, count = item
-    return -count, word
-
-
-def most_common(
-    counts: Mapping[str, int],
-    limit: int | None,
-    *,
-    min_length: int = 1,
-    ignored: Collection[str] = (),
-) -> list[tuple[str, int]]:
-    """Return the most frequent eligible words, or all of them if limit is None."""
-    excluded = frozenset(ignored)
-    eligible = (
-        (word, count)
-        for word, count in counts.items()
-        # Every word has at least one character, so only measure for longer minimums.
-        if word not in excluded
-        and (min_length <= 1 or word_length(word) >= min_length)
-    )
-    if limit is None:
-        return sorted(eligible, key=rank)
-    return heapq.nsmallest(limit, eligible, key=rank)
+# Output
 
 
 def write_counts(items: Iterable[tuple[str, int]], stream: TextIO | None) -> None:
@@ -354,12 +365,15 @@ def handle_output_errors(parser: argparse.ArgumentParser) -> Iterator[None]:
     """Deal with failures to write to standard output."""
     try:
         yield
-    except (OSError, ValueError) as e:
+    except (OSError, ValueError) as error:
         discard_output()
         # If the reader (e.g. "head") stopped early, discard the rest quietly.
         # Otherwise the disk may be full, or the stream may have been closed.
-        if not is_closed_pipe(e):
-            fail(parser, f"cannot write output: {describe_error(e)}")
+        if not is_closed_pipe(error):
+            fail(parser, f"cannot write output: {describe_error(error)}")
+
+
+# Command line
 
 
 def positive_int(value: str) -> int:
@@ -467,7 +481,7 @@ def parse_arguments(
     # Intermixed parsing allows options between paths, as in "a.txt -n 5 b.txt".
     # Some Python versions leave the paths out of the help text that way, so parse
     # normally for help.
-    wants_help = any(HELP_OPTION.match(argument) for argument in before)
+    wants_help = any(map(HELP_OPTION.match, before))
     parse = parser.parse_args if wants_help else parser.parse_intermixed_args
     try:
         args = parse(before)
@@ -494,10 +508,11 @@ def run(argv: Sequence[str] | None) -> None:
 
     try:
         # Read the stop words first, to report any problem before the slower counting.
-        ignored = set(iter_words(read_inputs(args.stop_words))).union(args.ignore)
+        ignored = set(args.ignore)
+        ignored.update(iter_words(read_inputs(args.stop_words)))
         counts = count_words(read_inputs(args.paths))
-    except ReadError as e:
-        fail(parser, str(e))
+    except ReadError as error:
+        fail(parser, str(error))
 
     results = most_common(
         counts, args.top, min_length=args.min_length, ignored=ignored
