@@ -1,8 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="800" height="560" viewBox="0 0 400 280" role="img" aria-labelledby="print-title print-desc">
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="600" viewBox="-10 -10 420 300" role="img" aria-labelledby="print-title print-desc">
   <title id="print-title">The Great Wave off Kanagawa, after Hokusai</title>
-  <desc id="print-desc">A towering wave with flickering claws of foam curls over three rowing boats, flinging spray as it breaks into churning surf at its foot, with snow-capped Mount Fuji small in the distance, one flank in shadow and its reflection broken on a band of open sea where two tiny sails pass, against a dark sky where the last stars fade and a red sun lifts out of the haze, fanning faint rays across the sky and laying a broken path of light on the water, beneath banks of pale cloud and drifting mist, while a small flight of plovers crosses the sky.</desc>
+  <desc id="print-desc">A towering wave with flickering claws of foam curls over three rowing boats, dripping into its own hollow and flinging spray as it breaks into churning surf at its foot, with snow-capped Mount Fuji small in the distance, one flank in shadow and its reflection broken on a band of open sea where two tiny sails pass, against a dark sky where the last stars fade and a red sun lifts out of the haze, fanning faint rays across the sky, warming the crest and the gunwales and laying a broken path of light on the water, beneath banks of pale cloud and drifting mist, while a small flight of plovers crosses the sky. The picture is mounted on a margin of old paper.</desc>
   <style>
-    /* A slow swell: the great wave gathers and its claws reach and flicker, spray bursts from the lip at the height of each surge, the boats pitch and row, the sun lifts and its rays breathe, the stars twinkle, the clouds, mist and plovers slide */
+    /* A slow swell: the great wave gathers and its claws reach and flicker, water drips from the curl, spray bursts from the lip at the height of each surge, the boats pitch and row, the sun lifts and its rays breathe, the stars twinkle, the clouds, mist and plovers slide */
     @media (prefers-reduced-motion: no-preference) {
       .surge { animation: surge 6s ease-in-out -1s infinite; transform-origin: 0px 280px; }
       .grasp { animation: grasp 6s ease-in-out -0.4s infinite; transform-origin: 140px 90px; }
@@ -17,6 +17,8 @@
       .drift-late { animation-delay: -3.5s; }
       .fall { animation: fall 9s linear infinite; }
       .fall-late { animation-delay: -4.5s; }
+      .drip { animation: drip 3s ease-in infinite; }
+      .drip-late { animation-delay: -1.5s; }
       .burst { animation: burst 6s ease-out -1s infinite; }
       .burst-late { animation-delay: -0.65s; }
       .sail { animation: sail 24s ease-in-out infinite; }
@@ -53,6 +55,11 @@
       0% { transform: translate(-3px, -7px); opacity: 0; }
       20%, 70% { opacity: 1; }
       100% { transform: translate(8px, 22px); opacity: 0; }
+    }
+    @keyframes drip {
+      0% { transform: translate(0, -3px); opacity: 0; }
+      20%, 70% { opacity: 1; }
+      100% { transform: translate(0, 24px); opacity: 0; }
     }
     @keyframes burst {
       0%, 34% { transform: translate(-9px, 1px); opacity: 0; }
@@ -297,11 +304,17 @@
       <path d="M-7,1.5 C-3,-4 5,-5 8,0 C9.5,3 8,6 6,7 C7,3 5,0 2,0 C-1,-0.5 -4,0 -7,1.5 Z" fill="#f9f4e4" stroke="#173a63" stroke-width="0.6" stroke-linejoin="round"/>
       <circle cx="5.5" cy="10" r="0.9" fill="#f9f4e4" stroke="#173a63" stroke-width="0.35"/>
     </g>
+    <!-- A falling bead of water -->
+    <path id="drop" d="M0,-3 C0.4,-1.4 1.4,-0.6 1.4,0.5 A1.4,1.4 0 0 1 -1.4,0.5 C-1.4,-0.6 -0.4,-1.4 0,-3 Z"/>
     <!-- A plover on the wing -->
     <path id="plover" d="M-5,-1.5 Q-2,-2.5 0,0.4 Q2,-2.5 5,-1.5 Q2.2,-1 0.7,1.4 L0,2.2 L-0.7,1.4 Q-2.2,-1 -5,-1.5 Z"/>
     <!-- A four-pointed morning star -->
     <path id="star" d="M0,-2 Q0.25,-0.25 2,0 Q0.25,0.25 0,2 Q-0.25,0.25 -2,0 Q-0.25,-0.25 0,-2 Z"/>
   </defs>
+  <!-- The paper margin the block was printed on -->
+  <rect x="-10" y="-10" width="420" height="300" fill="#eee1bf"/>
+  <rect x="-10" y="-10" width="420" height="300" fill="url(#age)"/>
+  <rect x="-10" y="-10" width="420" height="300" filter="url(#grain)" opacity="0.55"/>
   <g clip-path="url(#frame)">
     <rect width="400" height="280" fill="url(#sky)"/>
     <rect width="400" height="230" filter="url(#woodgrain)" opacity="0.4"/>
@@ -559,6 +572,8 @@
         <!-- Foam crest, with a shadow under its scalloped edge -->
         <use href="#crest-shape" transform="translate(1.5,4)" fill="#061a30" opacity="0.45" clip-path="url(#wave-clip)"/>
         <use href="#crest-shape" fill="url(#foam)" stroke="#173a63" stroke-width="1" stroke-linejoin="round"/>
+        <!-- First light warming the sunward shoulder of the crest -->
+        <path class="dawn" d="M150,23 C192,26 220,50 227,86" fill="none" stroke="#eda77c" stroke-width="2.2" stroke-linecap="round" opacity="0.7"/>
         <!-- Cool shadow where the scallops turn under -->
         <path d="M216,79 Q208,73 198,71 Q195,61 186,66 Q180,52 168,60 Q158,45 145,55 Q130,40 118,54 Q100,45 91,65 Q72,60 67,82 Q49,82 45,105 Q28,105 25,127 Q11,129 3,141" fill="none" stroke="#b9d0dc" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" opacity="0.85"/>
         <!-- Foam dripping from each scallop of the crest -->
@@ -598,6 +613,18 @@
       <g class="grasp">
         <!-- A breath of blown mist behind the breaking lip -->
         <ellipse class="veil" cx="226" cy="54" rx="32" ry="48" fill="url(#veil)" opacity="0.6"/>
+        <!-- Water dripping from the lip into the hollow -->
+        <g fill="#f7f1df" stroke="#173a63" stroke-width="0.35">
+          <g class="drip">
+            <use href="#drop" transform="translate(158,84)"/>
+            <use href="#drop" transform="translate(190,86) scale(0.8)"/>
+            <use href="#drop" transform="translate(219,103) scale(0.9)"/>
+          </g>
+          <g class="drip drip-late">
+            <use href="#drop" transform="translate(174,79) scale(0.7)"/>
+            <use href="#drop" transform="translate(206,95)"/>
+          </g>
+        </g>
         <g filter="url(#carve)">
           <!-- Fingers hanging from the lip into the hollow -->
           <use href="#claw-long" transform="translate(211,79) rotate(98) scale(0.45)"/>
@@ -709,6 +736,7 @@
       <path d="M114,238 C133,258 173,262 209,245" fill="none" stroke="#6b4a26" stroke-width="3" stroke-linecap="round" opacity="0.35"/>
       <path d="M110,232 C136,254 176,257 214,240" fill="none" stroke="#4a321c" stroke-width="0.8"/>
       <path d="M108,227 C134,249 174,253 215,237" fill="none" stroke="#e6c994" stroke-width="1.6"/>
+      <path class="dawn" d="M109,227 C135,248 174,252 214,236.5" fill="none" stroke="#ffd39a" stroke-width="0.7" stroke-linecap="round"/>
       <path d="M126,241 l-1,7 M148,249 l-0.5,7 M172,250 l0.5,7 M195,244 l1.5,7" stroke="#6b4a26" stroke-width="0.6" fill="none"/>
       <!-- Oars, their blades lost behind the near water -->
       <g class="row" fill="none" stroke="#8a6638" stroke-linecap="round">
@@ -742,6 +770,7 @@
       <path d="M224,230 C253,254 320,261 389,219 L384,232 C330,272 258,268 230,244 Z" fill="url(#wood-near)"/>
       <path d="M232,244 C262,265 326,267 382,232" fill="none" stroke="#6b4a26" stroke-width="3.5" stroke-linecap="round" opacity="0.35"/>
       <path d="M224,230 C253,254 320,261 389,219" fill="none" stroke="#ecd3a0" stroke-width="2.4"/>
+      <path class="dawn" d="M225,230 C254,253 320,260 388,218.5" fill="none" stroke="#ffd39a" stroke-width="1" stroke-linecap="round"/>
       <path d="M228,237 C262,260 325,260 387,224" fill="none" stroke="#4a321c" stroke-width="0.9"/>
       <path d="M235,246 C270,265 326,263 378,233" fill="none" stroke="#8a6638" stroke-width="0.6"/>
       <path d="M248,246 l-1,8 M277,254 l-0.5,8 M308,254 l0.5,8 M339,247 l2,8 M366,235 l3,7" stroke="#6b4a26" stroke-width="0.7" fill="none"/>
@@ -835,6 +864,6 @@
     <rect width="400" height="280" fill="url(#age)"/>
     <rect width="400" height="280" filter="url(#grain)" opacity="0.55"/>
   </g>
-  <rect x="1" y="1" width="398" height="278" fill="none" stroke="#3a2e1f" stroke-width="2"/>
-  <rect x="3.5" y="3.5" width="393" height="273" fill="none" stroke="#3a2e1f" stroke-width="0.5"/>
+  <!-- Key-block border where the printed image meets the margin -->
+  <rect width="400" height="280" fill="none" stroke="#3a2e1f" stroke-width="1.4"/>
 </svg>
