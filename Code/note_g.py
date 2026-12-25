@@ -1,8 +1,8 @@
 """Bernoulli numbers from Ada Lovelace's Note G (1843), computed exactly.
 
-Note G is one of the notes appended to Lovelace's translation of Luigi Menabrea's memoir on Charles Babbage's Analytical Engine. It gives a program for computing Bernoulli numbers, using subscripts shifted relative to the modern convention: Note G's B_1, B_3, B_5, ... are the modern B_2, B_4, B_6, ...
+Note G is one of the notes appended to Lovelace's translation of Luigi Menabrea's memoir on Charles Babbage's Analytical Engine. It gives a program for computing Bernoulli numbers, using subscripts shifted relative to the modern convention: Note G's B_1, B_2, B_3, ... are the modern B_2, B_4, B_6, ...
 
-The sign convention is B_1 = -1/2, so the odd-indexed modern values B_3, B_5, ... are zero and are never computed.
+Note G uses the sign convention B_1 = -1/2. Under that convention every odd-indexed modern value B_m with m >= 3 is zero, so those values are never computed.
 
 All arithmetic uses exact rational numbers (fractions.Fraction), so the results have no floating-point error.
 
@@ -48,8 +48,8 @@ def _is_known_zero(m: int) -> bool:
     Every odd index m >= 3 has B_m = 0. B_1 is not zero: under the sign
     convention used here it is -1/2, so it is computed like any other value.
 
-    >>> [_is_known_zero(m) for m in range(6)]
-    [False, False, False, True, False, True]
+    >>> [_is_known_zero(m) for m in range(8)]
+    [False, False, False, True, False, True, False, True]
     """
     return m >= 3 and m % 2 == 1
 
@@ -99,7 +99,6 @@ def bernoulli_up_to(m_max: int) -> list[Fraction]:
         B_m = -(sum_{j<m} C(m+1, j) * B_j) / (m + 1).
 
     At m = 1 the identity reads 1 + 2*B_1 = 0, which forces B_1 = -1/2.
-    That is the sign convention used here.
 
     >>> [str(b) for b in bernoulli_up_to(4)]
     ['1', '-1/2', '1/6', '0', '-1/30']
@@ -201,7 +200,8 @@ def _format_decimal(value: Fraction, digits: int = DEFAULT_DIGITS) -> str:
     rounded = (2 * scaled + value.denominator) // (2 * value.denominator)
 
     int_part, frac_part = divmod(rounded, scale)
-    sign = "-" if value < 0 and rounded != 0 else ""
+    is_negative = value < 0 and rounded != 0
+    sign = "-" if is_negative else ""
     return f"{sign}{int_part}.{frac_part:0{digits}d}"
 
 
