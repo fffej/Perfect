@@ -68,7 +68,7 @@ static void duff_copy(short *restrict to, const short *restrict from,
 
 enum {
     MAX_LEN = 40,
-    GUARD = 8, /* one extra trip around the loop stays inside the buffer */
+    GUARD = 8, /* room to detect up to one unrolled pass of stray writes */
     BUF_LEN = GUARD + MAX_LEN + GUARD,
     SENTINEL = -1 /* does not occur in the source data */
 };
@@ -122,7 +122,7 @@ int main(void)
     /* An empty copy must accept two null pointers. */
     duff_copy(NULL, NULL, 0);
 
-    /* Test every length up to MAX_LEN, covering each remainder several
+    /* Test every length from zero to MAX_LEN, covering each remainder several
      * times. Keep going after a failure to show which lengths are affected. */
     size_t failures = 0;
     for (size_t len = 0; len <= MAX_LEN; len++) {
