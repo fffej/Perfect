@@ -23,6 +23,8 @@ The lone and level sands stretch far away.”
 
 A traveller describes a broken statue in an empty desert. Its inscription tells the mighty to look on the king’s works and despair, but there are no works left to see. A monument built to display power now displays the loss of it.
 
+**Before reading on:** read the poem aloud once, following the punctuation rather than pausing at the end of every line. Notice where your voice changes.
+
 ## Words and phrases
 
 | Line | Word or phrase | Meaning |
@@ -120,11 +122,11 @@ Shelley wrote the poem in late 1817 in a friendly competition with the writer Ho
 
 The inscription echoes one recorded by the ancient Greek historian Diodorus Siculus: “King of Kings am I, Osymandias. If anyone would know how great I am and where I lie, let him surpass one of my works.” Shelley keeps the royal title and the challenge, but replaces the invitation to surpass the king with a command to despair.
 
-The British Museum’s acquisition of a colossal bust of Ramesses II, known as the “Younger Memnon”, was also attracting interest at the time. The bust did not reach England until 1818, however, after the poem was written, so the sonnet is not an eyewitness description of it.
+The British Museum’s expected acquisition of a colossal bust of Ramesses II, known as the “Younger Memnon”, was also attracting interest at the time. The bust did not reach England until 1818, however, after the poem was written, so the sonnet is not an eyewitness description of it.
 
 ## A companion poem
 
-Smith’s sonnet appeared in *The Examiner* on 1 February 1818:
+Smith’s sonnet appeared in *The Examiner* on 1 February 1818, also under the title “Ozymandias”:
 
 > In Egypt’s sandy silence, all alone,\
 > Stands a gigantic Leg, which far off throws\
