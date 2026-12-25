@@ -2,8 +2,8 @@
 
 I filled it late, and past the line,
 and waited in my stocking feet.
-It ticked, it muttered to a whine,
-it shuddered on its ring of heat.
+It ticked, it muttered, found its whine,
+and shuddered on its ring of heat.
 
 Its breath went climbing up the pane
 and rubbed out gate and bin and lane.
@@ -22,5 +22,5 @@ still clicked, with long and longer stops.
 And yours stood steaming by your chair.
 *Wait,* you would say, and catch my sleeve,
 and blow, and eye me through the steam.
-It's cold now, with a skin of cream.
-I'm waiting. See? I didn't leave.
+It's wearing now a skin of cream.
+I'm waiting. Look. I didn't leave.
