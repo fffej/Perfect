@@ -1,18 +1,16 @@
 /*
- * Duff's device (Tom Duff, 1983).
+ * Duff's device (Tom Duff, 1983) and a test for it.
  *
  * duff_copy() copies `count` shorts from `from` to `to`, unrolled eight ways.
  * A switch on count % UNROLL jumps into the middle of a do-while loop. The
- * first pass copies the leftover elements, and every later pass copies a full
- * UNROLL. The source and destination ranges must not overlap, which `restrict`
- * states.
+ * first pass copies the remainder, and every later pass copies a full UNROLL.
+ * The source and destination ranges must not overlap; `restrict` promises this.
  *
- * The test runs every length in [0, MAX_LEN] from every source offset in
- * [0, UNROLL) to every destination offset in [0, UNROLL):
+ * The test runs every length in [0, MAX_LEN], from every source offset in
+ * [0, UNROLL), to every destination offset in [0, UNROLL):
  *
- *   - Each destination lives in a heap buffer with sentinel words on both
- *     sides, so any write outside the destination range is caught by value
- *     checks.
+ *   - The destination lives in a heap buffer surrounded by sentinel words, so
+ *     any write outside the destination range is caught by value checks.
  *   - Source values are all distinct, so a copy from the wrong place fails.
  *   - Each source is its own heap block of exactly soff + n shorts, so any
  *     read past the copied range is out of bounds. Value checks cannot see
@@ -34,18 +32,18 @@
 enum {
     UNROLL      = 8,
     MAX_LEN     = 40,
-    GUARD       = 8,                                /* sentinel words on each side of dst */
-    MAX_HEAD    = GUARD + (UNROLL - 1),             /* largest index of dst[0] within buf */
+    GUARD       = 8,                        /* sentinel words on each side of dst */
+    MAX_HEAD    = GUARD + (UNROLL - 1),     /* largest index of dst[0] within buf */
     BUF_LEN     = MAX_HEAD + MAX_LEN + GUARD,
-    SRC_MAX     = (UNROLL - 1) + MAX_LEN,           /* largest soff + n */
-    MAX_REPORTS = 20,                               /* diagnostics printed at most */
+    SRC_MAX     = (UNROLL - 1) + MAX_LEN,   /* largest soff + n */
+    MAX_REPORTS = 20,                       /* diagnostics printed at most */
 
-    SRC_STEP    = 3,
+    SRC_STEP    = 3,                        /* source value i is SRC_STEP * i + SRC_OFFSET */
     SRC_OFFSET  = -50,
     SENTINEL    = 12345
 };
 
-/* Largest source value. Source value i is SRC_STEP * i + SRC_OFFSET. */
+/* Largest source value that any copy can read. */
 #define SRC_TOP (SRC_STEP * (SRC_MAX - 1) + SRC_OFFSET)
 
 /* The case labels in duff_copy() are written for exactly UNROLL == 8. */
@@ -58,8 +56,8 @@ static_assert(SRC_STEP > 0, "source values must be distinct");
 static_assert(SRC_OFFSET >= SHRT_MIN && SRC_TOP <= SHRT_MAX,
               "source values must fit in a short");
 
-/* The sentinel must fit in a short and lie above every source value,
- * so it can never be mistaken for copied data. */
+/* The sentinel must fit in a short and lie above every source value, so it
+ * can never be mistaken for copied data. */
 static_assert(SENTINEL <= SHRT_MAX && SENTINEL > SRC_TOP,
               "SENTINEL must fit in a short and lie above the source range");
 
@@ -109,6 +107,11 @@ static short source_value(size_t i)
     return (short)(SRC_STEP * (int)i + SRC_OFFSET);
 }
 
+/* Copies count shorts from `from` to `to`.
+ *
+ * Entering the do-while at case rem performs the rem leftover copies on the
+ * first pass. Each later pass performs UNROLL copies. The fall-throughs are
+ * intentional. */
 static void duff_copy(short *restrict to, const short *restrict from, size_t count)
 {
     /* Zero is handled first. Otherwise the do-while body would run once,
@@ -123,8 +126,6 @@ static void duff_copy(short *restrict to, const short *restrict from, size_t cou
      * cannot overflow. */
     size_t passes = count / UNROLL + (rem != 0);
 
-    /* Every case falls through on purpose. Entering at case rem performs the
-     * rem leftover copies. Each remaining pass performs UNROLL copies. */
     switch (rem) {
     case 0:
         do {
