@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 400 300" role="img" aria-labelledby="title desc">
   <title id="title">The Starry Night, after Van Gogh</title>
-  <desc id="desc">A swirling night sky of glowing stars, a crescent moon, the Milky Way and shooting stars, above layered blue mountains. In the valley, a moonlit river runs under a stone bridge to a lamplit village with a church steeple, while paper lanterns rise, a windmill turns and sheep sleep on the hills. A heron, a rowboat, two villagers with a lantern and a painter at his easel share the night, and an owl blinks from a tall cypress swaying in the wind.</desc>
+  <desc id="desc">A swirling night sky of radiant stars, a crescent moon, the Milky Way and shooting stars, above moonlit snowy peaks and layered blue mountains. In the valley, a river runs under a stone bridge to a lamplit village with a church steeple, while paper lanterns rise, a windmill turns and sheep sleep on the hills. A heron, a rowboat, two villagers with a lantern and a painter at his easel share the night, and an owl blinks from a tall cypress swaying in the wind.</desc>
   <style>
     @media (prefers-reduced-motion: no-preference) {
       .f10 { animation: f10 2.4s linear infinite; }
@@ -157,6 +157,17 @@
       <stop offset="0" stop-color="#ffffff"/>
       <stop offset="0.35" stop-color="#d8ecd2" stop-opacity="0.75"/>
       <stop offset="0.7" stop-color="#8fbbd8" stop-opacity="0.35"/>
+      <stop offset="1" stop-color="#8fbbd8" stop-opacity="0"/>
+    </radialGradient>
+    <!-- Soft light laid over the finished paint -->
+    <radialGradient id="bloom-warm">
+      <stop offset="0" stop-color="#fff4a8" stop-opacity="0.75"/>
+      <stop offset="0.35" stop-color="#ffc83c" stop-opacity="0.28"/>
+      <stop offset="1" stop-color="#ffb020" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="bloom-cool">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.7"/>
+      <stop offset="0.35" stop-color="#bfe6e0" stop-opacity="0.24"/>
       <stop offset="1" stop-color="#8fbbd8" stop-opacity="0"/>
     </radialGradient>
     <radialGradient id="haze">
@@ -575,6 +586,9 @@
 
       <!-- A faraway range, faded by the night air -->
       <path d="M-10,188 C30,168 70,150 112,162 C150,172 175,184 215,168 C245,156 262,128 296,136 C322,142 340,108 368,114 C388,118 398,128 410,121 L410,240 L-10,240 Z" fill="url(#distant-hill)"/>
+      <!-- Snow on the high peaks, catching the moon -->
+      <path fill="#cfe2df" opacity="0.85" d="M344,118 C352,113 360,112.5 368,114 C378,116 385,119 392,121.5 L384,122 L380,127 L375,120 L369,126 L363,119 L356,125 L352,118.5 Z M272,136 C281,133 289,134 296,136 C303,137.5 309,137 315,134 L309,141 L304,139 L300,145 L294,139 L288,143 L283,137 Z"/>
+      <path fill="none" stroke="#fff6c8" stroke-width="1" stroke-linecap="round" stroke-dasharray="5 2" d="M350,114.5 Q360,112.5 368,114 Q377,115.5 385,119 M278,134.5 Q287,133.5 296,136"/>
       <path fill="none" stroke="#c4dcd8" stroke-width="1.3" stroke-linecap="round" stroke-dasharray="8 4" opacity="0.65" d="M-10,188 C30,168 70,150 112,162 C150,172 175,184 215,168 C245,156 262,128 296,136 C322,142 340,108 368,114 C388,118 398,128 410,121"/>
       <path fill="none" stroke="#86acca" stroke-width="2" stroke-linecap="round" stroke-dasharray="9 6" opacity="0.6" d="M-10,197 C30,177 70,159 112,171 S175,193 215,177 S262,138 296,145 S340,118 368,123 S398,137 410,130"/>
       <!-- Night mist lying between the ranges -->
@@ -639,6 +653,8 @@
       <g transform="translate(202 196)"><g class="rise" style="--delay:-6s"><use href="#sky-lantern"/></g></g>
       <g transform="translate(174 184) scale(0.7)"><g class="rise" style="--delay:-19s"><use href="#sky-lantern"/></g></g>
       <g transform="translate(322 180) scale(0.55)"><g class="rise" style="--delay:-31s"><use href="#sky-lantern"/></g></g>
+      <g transform="translate(216 190) scale(0.45)"><g class="rise" style="--delay:-27s"><use href="#sky-lantern"/></g></g>
+      <g transform="translate(160 202) scale(0.5)"><g class="rise" style="--delay:-38s"><use href="#sky-lantern"/></g></g>
 
       <!-- Bats flitting over the mountains -->
       <g fill="#0a1430">
@@ -978,8 +994,37 @@
     <rect width="400" height="300" filter="url(#impasto)" opacity="0.34" style="mix-blend-mode:multiply"/>
     <rect width="400" height="300" fill="url(#vignette)"/>
 
-    <!-- A sparkle on the evening star, above the paint so it stays sharp -->
+    <!-- Bloom: gives the lights back the brilliance the canvas texture takes away -->
+    <g style="mix-blend-mode:screen">
+      <g fill="url(#bloom-warm)">
+        <circle class="pulse" cx="350" cy="50" r="48" opacity="0.7"/>
+        <circle class="pulse" cx="30" cy="34" r="20"/>
+        <circle class="pulse" style="--delay:-2.7s" cx="146" cy="31" r="21"/>
+        <circle class="pulse" style="--delay:-4.4s" cx="277" cy="66" r="24"/>
+        <circle class="pulse" style="--delay:-3.2s" cx="24" cy="106" r="17"/>
+        <circle class="pulse" style="--delay:-1.6s" cx="12" cy="164" r="10"/>
+      </g>
+      <g fill="url(#bloom-cool)">
+        <circle class="pulse" style="--delay:-1.1s" cx="101" cy="22" r="14"/>
+        <circle class="pulse" style="--delay:-3.8s" cx="196" cy="13" r="9"/>
+        <circle class="pulse" style="--delay:-0.6s" cx="228" cy="28" r="17"/>
+        <circle class="pulse" style="--delay:-2s" cx="64" cy="66" r="9"/>
+        <circle class="pulse" style="--delay:-5s" cx="387" cy="98" r="10"/>
+        <circle class="pulse" cx="128" cy="147" r="24"/>
+      </g>
+      <g class="flicker" fill="url(#bloom-warm)" opacity="0.5">
+        <circle cx="192.5" cy="268" r="10"/>
+        <circle cx="238" cy="232" r="7"/>
+        <circle cx="294.5" cy="272.5" r="10"/>
+        <circle cx="344" cy="267" r="10"/>
+        <circle cx="256" cy="294" r="9"/>
+      </g>
+    </g>
+
+    <!-- Sparkles on the brightest lights, above the paint so they stay sharp -->
     <path class="pulse" style="--delay:-1.5s" fill="#fffdf0" opacity="0.9" d="M128,131 Q129,146 144,147 Q129,148 128,163 Q127,148 112,147 Q127,146 128,131 Z"/>
+    <path class="pulse" style="--delay:-3.4s" fill="#fffbd8" opacity="0.8" d="M277,55 Q277.6,65.4 288,66 Q277.6,66.6 277,77 Q276.4,66.6 266,66 Q276.4,65.4 277,55 Z"/>
+    <path class="pulse" style="--delay:-0.7s" fill="#fffbd8" opacity="0.8" d="M30,25 Q30.5,33.5 39,34 Q30.5,34.5 30,43 Q29.5,34.5 21,34 Q29.5,33.5 30,25 Z"/>
 
     <!-- Moths circling the painter's lantern -->
     <g transform="translate(256 294)" fill="#fff6d0">
