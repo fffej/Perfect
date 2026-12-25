@@ -2,16 +2,18 @@
   <title id="print-title">The Great Wave off Kanagawa, after Hokusai</title>
   <desc id="print-desc">A towering wave with claws of foam curls over three rowing boats, with Mount Fuji small in the distance.</desc>
   <style>
-    /* A slow swell: the boats ride it and the spray hangs in the air */
+    /* A slow swell: the boats ride it, the foreground heaves and the spray hangs in the air */
     @media (prefers-reduced-motion: no-preference) {
       .bob { animation: bob 6s ease-in-out infinite; }
       .bob-near { animation-delay: -1.5s; }
       .bob-far { animation-delay: -3.5s; }
+      .heave { animation: heave 6s ease-in-out -2.5s infinite; }
       .drift { animation: drift 7s ease-in-out infinite; }
       .drift-late { animation-delay: -3.5s; }
     }
     @keyframes bob { 50% { transform: translate(0, 2.2px); } }
-    @keyframes drift { 50% { transform: translate(2px, 3px); } }
+    @keyframes heave { 50% { transform: translate(0, 1.6px); } }
+    @keyframes drift { 50% { transform: translate(2px, 3px); opacity: 0.65; } }
   </style>
   <defs>
     <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
@@ -55,6 +57,11 @@
     <clipPath id="frame"><rect width="400" height="280"/></clipPath>
     <path id="wave-shape" d="M0,280 L0,112 C25,58 78,18 140,20 C188,21 224,48 230,94 C210,68 172,60 147,79 C113,105 116,160 158,195 C198,229 270,232 330,218 C360,210 385,214 400,222 L400,280 Z"/>
     <clipPath id="wave-clip"><use href="#wave-shape"/></clipPath>
+    <!-- Slight unevenness, like lines cut by hand into a woodblock -->
+    <filter id="carve" filterUnits="userSpaceOnUse" x="-10" y="-10" width="420" height="300" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency="0.09" numOctaves="2" seed="4" result="noise"/>
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="2.2" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
     <!-- Woodblock paper grain -->
     <filter id="grain" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
       <feTurbulence type="fractalNoise" baseFrequency="0.8 0.45" numOctaves="3" seed="7"/>
@@ -119,80 +126,99 @@
     <!-- Third boat, far off and sinking behind the swell -->
     <g class="bob bob-far">
       <path d="M292,208 C314,224 352,222 388,199 L384,209 C356,233 314,235 298,220 Z" fill="#b08b58" stroke="#4a321c" stroke-width="0.9" stroke-linejoin="round"/>
-      <path d="M296,214 C318,230 354,227 385,204" fill="none" stroke="#e0c08a" stroke-width="0.9"/>
       <use href="#rower" transform="translate(314,217) rotate(8) scale(0.55)"/>
       <use href="#rower" transform="translate(326,218) scale(0.55)"/>
       <use href="#rower" transform="translate(338,217) rotate(-8) scale(0.55)"/>
       <use href="#rower" transform="translate(350,215) rotate(-16) scale(0.55)"/>
       <use href="#rower" transform="translate(362,211) rotate(-24) scale(0.55)"/>
+      <!-- Near side of the hull, so the crew sit down inside the boat -->
+      <path d="M295,213 C318,229 354,226 386,203 L384,209 C356,233 314,235 298,220 Z" fill="#b08b58"/>
+      <path d="M296,214 C318,230 354,227 385,204" fill="none" stroke="#e0c08a" stroke-width="0.9"/>
     </g>
 
     <!-- Great wave -->
-    <use href="#wave-shape" fill="url(#deep)" stroke="#0b223b" stroke-width="1.6"/>
-    <!-- Water stripes following the curl, held inside the body of the wave -->
-    <g fill="none" stroke-linecap="round" clip-path="url(#wave-clip)">
-      <g stroke="#0d2947" stroke-width="7">
-        <path d="M2,190 C15,120 60,62 135,48"/>
-        <path d="M12,244 C22,165 52,104 115,72"/>
-        <path d="M54,252 C52,190 68,140 103,108"/>
-        <path d="M104,246 C90,212 89,170 107,138"/>
-        <path d="M128,222 C178,262 270,256 400,236"/>
+    <g filter="url(#carve)">
+      <use href="#wave-shape" fill="url(#deep)" stroke="#0b223b" stroke-width="1.6"/>
+      <!-- Water stripes following the curl, held inside the body of the wave -->
+      <g fill="none" stroke-linecap="round" clip-path="url(#wave-clip)">
+        <g stroke="#0d2947" stroke-width="7">
+          <path d="M2,190 C15,120 60,62 135,48"/>
+          <path d="M12,244 C22,165 52,104 115,72"/>
+          <path d="M54,252 C52,190 68,140 103,108"/>
+          <path d="M104,246 C90,212 89,170 107,138"/>
+          <path d="M128,222 C178,262 270,256 400,236"/>
+        </g>
+        <g stroke="#4f87b0" stroke-width="3">
+          <path d="M6,218 C14,142 56,86 122,62"/>
+          <path d="M38,250 C38,184 60,128 106,96"/>
+          <path d="M90,248 C78,204 82,162 104,128"/>
+          <path d="M134,212 C180,248 265,246 400,227"/>
+        </g>
+        <g stroke="#8fb4cf" stroke-width="1.8">
+          <path d="M4,166 C22,104 70,52 140,40"/>
+          <path d="M2,214 C14,140 55,84 125,60"/>
+          <path d="M30,246 C34,178 58,120 108,87"/>
+          <path d="M78,250 C70,200 78,155 104,119"/>
+          <path d="M134,238 C112,214 103,185 109,156"/>
+          <path d="M165,238 C145,225 130,208 123,190"/>
+          <path d="M150,207 C200,240 280,232 334,224"/>
+        </g>
+        <g stroke="#f7f1df" stroke-width="1.6" stroke-dasharray="0.1 7">
+          <path d="M8,178 C24,116 66,70 130,54"/>
+          <path d="M24,240 C32,170 60,116 110,82"/>
+          <path d="M66,246 C62,194 76,148 100,120"/>
+          <path d="M118,240 C100,212 95,178 106,150"/>
+        </g>
+        <ellipse cx="180" cy="86" rx="72" ry="36" fill="url(#hollow)" stroke="none"/>
+        <!-- Light catching the inner face of the curl -->
+        <path d="M147,79 C113,105 116,160 158,195 C198,229 270,232 330,218" stroke="#8fb4cf" stroke-width="4.5" opacity="0.75"/>
+        <path d="M149,83 C119,108 122,157 161,190 C200,222 268,226 326,213" stroke="#f7f1df" stroke-width="0.8" opacity="0.6"/>
       </g>
-      <g stroke="#4f87b0" stroke-width="3">
-        <path d="M6,218 C14,142 56,86 122,62"/>
-        <path d="M38,250 C38,184 60,128 106,96"/>
-        <path d="M90,248 C78,204 82,162 104,128"/>
-        <path d="M134,212 C180,248 265,246 400,227"/>
+      <!-- Foam flecks scattered down the back of the wave -->
+      <g fill="#f7f1df">
+        <circle cx="16" cy="152" r="1.5"/><circle cx="24" cy="164" r="0.8"/><circle cx="31" cy="139" r="1.1"/>
+        <circle cx="46" cy="125" r="1.6"/><circle cx="55" cy="134" r="0.7"/><circle cx="68" cy="102" r="1.2"/>
+        <circle cx="82" cy="96" r="0.8"/><circle cx="94" cy="80" r="1.5"/><circle cx="111" cy="73" r="0.9"/>
+        <circle cx="128" cy="70" r="1.3"/><circle cx="139" cy="66" r="0.7"/><circle cx="157" cy="70" r="1"/>
+        <circle cx="12" cy="181" r="0.9"/><circle cx="37" cy="156" r="0.6"/><circle cx="77" cy="110" r="0.6"/>
       </g>
-      <g stroke="#8fb4cf" stroke-width="1.8">
-        <path d="M4,166 C22,104 70,52 140,40"/>
-        <path d="M2,214 C14,140 55,84 125,60"/>
-        <path d="M30,246 C34,178 58,120 108,87"/>
-        <path d="M78,250 C70,200 78,155 104,119"/>
-        <path d="M134,238 C112,214 103,185 109,156"/>
-        <path d="M165,238 C145,225 130,208 123,190"/>
-        <path d="M150,207 C200,240 280,232 334,224"/>
-      </g>
-      <g stroke="#f7f1df" stroke-width="1.6" stroke-dasharray="0.1 7">
-        <path d="M8,178 C24,116 66,70 130,54"/>
-        <path d="M24,240 C32,170 60,116 110,82"/>
-        <path d="M66,246 C62,194 76,148 100,120"/>
-        <path d="M118,240 C100,212 95,178 106,150"/>
-      </g>
-      <ellipse cx="180" cy="86" rx="72" ry="36" fill="url(#hollow)" stroke="none"/>
-      <!-- Light catching the inner face of the curl -->
-      <path d="M147,79 C113,105 116,160 158,195 C198,229 270,232 330,218" stroke="#8fb4cf" stroke-width="4.5" opacity="0.75"/>
+      <!-- Foam crest -->
+      <path d="M0,112 C25,58 78,18 140,20 C188,21 224,48 230,94 C218,82 209,76 199,74 Q196,62 186,69 Q180,54 168,63 Q158,47 145,58 Q130,42 118,57 Q100,47 91,68 Q72,63 67,85 Q48,85 45,108 Q27,108 25,130 Q10,132 0,148 Z" fill="#f7f1df" stroke="#173a63" stroke-width="1" stroke-linejoin="round"/>
+      <!-- Shading lines inside the foam -->
+      <path d="M12,112 C34,70 80,34 138,31 M40,92 C62,62 96,44 134,43 M132,28 C172,27 204,45 218,70" fill="none" stroke="#8fb4cf" stroke-width="1.5" stroke-linecap="round"/>
+      <path d="M8,128 C20,96 40,74 62,62 M70,70 C86,54 104,47 122,47 M150,37 C172,39 190,50 202,64" fill="none" stroke="#8fb4cf" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="0.1 6"/>
+      <!-- Fingers hanging from the lip into the hollow -->
+      <use href="#claw" transform="translate(211,79) rotate(98) scale(0.45)"/>
+      <use href="#claw" transform="translate(189,68) rotate(92) scale(0.4)"/>
+      <use href="#claw" transform="translate(166,62) rotate(84) scale(0.35)"/>
+      <use href="#claw" transform="translate(141,58) rotate(78) scale(0.28)"/>
+      <!-- Small hooks trailing down the back of the crest -->
+      <use href="#claw" transform="translate(9,135) rotate(54) scale(0.28)"/>
+      <use href="#claw" transform="translate(23,122) rotate(48) scale(0.35)"/>
+      <use href="#claw" transform="translate(43,101) rotate(44) scale(0.4)"/>
+      <use href="#claw" transform="translate(65,79) rotate(36) scale(0.4)"/>
+      <use href="#claw" transform="translate(91,62) rotate(28) scale(0.4)"/>
+      <use href="#claw" transform="translate(52,66) rotate(-44) scale(0.3)"/>
+      <use href="#claw" transform="translate(73,49) rotate(-34) scale(0.45)"/>
+      <use href="#claw" transform="translate(97,33) rotate(-22) scale(0.6)"/>
+      <use href="#claw" transform="translate(122,24) rotate(-10) scale(0.8)"/>
+      <use href="#claw" transform="translate(148,22) scale(1.1)"/>
+      <use href="#claw" transform="translate(176,28) rotate(14) scale(1.3)"/>
+      <use href="#claw" transform="translate(201,43) rotate(28) scale(1.4)"/>
+      <use href="#claw" transform="translate(218,65) rotate(46) scale(1.3)"/>
+      <use href="#claw" transform="translate(225,89) rotate(66) scale(1.1)"/>
+      <!-- Claws upon claws: little ones breaking from the big ones -->
+      <use href="#claw" transform="translate(137,19) rotate(-30) scale(0.3)"/>
+      <use href="#claw" transform="translate(165,18) rotate(-12) scale(0.38)"/>
+      <use href="#claw" transform="translate(195,28) rotate(2) scale(0.45)"/>
+      <use href="#claw" transform="translate(220,46) rotate(20) scale(0.45)"/>
+      <use href="#claw" transform="translate(234,72) rotate(34) scale(0.4)"/>
+      <use href="#claw" transform="translate(212,80) rotate(72) scale(0.65)"/>
+      <use href="#claw" transform="translate(196,70) rotate(48) scale(0.8)"/>
+      <use href="#claw" transform="translate(170,61) rotate(34) scale(0.7)"/>
+      <use href="#claw" transform="translate(144,55) rotate(24) scale(0.6)"/>
+      <use href="#claw" transform="translate(116,56) rotate(12) scale(0.5)"/>
     </g>
-    <!-- Foam crest -->
-    <path d="M0,112 C25,58 78,18 140,20 C188,21 224,48 230,94 C218,82 209,76 199,74 Q196,62 186,69 Q180,54 168,63 Q158,47 145,58 Q130,42 118,57 Q100,47 91,68 Q72,63 67,85 Q48,85 45,108 Q27,108 25,130 Q10,132 0,148 Z" fill="#f7f1df" stroke="#173a63" stroke-width="1" stroke-linejoin="round"/>
-    <!-- Shading lines inside the foam -->
-    <path d="M12,112 C34,70 80,34 138,31 M40,92 C62,62 96,44 134,43 M132,28 C172,27 204,45 218,70" fill="none" stroke="#8fb4cf" stroke-width="1.5" stroke-linecap="round"/>
-    <path d="M8,128 C20,96 40,74 62,62 M70,70 C86,54 104,47 122,47 M150,37 C172,39 190,50 202,64" fill="none" stroke="#8fb4cf" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="0.1 6"/>
-    <!-- Fingers hanging from the lip into the hollow -->
-    <use href="#claw" transform="translate(211,79) rotate(98) scale(0.45)"/>
-    <use href="#claw" transform="translate(189,68) rotate(92) scale(0.4)"/>
-    <use href="#claw" transform="translate(166,62) rotate(84) scale(0.35)"/>
-    <use href="#claw" transform="translate(141,58) rotate(78) scale(0.28)"/>
-    <!-- Small hooks trailing down the back of the crest -->
-    <use href="#claw" transform="translate(9,135) rotate(54) scale(0.28)"/>
-    <use href="#claw" transform="translate(23,122) rotate(48) scale(0.35)"/>
-    <use href="#claw" transform="translate(43,101) rotate(44) scale(0.4)"/>
-    <use href="#claw" transform="translate(65,79) rotate(36) scale(0.4)"/>
-    <use href="#claw" transform="translate(91,62) rotate(28) scale(0.4)"/>
-    <use href="#claw" transform="translate(52,66) rotate(-44) scale(0.3)"/>
-    <use href="#claw" transform="translate(73,49) rotate(-34) scale(0.45)"/>
-    <use href="#claw" transform="translate(97,33) rotate(-22) scale(0.6)"/>
-    <use href="#claw" transform="translate(122,24) rotate(-10) scale(0.8)"/>
-    <use href="#claw" transform="translate(148,22) scale(1.1)"/>
-    <use href="#claw" transform="translate(176,28) rotate(14) scale(1.3)"/>
-    <use href="#claw" transform="translate(201,43) rotate(28) scale(1.4)"/>
-    <use href="#claw" transform="translate(218,65) rotate(46) scale(1.3)"/>
-    <use href="#claw" transform="translate(225,89) rotate(66) scale(1.1)"/>
-    <use href="#claw" transform="translate(212,80) rotate(72) scale(0.65)"/>
-    <use href="#claw" transform="translate(196,70) rotate(48) scale(0.8)"/>
-    <use href="#claw" transform="translate(170,61) rotate(34) scale(0.7)"/>
-    <use href="#claw" transform="translate(144,55) rotate(24) scale(0.6)"/>
-    <use href="#claw" transform="translate(116,56) rotate(12) scale(0.5)"/>
     <!-- Spray, drifting down toward Fuji like snow -->
     <g fill="#fbf7ea" stroke="#6f86a0" stroke-width="0.4">
       <g class="drift">
@@ -218,21 +244,20 @@
     <!-- Second boat, half swallowed by the trough -->
     <g class="bob">
       <path d="M104,221 C130,245 172,251 218,233 L211,246 C174,266 130,261 112,238 Z" fill="#bd965f" stroke="#4a321c" stroke-width="1.2" stroke-linejoin="round"/>
-      <path d="M110,232 C136,254 176,257 214,240" fill="none" stroke="#4a321c" stroke-width="0.8"/>
-      <path d="M108,227 C134,249 174,253 215,237" fill="none" stroke="#e6c994" stroke-width="1.6"/>
       <use href="#rower" transform="translate(140,240) rotate(16) scale(0.85)"/>
       <use href="#rower" transform="translate(155,244) rotate(8) scale(0.85)"/>
       <use href="#rower" transform="translate(170,245) scale(0.85)"/>
       <use href="#rower" transform="translate(185,243) rotate(-10) scale(0.85)"/>
       <use href="#rower" transform="translate(200,239) rotate(-18) scale(0.85)"/>
+      <!-- Near side of the hull -->
+      <path d="M108,227 C134,249 174,253 215,237 L211,246 C174,266 130,261 112,238 Z" fill="#bd965f"/>
+      <path d="M110,232 C136,254 176,257 214,240" fill="none" stroke="#4a321c" stroke-width="0.8"/>
+      <path d="M108,227 C134,249 174,253 215,237" fill="none" stroke="#e6c994" stroke-width="1.6"/>
     </g>
 
     <!-- Near boat with crouching rowers -->
     <g class="bob bob-near">
       <path d="M220,224 C248,250 318,258 392,214 L384,232 C330,272 258,268 230,244 Z" fill="#d1ab72" stroke="#4a321c" stroke-width="1.4" stroke-linejoin="round"/>
-      <path d="M224,230 C253,254 320,261 389,219" fill="none" stroke="#ecd3a0" stroke-width="2.4"/>
-      <path d="M228,237 C262,260 325,260 387,224" fill="none" stroke="#4a321c" stroke-width="0.9"/>
-      <path d="M235,246 C270,265 326,263 378,233" fill="none" stroke="#8a6638" stroke-width="0.6"/>
       <path d="M220,224 L231,233 L226,236 Z M392,214 L379,223 L386,227 Z" fill="#1d3552"/>
       <!-- Each rower is placed on the gunwale and tilted with it -->
       <use href="#rower" transform="translate(250,242) rotate(18)"/>
@@ -242,30 +267,39 @@
       <use href="#rower" transform="translate(322,244) rotate(-16)"/>
       <use href="#rower" transform="translate(340,238) rotate(-22)"/>
       <use href="#rower" transform="translate(357,231) rotate(-27)"/>
+      <!-- Near side of the hull -->
+      <path d="M224,230 C253,254 320,261 389,219 L384,232 C330,272 258,268 230,244 Z" fill="#d1ab72"/>
+      <path d="M224,230 C253,254 320,261 389,219" fill="none" stroke="#ecd3a0" stroke-width="2.4"/>
+      <path d="M228,237 C262,260 325,260 387,224" fill="none" stroke="#4a321c" stroke-width="0.9"/>
+      <path d="M235,246 C270,265 326,263 378,233" fill="none" stroke="#8a6638" stroke-width="0.6"/>
       <!-- Oars biting into the sea -->
       <path d="M253,241 L239,268 M271,246 L259,274 M289,247 L279,275 M307,246 L299,274 M325,243 L320,270" fill="none" stroke="#8a6638" stroke-width="1.3" stroke-linecap="round"/>
+      <!-- Splashes where the blades enter -->
+      <path d="M234,267 q4,-4 9,0 M254,273 q4,-4 9,0 M274,274 q4,-4 9,0 M294,273 q4,-4 9,0 M315,269 q4,-4 9,0" fill="none" stroke="#f7f1df" stroke-width="1.2" stroke-linecap="round"/>
     </g>
 
     <!-- Foreground wave, peaked to echo Fuji -->
-    <path d="M0,250 C30,240 55,226 80,210 Q92,200 102,208 C125,232 145,252 175,257 C205,262 230,248 262,259 C300,272 350,250 400,240 L400,280 L0,280 Z" fill="#12314f"/>
-    <g fill="none" stroke="#2d638f" stroke-width="3" stroke-linecap="round">
-      <path d="M30,262 C58,250 78,232 90,218"/>
-      <path d="M65,268 C82,252 92,238 96,224"/>
-      <path d="M125,265 C112,248 104,236 99,222"/>
-      <path d="M188,272 C215,262 235,262 258,270"/>
-      <path d="M312,275 C342,272 368,260 398,252"/>
+    <g class="heave">
+      <path d="M0,250 C30,240 55,226 80,210 Q92,200 102,208 C125,232 145,252 175,257 C205,262 230,248 262,259 C300,272 350,250 400,240 L400,282 L0,282 Z" fill="#12314f"/>
+      <g fill="none" stroke="#2d638f" stroke-width="3" stroke-linecap="round">
+        <path d="M30,262 C58,250 78,232 90,218"/>
+        <path d="M65,268 C82,252 92,238 96,224"/>
+        <path d="M125,265 C112,248 104,236 99,222"/>
+        <path d="M188,272 C215,262 235,262 258,270"/>
+        <path d="M312,275 C342,272 368,260 398,252"/>
+      </g>
+      <path d="M42,234 C57,227 68,218 80,210 Q92,200 102,208 C113,218 122,229 132,238 Q122,232 118,240 Q116,225 108,232 Q105,216 97,226 Q92,212 85,227 Q79,218 72,233 Q66,226 60,236 Q52,229 42,234 Z" fill="#f7f1df" stroke="#173a63" stroke-width="0.8" stroke-linejoin="round"/>
+      <use href="#claw" transform="translate(77,212) rotate(-38) scale(0.3)"/>
+      <use href="#claw" transform="translate(91,204) rotate(-6) scale(0.32)"/>
+      <use href="#claw" transform="translate(106,212) rotate(38) scale(0.45)"/>
+      <use href="#claw" transform="translate(119,225) rotate(48) scale(0.4)"/>
+      <!-- Foam breaking around the boats -->
+      <use href="#claw" transform="translate(217,256) rotate(-24) scale(0.34)"/>
+      <use href="#claw" transform="translate(234,258) rotate(12) scale(0.28)"/>
+      <use href="#claw" transform="translate(377,246) rotate(-30) scale(0.34)"/>
+      <path d="M0,270 C50,254 90,274 140,268 C190,262 220,279 280,274 C330,269 360,263 400,266" fill="none" stroke="#8fb4cf" stroke-width="1.8"/>
+      <path d="M6,262 C34,254 52,246 70,236 M150,262 C172,268 196,262 214,258 M270,266 C300,274 340,266 376,252" fill="none" stroke="#f7f1df" stroke-width="1.8" stroke-linecap="round" stroke-dasharray="0.1 6"/>
     </g>
-    <path d="M42,234 C57,227 68,218 80,210 Q92,200 102,208 C113,218 122,229 132,238 Q122,232 118,240 Q116,225 108,232 Q105,216 97,226 Q92,212 85,227 Q79,218 72,233 Q66,226 60,236 Q52,229 42,234 Z" fill="#f7f1df" stroke="#173a63" stroke-width="0.8" stroke-linejoin="round"/>
-    <use href="#claw" transform="translate(77,212) rotate(-38) scale(0.3)"/>
-    <use href="#claw" transform="translate(91,204) rotate(-6) scale(0.32)"/>
-    <use href="#claw" transform="translate(106,212) rotate(38) scale(0.45)"/>
-    <use href="#claw" transform="translate(119,225) rotate(48) scale(0.4)"/>
-    <!-- Foam breaking around the boats -->
-    <use href="#claw" transform="translate(217,256) rotate(-24) scale(0.34)"/>
-    <use href="#claw" transform="translate(234,258) rotate(12) scale(0.28)"/>
-    <use href="#claw" transform="translate(377,246) rotate(-30) scale(0.34)"/>
-    <path d="M0,270 C50,254 90,274 140,268 C190,262 220,279 280,274 C330,269 360,263 400,266" fill="none" stroke="#8fb4cf" stroke-width="1.8"/>
-    <path d="M6,262 C34,254 52,246 70,236 M150,262 C172,268 196,262 214,258 M270,266 C300,274 340,266 376,252" fill="none" stroke="#f7f1df" stroke-width="1.8" stroke-linecap="round" stroke-dasharray="0.1 6"/>
 
     <!-- Title cartouche, read in columns from right to left, with the signature to its left -->
     <g transform="translate(7.5,1.3) scale(0.82)">
