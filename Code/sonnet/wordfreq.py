@@ -31,6 +31,7 @@ examples:
   %(prog)s --stop-words common.txt book.txt
   %(prog)s --min-length 4 book.txt
   %(prog)s --all book.txt
+  %(prog)s --all --min-count 5 book.txt
   cat notes.txt | %(prog)s
 
 output:
@@ -191,6 +192,7 @@ def most_common(
     limit: int | None,
     *,
     min_length: int = 1,
+    min_count: int = 1,
     ignored: Collection[str] = (),
 ) -> list[tuple[str, int]]:
     """Return the most frequent eligible words, or all of them if limit is None."""
@@ -199,7 +201,8 @@ def most_common(
         (word, count)
         for word, count in counts.items()
         # Every word has at least one character, so only measure for longer minimums.
-        if word not in excluded
+        if count >= min_count
+        and word not in excluded
         and (min_length <= 1 or word_length(word) >= min_length)
     )
     if limit is None:
@@ -451,6 +454,14 @@ def build_parser() -> argparse.ArgumentParser:
         ),
     )
     parser.add_argument(
+        "-c",
+        "--min-count",
+        type=positive_int,
+        default=1,
+        metavar="N",
+        help="only show words which occur at least N times (default: %(default)s)",
+    )
+    parser.add_argument(
         "-i",
         "--ignore",
         type=single_word,
@@ -527,7 +538,11 @@ def run(argv: Sequence[str] | None) -> None:
         fail(parser, str(error))
 
     results = most_common(
-        counts, args.top, min_length=args.min_length, ignored=ignored
+        counts,
+        args.top,
+        min_length=args.min_length,
+        min_count=args.min_count,
+        ignored=ignored,
     )
 
     with handle_output_errors(parser):
