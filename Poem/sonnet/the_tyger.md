@@ -7,7 +7,7 @@ What immortal hand or eye
 Could frame thy fearful symmetry?
 
 Beneath what seas, what sunless skies,
-Lay smouldering thine furnace eyes?
+Lay banked the furnace of thine eyes?
 Who reached bare-armed into the black
 And bore them, blistered, blazing, back?
 
@@ -18,7 +18,7 @@ What hammer, hearing it, fell dumb?
 
 Who honed each claw, then sheathed it deep
 Inside a paw as soft as sleep?
-Who quenched thee, hissing, in the stream,
+Who plunged thee, hissing, in the stream,
 And drew thee out, all stripe and steam?
 
 When the stars threw down their spears
@@ -29,7 +29,7 @@ Hear thee breathing in the corn?
 Did he bar the fold that night
 Against thy slow and amber light,
 And count his lambs, and count once more,
-And find one shadow striped the floor?
+And watch a stripe slide past the door?
 
 Tyger Tyger, burning bright,
 In the forests of the night:
