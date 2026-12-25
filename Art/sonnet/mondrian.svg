@@ -1,9 +1,12 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="560" height="640" viewBox="-80 -84 560 640" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="720" viewBox="-80 -84 560 720" role="img" aria-labelledby="title desc">
   <title id="title">Composition with Red, Blue and Yellow, after Mondrian</title>
-  <desc id="desc">A painting in a pale wooden strip frame, hanging on a deep grey gallery wall under a domed brass picture lamp that throws a soft fan of warm light, with a pinned museum label below. A large red square at the upper right, a smaller blue square at the lower left and a small yellow rectangle at the lower right are divided by black bars on off-white.</desc>
+  <desc id="desc">A painting in a pale wooden strip frame, hanging on a deep grey gallery wall under a domed brass picture lamp that throws a soft fan of warm light, with a pinned museum label below, above a dark skirting board and an oak plank floor. A large red square at the upper right, a smaller blue square at the lower left and a small yellow rectangle at the lower right are divided by black bars on off-white.</desc>
   <defs>
     <clipPath id="canvas">
       <rect width="400" height="400"/>
+    </clipPath>
+    <clipPath id="floor-area">
+      <rect x="-80" y="584" width="560" height="52"/>
     </clipPath>
     <!-- Mitred halves of the frame, so the wood grain follows each strip -->
     <clipPath id="rails">
@@ -167,10 +170,16 @@
       <stop offset="0.5" stop-color="#6a6660"/>
       <stop offset="1" stop-color="#2a2928"/>
     </radialGradient>
+    <!-- Oak floor, shaded where it meets the wall -->
+    <linearGradient id="oak" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#4e3a25"/>
+      <stop offset="0.3" stop-color="#86663f"/>
+      <stop offset="1" stop-color="#a47f50"/>
+    </linearGradient>
     <!-- Corners of the room falling into shade -->
-    <radialGradient id="vignette" gradientUnits="userSpaceOnUse" cx="200" cy="200" r="430">
+    <radialGradient id="vignette" gradientUnits="userSpaceOnUse" cx="200" cy="200" r="460">
       <stop offset="0.55" stop-color="#0d0c0b" stop-opacity="0"/>
-      <stop offset="1" stop-color="#0d0c0b" stop-opacity="0.42"/>
+      <stop offset="1" stop-color="#0d0c0b" stop-opacity="0.44"/>
     </radialGradient>
     <!-- Warm pool thrown by the picture lamp -->
     <radialGradient id="lamp">
@@ -212,16 +221,34 @@
 
   <!-- Wall, with the lamp's pool and fan of light and a plaster texture -->
   <g style="isolation:isolate">
-    <rect x="-80" y="-84" width="560" height="640" fill="url(#wall)"/>
-    <rect x="-80" y="-84" width="560" height="640" filter="url(#mottle)" opacity="0.14" style="mix-blend-mode:soft-light"/>
+    <rect x="-80" y="-84" width="560" height="720" fill="url(#wall)"/>
+    <rect x="-80" y="-84" width="560" height="720" filter="url(#mottle)" opacity="0.14" style="mix-blend-mode:soft-light"/>
     <ellipse cx="200" cy="80" rx="280" ry="280" fill="url(#lamp)" opacity="0.8"/>
     <path d="M138,-30 H262 C345,10 425,150 456,410 H-56 C-25,150 55,10 138,-30 Z" fill="url(#beam)" filter="url(#beam-soft)"/>
     <ellipse cx="200" cy="-12" rx="150" ry="44" fill="url(#lamp)"/>
     <!-- Light escaping upward from the back of the hood -->
     <ellipse cx="200" cy="-47" rx="74" ry="12" fill="url(#lamp)" opacity="0.7"/>
-    <rect x="-80" y="-84" width="560" height="640" fill="url(#vignette)"/>
-    <rect x="-80" y="-84" width="560" height="640" filter="url(#grain)" opacity="0.2" style="mix-blend-mode:soft-light"/>
+    <rect x="-80" y="-84" width="560" height="720" fill="url(#vignette)"/>
+    <rect x="-80" y="-84" width="560" height="720" filter="url(#grain)" opacity="0.2" style="mix-blend-mode:soft-light"/>
   </g>
+
+  <!-- Painted skirting board and oak plank floor -->
+  <g style="isolation:isolate">
+    <rect x="-80" y="566" width="560" height="18" fill="#34322e"/>
+    <path stroke="#8b857a" stroke-width="1" d="M-80,566.5 H480"/>
+    <path stroke="#1c1b19" stroke-width="1" d="M-80,570.5 H480"/>
+    <rect x="-80" y="584" width="560" height="52" fill="url(#oak)"/>
+    <rect x="-80" y="584" width="560" height="52" filter="url(#wood-down)" opacity="0.45" style="mix-blend-mode:multiply"/>
+    <!-- Seams run toward a single vanishing point -->
+    <g clip-path="url(#floor-area)" fill="none" stroke="#2a1d10" stroke-opacity="0.55" stroke-width="0.9">
+      <path d="M-68,584 L-117,636 M-24,584 L-65,636 M20,584 L-13,636 M64,584 L39,636 M108,584 L91,636 M152,584 L143,636 M196,584 L195,636 M240,584 L247,636 M284,584 L299,636 M328,584 L352,636 M372,584 L404,636 M416,584 L456,636 M460,584 L508,636"/>
+      <path d="M-44,608 H0 M42,621 H91 M101,597 H145 M195,613 H244 M250,600 H290 M346,625 H397 M386,603 H432"/>
+    </g>
+    <ellipse cx="200" cy="610" rx="230" ry="30" fill="url(#lamp)" opacity="0.55" style="mix-blend-mode:soft-light"/>
+    <rect x="-80" y="584" width="560" height="3" fill="#120d07" opacity="0.6"/>
+    <rect x="-80" y="566" width="560" height="70" fill="url(#vignette)"/>
+  </g>
+
   <!-- Shadows of the hung frame: broad, directional and contact -->
   <rect x="14" y="38" width="372" height="390" fill="#15130f" opacity="0.38" filter="url(#ambient)"/>
   <rect x="6" y="18" width="394" height="400" fill="#15130f" opacity="0.44" filter="url(#cast)"/>
