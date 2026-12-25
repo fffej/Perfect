@@ -6,20 +6,20 @@ In the forests of the night;
 What immortal hand or eye,
 Could frame thy fearful symmetry?
 
-In what furnace of the skies
+In what deeps, what starless skies,
 Kindled first thy lantern eyes?
 On what wings did he aspire
-Whose bare hand laid hold of fire?
+Who with bare hand seized the fire?
 
 And what shoulder, & what art,
 Could twist the sinews of thy heart?
 And when that heart began to beat,
-Who stood unshaken at thy feet?
+What dread maker kept his feet?
 
 What the hammer? what the chain?
-In what forge was wrought thy brain?
-What the anvil? what fierce grip
-Held its terrors, lest they slip?
+In what furnace was thy brain?
+What the anvil? what clenched hand
+Bent its terrors to command?
 
 When the stars threw down their spears
 And water'd heaven with their tears,
