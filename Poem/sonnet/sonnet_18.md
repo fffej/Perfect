@@ -27,7 +27,7 @@ When in eternal lines to time thou grow’st:
 
 ## The Poem in Brief
 
-Should I compare you to a summer’s day? No, you are lovelier and gentler. Summer is windy, sometimes scorching, often clouded, and soon over. Everything beautiful fades. But *your* summer won’t, because this poem will keep you alive for as long as there are people to read it.
+Should I compare you to a summer’s day? You are lovelier and gentler than that. Summer is windy, sometimes scorching, often clouded, and soon over, and everything beautiful fades. But *your* summer won’t, because this poem will keep you alive for as long as there are people to read it.
 
 ## How the Argument Moves
 
@@ -43,9 +43,9 @@ Should I compare you to a summer’s day? No, you are lovelier and gentler. Summ
 
 | Line | Word or phrase | Meaning |
 | ---: | :--- | :--- |
-| 1 | *thee* (also *thou*, *thy*) | you, your; the familiar singular forms, which could express intimacy |
-| 2 | *temperate* | mild; also moderate and self-controlled |
-| 3 | *May* | under the calendar England then used, May ran into what is now early June |
+| 1 | *thee* (also *thou*, *thy*) | the familiar forms of “you” and “your,” which could express intimacy |
+| 2 | *temperate* | mild; also self-controlled |
+| 3 | *May* | in the calendar England then used, May ran into what is now early June |
 | 4 | *lease*, *date* | a term of tenancy, and how long it lasts |
 | 5 | *Sometime* | sometimes |
 | 5 | *eye of heaven* | the sun |
@@ -53,7 +53,7 @@ Should I compare you to a summer’s day? No, you are lovelier and gentler. Summ
 | 6 | *complexion* | face or appearance; also temperament, which links back to *temperate* |
 | 7 | *fair from fair* | every beautiful thing (the first *fair*) declines from its beauty (the second) |
 | 8 | *untrimm’d* | stripped of ornament; possibly also suggesting sails not adjusted to the wind |
-| 10 | *fair thou ow’st* | the beauty you own |
+| 10 | *thou ow’st* | you own |
 | 11 | *shade* | shadow; the realm of the dead, perhaps echoing the “shadow of death” in Psalm 23 |
 | 12 | *lines* | lines of verse; possibly also lines of descent or the threads of life |
 | 12 | *to time thou grow’st* | you are grafted onto time and become inseparable from it |
