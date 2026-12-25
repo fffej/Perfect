@@ -43,6 +43,8 @@ what counts as a word:
   Hyphens and underscores separate words. Case is ignored.
   Text written without spaces between words, such as Chinese, Japanese
   or Thai, is not split into individual words.
+  Stop word files are split into words by these same rules, so an entry
+  such as "well-known" leaves out both "well" and "known".
 
 exit status:
   0    success
@@ -373,11 +375,17 @@ def positive_int(value: str) -> int:
 
 def single_word(value: str) -> str:
     """Parse a command-line argument as exactly one word, in normalized form."""
-    # Accepting "well-known" would silently ignore both "well" and "known".
     words = find_words(value)
-    if len(words) != 1:
-        raise argparse.ArgumentTypeError(f"not a single word: {value!r}")
-    return words[0]
+    if len(words) == 1:
+        return words[0]
+
+    # Accepting "well-known" would silently ignore both "well" and "known", so
+    # explain how it was split and let the user decide.
+    message = f"not a single word: {value!r}"
+    if words:
+        found = ", ".join(map(repr, words))
+        message += f" (it contains {found}; to ignore several words, repeat the option)"
+    raise argparse.ArgumentTypeError(message)
 
 
 def build_parser() -> argparse.ArgumentParser:
