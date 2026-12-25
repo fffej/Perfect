@@ -27,7 +27,7 @@ When in eternal lines to time thou grow’st:
 
 ## The Poem in Brief
 
-Should I compare you to a summer’s day? You are lovelier and gentler than that. Summer can be rough, scorching or overcast, and it is soon over. Everything beautiful fades sooner or later. But *your* summer will not, because you will live in this poem for as long as there are people to read it.
+Should I compare you to a summer’s day? No: you are lovelier and gentler. Summer can be rough, scorching or overcast, and it is soon over. Everything beautiful fades sooner or later. But *your* summer will not, because you will live in this poem for as long as there are people to read it.
 
 ## Words to Know
 
@@ -35,7 +35,7 @@ Should I compare you to a summer’s day? You are lovelier and gentler than that
 | ---: | :--- | :--- |
 | 1 | *thee* (also *thou*, *thy*) | familiar forms of “you” and “your,” which could express intimacy |
 | 2 | *temperate* | mild; also self-controlled |
-| 3 | *May* | under the calendar England then used, May ran into what is now early June |
+| 3 | *May* | in the calendar England then used, May ran into what is now early June |
 | 4 | *lease*, *date* | a term of tenancy, and when it expires |
 | 5 | *Sometime* | sometimes |
 | 5 | *eye of heaven* | the sun |
@@ -60,16 +60,16 @@ This is an English (Shakespearean) sonnet: three quatrains and a closing couplet
 | 9–12 | *EFEF* | **The turn** | “But” exempts the beloved from decay and death. |
 | 13–14 | *GG* | **The promise** | The poem reveals itself as the source of that immortality. |
 
-The turn (or *volta*) falls at line 9, where an Italian (Petrarchan) sonnet typically pivots.
+The turn (or *volta*) falls at line 9, where an Italian (Petrarchan) sonnet typically pivots. The couplet then explains how the promise will be kept.
 
 ## Things to Notice
 
-- **A question that answers itself.** The speaker asks whether to make a comparison, then shows why it falls short.
-- **Wrong in both directions.** The sun is “too hot” in line 5 and “dimm’d” in line 6. Summer misses the balance that makes the beloved “temperate.”
+- **A question that answers itself.** The speaker asks whether to make a comparison, shows why it falls short, and makes it anyway.
+- **Wrong in both directions.** The sun is “too hot” in line 5 and “dimm’d” in line 6. Summer lacks the balance that makes the beloved “temperate.”
 - **Summer changes owners.** It begins as an outside standard. By line 9 it belongs to the beloved: “*thy* eternal summer.”
 - **The language of property.** “Lease,” “date,” “possession” and “ow’st” treat beauty as something held for a term. Summer’s lease runs out; the beloved’s never does.
 - **Piling up, then pushing back.** “And” opens lines 4, 6 and 7, heaping one loss on another. “But” halts the slide, and “Nor,” used twice, holds it off.
-- **Death silenced.** Death is imagined as a boaster who is denied his boast. The poet, meanwhile, makes a large one of his own.
+- **Death silenced.** Death is imagined as a boaster denied his boast. The poet, meanwhile, makes a large one of his own.
 - **“Eternal,” twice.** The beloved’s “eternal summer” (line 9) depends on the poet’s “eternal lines” (line 12).
 - **Eyes above and below.** The changeable “eye of heaven” gives way to the human “eyes” of line 13. The beloved’s survival now rests with readers.
 - **A locking couplet.** “So long” and “this” are each repeated, and every word has just one syllable, so the largest claim is made in the simplest language. Even while boasting of its own power, the poem ends on “thee.”
@@ -86,7 +86,7 @@ This is the underlying pattern, not a script for performance: most readers put l
 
 The paired stresses make the line begin with a buffet, like the wind it describes.
 
-Spelling and pronunciation help with the count. The apostrophes in “ow’st” and “grow’st” keep each to one syllable, and “wander’st” to two. “Temperate,” often said today as two syllables, gets all three in line 2, so that its last syllable can chime with “date.”
+Spelling and pronunciation help with the count. The apostrophes in “ow’st” and “grow’st” keep each to one syllable, and “wander’st” to two. “Temperate,” often said today with two syllables, gets all three in line 2, so that its last syllable can chime with “date.”
 
 ## Context
 
