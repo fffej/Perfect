@@ -127,14 +127,14 @@ int main(void)
     duff_copy(NULL, NULL, 0);
 
     /* Keep going after a failure to show which lengths are affected. */
-    int failures = 0;
+    size_t failures = 0;
     for (size_t len = 0; len <= MAX_LEN; len++) {
         if (!check_length(len))
             failures++;
     }
 
     if (failures > 0) {
-        fprintf(stderr, "FAIL: %d of %d lengths failed\n",
+        fprintf(stderr, "FAIL: %zu of %d lengths failed\n",
                 failures, MAX_LEN + 1);
         return EXIT_FAILURE;
     }
