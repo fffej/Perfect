@@ -43,6 +43,7 @@ This is an English, or Shakespearean, sonnet: three quatrains and a closing coup
 | Line | Word or phrase | Meaning |
 | ---: | :--- | :--- |
 | 1 | *thee* (also *thou*, *thy*) | familiar forms of “you” and “your,” which could express intimacy |
+| 2 | *lovely* | beautiful; also lovable |
 | 2 | *temperate* | mild; also self-controlled |
 | 3 | *darling* | dearly loved |
 | 3 | *May* | in the calendar England then used, May ran into what is now June |
@@ -63,7 +64,7 @@ This is an English, or Shakespearean, sonnet: three quatrains and a closing coup
 ### The argument
 
 - **A question that answers itself.** The speaker asks whether to make a comparison, shows why it falls short, and builds the poem on it anyway.
-- **A widening view.** The poem opens on a single day, stretches to a season and then to “every fair,” and ends with the whole span of human life.
+- **A widening view.** The poem opens on a single day, stretches to a season and then to “every fair,” and ends by looking ahead to the last human reader.
 - **Summer changes owners.** It begins as an outside standard. By line 9 it belongs to the beloved: “*thy* eternal summer.”
 - **Piling up, then pushing back.** “And” opens lines 4, 6 and 7, heaping one loss on another. “But” halts the slide, and a repeated “Nor” holds it off.
 
