@@ -56,6 +56,8 @@ _Static_assert(sizeof(float) == sizeof(uint32_t), "float must be 32 bits");
 _Static_assert(FLT_RADIX == 2 && FLT_MANT_DIG == 24 &&
                FLT_MIN_EXP == -125 && FLT_MAX_EXP == 128,
                "float must be IEEE 754 binary32");
+_Static_assert(DBL_MANT_DIG >= 53,
+               "double is too imprecise to serve as the reference");
 
 typedef float (*rsqrt_fn)(float);
 
@@ -149,8 +151,8 @@ static const struct variant {
     {"sqrtf", library_rsqrt, "1.0f / sqrtf(x), the accuracy baseline"},
 };
 
-/* Double precision carries 29 more significand bits than float, so the
- * rounding errors of the reference are negligible here. */
+/* Double precision carries at least 29 more significand bits than float, so
+ * the rounding errors of the reference are negligible here. */
 static double reference_rsqrt(float x)
 {
     return 1.0 / sqrt((double)x);
@@ -406,8 +408,12 @@ static bool print_given_samples(int count, char **texts)
     print_sample_header();
     /* Stop early if the output fails; the caller reports the failure. */
     for (int i = 0; i < count && !ferror(stdout); i++) {
-        /* Already validated above, so plain conversion is enough. */
-        print_sample(strtof(texts[i], NULL));
+        float x;
+
+        /* Cannot fail for an argument that passed the check above. */
+        if (read_input(texts[i], &x)) {
+            print_sample(x);
+        }
     }
 
     return true;
