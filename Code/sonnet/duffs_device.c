@@ -36,6 +36,14 @@
 #  define FALLTHROUGH ((void)0)
 #endif
 
+enum {
+    UNROLL = 8,             /* copy statements in the body of duff_copy's loop */
+    MAX_LEN = 5 * UNROLL,   /* every remainder, with one to five passes */
+    GUARD = UNROLL,         /* room to detect a whole pass of stray writes */
+    BUF_LEN = GUARD + MAX_LEN + GUARD,
+    SENTINEL = -1           /* does not occur in the source data */
+};
+
 /* Copy `count` elements (not bytes) from `from` to `to`. Both regions must hold
  * at least `count` elements and must not overlap. If `count` is zero, neither
  * pointer is used, so both may be null. */
@@ -49,14 +57,15 @@ static void duff_copy(short *restrict to, const short *restrict from,
     assert(to != NULL);
     assert(from != NULL);
 
-    /* Divide by 8, rounding up. The usual (count + 7) / 8 could wrap around. */
-    size_t passes = (count - 1) / 8 + 1;
+    /* Divide by UNROLL, rounding up. The usual (count + UNROLL - 1) / UNROLL
+     * could wrap around. */
+    size_t passes = (count - 1) / UNROLL + 1;
 
-    /* The first pass enters partway through the loop and copies count % 8
-     * elements, or all eight if the remainder is zero. Later passes start at
+    /* The first pass enters partway through the loop and copies count % UNROLL
+     * elements, or a full pass if the remainder is zero. Later passes start at
      * the top, where the case labels have no effect. For example, a count of 20
      * enters at case 4 and makes three passes, copying 4 + 8 + 8 elements. */
-    switch (count % 8) {
+    switch (count % UNROLL) {
     case 0: do { *to++ = *from++; FALLTHROUGH;
     case 7:      *to++ = *from++; FALLTHROUGH;
     case 6:      *to++ = *from++; FALLTHROUGH;
@@ -68,13 +77,6 @@ static void duff_copy(short *restrict to, const short *restrict from,
             } while (--passes > 0);
     }
 }
-
-enum {
-    MAX_LEN = 40, /* every remainder, with one to five passes */
-    GUARD = 8,    /* room to detect a whole pass of stray writes */
-    BUF_LEN = GUARD + MAX_LEN + GUARD,
-    SENTINEL = -1 /* does not occur in the source data */
-};
 
 /* Copy `len` elements into the middle of a sentinel-filled buffer, then check
  * that they arrived and that the elements around them are untouched.
