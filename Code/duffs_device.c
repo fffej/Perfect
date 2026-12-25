@@ -28,7 +28,7 @@
  *
  * Before the real run, seven deliberately broken copies must each be rejected
  * exactly where they are wrong, and accepted everywhere else. This shows that
- * the harness can fail, and that it fails in the right places. Here, "rejected"
+ * the harness can fail, and that it fails in the right places. A "rejection"
  * means the harness reports a failure for a case.
  *
  * Build and run:
