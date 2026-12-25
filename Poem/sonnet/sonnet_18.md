@@ -63,6 +63,8 @@ This is an English, or Shakespearean, sonnet: three quatrains and a couplet. Its
 ### The argument
 
 - **A question that answers itself.** The speaker asks whether to make a comparison, shows why it falls short, and builds the poem on it anyway.
+- **Two claims, then the proof.** Line 2 calls the beloved “more lovely and more temperate.” Rough winds and a too-hot sun show how summer can be neither.
+- **From one day to all time.** The poem opens on a single day, widens to a season and then to “every fair,” and ends with the whole span of human life.
 - **Summer changes owners.** It begins as an outside standard. By line 9 it belongs to the beloved: “*thy* eternal summer.”
 - **Piling up, then pushing back.** “And” opens lines 4, 6 and 7, heaping one loss on another. “But” halts the slide, and a repeated “Nor” holds it off.
 
@@ -91,7 +93,7 @@ The paired stresses make the line begin with a buffet, like the wind it describe
 
 The apostrophes help with the count, keeping “ow’st” and “grow’st” to one syllable and “wander’st” to two. “Temperate,” often said today with two syllables, can be given all three in line 2 to fill out the meter.
 
-**Try it aloud.** Read the poem once stressing the meter heavily, then again as if speaking to someone across a table. Where do the two readings disagree?
+**Try it aloud.** Read the poem once stressing the meter heavily, then again as if speaking to someone across a table. Where do the two readings disagree, and what do those places emphasize?
 
 ## Context
 
