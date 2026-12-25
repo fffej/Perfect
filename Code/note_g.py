@@ -27,7 +27,8 @@ def bernoulli_up_to(m_max: int) -> list[Fraction]:
     """Return [B_0, B_1, ..., B_m_max] as exact Fractions.
 
     Uses the identity sum_{j=0}^{m} C(m+1, j) * B_j = 0 for m >= 1, with B_0 = 1.
-    Solving for B_m gives B_m = -(sum_{j<m} C(m+1, j) * B_j) / (m+1).
+    Since C(m+1, m) = m+1, solving for B_m gives
+        B_m = -(sum_{j<m} C(m+1, j) * B_j) / (m+1).
 
     This is the convention in which B_1 = -1/2. Every B_n with n >= 2 is the same
     under either convention, so the values Note G uses are unaffected.
@@ -67,7 +68,7 @@ def note_g(n: int) -> list[Fraction]:
     if n < 0:
         raise ValueError("n must be non-negative")
     table = bernoulli_up_to(2 * n)
-    return [table[2 * k] for k in range(1, n + 1)]
+    return [table[i] for i in range(2, 2 * n + 1, 2)]
 
 
 def _approximate(value: Fraction, digits: int = 6) -> str:
