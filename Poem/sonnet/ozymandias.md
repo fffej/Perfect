@@ -19,4 +19,4 @@ The lone and level sands stretch far away.”
 
 ---
 
-*First published in* The Examiner*, 11 January 1818*
+<sub>First published in <i>The Examiner</i>, 11 January 1818, under the pen name “Glirastes”.</sub>
