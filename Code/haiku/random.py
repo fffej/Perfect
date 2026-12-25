@@ -6,7 +6,7 @@ import argparse
 import random
 from collections.abc import Sequence
 from dataclasses import dataclass
-from typing import Final, Literal, cast, get_args
+from typing import Final, Literal, TextIO, cast, get_args
 
 __all__ = [
     "BAR_CHAR",
@@ -36,7 +36,10 @@ _SHARED_RNG: Final[random.Random] = random.Random()
 
 
 def _require_int(
-    value: object, field: str, low: int | None = None, high: int | None = None
+    value: object,
+    field: str,
+    low: int | None = None,
+    high: int | None = None,
 ) -> int:
     """Return `value` if it is an int (not a bool) within the optional bounds."""
     if isinstance(value, bool) or not isinstance(value, int):
@@ -102,14 +105,14 @@ class Moon:
 
 
 def _make_name(rng: random.Random) -> str:
-    """Return a random moon name built from the STARTS and ENDS syllables."""
+    """Return a random moon name built from one start and one end syllable."""
     return rng.choice(STARTS) + rng.choice(ENDS)
 
 
 def make_moon(rng: random.Random | None = None) -> Moon:
     """Return a randomly generated Moon.
 
-    Draws happen in a fixed order (name, mood, size) so that a given seed
+    Draws happen in a fixed order (name, mood, size), so a given seed
     always produces the same moon.
     """
     rng = _resolve_rng(rng)
@@ -119,7 +122,7 @@ def make_moon(rng: random.Random | None = None) -> Moon:
     return Moon(name=name, mood=mood, size=size)
 
 
-def make_moons(count: int, rng: random.Random | None = None) -> list[Moon]:
+def make_moons(count: int = DEFAULT_COUNT, rng: random.Random | None = None) -> list[Moon]:
     """Return a list of `count` randomly generated Moons."""
     number = _require_int(count, "count", low=0)
     rng = _resolve_rng(rng)
@@ -131,11 +134,15 @@ def format_moons(moons: Sequence[Moon]) -> str:
     return "\n\n".join(moon.render() for moon in moons)
 
 
-def main(count: int = DEFAULT_COUNT, rng: random.Random | None = None) -> None:
-    """Print `count` random moons, separated by blank lines."""
+def main(
+    count: int = DEFAULT_COUNT,
+    rng: random.Random | None = None,
+    out: TextIO | None = None,
+) -> None:
+    """Write `count` random moons to `out` (default: stdout), separated by blank lines."""
     moons = make_moons(count, rng)
     if moons:
-        print(format_moons(moons))
+        print(format_moons(moons), file=out)
 
 
 def _non_negative_int(text: str) -> int:
