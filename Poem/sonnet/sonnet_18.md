@@ -36,17 +36,16 @@ A summer’s day sounds like high praise. For this speaker, it isn’t nearly hi
 | 9–12 | *EFEF* | **The turn** | But *your* summer will not fade, and Death will never claim you, because you will live in poetry. |
 | 13–14 | *GG* | **The promise** | As long as there are people to read this poem, you will live in it. |
 
-This is an English, or Shakespearean, sonnet: three quatrains and a couplet. Its main turn, or *volta*, arrives with “But” at line 9, about where an Italian (Petrarchan) sonnet usually places it. The couplet then clinches the case.
+This is an English, or Shakespearean, sonnet: three quatrains and a couplet. Its main turn, or *volta*, arrives with “But” at line 9, where an Italian (Petrarchan) sonnet usually places it. The couplet then clinches the case.
 
 ## Words to Know
 
 | Line | Word or phrase | Meaning |
 | ---: | :--- | :--- |
 | 1 | *thee* (also *thou*, *thy*) | familiar forms of “you” and “your,” which could express intimacy |
-| 1 | *a summer’s day* | a day in summer; possibly also the summer season as a whole |
 | 2 | *temperate* | mild; also self-controlled |
-| 3 | *darling* | dearly loved, cherished |
-| 3 | *May* | under the calendar England then used, May ran into what is now early June |
+| 3 | *darling* | dearly loved |
+| 3 | *May* | in the calendar England then used, May ran into what is now early June |
 | 4 | *lease*, *date* | a term of tenancy, and when it expires |
 | 5 | *Sometime* | sometimes |
 | 5 | *eye of heaven* | the sun |
@@ -61,13 +60,21 @@ This is an English, or Shakespearean, sonnet: three quatrains and a couplet. Its
 
 ## Things to Notice
 
-- **A question that answers itself.** The speaker asks whether to make a comparison, shows why it falls short, and builds the poem on it anyway.
+### The argument
+
+- **A question that undoes itself.** The speaker asks whether to make a comparison, shows why it falls short, and builds the poem on it anyway.
 - **Summer changes owners.** It begins as an outside standard. By line 9 it belongs to the beloved: “*thy* eternal summer.”
-- **The language of property.** “Lease,” “date,” “possession” and “ow’st” treat time and beauty as things held on terms. Summer’s lease runs out; the beloved’s hold on beauty never will.
 - **Piling up, then pushing back.** “And” opens lines 4, 6 and 7, heaping one loss on another. “But” halts the slide, and a repeated “Nor” holds it off.
+
+### The imagery
+
+- **The language of property.** “Lease,” “date,” “possession” and “ow’st” treat time and beauty as things held on terms. Summer’s lease runs out; the beloved’s hold on beauty never will.
 - **Death denied a boast.** Death appears as a braggart who will never get to claim this prize. His “shade” also answers the blazing and dimming sun of lines 5 and 6.
-- **Eternal, twice over.** The word describes the beloved’s summer (line 9) and then the poet’s lines (line 12). The first depends on the second.
 - **From one eye to many.** The changeable “eye of heaven” gives way to the human “eyes” of line 13. The beloved’s survival now rests with readers.
+
+### The ending
+
+- **Eternal, twice over.** The word describes the beloved’s summer (line 9) and then the poet’s lines (line 12). The first depends on the second.
 - **A locking couplet.** “So long” and “this” are each repeated, and every word has just one syllable, so the largest claim is made in the simplest language. In the last line, “lives” turns into “life,” passing from the poem to the beloved. The final word is not “this” but “thee.”
 
 ## Hearing the Meter
@@ -84,7 +91,7 @@ The paired stresses make the line begin with a buffet, like the wind it describe
 
 The apostrophes help with the count, keeping “ow’st” and “grow’st” to one syllable and “wander’st” to two. “Temperate,” often said today with two syllables, can be given all three in line 2 to fill out the meter.
 
-**Try it aloud.** Read the poem once stressing the meter heavily, then again as if speaking to someone across a table. Notice where the two readings disagree.
+**Try it aloud.** Read the poem once stressing the meter heavily, then again as if speaking to someone across a table. Where do the two readings disagree?
 
 ## Context
 
@@ -105,5 +112,5 @@ The promise has come true in an odd way. The verse has lasted more than four cen
 ## Read Next
 
 - **Sonnet 55**, “Not marble nor the gilded monuments”: the promise of immortality through verse, made even more boldly.
-- **Sonnet 60**, “Like as the waves make towards the pebbled shore”: time’s destruction at length, with verse offered as a hope against it.
+- **Sonnet 60**, “Like as the waves make towards the pebbled shore”: a fuller picture of time’s destruction, with verse offered as a hope against it.
 - **Sonnet 130**, “My mistress’ eyes are nothing like the sun”: a playful refusal of flattering comparisons, and a fine foil to this poem.
