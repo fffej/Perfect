@@ -9,22 +9,22 @@ Could frame thy fearful symmetry?
 In what deeps, what starless skies,
 Smouldered first thy lantern eyes?
 On what wings did he aspire,
-Who cupped his hands and stole that fire?
+Cupping in his palms that fire?
 
 And what shoulder, & what art,
 Could twist the sinews of thy heart?
 When it beat its first red drum,
-Did thy maker's own fall dumb?
+Did thy maker's heart fall dumb?
 
-What the hammer? what the chain?
-What the furnace forged thy brain?
-What the anvil, ringing still,
-Beat thee to that dreadful will?
+Who the bellows bent to blow
+Till thy brain began to glow?
+Who, with tongs and smoking hand,
+Quenched a thought no lamb could stand?
 
 When the stars threw down their spears
 And salted heaven with their tears,
 Did he who curled the lamb's first fleece
-Watch thee wake, and call it peace?
+Watch thee wake, and whisper *peace*?
 
 Tyger Tyger, burning bright,
 In the forests of the night:
