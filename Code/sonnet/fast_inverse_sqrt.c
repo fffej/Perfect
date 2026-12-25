@@ -18,7 +18,8 @@
  *
  * Build:
  *
- * cc -std=c11 -O2 -ffp-contract=off -Wall -Wextra -Wpedantic rsqrt.c -o rsqrt -lm
+ *     cc -std=c11 -O2 -ffp-contract=off -Wall -Wextra -Wpedantic \
+ *         rsqrt.c -o rsqrt -lm
  *
  * Fused multiply-add or extra intermediate precision would change the last
  * digits of the results. Hence -ffp-contract=off, and on 32-bit x86 also add
@@ -539,8 +540,11 @@ static bool print_given_samples(int count, char *const *texts)
     print_sample_header();
     /* Stop early if the output fails; finish_output reports it. */
     for (int i = 0; i < count && !ferror(stdout); i++) {
-        /* Every input was checked above, so plain conversion is safe. */
-        print_sample(strtof(texts[i], NULL));
+        float x = 0.0F;
+
+        /* This cannot fail, because every input was checked above. */
+        (void)parse_input(texts[i], &x);
+        print_sample(x);
     }
 
     return true;
