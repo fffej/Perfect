@@ -313,8 +313,12 @@ static void print_error_summaries(float first, float last)
     printf("Relative error over every float from %.9g to %.9g "
            "(%" PRIu32 " in total):\n",
            first, last, count);
-    /* Show the heading before the measurement, which can be slow. */
-    fflush(stdout);
+    /* Show the heading before the measurement, which can be slow. If the
+     * output cannot be written, skip the measurement; the caller reports the
+     * failure. */
+    if (fflush(stdout) == EOF) {
+        return;
+    }
     measure_errors(first, count, stats);
 
     printf("%-8s %12s %6s %14s %12s %12s %12s\n",
