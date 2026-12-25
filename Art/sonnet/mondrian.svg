@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="544" height="560" viewBox="-72 -56 544 560" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" width="544" height="576" viewBox="-72 -72 544 576" role="img" aria-labelledby="title desc">
   <title id="title">Composition with Red, Blue and Yellow, after Mondrian</title>
   <desc id="desc">A painting in a pale wooden strip frame, hanging on a gallery wall under a brass picture lamp, with a small label card below. A large red square at the upper right, a smaller blue square at the lower left and a narrow yellow rectangle at the lower right are divided by black bars on off-white.</desc>
   <defs>
@@ -119,24 +119,40 @@
       <stop offset="0.5" stop-color="#fff6e0" stop-opacity="0"/>
       <stop offset="1" stop-color="#000" stop-opacity="0.08"/>
     </linearGradient>
+    <!-- The picture lamp's light falling off toward the foot of the painting -->
+    <linearGradient id="falloff" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0.35" stop-color="#3a3020" stop-opacity="0"/>
+      <stop offset="1" stop-color="#3a3020" stop-opacity="0.12"/>
+    </linearGradient>
     <!-- Gallery wall, falling into shade away from the picture -->
     <radialGradient id="wall" gradientUnits="userSpaceOnUse" cx="200" cy="120" r="440">
       <stop offset="0" stop-color="#d8d5cd"/>
-      <stop offset="0.55" stop-color="#bfbcb5"/>
-      <stop offset="1" stop-color="#8f8d87"/>
+      <stop offset="0.55" stop-color="#bbb8b1"/>
+      <stop offset="1" stop-color="#85837d"/>
     </radialGradient>
     <!-- Warm pool thrown by the picture lamp -->
     <radialGradient id="lamp">
       <stop offset="0" stop-color="#fff4da" stop-opacity="0.6"/>
-      <stop offset="0.5" stop-color="#fff4da" stop-opacity="0.28"/>
+      <stop offset="0.25" stop-color="#fff4da" stop-opacity="0.47"/>
+      <stop offset="0.5" stop-color="#fff4da" stop-opacity="0.27"/>
+      <stop offset="0.75" stop-color="#fff4da" stop-opacity="0.09"/>
       <stop offset="1" stop-color="#fff4da" stop-opacity="0"/>
     </radialGradient>
-    <!-- Rounded brass of the lamp hood and stems -->
+    <!-- Rounded brass of the lamp hood -->
     <linearGradient id="brass" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0" stop-color="#6e5526"/>
-      <stop offset="0.28" stop-color="#f3dfa0"/>
-      <stop offset="0.55" stop-color="#b59242"/>
-      <stop offset="1" stop-color="#5a431b"/>
+      <stop offset="0.2" stop-color="#d6bb72"/>
+      <stop offset="0.3" stop-color="#fbedbb"/>
+      <stop offset="0.45" stop-color="#c9a755"/>
+      <stop offset="0.76" stop-color="#79602a"/>
+      <stop offset="0.9" stop-color="#5a431b"/>
+      <stop offset="1" stop-color="#9a7c38"/>
+    </linearGradient>
+    <!-- Upright brass rod, lit from the left -->
+    <linearGradient id="stem" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#76591f"/>
+      <stop offset="0.35" stop-color="#e8d08a"/>
+      <stop offset="1" stop-color="#513c16"/>
     </linearGradient>
     <!-- Old varnish, a little warmer toward the edges -->
     <radialGradient id="varnish" cx="0.5" cy="0.5" r="0.72">
@@ -147,10 +163,10 @@
 
   <!-- Wall, with the lamp's pool of light and a fine plaster texture -->
   <g style="isolation:isolate">
-    <rect x="-72" y="-56" width="544" height="560" fill="url(#wall)"/>
+    <rect x="-72" y="-72" width="544" height="576" fill="url(#wall)"/>
     <ellipse cx="200" cy="80" rx="290" ry="270" fill="url(#lamp)"/>
     <ellipse cx="200" cy="-12" rx="150" ry="44" fill="url(#lamp)"/>
-    <rect x="-72" y="-56" width="544" height="560" filter="url(#grain)" opacity="0.16" style="mix-blend-mode:soft-light"/>
+    <rect x="-72" y="-72" width="544" height="576" filter="url(#grain)" opacity="0.16" style="mix-blend-mode:soft-light"/>
   </g>
   <!-- Shadows of the hung frame: broad, directional and contact -->
   <rect x="14" y="36" width="372" height="388" fill="#24211b" opacity="0.24" filter="url(#ambient)"/>
@@ -181,6 +197,9 @@
     </g>
     <path fill="none" stroke="#6f6859" stroke-opacity="0.3" stroke-width="0.7" d="M0,0 L28,28 M400,0 L372,28 M0,400 L28,372 M400,400 L372,372"/>
     <rect width="400" height="400" fill="url(#light)"/>
+    <!-- Crisp arrises on the outer edge of the frame -->
+    <path fill="none" stroke="#fffdf4" stroke-opacity="0.8" stroke-width="0.8" d="M0.4,399.6 V0.4 H399.6"/>
+    <path fill="none" stroke="#5f594c" stroke-opacity="0.45" stroke-width="0.8" d="M399.6,0.4 V399.6 H0.4"/>
   </g>
   <rect x="32" y="40" width="343" height="343" fill="#2b271e" opacity="0.32" filter="url(#shadow)"/>
   <rect x="29" y="31" width="345" height="345" fill="#2b271e" opacity="0.32" filter="url(#contact)"/>
@@ -252,30 +271,41 @@
     <path fill="none" stroke="#000" stroke-opacity="0.28" stroke-width="1.2" d="M399.4,0.6 V399.4 H0.6"/>
   </g>
 
-  <!-- Lamplight washing down over the top of the picture -->
-  <svg x="0" y="0" width="400" height="400" viewBox="0 0 400 400" style="mix-blend-mode:soft-light" pointer-events="none">
+  <!-- Lamplight washing down over the picture, dimming toward the foot -->
+  <g clip-path="url(#canvas)" style="mix-blend-mode:soft-light" pointer-events="none">
     <ellipse cx="200" cy="0" rx="260" ry="270" fill="url(#lamp)"/>
-  </svg>
+  </g>
+  <rect width="400" height="400" fill="url(#falloff)" style="mix-blend-mode:multiply" pointer-events="none"/>
 
   <!-- Brass picture lamp, its stems rising from behind the frame -->
   <g fill="#24211b" opacity="0.28" filter="url(#lamp-shadow)">
     <rect x="132" y="-18" width="136" height="12" rx="6"/>
     <path d="M169,-8 H173 V0 H169 Z M227,-8 H231 V0 H227 Z"/>
   </g>
-  <g fill="#8a6c2f">
-    <rect x="170" y="-34" width="3" height="34"/>
-    <rect x="227" y="-34" width="3" height="34"/>
-    <rect x="166" y="-3" width="11" height="3" rx="1"/>
-    <rect x="223" y="-3" width="11" height="3" rx="1"/>
+  <g fill="url(#stem)">
+    <rect x="170" y="-34" width="3.4" height="34"/>
+    <rect x="226.6" y="-34" width="3.4" height="34"/>
+  </g>
+  <g fill="url(#brass)">
+    <rect x="166" y="-3.5" width="11.4" height="3.5" rx="1.2"/>
+    <rect x="222.6" y="-3.5" width="11.4" height="3.5" rx="1.2"/>
   </g>
   <ellipse cx="200" cy="-27" rx="82" ry="9" fill="url(#lamp)"/>
-  <rect x="132" y="-41" width="136" height="13" rx="6" fill="url(#brass)"/>
-  <path stroke="#4d3916" stroke-width="1" d="M139,-41 V-28 M261,-41 V-28"/>
-  <rect x="142" y="-29" width="116" height="1.8" rx="0.9" fill="#fff7df"/>
+  <rect x="132" y="-41" width="136" height="13" rx="4" fill="url(#brass)"/>
+  <!-- Turned end caps and their finials -->
+  <g fill="url(#brass)">
+    <rect x="130" y="-42" width="8" height="15" rx="2.5"/>
+    <rect x="262" y="-42" width="8" height="15" rx="2.5"/>
+    <circle cx="129" cy="-34.5" r="2.2"/>
+    <circle cx="271" cy="-34.5" r="2.2"/>
+  </g>
+  <path stroke="#4d3916" stroke-opacity="0.8" stroke-width="0.8" d="M138.4,-41 V-28 M261.6,-41 V-28"/>
+  <rect x="142" y="-28.6" width="116" height="1.8" rx="0.9" fill="#fff7df"/>
 
   <!-- Gallery label -->
   <rect x="118" y="443" width="166" height="34" fill="#24211b" opacity="0.28" filter="url(#contact)"/>
   <rect x="117" y="440" width="166" height="34" rx="0.8" fill="#f1efe8"/>
+  <rect x="117" y="440" width="166" height="34" rx="0.8" fill="url(#light)"/>
   <g font-family="Helvetica Neue, Helvetica, Arial, sans-serif" text-anchor="middle">
     <text x="200" y="454" font-size="7.2" font-weight="bold" fill="#24221e" textLength="146" lengthAdjust="spacingAndGlyphs">Composition with Red, Blue and Yellow</text>
     <text x="200" y="465.5" font-size="6.4" fill="#5d5a53">after Piet Mondrian, 1930</text>
