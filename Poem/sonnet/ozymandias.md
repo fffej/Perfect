@@ -21,7 +21,7 @@ The lone and level sands stretch far away.”
 
 ## In brief
 
-A traveller describes a broken statue in the desert. Its inscription tells the mighty to look on the king’s works and despair, but there are no works left to see, only sand. A monument built to display power now displays its loss.
+A traveller describes a broken statue in the desert. Its inscription tells the mighty to look on the king’s works and despair, but no works are to be seen, only the wreck and the sand. A monument built to display power now displays its loss.
 
 ## Words and phrases
 
@@ -39,10 +39,11 @@ A traveller describes a broken statue in the desert. Its inscription tells the m
 | 11 | *ye Mighty* | you powerful people, especially rulers |
 | 12 | *Nothing beside* | nothing else |
 | 12 | *decay* | the decayed remains |
+| 13 | *colossal* | gigantic (a *colossus* is a huge statue) |
 
 ## How the poem moves
 
-The view closes in on the ruined face and the inscription, then pulls back to the desert.
+The view closes in from the legs to the ruined face and the inscription, then pulls back to the desert.
 
 | Lines | Focus | What happens |
 |---|---|---|
@@ -143,6 +144,8 @@ Smith’s sonnet appeared in *The Examiner* on 1 February 1818:
 | **Attention to the sculptor** | Central to lines 6–8 | None |
 | **Where it ends** | In the desert | In a future wilderness where London stood |
 | **The warning to readers** | Implied | Made explicit through London’s imagined fall |
+
+Smith carries the lesson forward to his readers’ own city. Shelley leaves us in the sand to draw the connection ourselves.
 
 ## Questions for discussion
 
