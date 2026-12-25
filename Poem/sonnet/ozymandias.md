@@ -35,7 +35,8 @@ The lone and level sands stretch far away.”
 
 <sub>Punctuation and capital letters vary between editions.</sub>
 
-### Words and phrases
+<details>
+<summary>Words and phrases (open whenever you need them)</summary>
 
 | Line | Word or phrase | Meaning |
 |---|---|---|
@@ -64,6 +65,8 @@ The lone and level sands stretch far away.”
 | 14 | *lone* | lonely, empty of other things |
 | 14 | *level* | flat |
 
+</details>
+
 ---
 
 ## First responses
@@ -75,7 +78,7 @@ The lone and level sands stretch far away.”
 <details>
 <summary>Check your sketch</summary>
 
-Two legs still stand in the desert, with no torso above them. Near them lies the face, shattered and half sunk in the sand. The pedestal and its inscription also survive. Around them there is only sand.
+Two legs still stand in the desert, with no torso above them. Near them lies the face, shattered and half sunk in the sand. There is also a pedestal with an inscription, though the poem does not say exactly where it sits. Around them there is only sand.
 
 </details>
 
@@ -190,7 +193,7 @@ The full stop in the middle of line 12 is a **caesura** (a pause within a line).
 
 ### Rhythm and sound
 
-The poem is mainly in **iambic pentameter**: five beats to a line. Each unit, or **iamb**, is usually an unstressed syllable followed by a stressed one. Tap out the last line, where capitals show the stresses and upright bars divide the units:
+The poem is mainly in **iambic pentameter**: five beats to a line. Each unit, or **iamb**, is an unstressed syllable followed by a stressed one. Tap out the last line, where capitals show the stresses and upright bars divide the units:
 
 > the **LONE** | and **LEV** | el **SANDS** | stretch **FAR** | a**WAY**
 
