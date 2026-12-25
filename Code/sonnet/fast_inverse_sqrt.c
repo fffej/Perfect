@@ -20,8 +20,9 @@
  *
  * cc -std=c11 -O2 -ffp-contract=off -Wall -Wextra -Wpedantic rsqrt.c -o rsqrt -lm
  *
- * Fused multiply-add would change the last digits of the results, hence
- * -ffp-contract=off. Do not use -ffast-math or -ffinite-math-only, because
+ * Fused multiply-add or extra intermediate precision would change the last
+ * digits of the results. Hence -ffp-contract=off, and on 32-bit x86 also add
+ * -msse2 -mfpmath=sse. Do not use -ffast-math or -ffinite-math-only, because
  * input validation and the statistics rely on infinities and NaNs.
  *
  * Usage: ./rsqrt --help
@@ -39,6 +40,10 @@
 #if defined(__FAST_MATH__) || \
     (defined(__FINITE_MATH_ONLY__) && __FINITE_MATH_ONLY__)
 #error "build without -ffast-math or -ffinite-math-only"
+#endif
+
+#if FLT_EVAL_METHOD != 0
+#error "float arithmetic must use float precision (try -msse2 -mfpmath=sse)"
 #endif
 
 /* Clang fuses by default. GCC would warn about this pragma. */
@@ -127,13 +132,10 @@ static inline float initial_guess(float x, uint32_t magic)
  * result never exceeds 1/sqrt(x) for a positive y, so errors lean one way.
  *
  * x * y * y is evaluated before halving: it is close to 1 for a good guess,
- * whereas 0.5F * x would be subnormal for the smallest inputs.
- *
- * The casts here and in the other variants discard any extra precision, so
- * that the errors measured are those of float results. */
+ * whereas 0.5F * x would be subnormal for the smallest inputs. */
 static inline float newton_step(float x, float y)
 {
-    return (float)(y * (1.5F - 0.5F * (x * y * y)));
+    return y * (1.5F - 0.5F * (x * y * y));
 }
 
 static float guess_rsqrt(float x)
@@ -167,14 +169,12 @@ static float tuned_rsqrt(float x)
 {
     const float y = initial_guess(x, TUNED_MAGIC);
 
-    return (float)(y * (TUNED_SCALE * (TUNED_OFFSET - x * y * y)));
+    return y * (TUNED_SCALE * (TUNED_OFFSET - x * y * y));
 }
 
 static float library_rsqrt(float x)
 {
-    const float root = sqrtf(x);
-
-    return (float)(1.0F / root);
+    return 1.0F / sqrtf(x);
 }
 
 /* Drives all reports and the list of variants. */
