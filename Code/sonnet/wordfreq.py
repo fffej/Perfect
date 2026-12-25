@@ -310,7 +310,7 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument(
         "paths",
         nargs="*",
-        default=[STDIN_PATH],
+        default=[],
         metavar="path",
         help='UTF-8 text files to count together; "-" means standard input (the default)',
     )
@@ -361,22 +361,28 @@ def parse_arguments(
 ) -> argparse.Namespace:
     """Parse the command line, exiting cleanly if the help text can't be written."""
     arguments = sys.argv[1:] if argv is None else list(argv)
+
+    # Everything after "--" is a path. Split those off here, because some Python
+    # versions mishandle "--" when options and paths are intermixed.
+    end = arguments.index("--") if "--" in arguments else len(arguments)
+    before, literal_paths = arguments[:end], arguments[end + 1 :]
+
     # Intermixed parsing allows options between paths, as in "a.txt -n 5 b.txt".
-    # Some Python versions mishandle "--" that way, or leave the paths out of the
-    # help text, so parse normally in those cases. Matching prefixes also catches
-    # abbreviations such as "--he".
-    plain = any(
-        argument == "--" or argument.startswith(("-h", "--h")) for argument in arguments
-    )
-    parse = parser.parse_args if plain else parser.parse_intermixed_args
+    # Some Python versions leave the paths out of the help text that way, so parse
+    # normally for help. Matching prefixes also catches abbreviations such as "--he".
+    wants_help = any(argument.startswith(("-h", "--h")) for argument in before)
+    parse = parser.parse_args if wants_help else parser.parse_intermixed_args
     try:
-        return parse(arguments)
+        args = parse(before)
     except SystemExit:
         # The help text may still be buffered, so write it while errors can be handled.
         with handle_output_errors(parser):
             if sys.stdout is not None:
                 sys.stdout.flush()
         raise
+
+    args.paths = args.paths + literal_paths or [STDIN_PATH]
+    return args
 
 
 def run(argv: Sequence[str] | None) -> None:
