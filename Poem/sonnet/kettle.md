@@ -9,6 +9,6 @@ Its breath went climbing up the pane
 and rubbed away the yard, the rain.
 I drowned the teabag, watched it bleed
 from amber into saddle brown,
-then cupped my hands around the heat,
-the one warm thing still left to need,
+then laced my fingers round the heat,
+with nothing else to do or need,
 and drank the morning slowly down.
