@@ -1,28 +1,28 @@
 /*
  * Duff's device (Tom Duff, 1983), with an exhaustive test.
  *
- * duff_copy() copies `count` shorts from `from` to `to`, unrolled UNROLL ways.
- * A switch on count % UNROLL jumps into the middle of a do-while loop. The
- * first pass copies the remainder, or a full UNROLL when the remainder is
- * zero. Every later pass copies a full UNROLL. The source and destination
- * ranges must not overlap, as the `restrict` qualifiers promise.
+ * duff_copy(to, from, count) copies `count` shorts from `from` to `to`,
+ * unrolled UNROLL ways. A switch on count % UNROLL jumps into the middle of a
+ * do-while loop. The first pass copies the remainder, or a full UNROLL when the
+ * remainder is zero, and every later pass copies a full UNROLL. The source and
+ * destination must not overlap, as the `restrict` qualifiers promise.
  *
- * The test runs every length in [0, MAX_LEN] from every source offset in
+ * The test runs every count in [0, MAX_LEN] from every source offset in
  * [0, UNROLL) to every destination offset in [0, UNROLL): TOTAL_CASES cases.
  *
- *   - The destination lives in a heap buffer surrounded by sentinel shorts,
- *     so stray writes inside the buffer are caught by value checks.
- *   - Source values are all distinct, so a copy from the wrong place fails.
- *   - Each source is a separate heap block of exactly soff + n shorts, so any
+ *   - The destination is a heap buffer surrounded by sentinel shorts, so a
+ *     stray write anywhere in the buffer is caught by value checks.
+ *   - Source values are all distinct, so copying from the wrong place fails.
+ *   - Each source is a separate heap block of exactly soff + n shorts, so an
  *     overread of a non-empty source is out of bounds. Value checks cannot see
- *     overreads; AddressSanitizer can. An empty source (soff == 0, n == 0) gets
- *     one spare short, because malloc(0) may return NULL. Overreads of an
- *     empty source are therefore not detectable.
- *   - After each copy, the source is checked for modification.
+ *     overreads; AddressSanitizer can. An empty source gets one spare short,
+ *     because malloc(0) may return NULL, so overreads of an empty source are
+ *     not detectable.
+ *   - The source is checked for modification after each copy.
  *   - Before the real run, deliberately broken copies must each be rejected in
  *     exactly the cases where they are wrong, and accepted everywhere else.
  *     This shows that the harness can fail, and that it fails in the right
- *     places. Each mismatch is reported case by case.
+ *     places.
  *
  * Build and run:
  *   cc -std=c11 -Wall -Wextra -Werror -g -fsanitize=address,undefined duff_test.c -o duff_test
@@ -38,13 +38,12 @@
 enum {
     UNROLL      = 8,
     MAX_LEN     = 40,                          /* largest count tested */
-    GUARD       = 8,                           /* sentinel shorts before and after dst, at least */
+    GUARD       = 8,                           /* sentinel shorts on each side of dst */
     MAX_HEAD    = GUARD + UNROLL - 1,          /* largest index of dst[0] within buf */
-    BUF_LEN     = MAX_HEAD + MAX_LEN + GUARD,  /* holds the largest head, count, and trailing guard */
-    SRC_MAX     = UNROLL - 1 + MAX_LEN,        /* largest soff + n, one past the last source index */
+    SRC_MAX     = UNROLL - 1 + MAX_LEN,        /* largest soff + n */
+    BUF_LEN     = MAX_HEAD + MAX_LEN + GUARD,  /* room for head, count, and trailing guard */
     MAX_REPORTS = 20,                          /* mismatches printed per suite */
     WHY_LEN     = 128,                         /* room for one failure description */
-    TOTAL_CASES = UNROLL * (MAX_LEN + 1) * UNROLL,
 
     SRC_STEP    = 3,                           /* source value i is SRC_STEP * i + SRC_OFFSET */
     SRC_OFFSET  = -50,
@@ -52,6 +51,8 @@ enum {
     SENTINEL    = 12345,                       /* marks untouched destination slots */
     CLOBBER     = 0                            /* value written by the broken copies */
 };
+
+#define TOTAL_CASES ((size_t)UNROLL * (MAX_LEN + 1) * UNROLL)
 
 /* duff_copy()'s case labels are written out for exactly UNROLL == 8. */
 static_assert(UNROLL == 8, "duff_copy's case labels are written for UNROLL == 8");
@@ -74,13 +75,14 @@ static_assert(SENTINEL <= SHRT_MAX && SENTINEL > SRC_TOP,
 
 /* CLOBBER must fit in a short, differ from the sentinel, and fall in a residue
  * class modulo SRC_STEP that no source value occupies. Every source value is
- * congruent to SRC_OFFSET modulo SRC_STEP, so a clobber from another class can
- * never be mistaken for copied data. */
+ * congruent to SRC_OFFSET modulo SRC_STEP, so a clobber from any other class
+ * can never be mistaken for copied data. The double modulo keeps the result
+ * non-negative when CLOBBER is below SRC_OFFSET. */
 static_assert(CLOBBER >= SHRT_MIN && CLOBBER <= SHRT_MAX,
               "CLOBBER must fit in a short");
 static_assert(CLOBBER != SENTINEL,
               "CLOBBER must differ from SENTINEL, or a clobber would go unseen");
-static_assert((CLOBBER - SRC_OFFSET) % SRC_STEP != 0,
+static_assert((((CLOBBER - SRC_OFFSET) % SRC_STEP) + SRC_STEP) % SRC_STEP != 0,
               "CLOBBER must not equal any source value");
 
 #if defined(__has_attribute)
@@ -92,8 +94,8 @@ static_assert((CLOBBER - SRC_OFFSET) % SRC_STEP != 0,
 #  define FALL_THROUGH ((void)0)
 #endif
 
-/* Detects AddressSanitizer, so main() can warn when overreads of the source
- * would go undetected. */
+/* Detects AddressSanitizer, so main() can warn when source overreads would go
+ * undetected. */
 #if defined(__SANITIZE_ADDRESS__)
 #  define HAVE_ASAN 1
 #elif defined(__has_feature)
@@ -139,6 +141,12 @@ static short source_value(size_t i)
         exit(EXIT_FAILURE);
     }
     return (short)(SRC_STEP * (int)i + SRC_OFFSET);
+}
+
+/* Index of dst[0] within the destination buffer. */
+static size_t head_of(const copy_case *c)
+{
+    return GUARD + c->doff;
 }
 
 /* Copies count shorts from `from` to `to`.
@@ -204,7 +212,7 @@ static void zero_remainder_drops_one(short *restrict to, const short *restrict f
 
 /* Broken copy: mishandles only counts that need a partial pass after at least
  * one full pass. Wrong exactly when count > UNROLL and count % UNROLL != 0.
- * Single-pass counts are correct, so only the multi-pass tests can catch it. */
+ * Single-pass counts are correct, so only the multi-pass cases can catch it. */
 static void partial_after_full_drops_one(short *restrict to, const short *restrict from, size_t count)
 {
     if (count > UNROLL && count % UNROLL != 0)
@@ -280,12 +288,13 @@ static bool source_intact(const short *src, size_t n, char *why)
     return true;
 }
 
-/* Checks that buf holds the expected copy of c->n shorts starting at index
- * head, with SENTINEL everywhere else. The expected copy is the source values
- * at indices c->soff .. c->soff + c->n - 1. */
-static bool destination_ok(const short *buf, size_t head, const copy_case *c, char *why)
+/* Checks that buf holds the expected copy of c->n shorts starting at dst[0],
+ * with SENTINEL everywhere else. The expected copy is the source values at
+ * indices c->soff .. c->soff + c->n - 1. */
+static bool destination_ok(const short *buf, const copy_case *c, char *why)
 {
-    const size_t end = head + c->n;
+    const size_t head = head_of(c);
+    const size_t end  = head + c->n;
 
     for (size_t i = 0; i < BUF_LEN; i++) {
         if (i >= head && i < end) {
@@ -322,18 +331,13 @@ static bool run_case(const copy_case *c, copy_fn copy, char *why)
      * detectable. */
     const size_t src_alloc = src_len ? src_len : 1;
 
-    /* Index of dst[0] within buf. */
-    const size_t head = GUARD + c->doff;
-
     short *src_mem = malloc(src_alloc * sizeof *src_mem);
-    short *buf = malloc(BUF_LEN * sizeof *buf);
+    short *buf     = malloc(BUF_LEN * sizeof *buf);
 
     /* Running out of memory says nothing about the copy, so stop the run
      * rather than count it as a rejection. */
     if (src_mem == NULL || buf == NULL) {
         fprintf(stderr, "out of memory\n");
-        free(src_mem);
-        free(buf);
         exit(EXIT_FAILURE);
     }
 
@@ -343,9 +347,9 @@ static bool run_case(const copy_case *c, copy_fn copy, char *why)
     for (size_t i = 0; i < BUF_LEN; i++)
         buf[i] = SENTINEL;
 
-    copy(buf + head, src_mem + c->soff, c->n);
+    copy(buf + head_of(c), src_mem + c->soff, c->n);
 
-    const bool ok = destination_ok(buf, head, c, why)
+    const bool ok = destination_ok(buf, c, why)
                  && source_intact(src_mem, src_len, why);
 
     free(src_mem);
@@ -383,7 +387,7 @@ static suite_result run_suite(copy_fn copy, reject_pred should_reject)
                 const copy_case c = { .soff = soff, .n = n, .doff = doff };
                 char why[WHY_LEN] = "";
 
-                const bool passed = run_case(&c, copy, why);
+                const bool passed     = run_case(&c, copy, why);
                 const bool must_reject = should_reject(&c);
 
                 total++;
@@ -400,9 +404,9 @@ static suite_result run_suite(copy_fn copy, reject_pred should_reject)
     }
 
     /* Catches an edit to the loop bounds that would silently change coverage. */
-    if (total != (size_t)TOTAL_CASES) {
+    if (total != TOTAL_CASES) {
         fprintf(stderr, "internal error: ran %zu cases, expected %zu\n",
-                total, (size_t)TOTAL_CASES);
+                total, TOTAL_CASES);
         exit(EXIT_FAILURE);
     }
 
@@ -449,11 +453,11 @@ int main(void)
     if (real.mismatches == 0) {
         printf("duff_copy: all %zu cases passed "
                "(source offsets 0..%d, sizes 0..%d, destination offsets 0..%d)\n",
-               (size_t)TOTAL_CASES, UNROLL - 1, MAX_LEN, UNROLL - 1);
+               TOTAL_CASES, UNROLL - 1, MAX_LEN, UNROLL - 1);
         return EXIT_SUCCESS;
     }
 
     fprintf(stderr, "duff_copy: %zu of %zu cases failed\n",
-            real.mismatches, (size_t)TOTAL_CASES);
+            real.mismatches, TOTAL_CASES);
     return EXIT_FAILURE;
 }
