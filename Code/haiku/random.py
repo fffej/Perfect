@@ -28,6 +28,13 @@ def _resolve_rng(rng: random.Random | None) -> random.Random:
     return _DEFAULT_RNG if rng is None else rng
 
 
+def _require_int(value: object, field: str) -> int:
+    """Return `value` if it is an int (and not a bool), otherwise raise TypeError."""
+    if isinstance(value, bool) or not isinstance(value, int):
+        raise TypeError(f"{field} must be an int, got {type(value).__name__}")
+    return value
+
+
 @dataclass(frozen=True, slots=True)
 class Moon:
     """A named moon with a mood and a size from MIN_SIZE to MAX_SIZE."""
@@ -41,8 +48,7 @@ class Moon:
             raise ValueError(f"name must be a non-empty string, got {self.name!r}")
         if self.mood not in MOODS:
             raise ValueError(f"mood must be one of {MOODS}, got {self.mood!r}")
-        if isinstance(self.size, bool) or not isinstance(self.size, int):
-            raise TypeError(f"size must be an int, got {type(self.size).__name__}")
+        _require_int(self.size, "size")
         if not MIN_SIZE <= self.size <= MAX_SIZE:
             raise ValueError(
                 f"size must be between {MIN_SIZE} and {MAX_SIZE}, got {self.size}"
@@ -66,6 +72,7 @@ def make_moon(rng: random.Random | None = None) -> Moon:
 
 def make_moons(count: int, rng: random.Random | None = None) -> list[Moon]:
     """Return a list of `count` randomly generated Moons."""
+    _require_int(count, "count")
     if count < 0:
         raise ValueError(f"count must be non-negative, got {count}")
     rng = _resolve_rng(rng)
@@ -96,6 +103,7 @@ def _non_negative_int(value: str) -> int:
 
 
 def _build_parser() -> argparse.ArgumentParser:
+    """Return the command-line argument parser."""
     parser = argparse.ArgumentParser(description="Print random moons.")
     parser.add_argument(
         "-n",
@@ -115,6 +123,7 @@ def _build_parser() -> argparse.ArgumentParser:
 
 
 def _cli(argv: Sequence[str] | None = None) -> None:
+    """Parse command-line arguments and print the requested moons."""
     args = _build_parser().parse_args(argv)
     # random.Random(None) seeds from OS entropy, so no branch is needed.
     main(args.count, random.Random(args.seed))
