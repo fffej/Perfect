@@ -65,7 +65,7 @@ The turn (or *volta*) falls at line 9, where an Italian (Petrarchan) sonnet typi
 
 ## Things to Notice
 
-- **A question that answers itself.** The speaker asks permission to make a comparison, then spends the poem showing why it falls short.
+- **A question that answers itself.** The speaker asks whether to make a comparison, then spends the poem showing why it falls short.
 - **Summer changes owners.** It begins as an outside standard. By line 9 it belongs to the beloved: “*thy* eternal summer.”
 - **The language of property.** “Lease,” “date,” “possession” and “ow’st” treat beauty as something held for a term. Summer’s lease runs out; the beloved’s never does.
 - **Faces for the sky and for Death.** The sun has an “eye” and a “complexion,” and Death can “brag.” Imagined as a person, Death becomes a rival who can be beaten.
@@ -85,6 +85,8 @@ This is the underlying pattern, not a script for performance: most readers put l
 > **Rough winds** | do **shake** | the **dar** | ling **buds** | of **May**
 
 The paired stresses make the line begin with a buffet, like the wind it describes.
+
+The apostrophes help with the count. “Ow’st,” “wander’st” and “grow’st” drop a vowel, while “temperate” is usually squeezed into two syllables (*tem-prate*) to fit the line.
 
 ## Context
 
