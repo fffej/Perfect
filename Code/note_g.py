@@ -28,6 +28,8 @@ from math import comb
 from typing import Final
 
 __all__ = [
+    "DEFAULT_COUNT",
+    "DEFAULT_DIGITS",
     "bernoulli_up_to",
     "note_g",
     "format_row",
@@ -40,13 +42,13 @@ DEFAULT_COUNT: Final = 4
 DEFAULT_DIGITS: Final = 6
 
 
-def _is_zero_index(m: int) -> bool:
-    """Return True if the modern B_m is zero for every computation here.
+def _is_forced_zero(m: int) -> bool:
+    """Return True if B_m is known to be zero without computing it.
 
-    Every odd index m >= 3 has B_m = 0. B_1 is excluded because it is -1/2
-    under the sign convention used here.
+    Every odd index m >= 3 has B_m = 0. B_1 is not forced to zero; it is
+    -1/2 under the sign convention used here, so it is computed normally.
 
-    >>> [_is_zero_index(m) for m in range(6)]
+    >>> [_is_forced_zero(m) for m in range(6)]
     [False, False, False, True, False, True]
     """
     return m >= 3 and m % 2 == 1
@@ -87,18 +89,22 @@ def bernoulli_up_to(m_max: int) -> list[Fraction]:
     if m_max < 0:
         raise ValueError("m_max must be non-negative")
 
-    b: list[Fraction] = [Fraction(1)]  # B_0
+    values: list[Fraction] = [Fraction(1)]  # B_0
     for m in range(1, m_max + 1):
-        if _is_zero_index(m):
-            b.append(Fraction(0))
+        if _is_forced_zero(m):
+            values.append(Fraction(0))
             continue
-        # Terms with a zero-valued B_j contribute nothing, so skip them.
+        # Terms with a known-zero B_j contribute nothing, so skip them.
         total = sum(
-            (comb(m + 1, j) * b[j] for j in range(m) if not _is_zero_index(j)),
+            (
+                comb(m + 1, j) * values[j]
+                for j in range(m)
+                if not _is_forced_zero(j)
+            ),
             Fraction(0),
         )
-        b.append(-total / (m + 1))
-    return b
+        values.append(-total / (m + 1))
+    return values
 
 
 def note_g(n: int) -> list[Fraction]:
@@ -110,6 +116,8 @@ def note_g(n: int) -> list[Fraction]:
 
     >>> [str(b) for b in note_g(3)]
     ['1/6', '-1/30', '1/42']
+    >>> len(note_g(10))
+    10
     >>> note_g(0)
     []
     >>> note_g(-1)
@@ -151,8 +159,8 @@ def _format_decimal(value: Fraction, digits: int = DEFAULT_DIGITS) -> str:
         raise ValueError("digits must be at least 1")
 
     scale = 10**digits
-    # floor(|value| * scale + 1/2), computed exactly with integer arithmetic.
-    # Adding 1/2 before flooring sends ties away from zero.
+    # Computes floor(|value| * scale + 1/2) exactly. Adding 1/2 before
+    # flooring sends ties away from zero.
     scaled = abs(value.numerator) * scale
     rounded = (2 * scaled + value.denominator) // (2 * value.denominator)
 
