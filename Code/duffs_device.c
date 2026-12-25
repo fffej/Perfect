@@ -14,15 +14,15 @@
  *   - Destination: the copy lands in a heap buffer surrounded by sentinel
  *     shorts. The copied range must match the source, and every other slot
  *     must still hold SENTINEL, so a stray write anywhere is caught.
- *   - Source: each source is its own heap block of exactly soff + n shorts, so
- *     an overread is out of bounds and AddressSanitizer reports it. Value
- *     checks cannot see overreads, so the source is also re-checked after the
- *     copy to catch writes into it. A zero-length copy reads nothing, so its
- *     source pointer is one past the end of its block. The block always holds
- *     at least one short, so that pointer is well defined, and any read through
- *     it is out of bounds. Any write to a spare short is caught by the re-check.
+ *   - Source: each source is its own heap block of soff + n shorts (at least
+ *     one, see run_case). An overread runs past the block, and
+ *     AddressSanitizer reports it. Value checks cannot see overreads, so the
+ *     source is also re-checked after the copy to catch writes into it.
  *   - Values: source values are all distinct, so copying from the wrong place
  *     fails.
+ *
+ * An empty copy reads nothing, so its source pointer is one past the end of
+ * its block. Any read through that pointer is out of bounds.
  *
  * Before the real run, seven deliberately broken copies must each be rejected
  * in exactly the cases where they are wrong, and accepted everywhere else. This
@@ -41,27 +41,27 @@
 
 enum {
     UNROLL      = 8,
-    MAX_LEN     = 40,                               /* largest count tested */
+    MAX_LEN     = 40,                       /* largest count tested */
 
     /* Sentinel shorts kept before dst[0] and after the copy area. */
     GUARD       = 8,
-    MAX_HEAD    = GUARD + UNROLL - 1,               /* largest index of dst[0] within buf */
-    SRC_LIMIT   = UNROLL - 1 + MAX_LEN,             /* source indices are below this */
+    MAX_HEAD    = GUARD + UNROLL - 1,       /* largest index of dst[0] within buf */
+    SRC_LIMIT   = UNROLL - 1 + MAX_LEN,     /* source indices are below this */
 
-    /* The furthest index written is dst[MAX_LEN] at MAX_HEAD + MAX_LEN, so the
+    /* The furthest slot written is dst[MAX_LEN] at MAX_HEAD + MAX_LEN, so the
      * trailing guard starts one slot after that. */
     BUF_LEN     = MAX_HEAD + MAX_LEN + 1 + GUARD,
 
-    MAX_REPORTS = 20,                               /* mismatches printed per suite */
-    WHY_LEN     = 128,                              /* room for one failure description */
+    MAX_REPORTS = 20,                       /* mismatches printed per suite */
+    WHY_LEN     = 128,                      /* room for one failure description */
 
     /* Source value i is SRC_STEP * i + SRC_OFFSET. */
     SRC_STEP    = 3,
     SRC_OFFSET  = -50,
     SRC_TOP     = SRC_STEP * (SRC_LIMIT - 1) + SRC_OFFSET,
 
-    SENTINEL    = 12345,                            /* marks untouched destination and spare slots */
-    CLOBBER     = 0                                 /* value written by the out-of-bounds mutants */
+    SENTINEL    = 12345,                    /* marks untouched destination and spare slots */
+    CLOBBER     = 0                         /* value written by the out-of-bounds mutants */
 };
 
 #define TOTAL_CASES ((size_t)UNROLL * (MAX_LEN + 1) * UNROLL)
@@ -75,14 +75,14 @@ static_assert(UNROLL == 8, "duff_copy's case labels are written for UNROLL == 8"
 static_assert(MAX_LEN >= 2 * UNROLL, "MAX_LEN must cover several passes");
 
 /* The out-of-bounds mutants write one short before and one short after the
- * copy, so the buffer must have room on both sides of dst. */
+ * copy, so the buffer needs room on both sides of dst. */
 static_assert(GUARD >= 1, "GUARD must hold the out-of-bounds writes of the mutants");
 
 /* Source values must be distinct, so the step must be positive. */
 static_assert(SRC_STEP > 0, "source values must be distinct");
 
-/* Source values must fit in a short. The step is positive, so the smallest
- * value is SRC_OFFSET and the largest is SRC_TOP. */
+/* The step is positive, so the smallest source value is SRC_OFFSET and the
+ * largest is SRC_TOP. Both must fit in a short. */
 static_assert(SRC_OFFSET >= SHRT_MIN && SRC_TOP <= SHRT_MAX,
               "source values must fit in a short");
 
@@ -98,8 +98,8 @@ static_assert(CLOBBER >= SHRT_MIN && CLOBBER <= SHRT_MAX,
 static_assert(CLOBBER != SENTINEL,
               "CLOBBER must differ from SENTINEL, or a clobber would go unseen");
 
-/* If the compiler does not support the attribute, -Wimplicit-fallthrough may
- * still warn, and -Werror turns that into a build failure. */
+/* Without the attribute, -Wimplicit-fallthrough may still warn, and -Werror
+ * turns that into a build failure. */
 #if defined(__has_attribute)
 #  if __has_attribute(fallthrough)
 #    define FALL_THROUGH __attribute__((fallthrough))
@@ -148,8 +148,8 @@ typedef struct {
     size_t mismatches;  /* cases whose outcome differed from the prediction */
 } suite_result;
 
-/* Value stored at index i of the source. Exits if i is out of range. This is
- * an explicit check rather than assert(), so it holds under NDEBUG too. */
+/* Value stored at source index i. Exits if i is out of range. This is an
+ * explicit check rather than assert(), so it holds under NDEBUG too. */
 static short source_value(size_t i)
 {
     if (i >= SRC_LIMIT) {
@@ -369,7 +369,7 @@ static bool run_case(const copy_case *c, copy_fn copy, char *why)
     const size_t src_len = c->soff + c->n;
 
     /* malloc(0) may return NULL, which would look like an allocation failure,
-     * so an empty source block gets at least one short. */
+     * so an empty source block gets one short. */
     const size_t src_alloc = src_len ? src_len : 1;
 
     /* Where the copy reads from. An empty copy reads nothing, so it is given
@@ -388,7 +388,7 @@ static bool run_case(const copy_case *c, copy_fn copy, char *why)
     }
 
     for (size_t i = 0; i < src_alloc; i++)
-        src_mem[i] = (src_len && i < src_len) ? source_value(i) : SENTINEL;
+        src_mem[i] = (i < src_len) ? source_value(i) : SENTINEL;
 
     for (size_t i = 0; i < BUF_LEN; i++)
         buf[i] = SENTINEL;
@@ -422,7 +422,7 @@ static void print_mismatch(const char *name, const copy_case *c, bool passed,
  * MAX_REPORTS mismatches are printed, and the rest are counted. */
 static suite_result run_suite(const char *name, copy_fn copy, reject_pred should_reject)
 {
-    suite_result res = { .rejected = 0, .mismatches = 0 };
+    suite_result result = { .rejected = 0, .mismatches = 0 };
     size_t total = 0;
 
     /* Every source offset, every length, and every destination offset. The
@@ -439,11 +439,11 @@ static suite_result run_suite(const char *name, copy_fn copy, reject_pred should
 
                 total++;
                 if (!passed)
-                    res.rejected++;
+                    result.rejected++;
 
                 if (passed == must_reject) {
-                    res.mismatches++;
-                    if (res.mismatches <= MAX_REPORTS)
+                    result.mismatches++;
+                    if (result.mismatches <= MAX_REPORTS)
                         print_mismatch(name, &c, passed, must_reject, why);
                 }
             }
@@ -457,11 +457,11 @@ static suite_result run_suite(const char *name, copy_fn copy, reject_pred should
         exit(EXIT_FAILURE);
     }
 
-    if (res.mismatches > MAX_REPORTS)
+    if (result.mismatches > MAX_REPORTS)
         fprintf(stderr, "%s: (%zu further mismatches not shown)\n",
-                name, res.mismatches - MAX_REPORTS);
+                name, result.mismatches - MAX_REPORTS);
 
-    return res;
+    return result;
 }
 
 int main(void)
