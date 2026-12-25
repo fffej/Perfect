@@ -30,7 +30,6 @@
  */
 #include <assert.h>
 #include <limits.h>
-#include <stdarg.h>
 #include <stdbool.h>
 #include <stddef.h>
 #include <stdio.h>
@@ -42,8 +41,9 @@ enum {
     GUARD       = 8,                           /* sentinel shorts before and after dst, at least */
     MAX_HEAD    = GUARD + UNROLL - 1,          /* largest index of dst[0] within buf */
     BUF_LEN     = MAX_HEAD + MAX_LEN + GUARD,  /* holds the largest head, count, and trailing guard */
-    SRC_MAX     = UNROLL - 1 + MAX_LEN,        /* largest soff + n, which is also one past the last source index */
-    MAX_REPORTS = 20,                          /* diagnostics printed per category per suite */
+    SRC_MAX     = UNROLL - 1 + MAX_LEN,        /* largest soff + n, one past the last source index */
+    MAX_REPORTS = 20,                          /* mismatches printed per suite */
+    WHY_LEN     = 128,                         /* room for one failure description */
     TOTAL_CASES = UNROLL * (MAX_LEN + 1) * UNROLL,
 
     SRC_STEP    = 3,                           /* source value i is SRC_STEP * i + SRC_OFFSET */
@@ -73,7 +73,7 @@ static_assert(SENTINEL <= SHRT_MAX && SENTINEL > SRC_TOP,
               "SENTINEL must fit in a short and lie above the source range");
 
 /* CLOBBER must fit in a short, differ from the sentinel, and fall in a residue
- * class modulo SRC_STEP that no source value occupies. Source values are all
+ * class modulo SRC_STEP that no source value occupies. Every source value is
  * congruent to SRC_OFFSET modulo SRC_STEP, so a clobber from another class can
  * never be mistaken for copied data. */
 static_assert(CLOBBER >= SHRT_MIN && CLOBBER <= SHRT_MAX,
@@ -90,12 +90,6 @@ static_assert((CLOBBER - SRC_OFFSET) % SRC_STEP != 0,
 #endif
 #ifndef FALL_THROUGH
 #  define FALL_THROUGH ((void)0)
-#endif
-
-#if defined(__GNUC__) || defined(__clang__)
-#  define PRINTF_LIKE(f, a) __attribute__((format(printf, f, a)))
-#else
-#  define PRINTF_LIKE(f, a)
 #endif
 
 /* Detects AddressSanitizer, so main() can warn when overreads of the source
@@ -123,14 +117,6 @@ typedef void (*copy_fn)(short *restrict to, const short *restrict from, size_t c
 /* Says whether the harness must reject a case. */
 typedef bool (*reject_pred)(const copy_case *c);
 
-/* Controls diagnostic output for one category. Passed explicitly, so there is
- * no global state. */
-typedef struct {
-    bool enabled;
-    size_t left;      /* diagnostics that may still be printed */
-    size_t dropped;   /* diagnostics suppressed after the limit */
-} diag_state;
-
 /* Outcome of one suite run. */
 typedef struct {
     size_t rejected;    /* cases where the harness rejected the copy */
@@ -143,36 +129,6 @@ typedef struct {
     copy_fn copy;
     reject_pred should_reject;
 } mutant;
-
-/* Prints a diagnostic for one case to stderr, at most MAX_REPORTS per category.
- * Later diagnostics are counted so the summary can mention them. */
-static void PRINTF_LIKE(3, 4) report(diag_state *d, const copy_case *c,
-                                     const char *fmt, ...)
-{
-    if (!d->enabled)
-        return;
-
-    if (d->left == 0) {
-        d->dropped++;
-        return;
-    }
-    d->left--;
-
-    fprintf(stderr, "src offset %zu, count %zu, dst offset %zu: ",
-            c->soff, c->n, c->doff);
-
-    va_list ap;
-    va_start(ap, fmt);
-    vfprintf(stderr, fmt, ap);
-    va_end(ap);
-}
-
-/* Prints how many diagnostics were suppressed, if any. */
-static void report_dropped(const diag_state *d, const char *what)
-{
-    if (d->enabled && d->dropped > 0)
-        fprintf(stderr, "(%zu further %s not shown)\n", d->dropped, what);
-}
 
 /* Value stored at index i of the source. Exits if i is out of range. This is
  * an explicit check rather than assert(), so it holds under NDEBUG too. */
@@ -307,24 +263,27 @@ static bool rejected_when_partial_after_full(const copy_case *c)
     return c->n > UNROLL && c->n % UNROLL != 0;
 }
 
-/* Returns true if src[0..n) still holds its original values. */
-static bool source_intact(diag_state *d, const short *src, size_t n, const copy_case *c)
+/* Each check returns true if it passes. On failure it writes a one-line
+ * description of the problem to why. */
+
+/* Checks that src[0..n) still holds its original values. */
+static bool source_intact(const short *src, size_t n, char *why)
 {
     for (size_t i = 0; i < n; i++) {
         const short expected = source_value(i);
         if (src[i] != expected) {
-            report(d, c, "source[%zu] was modified: %hd, expected %hd\n",
-                   i, src[i], expected);
+            snprintf(why, WHY_LEN, "source[%zu] modified: %hd, expected %hd",
+                     i, src[i], expected);
             return false;
         }
     }
     return true;
 }
 
-/* Returns true if buf holds the expected copy of c->n shorts starting at
- * index head, with SENTINEL everywhere else. The expected copy is the source
- * values at indices c->soff .. c->soff + c->n - 1. */
-static bool destination_ok(diag_state *d, const short *buf, size_t head, const copy_case *c)
+/* Checks that buf holds the expected copy of c->n shorts starting at index
+ * head, with SENTINEL everywhere else. The expected copy is the source values
+ * at indices c->soff .. c->soff + c->n - 1. */
+static bool destination_ok(const short *buf, size_t head, const copy_case *c, char *why)
 {
     const size_t end = head + c->n;
 
@@ -333,14 +292,14 @@ static bool destination_ok(diag_state *d, const short *buf, size_t head, const c
             const size_t k = i - head;
             const short expected = source_value(c->soff + k);
             if (buf[i] != expected) {
-                report(d, c, "dst[%zu] = %hd, expected %hd\n",
-                       k, buf[i], expected);
+                snprintf(why, WHY_LEN, "dst[%zu] = %hd, expected %hd",
+                         k, buf[i], expected);
                 return false;
             }
         } else if (buf[i] != SENTINEL) {
-            report(d, c, "%s: buf[%zu] = %hd, expected sentinel %d\n",
-                   i < head ? "wrote before dst" : "wrote past dst",
-                   i, buf[i], SENTINEL);
+            snprintf(why, WHY_LEN, "%s: buf[%zu] = %hd, expected sentinel %d",
+                     i < head ? "wrote before dst" : "wrote past dst",
+                     i, buf[i], SENTINEL);
             return false;
         }
     }
@@ -348,12 +307,12 @@ static bool destination_ok(diag_state *d, const short *buf, size_t head, const c
 }
 
 /* Runs one copy in fresh heap blocks, then checks the destination and the
- * source. Both checks always run, so one case can report a problem in each.
- * Returns true only if both pass.
+ * source. Returns true if both pass. Otherwise returns false and describes the
+ * first failure in why.
  *
  * Each case gets fresh blocks on purpose. The source block must be exactly
  * sized for AddressSanitizer to catch an overread. */
-static bool run_case(diag_state *d, const copy_case *c, copy_fn copy)
+static bool run_case(const copy_case *c, copy_fn copy, char *why)
 {
     /* Exact extent of the copy's input. */
     const size_t src_len = c->soff + c->n;
@@ -386,26 +345,34 @@ static bool run_case(diag_state *d, const copy_case *c, copy_fn copy)
 
     copy(buf + head, src_mem + c->soff, c->n);
 
-    const bool dst_ok = destination_ok(d, buf, head, c);
-    const bool src_ok = source_intact(d, src_mem, src_len, c);
+    const bool ok = destination_ok(buf, head, c, why)
+                 && source_intact(src_mem, src_len, why);
 
     free(src_mem);
     free(buf);
-    return dst_ok && src_ok;
+    return ok;
 }
 
-/* Runs every case through copy. A case counts as a mismatch when its outcome
- * (rejected or accepted) differs from should_reject(case). Rejection reasons
- * go to d, if enabled. Mismatches are always reported, so a failed self-check
- * shows exactly where the harness went wrong. */
-static suite_result run_suite(copy_fn copy, reject_pred should_reject, diag_state *d)
+/* Prints one mismatch: the case, what the copy did, and what it had to do. */
+static void print_mismatch(const copy_case *c, bool passed, bool must_reject,
+                           const char *why)
+{
+    fprintf(stderr, "src offset %zu, count %zu, dst offset %zu: ",
+            c->soff, c->n, c->doff);
+    if (passed)
+        fprintf(stderr, "accepted");
+    else
+        fprintf(stderr, "rejected (%s)", why);
+    fprintf(stderr, ", but it must be %s\n", must_reject ? "rejected" : "accepted");
+}
+
+/* Runs every case through copy. A case is a mismatch when its outcome
+ * (rejected or accepted) differs from should_reject(case). The first
+ * MAX_REPORTS mismatches are printed, and the rest are counted. */
+static suite_result run_suite(copy_fn copy, reject_pred should_reject)
 {
     suite_result res = { .rejected = 0, .mismatches = 0 };
-    diag_state mismatch = { .enabled = true, .left = MAX_REPORTS, .dropped = 0 };
     size_t total = 0;
-
-    d->left = MAX_REPORTS;
-    d->dropped = 0;
 
     /* Every source offset, every length, and every destination offset. The
      * lengths cover every remainder mod UNROLL, and the longer ones cover
@@ -414,18 +381,19 @@ static suite_result run_suite(copy_fn copy, reject_pred should_reject, diag_stat
         for (size_t n = 0; n <= MAX_LEN; n++) {
             for (size_t doff = 0; doff < UNROLL; doff++) {
                 const copy_case c = { .soff = soff, .n = n, .doff = doff };
-                const bool passed = run_case(d, &c, copy);
-                const bool expect_reject = should_reject(&c);
+                char why[WHY_LEN] = "";
+
+                const bool passed = run_case(&c, copy, why);
+                const bool must_reject = should_reject(&c);
 
                 total++;
                 if (!passed)
                     res.rejected++;
 
-                if (passed == expect_reject) {
+                if (passed == must_reject) {
                     res.mismatches++;
-                    report(&mismatch, &c, "%s, but it must be %s\n",
-                           passed ? "accepted" : "rejected",
-                           expect_reject ? "rejected" : "accepted");
+                    if (res.mismatches <= MAX_REPORTS)
+                        print_mismatch(&c, passed, must_reject, why);
                 }
             }
         }
@@ -438,8 +406,9 @@ static suite_result run_suite(copy_fn copy, reject_pred should_reject, diag_stat
         exit(EXIT_FAILURE);
     }
 
-    report_dropped(d, "rejection diagnostics");
-    report_dropped(&mismatch, "mismatches");
+    if (res.mismatches > MAX_REPORTS)
+        fprintf(stderr, "(%zu further mismatches not shown)\n",
+                res.mismatches - MAX_REPORTS);
 
     return res;
 }
@@ -460,12 +429,9 @@ int main(void)
 #endif
 
     /* Self-checks: each broken copy must be rejected in exactly the cases where
-     * it is wrong, and accepted everywhere else. Rejection reasons stay quiet
-     * because rejection is expected. Mismatches are always printed. */
+     * it is wrong, and accepted everywhere else. */
     for (size_t m = 0; m < ARRAY_LEN(mutants); m++) {
-        diag_state quiet = { .enabled = false };
-        const suite_result check =
-            run_suite(mutants[m].copy, mutants[m].should_reject, &quiet);
+        const suite_result check = run_suite(mutants[m].copy, mutants[m].should_reject);
 
         if (check.mismatches != 0) {
             fprintf(stderr,
@@ -478,8 +444,7 @@ int main(void)
                mutants[m].name, check.rejected);
     }
 
-    diag_state loud = { .enabled = true };
-    const suite_result real = run_suite(duff_copy, never_rejected, &loud);
+    const suite_result real = run_suite(duff_copy, never_rejected);
 
     if (real.mismatches == 0) {
         printf("duff_copy: all %zu cases passed "
