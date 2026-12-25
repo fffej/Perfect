@@ -9,12 +9,15 @@
  *     y1 = y0 * (1.5 - 0.5 * x * y0 * y0)
  *
  * With the original constant 0x5f3759df, the worst-case relative error over
- * all positive normal floats is about 0.175%. The program checks special-case
- * behavior, prints sample values, then exhaustively tests every positive
- * normal float (2,130,706,432 values; typically tens of seconds).
+ * all positive normal floats is about 0.175%. This program checks special
+ * cases, prints sample values, then exhaustively tests every positive normal
+ * float (2,130,706,432 values; typically tens of seconds).
  *
- * Requires C11 and IEEE 754 binary32 floats (verified at compile time and at
- * run time).
+ * Requires C11 and IEEE 754 binary32 floats. The binary32 layout is checked
+ * at compile time and at run time.
+ *
+ * Do not build with -ffast-math. It assumes there are no NaNs or infinities,
+ * which can break the special-case checks.
  *
  * Build:   cc -std=c11 -O2 -Wall -Wextra -Wpedantic -o rsqrt rsqrt.c -lm
  * Compare: cc ... -DRSQRT_MAGIC=0x5f375a86 ...
@@ -88,7 +91,7 @@ static float Q_rsqrt(float x)
         return 0.0F;
 
     const float    half = 0.5F * x;
-    const uint32_t i    = (uint32_t)RSQRT_MAGIC - (float_to_bits(x) >> 1);
+    const uint32_t i    = (uint32_t)(RSQRT_MAGIC) - (float_to_bits(x) >> 1);
     const float    y    = bits_to_float(i);
 
     return y * (1.5F - half * y * y);
@@ -100,7 +103,7 @@ static double exact_rsqrt(double x)
     return 1.0 / sqrt(x);
 }
 
-/* Signed relative error of approx against the exact value. */
+/* Signed relative error of approx against the exact value of 1/sqrt(x). */
 static double rel_error(float x, float approx)
 {
     const double exact = exact_rsqrt((double)x);
@@ -144,10 +147,9 @@ static void print_samples(void)
         const float  x      = samples[k];
         const float  approx = Q_rsqrt(x);
         const double exact  = exact_rsqrt((double)x);
-        const double rel    = ((double)approx - exact) / exact;
 
         printf("%12.6g %14.9g %14.9g %+12.4e\n",
-               (double)x, (double)approx, exact, rel);
+               (double)x, (double)approx, exact, rel_error(x, approx));
     }
 }
 
@@ -197,9 +199,10 @@ static SweepResult sweep(void)
 
 int main(void)
 {
-    /* Confirm the hard-coded bit boundaries match this platform's float format. */
+    /* Confirm the hard-coded bit layout matches this platform's float format. */
     if (float_to_bits(FLT_MIN) != FIRST_NORMAL_BITS ||
-        float_to_bits(FLT_MAX) != LAST_NORMAL_BITS) {
+        float_to_bits(FLT_MAX) != LAST_NORMAL_BITS ||
+        float_to_bits(1.0F)    != UINT32_C(0x3F800000)) {
         fprintf(stderr, "internal error: unexpected float encoding\n");
         return EXIT_FAILURE;
     }
@@ -207,7 +210,7 @@ int main(void)
     if (!check_special_cases())
         return EXIT_FAILURE;
 
-    printf("magic: 0x%08" PRIx32 "\n\n", (uint32_t)RSQRT_MAGIC);
+    printf("magic: 0x%08" PRIx32 "\n\n", (uint32_t)(RSQRT_MAGIC));
     print_samples();
 
     const SweepResult r = sweep();
