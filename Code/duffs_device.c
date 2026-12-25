@@ -20,7 +20,8 @@
  *     AddressSanitizer can.
  *   - After each copy, the whole source block is checked for modification.
  *   - Before the real run, a deliberately broken copy must be rejected in
- *     exactly the cases where it is wrong. This shows the harness can fail.
+ *     exactly the cases where it is wrong, and accepted in every other case.
+ *     This shows the harness can fail, and that it fails in the right places.
  *
  * The test uses assert() for internal consistency checks, so do not define
  * NDEBUG when building it.
@@ -93,6 +94,9 @@ typedef struct {
 /* A copy routine under test. */
 typedef void (*copy_fn)(short *restrict to, const short *restrict from, size_t count);
 
+/* Says whether a case must be rejected by the harness. */
+typedef bool (*reject_pred)(const copy_case *c);
+
 /* Controls diagnostic output for one suite. Passed explicitly, so there is no
  * global state. */
 typedef struct {
@@ -100,6 +104,12 @@ typedef struct {
     size_t left;      /* diagnostics that may still be printed */
     size_t dropped;   /* diagnostics suppressed after the limit */
 } diag_state;
+
+/* Outcome of one suite run. */
+typedef struct {
+    size_t rejected;    /* cases where the copy was rejected */
+    size_t mismatches;  /* cases where the outcome differed from the prediction */
+} suite_result;
 
 /* Prints a diagnostic for one case to stderr, at most MAX_REPORTS per suite.
  * Later diagnostics are counted so the summary can mention them. */
@@ -173,12 +183,25 @@ static void duff_copy(short *restrict to, const short *restrict from, size_t cou
     }
 }
 
-/* A deliberately wrong copy that drops the last short. The harness must
- * reject every case with count >= 1 and accept count == 0. */
+/* A deliberately wrong copy that drops the last short. It is wrong exactly
+ * when count >= 1. */
 static void drop_last_short(short *restrict to, const short *restrict from, size_t count)
 {
     if (count > 0)
         duff_copy(to, from, count - 1);
+}
+
+/* Predicate: the real copy must never be rejected. */
+static bool never_rejected(const copy_case *c)
+{
+    (void)c;
+    return false;
+}
+
+/* Predicate: drop_last_short must be rejected exactly when it copies data. */
+static bool rejected_when_data_copied(const copy_case *c)
+{
+    return c->n >= 1;
 }
 
 /* Returns true if src[0..n) still holds its original values. */
@@ -252,8 +275,6 @@ static bool run_case(diag_state *d, const copy_case *c, copy_fn copy)
 
     copy(buf + head, src_mem + c->soff, c->n);
 
-    /* Both checks run unconditionally, so one case can report both kinds of
-     * failure. */
     const bool dst_ok = destination_ok(d, buf, head, c);
     const bool src_ok = source_intact(d, src_mem, src_len, c);
 
@@ -262,10 +283,11 @@ static bool run_case(diag_state *d, const copy_case *c, copy_fn copy)
     return dst_ok && src_ok;
 }
 
-/* Runs every case through copy and returns the number of failing cases. */
-static size_t run_suite(copy_fn copy, diag_state *d)
+/* Runs every case through copy. A case counts as a mismatch when its outcome
+ * (rejected or accepted) differs from should_reject(case). */
+static suite_result run_suite(copy_fn copy, reject_pred should_reject, diag_state *d)
 {
-    size_t failures = 0;
+    suite_result res = { .rejected = 0, .mismatches = 0 };
     size_t total = 0;
 
     d->left = MAX_REPORTS;
@@ -278,9 +300,14 @@ static size_t run_suite(copy_fn copy, diag_state *d)
         for (size_t n = 0; n <= MAX_LEN; n++) {
             for (size_t doff = 0; doff < UNROLL; doff++) {
                 const copy_case c = { .soff = soff, .n = n, .doff = doff };
+                const bool passed = run_case(d, &c, copy);
+                const bool expect_reject = should_reject(&c);
+
                 total++;
-                if (!run_case(d, &c, copy))
-                    failures++;
+                if (!passed)
+                    res.rejected++;
+                if (passed == expect_reject)
+                    res.mismatches++;
             }
         }
     }
@@ -290,30 +317,30 @@ static size_t run_suite(copy_fn copy, diag_state *d)
     if (d->enabled && d->dropped > 0)
         fprintf(stderr, "(%zu further diagnostics not shown)\n", d->dropped);
 
-    return failures;
+    return res;
 }
 
 int main(void)
 {
-    /* Self-check: the harness must reject drop_last_short in every case with
-     * count >= 1. Diagnostics stay off because rejection is expected. */
+    /* Self-check: the harness must reject drop_last_short in exactly the cases
+     * that copy data, and accept it everywhere else. Diagnostics stay off
+     * because rejection is expected. */
     diag_state quiet = { .enabled = false };
-    const size_t expected_rejections = (size_t)UNROLL * MAX_LEN * UNROLL;
-    const size_t rejected = run_suite(drop_last_short, &quiet);
+    const suite_result check = run_suite(drop_last_short, rejected_when_data_copied, &quiet);
 
-    if (rejected != expected_rejections) {
+    if (check.mismatches != 0) {
         fprintf(stderr,
-                "harness self-check failed: broken copy rejected in %zu cases, expected %zu\n",
-                rejected, expected_rejections);
+                "harness self-check failed: broken copy was accepted or rejected wrongly in %zu cases\n",
+                check.mismatches);
         return EXIT_FAILURE;
     }
 
     diag_state loud = { .enabled = true };
-    const size_t failures = run_suite(duff_copy, &loud);
+    const suite_result real = run_suite(duff_copy, never_rejected, &loud);
 
-    if (failures == 0) {
-        printf("harness self-check: broken copy rejected in all %zu cases that copy data\n",
-               expected_rejections);
+    if (real.mismatches == 0) {
+        printf("harness self-check: broken copy rejected in exactly the %zu cases that copy data\n",
+               check.rejected);
         printf("duff_copy: all %zu cases passed "
                "(source offsets 0..%d, sizes 0..%d, destination offsets 0..%d)\n",
                (size_t)TOTAL_CASES, UNROLL - 1, MAX_LEN, UNROLL - 1);
@@ -321,6 +348,6 @@ int main(void)
     }
 
     fprintf(stderr, "duff_copy: %zu of %zu cases failed\n",
-            failures, (size_t)TOTAL_CASES);
+            real.mismatches, (size_t)TOTAL_CASES);
     return EXIT_FAILURE;
 }
