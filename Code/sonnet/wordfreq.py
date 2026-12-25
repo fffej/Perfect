@@ -221,6 +221,15 @@ def positive_int(value: str) -> int:
     return number
 
 
+def single_word(value: str) -> str:
+    """Parse a command-line argument as exactly one word, in normalized form."""
+    # Accepting "well-known" would silently ignore both "well" and "known".
+    words = find_words(value)
+    if len(words) != 1:
+        raise argparse.ArgumentTypeError(f"not a single word: {value!r}")
+    return words[0]
+
+
 def build_parser() -> argparse.ArgumentParser:
     """Describe the command line interface."""
     parser = argparse.ArgumentParser(
@@ -252,6 +261,7 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument(
         "-i",
         "--ignore",
+        type=single_word,
         action="append",
         default=[],
         metavar="WORD",
@@ -284,8 +294,7 @@ def run(argv: Sequence[str] | None) -> None:
     except ReadError as e:
         fail(parser, str(e))
 
-    # Split and normalize ignored words like the input, so that they match it.
-    for word in count_words(args.ignore):
+    for word in args.ignore:
         del counts[word]  # a Counter allows deleting a word it doesn't contain
 
     with handle_output_errors(parser):
