@@ -92,9 +92,14 @@ def bernoulli_up_to(m_max: int) -> list[Fraction]:
         if _is_known_zero(m):
             values.append(Fraction(0))
             continue
-        # Known-zero terms contribute nothing, so they are skipped.
+
+        # Terms with known-zero B_j contribute nothing, so they are skipped.
         total = sum(
-            (comb(m + 1, j) * values[j] for j in range(m) if not _is_known_zero(j)),
+            (
+                comb(m + 1, j) * values[j]
+                for j in range(m)
+                if not _is_known_zero(j)
+            ),
             Fraction(0),
         )
         values.append(-total / (m + 1))
@@ -110,6 +115,8 @@ def note_g(n: int) -> list[Fraction]:
 
     >>> [str(b) for b in note_g(3)]
     ['1/6', '-1/30', '1/42']
+    >>> note_g(2)[1] == Fraction(-1, 30)
+    True
     >>> len(note_g(10))
     10
     >>> note_g(0)
@@ -155,12 +162,14 @@ def _format_decimal(value: Fraction, digits: int = DEFAULT_DIGITS) -> str:
         raise ValueError("digits must be at least 1")
 
     scale = 10**digits
+
     # Computes floor(|value| * scale + 1/2) exactly. Adding 1/2 before
     # flooring sends ties away from zero.
     scaled = abs(value.numerator) * scale
     rounded = (2 * scaled + value.denominator) // (2 * value.denominator)
 
     int_part, frac_part = divmod(rounded, scale)
+
     # Drop the sign when the result rounds to zero, so "-0.000000" never appears.
     sign = "-" if value < 0 and rounded != 0 else ""
     return f"{sign}{int_part}.{frac_part:0{digits}d}"
@@ -197,6 +206,10 @@ def format_rows(values: Sequence[Fraction]) -> list[str]:
 
     >>> format_rows([Fraction(1, 6)])
     ['Ada B_1 = standard B_2 = 1/6  (~0.166667)']
+    >>> for line in format_rows([Fraction(1, 6), Fraction(-1, 30)]):
+    ...     print(line)
+    Ada B_1 = standard B_2 = 1/6  (~0.166667)
+    Ada B_3 = standard B_4 = -1/30  (~-0.033333)
     >>> format_rows([])
     []
     """
