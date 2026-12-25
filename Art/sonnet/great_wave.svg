@@ -24,6 +24,7 @@
       .stream-face { animation: stream-face 1.5s linear infinite; }
       .glint { animation: glint 6s ease-in-out infinite; }
       .shimmer { animation: splash 4s ease-in-out -2s infinite; }
+      .veil { animation: veil 6s ease-in-out -1s infinite; }
     }
     .glint { stroke-dasharray: 26 400; stroke-dashoffset: 26; }
     @keyframes surge { 50% { transform: scale(1.012, 1.018); } }
@@ -47,6 +48,7 @@
     @keyframes stream { to { stroke-dashoffset: -7.1; } }
     @keyframes stream-face { to { stroke-dashoffset: -5.6; } }
     @keyframes glint { to { stroke-dashoffset: -400; } }
+    @keyframes veil { 50% { opacity: 0.5; transform: translate(2px, -3px); } }
   </style>
   <defs>
     <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
@@ -92,6 +94,11 @@
     <radialGradient id="glass">
       <stop offset="0" stop-color="#5fb0ad" stop-opacity="0.65"/>
       <stop offset="1" stop-color="#5fb0ad" stop-opacity="0"/>
+    </radialGradient>
+    <!-- Fine white mist thrown up where the wave breaks -->
+    <radialGradient id="veil">
+      <stop offset="0" stop-color="#fbf7ea" stop-opacity="0.6"/>
+      <stop offset="1" stop-color="#fbf7ea" stop-opacity="0"/>
     </radialGradient>
     <!-- Browning at the edges of old paper -->
     <radialGradient id="age" cx="0.5" cy="0.5" r="0.72">
@@ -267,6 +274,7 @@
       <!-- Near side of the hull, so the crew sit down inside the boat -->
       <path d="M295,213 C318,229 354,226 386,203 L384,209 C356,233 314,235 298,220 Z" fill="url(#wood-far)"/>
       <path d="M296,214 C318,230 354,227 385,204" fill="none" stroke="#e0c08a" stroke-width="0.9"/>
+      <path d="M300,226 q9,5 18,5 M334,231 q14,-2 25,-9 M366,220 l9,-7" fill="none" stroke="#f7f1df" stroke-width="1" stroke-linecap="round" opacity="0.8"/>
     </g>
 
     <!-- Great wave. The moving strokes sit outside the carved layers, so those filters need not be redrawn for them -->
@@ -335,6 +343,7 @@
       </g>
       <!-- Surf boiling up at the foot of the curl -->
       <g class="churn">
+        <ellipse class="veil" cx="208" cy="204" rx="58" ry="22" fill="url(#veil)" transform="rotate(16 208 204)"/>
         <g filter="url(#carve)">
           <path d="M166,202 Q170,193 178,201 Q185,195 190,209 Q198,202 205,216 Q213,208 221,221 Q230,213 238,224 Q248,218 256,227 Q266,221 276,228 Q290,222 308,223 C280,234 228,235 196,223 Q178,214 166,202 Z" fill="url(#foam)" stroke="#173a63" stroke-width="0.8" stroke-linejoin="round"/>
           <path d="M180,208 C200,224 236,231 282,230" fill="none" stroke="#8fb4cf" stroke-width="1.1" stroke-linecap="round"/>
@@ -415,6 +424,12 @@
           <use href="#claw-long" transform="translate(170,61) rotate(34) scale(0.65)"/>
           <use href="#claw" transform="translate(144,55) rotate(24) scale(0.6)"/>
           <use href="#claw" transform="translate(116,56) rotate(12) scale(0.5)"/>
+          <!-- The smallest hooks of all, at the very tips -->
+          <use href="#claw" transform="translate(160,27) rotate(48) scale(0.18)"/>
+          <use href="#claw-long" transform="translate(191,39) rotate(64) scale(0.2)"/>
+          <use href="#claw" transform="translate(216,59) rotate(80) scale(0.2)"/>
+          <use href="#claw-long" transform="translate(236,88) rotate(36) scale(0.22)"/>
+          <use href="#claw" transform="translate(232,108) rotate(98) scale(0.18)"/>
         </g>
         <!-- Fine spume torn from the tips of the claws -->
         <path class="spume" d="M158,8 h0.1 M172,11 h0.1 M181,7 h0.1 M199,16 h0.1 M213,19 h0.1 M224,28 h0.1 M235,41 h0.1 M241,55 h0.1 M247,70 h0.1 M238,80 h0.1 M245,103 h0.1 M233,117 h0.1" fill="none" stroke="#fbf7ea" stroke-width="1.4" stroke-linecap="round"/>
@@ -471,6 +486,9 @@
       <path d="M110,232 C136,254 176,257 214,240" fill="none" stroke="#4a321c" stroke-width="0.8"/>
       <path d="M108,227 C134,249 174,253 215,237" fill="none" stroke="#e6c994" stroke-width="1.6"/>
       <path d="M126,241 l-1,7 M148,249 l-0.5,7 M172,250 l0.5,7 M195,244 l1.5,7" stroke="#6b4a26" stroke-width="0.6" fill="none"/>
+      <!-- Water washing along the keel -->
+      <path d="M113,246 q10,12 26,16 M148,264 q18,3 34,-3 M194,258 q11,-4 18,-11" fill="none" stroke="#f7f1df" stroke-width="1.4" stroke-linecap="round" opacity="0.85"/>
+      <path d="M117,253 h0.1 M131,263 h0.1 M160,267 h0.1 M188,263 h0.1 M213,252 h0.1" fill="none" stroke="#f7f1df" stroke-width="1.8" stroke-linecap="round"/>
     </g>
 
     <!-- Near boat with crouching rowers -->
