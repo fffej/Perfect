@@ -1,4 +1,4 @@
-"""Generate random moons and print them as small text descriptions."""
+"""Generate random moons and print them as short text descriptions."""
 
 from __future__ import annotations
 
@@ -156,10 +156,11 @@ def main(
 
     Writes nothing when `count` is 0.
     """
-    text = format_moons(make_moons(count, rng))
-    if text:
-        # Compare against None rather than relying on truthiness of the stream.
-        print(text, file=out if out is not None else sys.stdout)
+    moons = make_moons(count, rng)
+    if not moons:
+        return
+    stream = sys.stdout if out is None else out
+    print(format_moons(moons), file=stream)
 
 
 def _non_negative_int(text: str) -> int:
