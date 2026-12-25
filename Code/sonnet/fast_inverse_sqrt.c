@@ -385,6 +385,28 @@ static void measure_errors(float first, uint32_t count,
     }
 }
 
+static void print_summary_header(void)
+{
+    printf("%-*s %12s %6s %14s %12s %12s %12s %12s\n",
+           NAME_WIDTH, "variant", "worst", "bits", "worst at x", "mean",
+           "RMS", "lowest", "highest");
+}
+
+/* Prints one row of the summary, for statistics gathered over count inputs. */
+static void print_summary_row(const char *name,
+                              const struct error_stats *stats, uint32_t count)
+{
+    char worst_text[FLOAT_TEXT_SIZE];
+
+    printf("%-*s %11.4g%% %6.1f %14s %11.4g%% %11.4g%% "
+           "%+11.4g%% %+11.4g%%\n",
+           NAME_WIDTH, name, 100.0 * stats->worst, -log2(stats->worst),
+           format_float(stats->worst_x, worst_text),
+           100.0 * stats->total / count,
+           100.0 * sqrt(stats->total_squared / count),
+           100.0 * stats->lowest, 100.0 * stats->highest);
+}
+
 /* Summarizes the errors over every float from first to last, inclusive. Both
  * must be positive, normal and finite, with first <= last.
  *
@@ -410,21 +432,9 @@ static void print_error_summaries(float first, float last)
     }
     measure_errors(first, count, stats);
 
-    printf("%-*s %12s %6s %14s %12s %12s %12s %12s\n",
-           NAME_WIDTH, "variant", "worst", "bits", "worst at x", "mean",
-           "RMS", "lowest", "highest");
-
+    print_summary_header();
     for (size_t v = 0; v < ARRAY_LEN(variants); v++) {
-        char worst_text[FLOAT_TEXT_SIZE];
-
-        printf("%-*s %11.4g%% %6.1f %14s %11.4g%% %11.4g%% "
-               "%+11.4g%% %+11.4g%%\n",
-               NAME_WIDTH, variants[v].name, 100.0 * stats[v].worst,
-               -log2(stats[v].worst),
-               format_float(stats[v].worst_x, worst_text),
-               100.0 * stats[v].total / count,
-               100.0 * sqrt(stats[v].total_squared / count),
-               100.0 * stats[v].lowest, 100.0 * stats[v].highest);
+        print_summary_row(variants[v].name, &stats[v], count);
     }
 }
 
