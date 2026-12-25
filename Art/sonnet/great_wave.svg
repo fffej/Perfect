@@ -1,5 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="800" height="560" viewBox="0 0 400 280">
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="560" viewBox="0 0 400 280" role="img">
   <title>The Great Wave off Kanagawa, after Hokusai</title>
+  <desc>A towering wave with claws of foam curls over three rowing boats, with Mount Fuji small in the distance.</desc>
   <defs>
     <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0" stop-color="#efe3c4"/>
@@ -14,6 +15,12 @@
       <stop offset="0" stop-color="#56636b" stop-opacity="0.45"/>
       <stop offset="1" stop-color="#56636b" stop-opacity="0"/>
     </linearGradient>
+    <!-- Storm darkness gathered behind Fuji, so the snow cap stands out -->
+    <radialGradient id="gloom">
+      <stop offset="0" stop-color="#3f515c" stop-opacity="0.7"/>
+      <stop offset="0.6" stop-color="#4f5f66" stop-opacity="0.35"/>
+      <stop offset="1" stop-color="#4f5f66" stop-opacity="0"/>
+    </radialGradient>
     <linearGradient id="deep" x1="0" y1="0" x2="0.3" y2="1">
       <stop offset="0" stop-color="#2d6b9f"/>
       <stop offset="0.5" stop-color="#1f4e79"/>
@@ -24,6 +31,8 @@
       <stop offset="1" stop-color="#41678c"/>
     </linearGradient>
     <clipPath id="frame"><rect width="400" height="280"/></clipPath>
+    <path id="wave-shape" d="M0,280 L0,112 C25,58 78,18 140,20 C188,21 224,48 230,94 C210,68 172,60 147,79 C113,105 116,160 158,195 C198,229 270,232 330,218 C360,210 385,214 400,222 L400,280 Z"/>
+    <clipPath id="wave-clip"><use href="#wave-shape"/></clipPath>
     <!-- Woodblock paper grain -->
     <filter id="grain" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
       <feTurbulence type="fractalNoise" baseFrequency="0.8 0.45" numOctaves="3" seed="7"/>
@@ -44,10 +53,12 @@
     </g>
     <!-- A rower bowed low over the oar -->
     <g id="rower">
-      <path d="M-7,1 C-7,-6 -1,-8 3,-5 C6,-3 7,0 7,1 Z" fill="#173a63"/>
+      <path d="M-7,1 C-7,-6 -1,-8 3,-5 C6,-3 7,0 7,1 Z" fill="#1d466f" stroke="#102c48" stroke-width="0.6"/>
       <path d="M-3,-5 L2,1 M1,-6 L5,0" stroke="#8fb4cf" stroke-width="0.6" fill="none"/>
       <circle cx="-4" cy="-6" r="3" fill="#e8c9a0" stroke="#173a63" stroke-width="0.8"/>
       <path d="M-6.8,-7 Q-4,-10 -1.3,-7.4" stroke="#173a63" stroke-width="1.1" fill="none"/>
+      <path d="M-4,-9 q1,-2 3,-1" stroke="#1d1a16" stroke-width="0.9" fill="none" stroke-linecap="round"/>
+      <path d="M-4,-2 Q-7,0 -9,1" stroke="#e8c9a0" stroke-width="1.2" fill="none" stroke-linecap="round"/>
     </g>
   </defs>
   <g clip-path="url(#frame)">
@@ -58,6 +69,7 @@
     <path d="M232,75 C250,72 258,62 276,67 C288,54 310,58 316,68 C334,62 350,70 352,76 C372,72 388,76 400,70 L400,84 C370,90 340,80 312,86 C282,90 260,78 232,75 Z" fill="#f6edd5" opacity="0.6"/>
 
     <!-- Mount Fuji, small and distant -->
+    <ellipse cx="258" cy="200" rx="128" ry="54" fill="url(#gloom)"/>
     <path d="M182,226 C214,216 235,199 251,176 Q255,173 261,176 C277,199 302,216 340,226 Z" fill="url(#fuji)"/>
     <path d="M240,191 L251,176 Q255,173 261,176 L273,192 L267,189 L265,197 L260,188 L256,198 L252,189 L247,195 L246,188 Z" fill="#fbf7ea"/>
     <path d="M247,195 L242,204 M256,198 L255,209 M265,197 L271,206" stroke="#e8e4d6" stroke-width="0.7" stroke-linecap="round" opacity="0.7"/>
@@ -69,6 +81,7 @@
       <path d="M338,234 C360,224 375,206 400,203"/>
     </g>
     <path d="M308,216 C332,204 345,180 368,173 C382,169 393,172 400,176 L400,190 Q394,184 390,190 Q386,180 378,188 Q374,180 366,190 Q360,186 355,198 Q346,194 342,206 Q332,202 328,213 Q318,208 308,216 Z" fill="#f7f1df" stroke="#173a63" stroke-width="0.8" stroke-linejoin="round"/>
+    <use href="#claw" transform="translate(348,188) rotate(-42) scale(0.3)"/>
     <use href="#claw" transform="translate(367,176) rotate(-28) scale(0.45)"/>
     <use href="#claw" transform="translate(385,173) rotate(-8) scale(0.55)"/>
 
@@ -81,19 +94,21 @@
     <use href="#rower" transform="translate(362,211) rotate(-24) scale(0.55)"/>
 
     <!-- Great wave -->
-    <path d="M0,280 L0,112 C25,58 78,18 140,20 C188,21 224,48 230,94 C210,68 172,60 147,79 C113,105 116,160 158,195 C198,229 270,232 330,218 C360,210 385,214 400,222 L400,280 Z" fill="url(#deep)" stroke="#102f50" stroke-width="1.2"/>
-    <!-- Water stripes following the curl -->
-    <g fill="none" stroke-linecap="round">
+    <use href="#wave-shape" fill="url(#deep)" stroke="#102f50" stroke-width="1.2"/>
+    <!-- Water stripes following the curl, held inside the body of the wave -->
+    <g fill="none" stroke-linecap="round" clip-path="url(#wave-clip)">
       <g stroke="#102f50" stroke-width="7">
         <path d="M2,190 C15,120 60,62 135,48"/>
         <path d="M12,244 C22,165 52,104 115,72"/>
         <path d="M54,252 C52,190 68,140 103,108"/>
         <path d="M104,246 C90,212 89,170 107,138"/>
+        <path d="M128,222 C178,262 270,256 400,236"/>
       </g>
       <g stroke="#4f87b0" stroke-width="3">
         <path d="M6,218 C14,142 56,86 122,62"/>
         <path d="M38,250 C38,184 60,128 106,96"/>
         <path d="M90,248 C78,204 82,162 104,128"/>
+        <path d="M134,212 C180,248 265,246 400,227"/>
       </g>
       <g stroke="#8fb4cf" stroke-width="1.8">
         <path d="M4,166 C22,104 70,52 140,40"/>
@@ -102,6 +117,7 @@
         <path d="M78,250 C70,200 78,155 104,119"/>
         <path d="M134,238 C112,214 103,185 109,156"/>
         <path d="M165,238 C145,225 130,208 123,190"/>
+        <path d="M150,207 C200,240 280,232 334,224"/>
       </g>
       <g stroke="#f7f1df" stroke-width="1.6" stroke-dasharray="0.1 7">
         <path d="M8,178 C24,116 66,70 130,54"/>
@@ -116,10 +132,12 @@
     <path d="M12,112 C34,70 80,34 138,31 M40,92 C62,62 96,44 134,43 M132,28 C172,27 204,45 218,70" fill="none" stroke="#8fb4cf" stroke-width="1.5" stroke-linecap="round"/>
     <path d="M8,128 C20,96 40,74 62,62 M70,70 C86,54 104,47 122,47 M150,37 C172,39 190,50 202,64" fill="none" stroke="#8fb4cf" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="0.1 6"/>
     <!-- Small hooks trailing down the back of the crest -->
+    <use href="#claw" transform="translate(9,135) rotate(54) scale(0.28)"/>
     <use href="#claw" transform="translate(23,122) rotate(48) scale(0.35)"/>
     <use href="#claw" transform="translate(43,101) rotate(44) scale(0.4)"/>
     <use href="#claw" transform="translate(65,79) rotate(36) scale(0.4)"/>
     <use href="#claw" transform="translate(91,62) rotate(28) scale(0.4)"/>
+    <use href="#claw" transform="translate(52,66) rotate(-44) scale(0.3)"/>
     <use href="#claw" transform="translate(73,49) rotate(-34) scale(0.45)"/>
     <use href="#claw" transform="translate(97,33) rotate(-22) scale(0.6)"/>
     <use href="#claw" transform="translate(122,24) rotate(-10) scale(0.8)"/>
@@ -128,6 +146,7 @@
     <use href="#claw" transform="translate(201,43) rotate(28) scale(1.4)"/>
     <use href="#claw" transform="translate(218,65) rotate(46) scale(1.3)"/>
     <use href="#claw" transform="translate(225,89) rotate(66) scale(1.1)"/>
+    <use href="#claw" transform="translate(212,80) rotate(72) scale(0.65)"/>
     <use href="#claw" transform="translate(196,70) rotate(48) scale(0.8)"/>
     <use href="#claw" transform="translate(170,61) rotate(34) scale(0.7)"/>
     <use href="#claw" transform="translate(144,55) rotate(24) scale(0.6)"/>
@@ -144,11 +163,15 @@
       <circle cx="206" cy="146" r="0.7"/><circle cx="276" cy="156" r="0.7"/><circle cx="229" cy="169" r="0.6"/>
       <circle cx="171" cy="90" r="0.8"/><circle cx="160" cy="101" r="0.6"/><circle cx="215" cy="91" r="1.4"/>
       <circle cx="255" cy="68" r="0.8"/><circle cx="234" cy="97" r="0.9"/><circle cx="218" cy="30" r="0.7"/>
+      <circle cx="233" cy="72" r="1"/><circle cx="246" cy="91" r="0.6"/><circle cx="220" cy="106" r="0.7"/>
+      <circle cx="195" cy="88" r="0.7"/><circle cx="282" cy="112" r="0.7"/><circle cx="292" cy="141" r="0.6"/>
+      <circle cx="181" cy="112" r="0.6"/><circle cx="244" cy="163" r="0.5"/><circle cx="196" cy="24" r="0.8"/>
     </g>
 
     <!-- Second boat, half swallowed by the trough -->
     <path d="M104,221 C130,245 172,251 218,233 L211,246 C174,266 130,261 112,238 Z" fill="#bd965f" stroke="#4a321c" stroke-width="1.2" stroke-linejoin="round"/>
     <path d="M110,232 C136,254 176,257 214,240" fill="none" stroke="#4a321c" stroke-width="0.8"/>
+    <path d="M108,227 C134,249 174,253 215,237" fill="none" stroke="#e6c994" stroke-width="1.6"/>
     <use href="#rower" transform="translate(140,240) rotate(16) scale(0.85)"/>
     <use href="#rower" transform="translate(155,244) rotate(8) scale(0.85)"/>
     <use href="#rower" transform="translate(170,245) scale(0.85)"/>
@@ -157,8 +180,10 @@
 
     <!-- Near boat with crouching rowers -->
     <path d="M220,224 C248,250 318,258 392,214 L384,232 C330,272 258,268 230,244 Z" fill="#d1ab72" stroke="#4a321c" stroke-width="1.4" stroke-linejoin="round"/>
+    <path d="M224,230 C253,254 320,261 389,219" fill="none" stroke="#ecd3a0" stroke-width="2.4"/>
     <path d="M228,237 C262,260 325,260 387,224" fill="none" stroke="#4a321c" stroke-width="0.9"/>
     <path d="M235,246 C270,265 326,263 378,233" fill="none" stroke="#8a6638" stroke-width="0.6"/>
+    <path d="M220,224 L231,233 L226,236 Z M392,214 L379,223 L386,227 Z" fill="#1d3552"/>
     <!-- Each rower is placed on the gunwale and tilted with it -->
     <use href="#rower" transform="translate(250,242) rotate(18)"/>
     <use href="#rower" transform="translate(268,247) rotate(10)"/>
@@ -180,6 +205,7 @@
       <path d="M312,275 C342,272 368,260 398,252"/>
     </g>
     <path d="M42,234 C57,227 68,218 80,210 Q92,200 102,208 C113,218 122,229 132,238 Q122,232 118,240 Q116,225 108,232 Q105,216 97,226 Q92,212 85,227 Q79,218 72,233 Q66,226 60,236 Q52,229 42,234 Z" fill="#f7f1df" stroke="#173a63" stroke-width="0.8" stroke-linejoin="round"/>
+    <use href="#claw" transform="translate(77,212) rotate(-38) scale(0.3)"/>
     <use href="#claw" transform="translate(106,212) rotate(38) scale(0.45)"/>
     <use href="#claw" transform="translate(119,225) rotate(48) scale(0.4)"/>
     <path d="M0,270 C50,254 90,274 140,268 C190,262 220,279 280,274 C330,269 360,263 400,266" fill="none" stroke="#8fb4cf" stroke-width="1.8"/>
