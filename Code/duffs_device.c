@@ -259,7 +259,7 @@ static void partial_after_full_drops_one(short *restrict to, const short *restri
         duff_copy(to, from, count);
 }
 
-/* Broken copy: writes one short at dst[count], just past the end of the copy.
+/* Broken copy: writes CLOBBER at dst[count], just past the end of the copy.
  * Wrong in every case, including count == 0. The slot is inside buf in every
  * case, so ASan does not catch it. The sentinel check does. */
 static void write_past_end(short *restrict to, const short *restrict from, size_t count)
@@ -268,9 +268,9 @@ static void write_past_end(short *restrict to, const short *restrict from, size_
     to[count] = CLOBBER;
 }
 
-/* Broken copy: writes one short at dst[-1], just before the copy. Wrong in
- * every case, including count == 0. The slot is inside buf in every case,
- * since head >= GUARD >= 1. The sentinel check catches it. */
+/* Broken copy: writes CLOBBER at dst[-1], just before the copy. Wrong in every
+ * case, including count == 0. The slot is inside buf in every case, since
+ * head >= GUARD >= 1. The sentinel check catches it. */
 static void write_before_dst(short *restrict to, const short *restrict from, size_t count)
 {
     duff_copy(to, from, count);
