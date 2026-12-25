@@ -1,10 +1,10 @@
 /*
- * Duff's device (Tom Duff, 1983): a loop unrolled eight times, with a switch
- * that jumps into the middle of it to handle the remainder. It works because
- * case labels may appear inside statements nested within their switch,
+ * Duff's device (Tom Duff, 1983) unrolls a loop and uses a switch to jump into
+ * the middle of it, handling the remainder without a second loop. This is legal
+ * because case labels may appear inside statements nested within their switch,
  * including the body of a loop.
  *
- * Duff wrote every value to one memory-mapped output register, so his `to` was
+ * Duff wrote to a memory-mapped output register, so his destination pointer was
  * never incremented, and his version required a positive count. This one copies
  * memory to memory and accepts a count of zero. It demonstrates the technique;
  * in real code, use memcpy(), which is clearer and which compilers and C
@@ -36,8 +36,8 @@
 #  define FALLTHROUGH ((void)0)
 #endif
 
-/* Copy statements in duff_copy's loop. This is not a tuning knob: changing it
- * also requires changing the case labels and copy statements. */
+/* Number of copy statements in duff_copy's loop. This is not a tuning knob:
+ * changing it also requires changing the case labels and copy statements. */
 enum { UNROLL = 8 };
 
 /* Copy `count` elements (not bytes) from `from` to `to`. Both regions must hold
@@ -58,9 +58,9 @@ static void duff_copy(short *restrict to, const short *restrict from,
     size_t passes = (count - 1) / UNROLL + 1;
 
     /* The first pass enters partway through the loop and copies count % UNROLL
-     * elements, or a full pass if the remainder is zero. Later passes start at
-     * the top, where the case labels have no effect. For example, a count of 20
-     * enters at case 4 and makes three passes, copying 4 + 8 + 8 elements. */
+     * elements, or a full UNROLL if the remainder is zero. Later passes start
+     * at the top, where the case labels have no effect. For example, a count of
+     * 20 enters at case 4 and makes three passes, copying 4 + 8 + 8 elements. */
     switch (count % UNROLL) {
     case 0: do { *to++ = *from++; FALLTHROUGH;
     case 7:      *to++ = *from++; FALLTHROUGH;
@@ -94,11 +94,10 @@ static bool check_length(size_t len)
     for (size_t i = 0; i < BUF_LEN; i++)
         actual[i] = expected[i] = SENTINEL;
 
-    /* An empty copy has no source data, so `source` stays null. */
+    /* An empty copy has no source data, so `source` stays null. Otherwise, an
+     * exact-size allocation lets a sanitizer catch out-of-bounds reads. */
     short *source = NULL;
     if (len > 0) {
-        /* An exact-size allocation lets a sanitizer catch reads on either
-         * side of the source. */
         source = malloc(len * sizeof *source);
         if (source == NULL) {
             fprintf(stderr, "FAIL: len=%zu: out of memory\n", len);
