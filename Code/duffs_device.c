@@ -17,14 +17,15 @@
  *   - Source: each source is its own heap block of exactly soff + n shorts, so
  *     an overread is out of bounds and AddressSanitizer reports it. Value
  *     checks cannot see overreads, so the source is also re-checked after the
- *     copy to catch writes into it. Exception: a zero-length source (soff == 0
- *     and n == 0) gets one spare short, because malloc(0) may return NULL. A
- *     copy that reads from such a source is not caught.
+ *     copy to catch writes into it. A zero-length copy has no source data, so
+ *     its block holds one spare short set to SENTINEL, and the copy's source
+ *     pointer is one past the end of that block. Any read is then out of
+ *     bounds, and any write to the spare short is caught by the re-check.
  *   - Values: source values are all distinct, so copying from the wrong place
  *     fails.
  *
- * Before the real run, six deliberately broken copies must each be rejected in
- * exactly the cases where they are wrong, and accepted everywhere else. This
+ * Before the real run, seven deliberately broken copies must each be rejected
+ * in exactly the cases where they are wrong, and accepted everywhere else. This
  * shows that the harness can fail, and that it fails in the right places.
  *
  * Build and run:
@@ -44,14 +45,16 @@ enum {
     GUARD       = 8,                                /* minimum sentinel shorts before dst[0] */
     MAX_HEAD    = GUARD + UNROLL - 1,               /* largest index of dst[0] within buf */
     SRC_LIMIT   = UNROLL - 1 + MAX_LEN,             /* source indices are below this */
-    BUF_LEN     = MAX_HEAD + MAX_LEN + GUARD,       /* guard, copy area, trailing guard */
+    /* Furthest index written is MAX_HEAD + MAX_LEN (dst[count] when count is
+     * MAX_LEN), so the trailing guard starts one slot after that. */
+    BUF_LEN     = MAX_HEAD + MAX_LEN + 1 + GUARD,   /* guard, copy area, trailing guard */
     MAX_REPORTS = 20,                               /* mismatches printed per suite */
     WHY_LEN     = 128,                              /* room for one failure description */
 
     SRC_STEP    = 3,                                /* source value i = SRC_STEP * i + SRC_OFFSET */
     SRC_OFFSET  = -50,
     SRC_TOP     = SRC_STEP * (SRC_LIMIT - 1) + SRC_OFFSET,  /* largest source value */
-    SENTINEL    = 12345,                            /* marks untouched destination slots */
+    SENTINEL    = 12345,                            /* marks untouched destination and spare slots */
     CLOBBER     = 0                                 /* value written by the out-of-bounds mutants */
 };
 
@@ -252,6 +255,17 @@ static void write_before_dst(short *restrict to, const short *restrict from, siz
     to[-1] = CLOBBER;
 }
 
+/* Broken copy: changes its own source after copying. The destination is
+ * correct, so only the source re-check can catch it. Wrong exactly when
+ * count >= 1, since only then is from[0] a copied source short. The write
+ * casts away const, which is legal because the block is not defined const. */
+static void write_into_source(short *restrict to, const short *restrict from, size_t count)
+{
+    duff_copy(to, from, count);
+    if (count > 0)
+        ((short *)from)[0] = (short)(from[0] + 1);
+}
+
 /* Predicates: where each copy must be rejected. */
 static bool never_rejected(const copy_case *c)
 {
@@ -288,14 +302,21 @@ static bool rejected_when_partial_after_full(const copy_case *c)
 /* Each check returns true if it passes. On failure it writes a one-line
  * description of the problem to why. */
 
-/* Checks that src[0..n) still holds its original values. */
-static bool source_intact(const short *src, size_t n, char *why)
+/* Checks that src[0..alloc) still holds what run_case wrote: the source values
+ * in [0, len), and SENTINEL in any spare slot after them. */
+static bool source_intact(const short *src, size_t alloc, size_t len, char *why)
 {
-    for (size_t i = 0; i < n; i++) {
-        const short expected = source_value(i);
-        if (src[i] != expected) {
-            snprintf(why, WHY_LEN, "source[%zu] modified: %d, expected %d",
-                     i, (int)src[i], (int)expected);
+    for (size_t i = 0; i < alloc; i++) {
+        if (i < len) {
+            const short expected = source_value(i);
+            if (src[i] != expected) {
+                snprintf(why, WHY_LEN, "source[%zu] modified: %d, expected %d",
+                         i, (int)src[i], (int)expected);
+                return false;
+            }
+        } else if (src[i] != SENTINEL) {
+            snprintf(why, WHY_LEN, "spare source slot modified: %d, expected sentinel %d",
+                     (int)src[i], SENTINEL);
             return false;
         }
     }
@@ -344,6 +365,11 @@ static bool run_case(const copy_case *c, copy_fn copy, char *why)
      * so an empty source gets one spare short. */
     const size_t src_alloc = src_len ? src_len : 1;
 
+    /* Where the copy reads from. An empty copy reads nothing, so it is given
+     * a pointer one past the end of the block. Any read through it is out of
+     * bounds. */
+    const size_t src_from = src_len ? c->soff : src_alloc;
+
     short *src_mem = malloc(src_alloc * sizeof *src_mem);
     short *buf     = malloc(BUF_LEN * sizeof *buf);
 
@@ -354,16 +380,16 @@ static bool run_case(const copy_case *c, copy_fn copy, char *why)
         exit(EXIT_FAILURE);
     }
 
-    for (size_t i = 0; i < src_len; i++)
-        src_mem[i] = source_value(i);
+    for (size_t i = 0; i < src_alloc; i++)
+        src_mem[i] = (short)(i < src_len ? source_value(i) : SENTINEL);
 
     for (size_t i = 0; i < BUF_LEN; i++)
         buf[i] = SENTINEL;
 
-    copy(buf + head_of(c), src_mem + c->soff, c->n);
+    copy(buf + head_of(c), src_mem + src_from, c->n);
 
     const bool ok = destination_ok(buf, c, why)
-                 && source_intact(src_mem, src_len, why);
+                 && source_intact(src_mem, src_alloc, src_len, why);
 
     free(src_mem);
     free(buf);
@@ -440,6 +466,7 @@ int main(void)
         { "partial_after_full_drops_one", partial_after_full_drops_one, rejected_when_partial_after_full },
         { "write_past_end",               write_past_end,               always_rejected                },
         { "write_before_dst",             write_before_dst,             always_rejected                },
+        { "write_into_source",            write_into_source,            rejected_when_data_copied      },
     };
 
     if (!HAVE_ASAN)
