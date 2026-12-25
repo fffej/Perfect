@@ -27,7 +27,7 @@ When in eternal lines to time thou grow’st:
 
 ## The Poem in Brief
 
-Should I compare you to a summer’s day? No: you are lovelier and gentler. Summer is windy, sometimes scorching, often clouded, and soon over, and everything beautiful fades. But *your* summer won’t, because this poem will keep you alive for as long as there are people to read it.
+Should I compare you to a summer’s day? You are lovelier and gentler than that. Summer has rough winds, it can be too hot or clouded over, and it ends all too soon, just as everything beautiful eventually fades. But *your* summer won’t, because this poem will keep you alive for as long as there are people to read it.
 
 ## How the Argument Moves
 
@@ -37,14 +37,15 @@ Should I compare you to a summer’s day? No: you are lovelier and gentler. Summ
 | 3–6 | **The case against summer** | It is rough, brief and unreliable. |
 | 7–8 | **Everything fades** | The complaint widens from summer to all beautiful things. |
 | 9–12 | **The turn** | “But” exempts the beloved from decay and death. |
-| 13–14 | **The promise** | The poem itself is the source of that immortality. |
+| 13–14 | **The promise** | The poem itself is revealed as the source of that immortality. |
 
 ## Words to Know
 
 | Line | Word or phrase | Meaning |
 | ---: | :--- | :--- |
-| 1 | *thee* (also *thou*, *thy*) | the familiar forms of “you” and “your,” which could express intimacy |
+| 1 | *thee* (also *thou*, *thy*) | familiar forms of “you” and “your,” which could express intimacy |
 | 2 | *temperate* | mild; also self-controlled |
+| 3 | *darling* | dearly loved, and so all the more vulnerable-seeming |
 | 3 | *May* | in the calendar England then used, May ran into what is now early June |
 | 4 | *lease*, *date* | a term of tenancy, and how long it lasts |
 | 5 | *Sometime* | sometimes |
@@ -61,13 +62,13 @@ Should I compare you to a summer’s day? No: you are lovelier and gentler. Summ
 
 ## Things to Notice
 
-- **A question already answered.** Line 2 decides that summer falls short, yet the poem goes on using summer to measure the beloved.
-- **Nature gets a face.** The sun has an “eye” and a “complexion,” and Death can “brag.” The forces that threaten the beloved are imagined as persons.
+- **A question that answers itself.** Line 2 decides that summer falls short, yet the poem goes on using summer to measure the beloved.
+- **Nature gets a face.** The sun has an “eye” and a “complexion,” and Death can “brag.” Forces larger than any person are imagined as persons.
 - **Summer changes owners.** It begins as an outside standard. By line 9 it belongs to the beloved: “*thy* eternal summer.”
 - **The language of property.** “Lease,” “date,” “possession” and “ow’st” treat beauty as something held for a term. Summer’s lease runs out; the beloved’s never does.
 - **Piling up, then pushing back.** “And” opens lines 4, 6 and 7, heaping one loss on another. “But” halts the slide, and two uses of “Nor” hold it off.
-- **“Eternal” twice.** The beloved’s summer is eternal (line 9) because the poet’s lines are eternal (line 12).
-- **A locking couplet.** “So long” is repeated, “this” meets “this,” and “lives” turns into “life.” Every word has just one syllable, so the largest claim is made in the simplest language. Even while boasting of its own power, the poem ends on “thee.”
+- **“Eternal” twice.** The beloved’s summer is eternal (line 9) because it is set in eternal lines (line 12).
+- **A locking couplet.** “So long” is repeated, “this” meets “this,” and the *l* sounds run from “long” to “lives” to “life.” Every word has just one syllable, so the largest claim is made in the simplest language. Even while boasting of its own power, the poem ends on “thee.”
 
 ## Form and Sound
 
