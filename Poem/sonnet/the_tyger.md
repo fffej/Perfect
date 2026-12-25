@@ -14,7 +14,7 @@ Cupped the coal, and bore the sting?
 And what shoulder, & what art,
 Could twist the sinews of thy heart?
 When it struck its first red drum,
-Did thy maker's song fall dumb?
+Did thy maker's breath fall dumb?
 
 Who the bellows bent to blow
 Till thy skull was all aglow?
@@ -24,7 +24,7 @@ Quenched thee, hissing, in the sand?
 When the stars threw down their spears
 And salted heaven with their tears,
 Did he who curled the lamb's first fleece
-Watch thee wake, and whisper *peace*?
+Watch thee wake, and tremble, *Peace*?
 
 Tyger Tyger, burning bright,
 In the forests of the night:
