@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """Bernoulli numbers from Ada Lovelace's Note G (1843), computed exactly.
 
 Note G is one of the notes Lovelace appended to her 1843 translation of Luigi
@@ -179,6 +178,8 @@ def note_g(n: int) -> list[Fraction]:
     [Fraction(1, 6)]
     >>> note_g(2)[1] == Fraction(-1, 30)
     True
+    >>> note_g(3) == [bernoulli_up_to(6)[i] for i in (2, 4, 6)]
+    True
     >>> note_g(5)[-1] == Fraction(5, 66)
     True
     >>> note_g(6)[-1] == Fraction(-691, 2730)
@@ -239,10 +240,10 @@ def _format_decimal(value: Fraction, digits: int = DEFAULT_DIGITS) -> str:
         raise ValueError("digits must be at least 1")
 
     scale = 10**digits
-    magnitude = abs(value)
-    rounded = floor(magnitude * scale + _HALF)
-    int_part, frac_part = divmod(rounded, scale)
-    sign = "-" if value < 0 and rounded else ""
+    # Rounding the magnitude half-up is the same as rounding half away from zero.
+    scaled = floor(abs(value) * scale + _HALF)
+    int_part, frac_part = divmod(scaled, scale)
+    sign = "-" if value < 0 and scaled else ""
     return f"{sign}{int_part}.{frac_part:0{digits}d}"
 
 
@@ -294,7 +295,7 @@ def format_rows(
     ]
 
 
-def _bounded_int(text: str, minimum: int) -> int:
+def _int_at_least(text: str, minimum: int) -> int:
     """Parse an integer from text and require it to be at least minimum."""
     try:
         value = int(text)
@@ -324,7 +325,7 @@ def non_negative_int(text: str) -> int:
     ...
     argparse.ArgumentTypeError: not an integer: 'x'
     """
-    return _bounded_int(text, 0)
+    return _int_at_least(text, 0)
 
 
 def positive_int(text: str) -> int:
@@ -337,7 +338,7 @@ def positive_int(text: str) -> int:
     ...
     argparse.ArgumentTypeError: must be at least 1, got 0
     """
-    return _bounded_int(text, 1)
+    return _int_at_least(text, 1)
 
 
 def _build_parser() -> argparse.ArgumentParser:
