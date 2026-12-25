@@ -4,7 +4,7 @@
  * duff_copy(to, from, count) copies `count` shorts from `from` to `to`,
  * unrolled UNROLL ways. A switch on count % UNROLL jumps into the middle of a
  * do-while loop. The first pass copies the remainder, or a full UNROLL when the
- * remainder is zero, and every later pass copies a full UNROLL. The source and
+ * remainder is zero. Every later pass copies a full UNROLL. The source and
  * destination must not overlap, as the `restrict` qualifiers promise.
  *
  * The test runs every count in [0, MAX_LEN] from every source offset in
@@ -16,8 +16,8 @@
  *   - Each source is a separate heap block of exactly soff + n shorts, so an
  *     overread of a non-empty source is out of bounds. Value checks cannot see
  *     overreads; AddressSanitizer can. An empty source gets one spare short,
- *     because malloc(0) may return NULL. Overreads of an empty source are
- *     therefore not detectable.
+ *     because malloc(0) may return NULL, so overreads of an empty source are
+ *     not detectable.
  *   - The source is checked for modification after each copy.
  *   - Before the real run, deliberately broken copies must each be rejected in
  *     exactly the cases where they are wrong, and accepted everywhere else.
@@ -40,12 +40,12 @@ enum {
     MAX_LEN     = 40,                              /* largest count tested */
     GUARD       = 8,                               /* sentinel shorts on each side of dst */
     MAX_HEAD    = GUARD + UNROLL - 1,              /* largest index of dst[0] within buf */
-    SRC_LIMIT   = UNROLL - 1 + MAX_LEN,            /* largest soff + n; source indices are below this */
-    BUF_LEN     = MAX_HEAD + MAX_LEN + GUARD,      /* room for head, count, and trailing guard */
+    SRC_LIMIT   = UNROLL - 1 + MAX_LEN,            /* source indices are below this */
+    BUF_LEN     = MAX_HEAD + MAX_LEN + GUARD,      /* head, copy, and trailing guard */
     MAX_REPORTS = 20,                              /* mismatches printed per suite */
     WHY_LEN     = 128,                             /* room for one failure description */
 
-    SRC_STEP    = 3,                               /* source value i is SRC_STEP * i + SRC_OFFSET */
+    SRC_STEP    = 3,                               /* source value i = SRC_STEP * i + SRC_OFFSET */
     SRC_OFFSET  = -50,
     SRC_TOP     = SRC_STEP * (SRC_LIMIT - 1) + SRC_OFFSET,  /* largest source value */
     SENTINEL    = 12345,                           /* marks untouched destination slots */
@@ -125,8 +125,8 @@ typedef bool (*reject_pred)(const copy_case *c);
 
 /* Outcome of one suite run. */
 typedef struct {
-    size_t rejected;    /* cases where the harness rejected the copy */
-    size_t mismatches;  /* cases where the outcome differed from the prediction */
+    size_t rejected;    /* cases the harness rejected */
+    size_t mismatches;  /* cases whose outcome differed from the prediction */
 } suite_result;
 
 /* A broken copy routine, paired with the predicate that says where it is wrong. */
@@ -170,9 +170,8 @@ static void duff_copy(short *restrict to, const short *restrict from, size_t cou
 
     const size_t rem = count % UNROLL;
 
-    /* Number of passes through the loop, counting a partial pass as one.
-     * Computed this way rather than as (count + UNROLL - 1) / UNROLL, which
-     * can overflow. */
+    /* Passes through the loop, counting a partial pass as one. Written this
+     * way rather than as (count + UNROLL - 1) / UNROLL, which can overflow. */
     size_t passes = count / UNROLL + (rem != 0);
 
     switch (rem) {
@@ -234,7 +233,7 @@ static void write_past_end(short *restrict to, const short *restrict from, size_
 }
 
 /* Broken copy: writes one short just before the destination. Wrong in every
- * case. */
+ * case, including count == 0. */
 static void write_before_dst(short *restrict to, const short *restrict from, size_t count)
 {
     duff_copy(to, from, count);
