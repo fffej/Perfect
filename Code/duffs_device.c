@@ -15,9 +15,9 @@
  *   - Source values are all distinct, so a copy from the wrong place fails.
  *   - Each source is a separate heap block of exactly soff + n shorts, so any
  *     overread of a non-empty source is out of bounds. Value checks cannot see
- *     overreads; AddressSanitizer can. An empty source gets one spare short,
- *     because malloc(0) may return NULL, so overreads of an empty source are
- *     not detectable.
+ *     overreads; AddressSanitizer can. An empty source (soff == 0, n == 0) gets
+ *     one spare short, because malloc(0) may return NULL. Overreads of an
+ *     empty source are therefore not detectable.
  *   - After each copy, the source is checked for modification.
  *   - Before the real run, deliberately broken copies must each be rejected in
  *     exactly the cases where they are wrong, and accepted everywhere else.
@@ -42,7 +42,7 @@ enum {
     GUARD       = 8,                           /* sentinel shorts before and after dst, at least */
     MAX_HEAD    = GUARD + UNROLL - 1,          /* largest index of dst[0] within buf */
     BUF_LEN     = MAX_HEAD + MAX_LEN + GUARD,  /* holds the largest head, count, and trailing guard */
-    SRC_MAX     = UNROLL - 1 + MAX_LEN,        /* largest soff + n, and one past the last source index */
+    SRC_MAX     = UNROLL - 1 + MAX_LEN,        /* largest soff + n, which is also one past the last source index */
     MAX_REPORTS = 20,                          /* diagnostics printed per category per suite */
     TOTAL_CASES = UNROLL * (MAX_LEN + 1) * UNROLL,
 
@@ -72,14 +72,16 @@ static_assert(SRC_OFFSET >= SHRT_MIN && SRC_TOP <= SHRT_MAX,
 static_assert(SENTINEL <= SHRT_MAX && SENTINEL > SRC_TOP,
               "SENTINEL must fit in a short and lie above the source range");
 
-/* Every source value is congruent to SRC_OFFSET modulo SRC_STEP, so a value
- * in any other residue class is never a source value. */
+/* CLOBBER must fit in a short, differ from the sentinel, and fall in a residue
+ * class modulo SRC_STEP that no source value occupies. Source values are all
+ * congruent to SRC_OFFSET modulo SRC_STEP, so a clobber from another class can
+ * never be mistaken for copied data. */
 static_assert(CLOBBER >= SHRT_MIN && CLOBBER <= SHRT_MAX,
               "CLOBBER must fit in a short");
-static_assert((CLOBBER - SRC_OFFSET) % SRC_STEP != 0,
-              "CLOBBER must not equal any source value");
 static_assert(CLOBBER != SENTINEL,
               "CLOBBER must differ from SENTINEL, or a clobber would go unseen");
+static_assert((CLOBBER - SRC_OFFSET) % SRC_STEP != 0,
+              "CLOBBER must not equal any source value");
 
 #if defined(__has_attribute)
 #  if __has_attribute(fallthrough)
