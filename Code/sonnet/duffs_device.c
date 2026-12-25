@@ -37,7 +37,9 @@
 #endif
 
 enum {
-    UNROLL = 8,             /* copy statements in the body of duff_copy's loop */
+    /* Copy statements in duff_copy's loop. This is not a tuning knob: changing
+     * it also requires changing the case labels and copy statements. */
+    UNROLL = 8,
     MAX_LEN = 5 * UNROLL,   /* every remainder, with one to five passes */
     GUARD = UNROLL,         /* room to detect a whole pass of stray writes */
     BUF_LEN = GUARD + MAX_LEN + GUARD,
