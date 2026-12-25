@@ -27,7 +27,7 @@ When in eternal lines to time thou grow’st:
 
 ## In Brief
 
-Should I compare you to a summer’s day? You are lovelier and gentler. Summer is rough on its blossoms, too hot or too overcast, and soon over. All beauty fades. Yours will not, because you will live in this poem for as long as there are people to read it.
+You are lovelier and gentler than a summer’s day. Summer is rough, changeable and soon over, and all beauty fades. Yours will not, because this poem will keep it alive for as long as there are people to read it.
 
 ## How the Argument Moves
 
@@ -37,44 +37,37 @@ Should I compare you to a summer’s day? You are lovelier and gentler. Summer i
 | 3–6 | **The case against summer** | Its winds are rough, its stay is short, its sun unreliable. |
 | 7–8 | **Everything fades** | The complaint widens from summer to all beautiful things. |
 | 9–12 | **The turn** | “But” makes the beloved the exception, beyond the reach of time and Death. |
-| 13–14 | **The promise** | The source of that immortality is made plain: this poem, so long as it is read. |
+| 13–14 | **The promise** | The source of that immortality is made plain: the poem itself. |
 
 ## Glossary
 
 | Line | Word or phrase | Meaning |
 | ---: | :--- | :--- |
-| 1 | *thee* | you (so too *thou*; *thy* means “your”) |
 | 2 | *temperate* | mild; also moderate and self-controlled |
-| 3 | *darling* | dearly loved, precious |
 | 3 | *May* | in the calendar England then used, May ran into what is now early June |
 | 4 | *lease*, *date* | a term of tenancy, and how long it lasts |
-| 5 | *Sometime* | sometimes |
 | 5 | *eye of heaven* | the sun |
 | 6 | *his* | the sun’s (*his* could also mean “its”) |
 | 6 | *complexion* | face or appearance; also temperament, which links back to *temperate* |
 | 7 | *fair from fair* | every beautiful thing (the first *fair*) declines from its beauty (the second) |
-| 7 | *sometime* | at some time or other |
 | 8 | *untrimm’d* | stripped of ornament; possibly also suggesting sails not adjusted to the wind |
-| 10 | *fair* | beauty |
 | 10 | *ow’st* | own |
 | 11 | *shade* | shadow; the realm of the dead, perhaps echoing the “shadow of death” in Psalm 23 |
 | 12 | *lines* | lines of verse; possibly also lines of descent or the threads of life |
 | 12 | *to time thou grow’st* | you are grafted onto time and become inseparable from it |
-| 14 | *this* | this poem |
 
 ## Things to Notice
 
-- **The question answers itself.** Line 2 has already decided that summer falls short. The poem then makes the comparison anyway.
+- **The question answers itself.** Line 2 has already decided that summer falls short. The poem makes the comparison anyway.
 - **Nature gets a face.** The sun has an “eye” and a “complexion.” Summer is described in human terms just as a human is being measured against it.
 - **Summer changes owners.** It begins as an outside standard. By line 9 it belongs to the beloved: “*thy* eternal summer.”
 - **The language of property.** “Lease,” “date,” “possession” and “ow’st” treat beauty as something held for a term. Summer’s lease is short, but the beloved’s has no end.
-- **Piling up, then pushing back.** “And” opens lines 4, 6 and 7, heaping one loss on another until *every* “fair” declines. “But” halts the slide, and two uses of “Nor” then deny the losses their hold. Line 10 even takes back the word “fair.”
-- **Eternity twice over.** The “eternal summer” of line 9 depends on the “eternal lines” of line 12. The beauty lasts because the verse does.
+- **Piling up, then pushing back.** “And” opens lines 4, 6 and 7, heaping one loss on another. “But” halts the slide, and two uses of “Nor” hold it off.
 - **A locking couplet.** “So long” is repeated, “this” meets “this,” and “lives” turns into “life.” Every word has just one syllable: the largest claim is made in the simplest language. And a poem that boasts of its own power still ends on “thee.”
 
 ## Form and Sound
 
-This is an English (Shakespearean) sonnet: three quatrains and a closing couplet, rhymed *ABAB CDCD EFEF GG*. The turn (or *volta*) at line 9 falls where an Italian (Petrarchan) sonnet typically pivots, between the first eight lines and the last six. The couplet then adds a second, smaller step, from declaring that the beloved will endure to explaining how.
+This is an English (Shakespearean) sonnet: three quatrains and a closing couplet, rhymed *ABAB CDCD EFEF GG*. The turn (or *volta*) at line 9 falls where an Italian (Petrarchan) sonnet typically pivots. The couplet then adds a second, smaller step, from declaring that the beloved will endure to explaining how.
 
 The meter is iambic pentameter: five two-syllable feet per line, each typically stressed on the second syllable (shown here in bold).
 
