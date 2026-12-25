@@ -74,9 +74,12 @@ static_assert(SENTINEL <= SHRT_MAX && SENTINEL > SRC_TOP,
               "SENTINEL must fit in a short and lie above the source range");
 
 /* No source value may be zero, so a zero-filled buffer can never pass as copied
- * data. Zero is a source value exactly when 0 lies in [SRC_OFFSET, SRC_TOP] and
- * -SRC_OFFSET is a multiple of SRC_STEP. */
-static_assert(!(SRC_OFFSET <= 0 && SRC_TOP >= 0 && (-SRC_OFFSET) % SRC_STEP == 0),
+ * data. Zero is a source value exactly when -SRC_OFFSET is a multiple of
+ * SRC_STEP, the index that gives it is non-negative, and that index is below
+ * SRC_MAX. */
+static_assert(!(SRC_OFFSET <= 0 &&
+                (-SRC_OFFSET) % SRC_STEP == 0 &&
+                (-SRC_OFFSET) / SRC_STEP < SRC_MAX),
               "source values must not include zero");
 
 #if defined(__has_attribute)
@@ -221,6 +224,17 @@ static void zero_remainder_drops_one(short *restrict to, const short *restrict f
         duff_copy(to, from, count);
 }
 
+/* Broken copy: mishandles only counts that need a partial pass after at least
+ * one full pass. Wrong exactly when count > UNROLL and count % UNROLL != 0.
+ * Single-pass counts are correct, so only the multi-pass tests can catch it. */
+static void partial_after_full_drops_one(short *restrict to, const short *restrict from, size_t count)
+{
+    if (count > UNROLL && count % UNROLL != 0)
+        duff_copy(to, from, count - 1);
+    else
+        duff_copy(to, from, count);
+}
+
 /* Broken copy: writes one short just past the end of the destination. Wrong in
  * every case, including count == 0. */
 static void write_past_end(short *restrict to, const short *restrict from, size_t count)
@@ -262,6 +276,13 @@ static bool rejected_when_data_copied(const copy_case *c)
 static bool rejected_when_full_passes(const copy_case *c)
 {
     return c->n > 0 && c->n % UNROLL == 0;
+}
+
+/* Predicate: partial_after_full_drops_one must be rejected exactly when the
+ * count needs a partial pass after at least one full pass. */
+static bool rejected_when_partial_after_full(const copy_case *c)
+{
+    return c->n > UNROLL && c->n % UNROLL != 0;
 }
 
 /* Returns true if src[0..n) still holds its original values. */
@@ -386,10 +407,11 @@ static suite_result run_suite(copy_fn copy, reject_pred should_reject, diag_stat
 int main(void)
 {
     static const mutant mutants[] = {
-        { "drop_last_short",          drop_last_short,          rejected_when_data_copied },
-        { "zero_remainder_drops_one", zero_remainder_drops_one, rejected_when_full_passes },
-        { "write_past_end",           write_past_end,           always_rejected },
-        { "write_before_dst",         write_before_dst,         always_rejected },
+        { "drop_last_short",             drop_last_short,             rejected_when_data_copied },
+        { "zero_remainder_drops_one",    zero_remainder_drops_one,    rejected_when_full_passes },
+        { "partial_after_full_drops_one", partial_after_full_drops_one, rejected_when_partial_after_full },
+        { "write_past_end",              write_past_end,              always_rejected },
+        { "write_before_dst",            write_before_dst,            always_rejected },
     };
 
     /* Self-checks: each broken copy must be rejected in exactly the cases where
