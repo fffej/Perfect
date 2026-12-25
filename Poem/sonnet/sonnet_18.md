@@ -34,7 +34,7 @@ Should I compare you to a summer’s day? You are lovelier and gentler than that
 | Lines | Step | What happens |
 | :--- | :--- | :--- |
 | 1–2 | **The question** | The speaker proposes a comparison and at once finds the beloved superior. |
-| 3–6 | **The case against summer** | It is rough, brief and unreliable. |
+| 3–6 | **The case against summer** | It is rough, brief and changeable. |
 | 7–8 | **Everything fades** | The complaint widens from summer to all beautiful things. |
 | 9–12 | **The turn** | “But” exempts the beloved from decay and death. |
 | 13–14 | **The promise** | The poem reveals itself as the source of that immortality. |
@@ -59,6 +59,7 @@ Should I compare you to a summer’s day? You are lovelier and gentler than that
 
 ## Things to Notice
 
+- **A question that answers itself.** The speaker asks permission to make a comparison, then spends the poem showing why it won’t do.
 - **Summer changes owners.** It begins as an outside standard that the beloved surpasses. By line 9 it belongs to the beloved: “*thy* eternal summer.”
 - **The sky gets a face, and so does Death.** The sun has an “eye” and a “complexion,” and Death can “brag.” Imagined as a person, Death becomes a rival who can be beaten.
 - **The language of property.** “Lease,” “date,” “possession” and “ow’st” treat beauty as something held for a term. Summer’s lease runs out; the beloved’s never does.
@@ -68,17 +69,17 @@ Should I compare you to a summer’s day? You are lovelier and gentler than that
 
 ## Form and Sound
 
-This is an English (Shakespearean) sonnet: three quatrains and a closing couplet, rhymed *ABAB CDCD EFEF GG*. The turn (or *volta*) comes at line 9, about where an Italian (Petrarchan) sonnet typically pivots. The couplet then seals the argument by explaining *how* the beloved will endure.
+This is an English (Shakespearean) sonnet: three quatrains and a closing couplet, rhymed *ABAB CDCD EFEF GG*. The turn (or *volta*) comes at line 9, where an Italian (Petrarchan) sonnet typically pivots. The couplet then seals the argument by explaining *how* the beloved will endure.
 
 The meter is iambic pentameter: five two-syllable feet per line, each typically stressed on the second syllable (shown in bold).
 
 > Shall **I** | com**pare** | thee **to** | a **sum** | mer’s **day**?
 
-This is the underlying pattern, not a script for performance: most readers put little weight on “to.” Line 3 departs from the pattern in the other direction:
+This is the underlying pattern, not a script for performance: most readers put little weight on “to.” Line 3 pushes the other way, adding stress where the pattern expects none:
 
 > **Rough winds** | do **shake** | the **dar** | ling **buds** | of **May**
 
-“Rough winds” invites two heavy stresses where the pattern expects only one, so the line opens with a buffet.
+“Rough winds” invites two heavy stresses, so the line opens with a buffet.
 
 ## Context
 
