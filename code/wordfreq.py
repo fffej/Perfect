@@ -1,17 +1,24 @@
+from __future__ import annotations
+
 import argparse
 import heapq
+import os
 import re
 import sys
 from collections import Counter
 from collections.abc import Iterable
 
-# A run of ASCII letters/digits, optionally joined by apostrophes ("don't").
-WORD_PATTERN = re.compile(r"[a-z0-9]+(?:'[a-z0-9]+)*")
+# A run of letters/digits in any script, optionally joined by apostrophes ("don't").
+# \w includes underscore, so it is excluded explicitly.
+WORD_PATTERN = re.compile(r"[^\W_]+(?:'[^\W_]+)*")
+
+# Map typographic single quotes to the straight apostrophe.
+APOSTROPHES = str.maketrans({"\u2018": "'", "\u2019": "'"})
 
 
 def count_words(text: str) -> Counter[str]:
     """Count case-insensitive words, treating curly and straight apostrophes alike."""
-    normalized = text.lower().replace("\u2019", "'")
+    normalized = text.casefold().translate(APOSTROPHES)
     return Counter(WORD_PATTERN.findall(normalized))
 
 
@@ -71,12 +78,17 @@ def main(argv: list[str] | None = None) -> int:
         return 1
 
     rows = top_words(count_words(text), args.top)
-    if rows:
-        try:
-            print(format_rows(rows))
-        except BrokenPipeError:
-            # Output was piped into something that closed early (e.g. `| head`).
-            return 0
+    if not rows:
+        return 0
+
+    try:
+        print(format_rows(rows))
+        sys.stdout.flush()
+    except BrokenPipeError:
+        # The reader closed early (e.g. `| head`). Point stdout at devnull so
+        # the interpreter doesn't raise again while flushing at exit.
+        devnull = os.open(os.devnull, os.O_WRONLY)
+        os.dup2(devnull, sys.stdout.fileno())
     return 0
 
 
