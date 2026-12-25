@@ -82,8 +82,10 @@ SEPARATORS = (
     + string.punctuation.replace("'", "")
     # No-break space, guillemets, en and em dashes, quotation marks and ellipsis.
     + "\u00a0\u00ab\u00bb\u2013\u2014\u2018\u201c\u201d\u2026"
-    # Arabic comma, question mark and full stop.
-    + "\u060c\u061f\u06d4"
+    # Inverted exclamation and question marks, low and single angle quotation marks.
+    + "\u00a1\u00bf\u201a\u201e\u2039\u203a"
+    # Arabic comma, semicolon, question mark and full stop.
+    + "\u060c\u061b\u061f\u06d4"
     # Devanagari danda and double danda.
     + "\u0964\u0965"
     # Armenian, Myanmar and Ethiopic sentence punctuation.
