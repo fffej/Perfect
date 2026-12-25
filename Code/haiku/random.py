@@ -1,15 +1,19 @@
+"""Generate random moons and print them as small text descriptions."""
+
 from __future__ import annotations
 
 import argparse
 import random
 from dataclasses import dataclass
-from typing import Final
+from typing import Final, Literal, get_args
 
 __all__ = ["Moon", "make_moon", "make_moons", "main"]
 
-STARTS: Final = ("Vel", "Or", "Ka", "Mun", "Ith", "Bo")
-ENDS: Final = ("ara", "ix", "o", "une", "eth", "py")
-MOODS: Final = ("shy", "loud", "sleepy", "suspicious", "hopeful")
+Mood = Literal["shy", "loud", "sleepy", "suspicious", "hopeful"]
+
+STARTS: Final[tuple[str, ...]] = ("Vel", "Or", "Ka", "Mun", "Ith", "Bo")
+ENDS: Final[tuple[str, ...]] = ("ara", "ix", "o", "une", "eth", "py")
+MOODS: Final[tuple[Mood, ...]] = get_args(Mood)
 MIN_SIZE: Final = 1
 MAX_SIZE: Final = 9
 DEFAULT_COUNT: Final = 5
@@ -17,21 +21,21 @@ DEFAULT_COUNT: Final = 5
 _DEFAULT_RNG: Final = random.Random()
 
 
-@dataclass(frozen=True)
+@dataclass(frozen=True, slots=True)
 class Moon:
     name: str
-    mood: str
+    mood: Mood
     size: int
 
     def __post_init__(self) -> None:
-        if self.mood not in MOODS:
-            raise ValueError(f"mood must be one of {MOODS}, got {self.mood!r}")
         if isinstance(self.size, bool) or not isinstance(self.size, int):
             raise TypeError(f"size must be an int, got {type(self.size).__name__}")
         if not MIN_SIZE <= self.size <= MAX_SIZE:
             raise ValueError(
                 f"size must be between {MIN_SIZE} and {MAX_SIZE}, got {self.size}"
             )
+        if self.mood not in MOODS:
+            raise ValueError(f"mood must be one of {MOODS}, got {self.mood!r}")
 
     def render(self) -> str:
         """Return a two-line description with the size bar centered."""
@@ -58,9 +62,8 @@ def make_moons(count: int, rng: random.Random | None = None) -> list[Moon]:
 
 
 def main(count: int = DEFAULT_COUNT, rng: random.Random | None = None) -> None:
-    """Print `count` random moons."""
-    for moon in make_moons(count, rng):
-        print(moon.render())
+    """Print `count` random moons, separated by blank lines."""
+    print("\n\n".join(moon.render() for moon in make_moons(count, rng)))
 
 
 def _non_negative_int(value: str) -> int:
@@ -76,11 +79,16 @@ def _non_negative_int(value: str) -> int:
 def _cli(argv: list[str] | None = None) -> None:
     parser = argparse.ArgumentParser(description="Print random moons.")
     parser.add_argument(
-        "-n", "--count", type=_non_negative_int, default=DEFAULT_COUNT,
+        "-n",
+        "--count",
+        type=_non_negative_int,
+        default=DEFAULT_COUNT,
         help="number of moons to print (default: %(default)s)",
     )
     parser.add_argument(
-        "--seed", type=int, default=None,
+        "--seed",
+        type=int,
+        default=None,
         help="seed for reproducible output",
     )
     args = parser.parse_args(argv)
