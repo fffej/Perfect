@@ -231,6 +231,7 @@ Which of these readings do you find strongest? Test each one, and the objection 
 | **Power and pride** | “sneer of cold command”; “King of Kings” | The ruins expose the ruler’s certainty as hollow. | We still know his name and feel the force of his face. |
 | **Art** | “its sculptor well those passions read” | Art can outlast its maker and subject. | Even stone breaks, and the sculptor is left unnamed. |
 | **Time and nature** | “Nothing beside remains”; “lone and level sands” | Time defeats every human achievement. | Some things do remain: legs, face, words and a traveller’s story. |
+| **Memory and storytelling** | “I met a traveller”; “Who said” | Reputation depends on those who pass it on. | The inscription still lets the king speak in his own words. |
 
 ---
 
