@@ -29,6 +29,7 @@ examples:
   %(prog)s -n 20 -i the -i and chapter1.txt chapter2.txt
   %(prog)s --stop-words common.txt book.txt
   %(prog)s --min-length 4 book.txt
+  %(prog)s --all book.txt
   cat notes.txt | %(prog)s
 
 output:
@@ -232,12 +233,12 @@ def rank(item: tuple[str, int]) -> tuple[int, str]:
 
 def most_common(
     counts: Mapping[str, int],
-    limit: int,
+    limit: int | None,
     *,
     min_length: int = 1,
     ignored: Collection[str] = (),
 ) -> list[tuple[str, int]]:
-    """Return the most frequent eligible words, listing ties in code point order."""
+    """Return the most frequent eligible words, or all of them if limit is None."""
     excluded = frozenset(ignored)
     eligible = (
         (word, count)
@@ -246,6 +247,8 @@ def most_common(
         if word not in excluded
         and (min_length <= 1 or word_length(word) >= min_length)
     )
+    if limit is None:
+        return sorted(eligible, key=rank)
     return heapq.nsmallest(limit, eligible, key=rank)
 
 
@@ -338,13 +341,22 @@ def build_parser() -> argparse.ArgumentParser:
         metavar="path",
         help='UTF-8 text files to count together; "-" means standard input (the default)',
     )
-    parser.add_argument(
+    amount = parser.add_mutually_exclusive_group()
+    amount.add_argument(
         "-n",
         "--top",
         type=positive_int,
         default=10,
         metavar="N",
         help="number of words to show (default: %(default)s)",
+    )
+    amount.add_argument(
+        "-a",
+        "--all",
+        action="store_const",
+        const=None,
+        dest="top",
+        help="show every word",
     )
     parser.add_argument(
         "-m",
