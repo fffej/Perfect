@@ -23,18 +23,6 @@ The lone and level sands stretch far away.”
 
 A traveller describes a broken statue in an empty desert. Its inscription tells the mighty to look on the king’s works and despair, but there are no works left to see. A monument built to display power now displays its loss.
 
-## How the poem moves
-
-The poem works like a camera: it closes in on the ruined face and the inscription, then suddenly pulls back.
-
-| Lines | Focus | What happens |
-|---|---|---|
-| 1–2 | The frame | The speaker introduces a traveller, who begins to talk. |
-| 2–5 | The ruin | We see the legs, then the broken face and its expression. |
-| 6–8 | The artist | The face shows how well the sculptor understood his subject. |
-| 9–11 | The boast | The inscription lets the king speak for himself. |
-| 12–14 | The desert | The view opens out to the empty sands. |
-
 ## Words and phrases
 
 | Line | Word or phrase | Meaning |
@@ -51,13 +39,25 @@ The poem works like a camera: it closes in on the ruined face and the inscriptio
 | 11 | *ye Mighty* | other powerful people, especially rulers |
 | 12 | *Nothing beside* | nothing else |
 
+## How the poem moves
+
+The poem works like a camera: it closes in on the ruined face and the inscription, then pulls back.
+
+| Lines | Focus | What happens |
+|---|---|---|
+| 1–2 | The frame | The speaker introduces a traveller, who begins to talk. |
+| 2–5 | The ruin | We see the legs, then the broken face and its expression. |
+| 6–8 | The artist | The face shows how well the sculptor understood his subject. |
+| 9–11 | The boast | The inscription lets the king speak for himself. |
+| 12–14 | The desert | The view opens out to the empty sands. |
+
 ## Three close readings
 
 ### Untangling lines 6–8
 
 The grammar is famously knotted. In plain order:
 
-> The sculptor read those passions well. Stamped on lifeless stone, they have outlived both the hand that mocked them and the heart that fed them.
+> The frown, lip and sneer show that the sculptor read those passions well. The passions, stamped on lifeless stone, have outlived both the hand that mocked them and the heart that fed them.
 
 The hand is usually taken to be the sculptor’s and the heart the king’s. Both men are gone, but the sneer remains. “Mocked” matters here: in faithfully copying his ruler, the sculptor may also have been exposing him.
 
@@ -105,7 +105,7 @@ Shelley wrote the poem in late 1817 in a friendly competition with the writer Ho
 
 The inscription echoes one recorded by the ancient Greek historian Diodorus Siculus: “King of Kings am I, Osymandias. If anyone would know how great I am and where I lie, let him surpass one of my works.” Shelley keeps the royal title and the challenge, but replaces the invitation to surpass the king with a command to despair.
 
-The British Museum’s acquisition of a colossal bust of Ramesses II, known as the “Younger Memnon”, was also attracting interest at the time. However, the bust did not reach England until 1818, after the poem was written, so the sonnet is not an eyewitness description of it.
+News that the British Museum was to receive a colossal bust of Ramesses II, known as the “Younger Memnon”, was also attracting interest at the time. However, the bust did not reach England until 1818, after the poem was written, so the sonnet is not an eyewitness description of it.
 
 ## A companion poem
 
@@ -131,7 +131,7 @@ Smith’s sonnet appeared in *The Examiner* on 1 February 1818:
 
 | | Shelley | Smith |
 |---|---|---|
-| **Who describes the ruin** | A traveller, quoted by the speaker | The poet directly |
+| **Who describes the ruin** | A traveller, quoted by the speaker | The speaker directly |
 | **What survives** | Legs, a shattered face and a pedestal | A single leg |
 | **Attention to the sculptor** | Central to lines 6–8 | None |
 | **Where it ends** | In the desert | In a future wilderness where London stood |
