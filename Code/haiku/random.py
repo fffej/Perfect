@@ -1,34 +1,50 @@
 import random
+from dataclasses import dataclass
+from typing import Optional
 
-STARTS = ["Vel", "Or", "Ka", "Mun", "Ith", "Bo"]
-ENDS = ["ara", "ix", "o", "une", "eth", "py"]
-MOODS = ["shy", "loud", "sleepy", "suspicious", "hopeful"]
+STARTS = ("Vel", "Or", "Ka", "Mun", "Ith", "Bo")
+ENDS = ("ara", "ix", "o", "une", "eth", "py")
+MOODS = ("shy", "loud", "sleepy", "suspicious", "hopeful")
+MIN_SIZE = 1
 MAX_SIZE = 9
 
+_DEFAULT_RNG = random.Random()
 
-def make_moon(rng=random):
-    """Return a random (name, mood, size) tuple for a moon."""
+
+@dataclass(frozen=True)
+class Moon:
+    name: str
+    mood: str
+    size: int
+
+    def __post_init__(self) -> None:
+        if not MIN_SIZE <= self.size <= MAX_SIZE:
+            raise ValueError(
+                f"size must be between {MIN_SIZE} and {MAX_SIZE}, got {self.size}"
+            )
+
+    def render(self) -> str:
+        """Return a two-line string describing the moon, with its bar centered."""
+        indent = " " * ((MAX_SIZE - self.size) // 2)
+        bar = "#" * self.size
+        return f"{self.name} is a {self.mood} moon\n{indent}({bar})"
+
+
+def make_moon(rng: Optional[random.Random] = None) -> Moon:
+    """Return a randomly generated Moon."""
+    rng = rng or _DEFAULT_RNG
     name = rng.choice(STARTS) + rng.choice(ENDS)
     mood = rng.choice(MOODS)
-    size = rng.randint(1, MAX_SIZE)
-    return name, mood, size
+    size = rng.randint(MIN_SIZE, MAX_SIZE)
+    return Moon(name, mood, size)
 
 
-def render_moon(name, mood, size):
-    """Return a multi-line string depicting a moon, centered on its bar."""
-    if not 1 <= size <= MAX_SIZE:
-        raise ValueError(f"size must be between 1 and {MAX_SIZE}, got {size}")
-    padding = " " * (MAX_SIZE - size)
-    return f"{name} is a {mood} moon\n{padding}({'#' * size})"
-
-
-def print_moon(name, mood, size):
-    print(render_moon(name, mood, size))
-
-
-def main(count=5, rng=random):
+def main(count: int = 5, rng: Optional[random.Random] = None) -> None:
+    """Print `count` random moons."""
+    if count < 0:
+        raise ValueError(f"count must be non-negative, got {count}")
     for _ in range(count):
-        print_moon(*make_moon(rng))
+        print(make_moon(rng).render())
 
 
 if __name__ == "__main__":
