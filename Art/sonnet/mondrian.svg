@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="560" height="720" viewBox="-80 -84 560 720" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="720" viewBox="-80 -84 560 720" role="group" aria-labelledby="title" aria-describedby="desc">
   <title id="title">Composition with Red, Blue and Yellow, after Mondrian</title>
-  <desc id="desc">A painting in a pale wooden strip frame, hanging on a deep grey gallery wall under a domed brass picture lamp. As the scene opens, the lamp glows amber and then warms to full light, spreading down over the painting and revealing specks of dust that drift slowly on the air. A pinned museum label hangs below, above a dark skirting board and a polished oak plank floor that softly mirrors the painting's colours. A crimson rope hooked between two brass posts guards the work. A large red square at the upper right, a smaller blue square at the lower left and a small yellow rectangle at the lower right are divided by black bars on off-white, with a small painted monogram near the foot. Pointing at or focusing the painting hushes the room around it, and doing the same to the label brings it closer for reading.</desc>
+  <desc id="desc">A painting in a pale wooden strip frame, hanging on a deep grey gallery wall under a domed brass picture lamp. As the scene opens, the lamp glows amber and then warms to full light, spreading down over the painting and revealing specks of dust that drift slowly on the air. A pinned museum label hangs below, above a dark skirting board and a polished oak plank floor that softly mirrors the painting's colours. A crimson rope hooked between two brass posts guards the work. A large red square at the upper right, a smaller blue square at the lower left and a small yellow rectangle at the lower right are divided by black bars on off-white, with a small painted monogram near the foot. Pointing at or focusing the painting hushes the room around it and sends a glint of light across the varnish, and doing the same to the label brings it closer for reading.</desc>
   <style>
     /* The picture lamp comes up once, like a filament warming: the hood first,
        then the light on the painting, then the dust it catches. Each lit element
@@ -37,22 +37,45 @@
       65% { transform: translate(-10px, -7px); opacity: 0.2; }
       100% { transform: translate(-19px, -12px); opacity: 0.6; }
     }
-    /* Looking closely: the room recedes from the painting */
-    #look, .card { outline: none; }
+    /* Looking closely: the room recedes from the painting. The short delay
+       keeps a passing pointer from making the room flicker. */
+    #look, .card { outline: none; cursor: zoom-in; }
     .hush { opacity: 0; transition: opacity 0.9s ease; }
-    #look:hover + .hush, #look:focus + .hush { opacity: 1; }
-    /* Leaning in to read the label */
+    #look:hover + .hush, #look:focus + .hush { opacity: 1; transition-delay: 0.15s; }
+    /* ...and one slow glint crosses the varnish, as when a viewer shifts their weight */
+    .glint { opacity: 0; }
+    #look:hover ~ .glint .band, #look:focus ~ .glint .band { animation: sweep 2.2s cubic-bezier(0.4, 0, 0.3, 1) 0.35s both; }
+    #look:hover ~ .glint, #look:focus ~ .glint { opacity: 1; }
+    @keyframes sweep {
+      from { transform: translateX(0); }
+      to { transform: translateX(640px); }
+    }
+    /* Leaning in to read the label, which also comes out of the shade */
     .card { transform-origin: 200px 483px; transition: transform 0.45s cubic-bezier(0.3, 0, 0.2, 1); }
     .card:hover, .card:focus { transform: scale(1.35); }
+    .card-dim { transition: opacity 0.45s ease; }
+    .card:hover .card-dim, .card:focus .card-dim { opacity: 0.15; }
     @media (prefers-reduced-motion: reduce) {
       .mote, .lit, .ember { animation: none; }
-      .hush, .card { transition: none; }
+      .hush, .card, .card-dim { transition: none; }
+      .glint { display: none; }
     }
   </style>
   <defs>
     <clipPath id="canvas">
       <rect width="400" height="400"/>
     </clipPath>
+    <!-- The painted surface as it sits within the frame -->
+    <clipPath id="picture">
+      <rect x="28" y="28" width="344" height="344"/>
+    </clipPath>
+    <linearGradient id="glint-band" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#fff6e0" stop-opacity="0"/>
+      <stop offset="0.5" stop-color="#fff6e0" stop-opacity="0.16"/>
+      <stop offset="0.62" stop-color="#fff6e0" stop-opacity="0.04"/>
+      <stop offset="0.72" stop-color="#fff6e0" stop-opacity="0.09"/>
+      <stop offset="1" stop-color="#fff6e0" stop-opacity="0"/>
+    </linearGradient>
     <clipPath id="floor-area">
       <rect x="-80" y="584" width="560" height="52"/>
     </clipPath>
@@ -582,7 +605,7 @@
   </g>
 
   <!-- Gallery label, centred under the painting and held by two small brass pins -->
-  <g class="card" tabindex="0">
+  <g class="card" tabindex="0" role="group" aria-label="Gallery label: After Piet Mondrian, Dutch, 1872 to 1944. Composition with Red, Blue and Yellow. Original: 1930, oil on canvas, 46 by 46 centimetres. Kunsthaus Zürich.">
     <rect x="72" y="441" width="260" height="96" fill="#15130f" opacity="0.3" filter="url(#card-shadow)"/>
     <rect x="69" y="437" width="264" height="95" fill="#15130f" opacity="0.34" filter="url(#contact)"/>
     <!-- Thickness of the card -->
@@ -591,7 +614,7 @@
       <rect x="68" y="435" width="264" height="96" rx="0.8" fill="#f1efe8"/>
       <rect x="68" y="435" width="264" height="96" filter="url(#grain)" opacity="0.18" style="mix-blend-mode:soft-light"/>
       <rect x="68" y="435" width="264" height="96" rx="0.8" fill="url(#light)"/>
-      <rect x="68" y="435" width="264" height="96" rx="0.8" fill="url(#card-shade)" style="mix-blend-mode:multiply"/>
+      <rect class="card-dim" x="68" y="435" width="264" height="96" rx="0.8" fill="url(#card-shade)" style="mix-blend-mode:multiply"/>
       <path fill="none" stroke="#fffdf4" stroke-opacity="0.7" stroke-width="0.6" d="M68.3,530.7 V435.3 H331.7"/>
     </g>
     <g fill="#2b271e" opacity="0.35">
@@ -651,6 +674,12 @@
   </g>
 
   <!-- An unseen target over the painting; the shade it summons must stay directly after it -->
-  <rect id="look" tabindex="0" width="405" height="405" fill="none" pointer-events="all"/>
+  <rect id="look" tabindex="0" role="img" aria-label="The painting: red, blue and yellow planes divided by black bars on off-white" width="405" height="405" fill="none" pointer-events="all"/>
   <rect class="hush" x="-80" y="-84" width="560" height="720" fill="url(#hush)" pointer-events="none"/>
+  <!-- The glint starts just left of the canvas and crosses it once -->
+  <g class="glint" clip-path="url(#picture)" style="mix-blend-mode:screen" pointer-events="none">
+    <g class="band">
+      <path fill="url(#glint-band)" d="M-112,28 H28 L-52,372 H-192 Z"/>
+    </g>
+  </g>
 </svg>
