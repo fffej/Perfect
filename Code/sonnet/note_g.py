@@ -46,9 +46,9 @@ def _bernoulli_numbers() -> Iterator[Fraction]:
     """
     earlier: list[Fraction] = []
     for n in count(1):
-        # The published table gives the division in operation 4 (used to
-        # build A0) the wrong way round, often called the first published
-        # computer bug. This is the corrected order.
+        # Operation 4 of the published table, a step towards A0, divides the
+        # wrong way round: it gives (2n+1)/(2n-1). This is often called the
+        # first published computer bug. The order used here is the correct one.
         a0 = Fraction(-(2 * n - 1), 2 * (2 * n + 1))
 
         known_terms = (a * b for a, b in zip(_coefficients(n), earlier))
@@ -80,7 +80,19 @@ def _coefficients(n: int) -> Iterator[Fraction]:
 
 
 def _non_negative_int(text: str) -> int:
-    """Parse a command-line argument as an integer that is zero or more."""
+    """Parse a command-line argument as an integer that is zero or more.
+
+    >>> _non_negative_int("4")
+    4
+    >>> _non_negative_int("four")
+    Traceback (most recent call last):
+        ...
+    argparse.ArgumentTypeError: not an integer: 'four'
+    >>> _non_negative_int("-1")
+    Traceback (most recent call last):
+        ...
+    argparse.ArgumentTypeError: must be non-negative: '-1'
+    """
     try:
         value = int(text)
     except ValueError:
@@ -123,7 +135,8 @@ def main(argv: Sequence[str] | None = None) -> None:
     """
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
-        "count",
+        "how_many",
+        metavar="COUNT",
         nargs="?",
         type=_non_negative_int,
         default=4,
@@ -135,19 +148,25 @@ def main(argv: Sequence[str] | None = None) -> None:
     with _unlimited_int_digits():
         # A range has no upper size limit (unlike islice), and putting it
         # first stops zip from computing one number more than is needed.
-        indices = range(1, 2 * args.count, 2)
+        indices = range(1, 2 * args.how_many, 2)
         for index, value in zip(indices, _bernoulli_numbers()):
             print(f"B{index} = {value}", flush=True)
 
 
-if __name__ == "__main__":
+def _run() -> int:
+    """Run `main` as a script and return the process exit status."""
     try:
         main()
     except KeyboardInterrupt:
-        sys.exit(130)  # Stop quietly if a long run is interrupted.
+        return 130  # Stop quietly if a long run is interrupted.
     except BrokenPipeError:
         # The reader (such as `head`) has closed the pipe. Point stdout at
         # devnull so that the final flush on exit doesn't fail as well.
         devnull = os.open(os.devnull, os.O_WRONLY)
         os.dup2(devnull, sys.stdout.fileno())
-        sys.exit(1)
+        return 1
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(_run())
