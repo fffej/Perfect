@@ -16,7 +16,7 @@
 
 ## The poem
 
-Read it aloud, following the punctuation instead of pausing at the end of every line. Notice where your voice changes. If one part seems tangled, read on. We will come back to it.
+Read it aloud, following the punctuation instead of pausing at the end of every line. To keep the rhythm, try saying the king’s name as *oz-ee-MAN-dyus*. Notice where your voice changes. If one part seems tangled, read on. We will come back to it.
 
 I met a traveller from an antique land,\
 Who said—“Two vast and trunkless legs of stone\
@@ -34,8 +34,6 @@ Of that colossal Wreck, boundless and bare\
 The lone and level sands stretch far away.”
 
 <sub>Punctuation and capital letters vary between editions.</sub>
-
-**Saying the name:** to keep the rhythm, try *oz-ee-MAN-dyus*.
 
 ### Words and phrases
 
@@ -56,12 +54,15 @@ The lone and level sands stretch far away.”
 | 9 | *pedestal* | the base on which a statue stands |
 | 10 | *Ozymandias* | a Greek form of a royal name of the pharaoh Ramesses II |
 | 10 | *King of Kings* | the supreme ruler, above all other kings |
+| 11 | *Works* | achievements, such as great buildings and monuments |
 | 11 | *ye Mighty* | you powerful people, especially rulers |
 | 11 | *despair* | give up all hope |
 | 12 | *Nothing beside* | nothing else |
 | 12 | *decay* | decayed remains |
 | 13 | *colossal* | gigantic |
+| 13 | *boundless* | without any limit |
 | 14 | *lone* | lonely, empty of other things |
+| 14 | *level* | flat |
 
 ---
 
@@ -132,7 +133,7 @@ No one steps in to comment or explain. The last thing we hear is a description o
 The grammar here is famously knotted. Take it one step at a time:
 
 1. What is doing the telling? (Look back to lines 4–5.)
-2. What *survives* what?
+2. What *survives* what? (Try reading *survive* as “outlive”.)
 3. Whose are the “hand” and the “heart”?
 
 <details>
@@ -229,7 +230,7 @@ The scheme is *ABABACDCEDEFEF*:
 This interlocking pattern follows neither of the two best-known sonnet forms, but recalls both:
 
 - An **Italian (Petrarchan)** sonnet is built from an **octave** (eight lines) and a **sestet** (six), often with a ***volta*** (a turn or shift in direction) between them. Here the poem moves from the face to the inscription at line 9.
-- The alternating rhymes suggest the **English (Shakespearean)** form, though there is no closing couplet.
+- The alternating rhymes suggest the **English (Shakespearean)** form, though there is no closing couplet (a rhyming pair of lines).
 
 The rhyme *things* / *Kings* crosses from octave to sestet, binding the two together and pairing royalty with lifeless objects.
 
@@ -422,6 +423,13 @@ One possible reply: what survives is not the picture of himself that the king wa
 - Is each quotation exact and worked into your own sentence?
 - Do you explain what particular words do, not just what they mean?
 - Does your last sentence return to your claim and add something to it?
+
+<details>
+<summary>After writing, compare with an example</summary>
+
+> Shelley presents the sculptor as more perceptive than his ruler. The face he carved wears a “sneer of cold command”, which the king may have welcomed as a sign of strength. Yet the word “mocked” suggests that the artist was doing more than copying what he saw. Because it can mean both “imitated” and “ridiculed”, the same faithful likeness could satisfy its subject while exposing him. The sculptor’s insight therefore achieves something the king’s power could not: it still shapes how a stranger sees him.
+
+</details>
 
 ### Try it yourself
 
