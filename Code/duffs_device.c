@@ -15,18 +15,18 @@
  *     range must match, and every other slot must still hold SENTINEL, so a
  *     stray write anywhere in the buffer is caught.
  *   - Source: each source is a separate heap block of exactly soff + n shorts,
- *     so an overread of a non-empty source is out of bounds. Value checks
- *     cannot see overreads; AddressSanitizer can. An empty source gets one spare
- *     short, because malloc(0) may return NULL, so overreads of an empty source
- *     go undetected. The source values are also re-checked after the copy, to
- *     catch writes into the source.
+ *     so an overread is out of bounds and AddressSanitizer reports it. Value
+ *     checks cannot see overreads. The source values are re-checked after the
+ *     copy, to catch writes into the source. The one exception is a source of
+ *     length zero (soff == 0 and n == 0), which is given a spare short because
+ *     malloc(0) may return NULL. Overreads of that source are not detected.
  *   - Values: source values are all distinct, so copying from the wrong place
  *     fails.
  *
- * Before the real run, four deliberately broken copies ("mutants") and two that
- * write outside the copy must each be rejected in exactly the cases where they
- * are wrong, and accepted everywhere else. This shows that the harness can
- * fail, and that it fails in the right places.
+ * Before the real run, four deliberately broken copies and two copies that
+ * write outside the copied range must each be rejected in exactly the cases
+ * where they are wrong, and accepted everywhere else. This shows that the
+ * harness can fail, and that it fails in the right places.
  *
  * Build and run:
  *   cc -std=c11 -Wall -Wextra -Werror -g -fsanitize=address,undefined duff_test.c -o duff_test
@@ -41,19 +41,19 @@
 
 enum {
     UNROLL      = 8,
-    MAX_LEN     = 40,                              /* largest count tested */
-    GUARD       = 8,                               /* sentinel shorts before dst[0], at minimum */
-    MAX_HEAD    = GUARD + UNROLL - 1,              /* largest index of dst[0] within buf */
-    SRC_LIMIT   = UNROLL - 1 + MAX_LEN,            /* source indices are below this */
-    BUF_LEN     = MAX_HEAD + MAX_LEN + GUARD,      /* head, copy, and trailing guard */
-    MAX_REPORTS = 20,                              /* mismatches printed per suite */
-    WHY_LEN     = 128,                             /* room for one failure description */
+    MAX_LEN     = 40,                               /* largest count tested */
+    GUARD       = 8,                                /* sentinel shorts before dst[0], at minimum */
+    MAX_HEAD    = GUARD + UNROLL - 1,               /* largest index of dst[0] within buf */
+    SRC_LIMIT   = UNROLL - 1 + MAX_LEN,             /* source indices are below this */
+    BUF_LEN     = MAX_HEAD + MAX_LEN + GUARD,       /* leading guard, copy, trailing guard */
+    MAX_REPORTS = 20,                               /* mismatches printed per suite */
+    WHY_LEN     = 128,                              /* room for one failure description */
 
-    SRC_STEP    = 3,                               /* source value i = SRC_STEP * i + SRC_OFFSET */
+    SRC_STEP    = 3,                                /* source value i = SRC_STEP * i + SRC_OFFSET */
     SRC_OFFSET  = -50,
     SRC_TOP     = SRC_STEP * (SRC_LIMIT - 1) + SRC_OFFSET,  /* largest source value */
-    SENTINEL    = 12345,                           /* marks untouched destination slots */
-    CLOBBER     = 0                                /* value written by the out-of-bounds mutants */
+    SENTINEL    = 12345,                            /* marks untouched destination slots */
+    CLOBBER     = 0                                 /* value written by the out-of-bounds mutants */
 };
 
 #define TOTAL_CASES ((size_t)UNROLL * (MAX_LEN + 1) * UNROLL)
@@ -211,7 +211,7 @@ static void drop_last_short(short *restrict to, const short *restrict from, size
 
 /* Broken copy: forgets the partial pass, so the remainder is never copied.
  * Wrong exactly when count % UNROLL != 0. */
-static void drops_partial_pass(short *restrict to, const short *restrict from, size_t count)
+static void drop_partial_pass(short *restrict to, const short *restrict from, size_t count)
 {
     duff_copy(to, from, count - count % UNROLL);
 }
@@ -275,7 +275,7 @@ static bool rejected_when_data_copied(const copy_case *c)
     return c->n >= 1;
 }
 
-/* Predicate: drops_partial_pass must be rejected exactly when the count has a
+/* Predicate: drop_partial_pass must be rejected exactly when the count has a
  * remainder. */
 static bool rejected_when_remainder(const copy_case *c)
 {
@@ -445,12 +445,12 @@ static suite_result run_suite(const char *name, copy_fn copy, reject_pred should
 int main(void)
 {
     static const mutant mutants[] = {
-        { "drop_last_short",             drop_last_short,             rejected_when_data_copied },
-        { "drops_partial_pass",          drops_partial_pass,          rejected_when_remainder },
-        { "zero_remainder_drops_one",    zero_remainder_drops_one,    rejected_when_full_passes },
+        { "drop_last_short",              drop_last_short,              rejected_when_data_copied      },
+        { "drop_partial_pass",            drop_partial_pass,            rejected_when_remainder        },
+        { "zero_remainder_drops_one",     zero_remainder_drops_one,     rejected_when_full_passes      },
         { "partial_after_full_drops_one", partial_after_full_drops_one, rejected_when_partial_after_full },
-        { "write_past_end",              write_past_end,              always_rejected },
-        { "write_before_dst",            write_before_dst,            always_rejected },
+        { "write_past_end",               write_past_end,               always_rejected                },
+        { "write_before_dst",             write_before_dst,             always_rejected                },
     };
 
     if (!HAVE_ASAN)
