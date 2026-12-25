@@ -112,15 +112,14 @@ def _make_name(rng: random.Random) -> str:
 def make_moon(rng: random.Random | None = None) -> Moon:
     """Return a randomly generated Moon.
 
-    Draws happen in a fixed order (name, mood, size), so a given seed
-    always produces the same moon.
+    Values are drawn in a fixed order (name, mood, size), so a seeded
+    generator always produces the same moon.
     """
     rng = _resolve_rng(rng)
-    return Moon(
-        name=_make_name(rng),
-        mood=rng.choice(MOODS),
-        size=rng.randint(MIN_SIZE, MAX_SIZE),
-    )
+    name = _make_name(rng)
+    mood = rng.choice(MOODS)
+    size = rng.randint(MIN_SIZE, MAX_SIZE)
+    return Moon(name=name, mood=mood, size=size)
 
 
 def make_moons(
@@ -148,8 +147,9 @@ def main(
     Writes nothing when `count` is 0.
     """
     moons = make_moons(count, rng)
-    if moons:
-        print(format_moons(moons), file=out)
+    if not moons:
+        return
+    print(format_moons(moons), file=out)
 
 
 def _non_negative_int(text: str) -> int:
@@ -190,7 +190,7 @@ def _cli(argv: Sequence[str] | None = None) -> int:
     """Parse arguments, print the requested moons, and return an exit status."""
     args = _build_parser().parse_args(argv)
     # random.Random(None) seeds from OS entropy, so no branch is needed.
-    main(args.count, random.Random(args.seed))
+    main(count=args.count, rng=random.Random(args.seed))
     return 0
 
 
