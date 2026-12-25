@@ -43,7 +43,7 @@ DEFAULT_DIGITS: Final = 6
 def _is_known_zero(m: int) -> bool:
     """Return True if B_m is known to be zero, so it need not be computed.
 
-    Every odd index m >= 3 has B_m = 0. B_1 is not zero; under the sign
+    Every odd index m >= 3 has B_m = 0. B_1 is not zero: under the sign
     convention used here it is -1/2, so it is computed like any other value.
 
     >>> [_is_known_zero(m) for m in range(6)]
@@ -55,7 +55,7 @@ def _is_known_zero(m: int) -> bool:
 def bernoulli_up_to(m_max: int) -> list[Fraction]:
     """Return [B_0, B_1, ..., B_m_max] as exact Fractions.
 
-    The values come from the identity
+    The values satisfy the identity
 
         sum_{j=0}^{m} C(m+1, j) * B_j = 0     (m >= 1, with B_0 = 1)
 
@@ -69,6 +69,8 @@ def bernoulli_up_to(m_max: int) -> list[Fraction]:
 
     >>> [str(b) for b in bernoulli_up_to(4)]
     ['1', '-1/2', '1/6', '0', '-1/30']
+    >>> [str(b) for b in bernoulli_up_to(2)]
+    ['1', '-1/2', '1/6']
     >>> [str(b) for b in bernoulli_up_to(0)]
     ['1']
     >>> [str(b) for b in bernoulli_up_to(7)][3::2]
@@ -117,6 +119,8 @@ def note_g(n: int) -> list[Fraction]:
     ['1/6', '-1/30', '1/42']
     >>> note_g(2)[1] == Fraction(-1, 30)
     True
+    >>> note_g(5)[-1] == Fraction(5, 66)
+    True
     >>> len(note_g(10))
     10
     >>> note_g(0)
@@ -163,8 +167,8 @@ def _format_decimal(value: Fraction, digits: int = DEFAULT_DIGITS) -> str:
 
     scale = 10**digits
 
-    # Computes floor(|value| * scale + 1/2) exactly. Adding 1/2 before
-    # flooring sends ties away from zero.
+    # Computes floor(|value| * scale + 1/2) exactly, using integers only.
+    # Adding 1/2 before flooring sends ties away from zero.
     scaled = abs(value.numerator) * scale
     rounded = (2 * scaled + value.denominator) // (2 * value.denominator)
 
@@ -244,6 +248,8 @@ def non_negative_int(text: str) -> int:
 
 def main(argv: Sequence[str] | None = None) -> None:
     """Print Note G values with Ada's subscript and the modern subscript.
+
+    With no argument, argv is taken from sys.argv.
 
     >>> main(["3"])
     Ada B_1 = standard B_2 = 1/6  (~0.166667)
