@@ -10,7 +10,8 @@
  * [0, UNROLL), to every destination offset in [0, UNROLL):
  *
  *   - The destination lives in a heap buffer surrounded by sentinel words, so
- *     any write outside the destination range is caught by value checks.
+ *     any write within GUARD words of the destination is caught by value
+ *     checks. Writes farther out leave buf and are caught by AddressSanitizer.
  *   - Source values are all distinct, so a copy from the wrong place fails.
  *   - Each source is its own heap block of exactly soff + n shorts, so any
  *     read past the copied range is out of bounds. Value checks cannot see
@@ -33,18 +34,16 @@ enum {
     UNROLL      = 8,
     MAX_LEN     = 40,
     GUARD       = 8,                        /* sentinel words on each side of dst */
-    MAX_HEAD    = GUARD + (UNROLL - 1),     /* largest index of dst[0] within buf */
+    MAX_HEAD    = GUARD + UNROLL - 1,       /* largest index of dst[0] within buf */
     BUF_LEN     = MAX_HEAD + MAX_LEN + GUARD,
-    SRC_MAX     = (UNROLL - 1) + MAX_LEN,   /* largest soff + n */
+    SRC_MAX     = UNROLL - 1 + MAX_LEN,     /* largest soff + n */
     MAX_REPORTS = 20,                       /* diagnostics printed at most */
 
     SRC_STEP    = 3,                        /* source value i is SRC_STEP * i + SRC_OFFSET */
     SRC_OFFSET  = -50,
+    SRC_TOP     = SRC_STEP * (SRC_MAX - 1) + SRC_OFFSET,  /* largest source value any copy reads */
     SENTINEL    = 12345
 };
-
-/* Largest source value that any copy can read. */
-#define SRC_TOP (SRC_STEP * (SRC_MAX - 1) + SRC_OFFSET)
 
 /* The case labels in duff_copy() are written for exactly UNROLL == 8. */
 static_assert(UNROLL == 8, "duff_copy's case labels assume UNROLL == 8");
@@ -60,10 +59,6 @@ static_assert(SRC_OFFSET >= SHRT_MIN && SRC_TOP <= SHRT_MAX,
  * can never be mistaken for copied data. */
 static_assert(SENTINEL <= SHRT_MAX && SENTINEL > SRC_TOP,
               "SENTINEL must fit in a short and lie above the source range");
-
-/* The destination and its right guard must fit in buf for every case. */
-static_assert(MAX_HEAD + MAX_LEN + GUARD == BUF_LEN,
-              "BUF_LEN must cover the largest destination and both guards");
 
 #if defined(__has_attribute)
 #  if __has_attribute(fallthrough)
