@@ -2,11 +2,13 @@
 
 *Percy Bysshe Shelley (1792–1822)*
 
-**In this guide:** [The poem](#the-poem) · [First responses](#first-responses) · [Looking closer](#looking-closer) · [Background](#background) · [A companion poem](#a-companion-poem) · [Your response](#your-response)
+**In this guide:** [The poem](#the-poem) · [First responses](#first-responses) · [Looking closer](#looking-closer) · [Background](#background) · [A companion poem](#a-companion-poem) · [Your response](#your-response) · [One last look](#one-last-look)
 
 **The big question:** what lasts, and who decides how we are remembered?
 
 **How to use this guide:** try each question before opening the answer beneath it. Answers to interpretive questions are suggestions, so disagree with them if the text lets you.
+
+**Short on time?** Read the poem, try [First responses](#first-responses), untangle lines 6–8, then finish with [One last look](#one-last-look).
 
 **Before you read:** picture a statue built to make people afraid. What expression is on its face? What is written underneath? Jot down your answers. You will return to them at the end.
 
@@ -117,7 +119,7 @@ The grammar here is famously knotted. Take it one step at a time:
 <details>
 <summary>Untie the knot</summary>
 
-The frown, lip and sneer do the telling. *Survive* takes an object: the passions outlive the hand and the heart. *Them* in line 8 means the passions too. In plainer order:
+The frown, lip and sneer do the telling. Read *survive* as “outlive”, and line 8 supplies what is outlived: the hand and the heart. *Them* in line 8 means the passions. In plainer order:
 
 > The frown, lip and sneer show that the sculptor understood those passions well. The passions, stamped on lifeless stone, have outlived both the hand that mocked them and the heart that fed them.
 
@@ -323,7 +325,7 @@ Here is the stronger opening developed into a paragraph:
 
 “The setting does not wholly defeat the king, since the passions behind his ‘sneer of cold command’ still ‘survive’ for others to see, long after his other works have vanished.”
 
-How would you answer this objection?
+One possible reply: what survives is not the picture of himself that the king wanted. His power has gone, and the sneer now shows how well someone else saw through him.
 
 </details>
 
