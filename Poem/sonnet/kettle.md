@@ -12,4 +12,11 @@ from amber into saddle brown,
 then laced my fingers round the mug,
 the squat one with the chipped blue lip,
 and while the world was still rubbed out,
-I let it wait, and took a sip.
+I let it cool, and took a sip.
+
+The yard came back in streaks and drops:
+the gate, the bins, the neighbour's light.
+The kettle, quiet on its base,
+held on to warmth it couldn't use.
+I filled the second mug from habit,
+then stood there, holding it, a while.
