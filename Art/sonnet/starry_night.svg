@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 400 300" role="img" aria-labelledby="title desc">
   <title id="title">The Starry Night, after Van Gogh</title>
-  <desc id="desc">A swirling night sky with glints of light riding its currents, twinkling stars, shooting stars and a glowing crescent moon above layered blue mountains, a turning windmill, hills dotted with orchards, a winding river crossed by a stone bridge and shimmering with moonlight, a lamplit village with a cat on a rooftop, wind-stirred grasses and wildflowers, drifting fireflies and a tall cypress swaying in the wind.</desc>
+  <desc id="desc">A swirling night sky with glints of light riding its currents, twinkling stars, shooting stars and a glowing crescent moon above layered blue mountains, a turning windmill, hills dotted with orchards, a winding river crossed by a stone bridge and shimmering with moonlight, a lamplit village with a cat on a rooftop, a painter in a straw hat working at his easel by lantern light, wind-stirred grasses and wildflowers, drifting fireflies and a tall cypress swaying in the wind.</desc>
   <style>
     @media (prefers-reduced-motion: no-preference) {
       .f10 { animation: f10 2.4s linear infinite; }
@@ -22,6 +22,7 @@
       .sway-small { animation: sway 5.4s ease-in-out -2s infinite alternate; transform-origin: 30px 310px; }
       .breeze { animation: breeze 4.2s ease-in-out var(--delay, 0s) infinite alternate; transform-box: fill-box; transform-origin: 50% 100%; }
       .tail { animation: tail 3.6s ease-in-out infinite alternate; transform-origin: 196px 251px; }
+      .dab { animation: dab 3.2s ease-in-out infinite alternate; transform-origin: -2px -16px; }
       .shoot { animation: shoot 11s ease-in 3s infinite; }
       .shoot-b { animation: shoot 17s ease-in 9.5s infinite; }
       .moon-spin { transform-origin: 350px 50px; }
@@ -42,6 +43,7 @@
     @keyframes sway { from { transform: rotate(-0.5deg); } to { transform: rotate(0.7deg); } }
     @keyframes breeze { from { transform: rotate(-4deg); } to { transform: rotate(6deg); } }
     @keyframes tail { from { transform: rotate(-9deg); } to { transform: rotate(12deg); } }
+    @keyframes dab { from { transform: rotate(-7deg); } to { transform: rotate(5deg); } }
     @keyframes drift {
       0% { transform: translate(0, 0); }
       33% { transform: translate(5px, -6px); }
@@ -64,8 +66,9 @@
       <stop offset="0.8" stop-color="#a6ccd4"/>
     </linearGradient>
     <linearGradient id="distant-hill" x1="0" y1="110" x2="0" y2="210" gradientUnits="userSpaceOnUse">
-      <stop offset="0" stop-color="#5e87bd"/>
-      <stop offset="1" stop-color="#8db4cc"/>
+      <stop offset="0" stop-color="#55799f"/>
+      <stop offset="0.45" stop-color="#5f89b9"/>
+      <stop offset="1" stop-color="#93b9cd"/>
     </linearGradient>
     <linearGradient id="far-hill" x1="0" y1="130" x2="0" y2="270" gradientUnits="userSpaceOnUse">
       <stop offset="0" stop-color="#3b66a8"/>
@@ -329,7 +332,7 @@
         <circle class="pulse" style="--delay:-2.2s" cx="253" cy="11" r="1.2"/>
         <circle class="pulse" style="--delay:-3.1s" cx="304" cy="24" r="0.9"/>
         <circle class="pulse" style="--delay:-0.8s" cx="47" cy="139" r="1"/>
-        <circle class="pulse" style="--delay:-4s" cx="330" cy="127" r="1.1"/>
+        <circle class="pulse" style="--delay:-4s" cx="330" cy="121" r="1.1"/>
         <circle class="pulse" style="--delay:-2.9s" cx="391" cy="70" r="0.9"/>
         <circle class="pulse" style="--delay:-1.9s" cx="122" cy="52" r="0.7"/>
         <circle class="pulse" style="--delay:-3.6s" cx="288" cy="8" r="0.7"/>
@@ -351,9 +354,9 @@
       <use href="#star" style="--delay:-3.2s" transform="translate(24 106) rotate(305) scale(0.85)"/>
       <use href="#star" style="--delay:-1.6s" transform="translate(12 164) rotate(80) scale(0.5)"/>
       <use href="#star-pale" style="--delay:-5s" transform="translate(387 98) rotate(290) scale(0.5)"/>
-      <!-- Venus, the brightest, beside the cypress -->
-      <use href="#star-pale" transform="translate(126 172) scale(1.5)"/>
-      <circle cx="126" cy="172" r="7.5" fill="#fffbe2"/>
+      <!-- Venus, the brightest, beside the cypress and clear of the ridge -->
+      <use href="#star-pale" transform="translate(128 147) scale(1.3)"/>
+      <circle cx="128" cy="147" r="6.5" fill="#fffbe2"/>
 
       <!-- Crescent moon -->
       <circle class="pulse" cx="350" cy="50" r="70" fill="url(#glow)"/>
@@ -383,8 +386,9 @@
       <ellipse cx="210" cy="190" rx="170" ry="34" fill="url(#haze)"/>
 
       <!-- A faraway range, faded by the night air -->
-      <path d="M-10,188 C30,168 70,150 112,162 C150,172 175,184 215,168 C245,156 262,128 296,136 C322,142 340,108 368,114 C388,118 398,128 410,121 L410,240 L-10,240 Z" fill="url(#distant-hill)" opacity="0.72"/>
+      <path d="M-10,188 C30,168 70,150 112,162 C150,172 175,184 215,168 C245,156 262,128 296,136 C322,142 340,108 368,114 C388,118 398,128 410,121 L410,240 L-10,240 Z" fill="url(#distant-hill)"/>
       <path fill="none" stroke="#c4dcd8" stroke-width="1.3" stroke-linecap="round" stroke-dasharray="8 4" opacity="0.65" d="M-10,188 C30,168 70,150 112,162 C150,172 175,184 215,168 C245,156 262,128 296,136 C322,142 340,108 368,114 C388,118 398,128 410,121"/>
+      <path fill="none" stroke="#86acca" stroke-width="2" stroke-linecap="round" stroke-dasharray="9 6" opacity="0.6" d="M-10,197 C30,177 70,159 112,171 S175,193 215,177 S262,138 296,145 S340,118 368,123 S398,137 410,130"/>
 
       <!-- Mountains, climbing toward the right -->
       <path d="M-10,208 C45,190 80,158 130,184 C165,203 200,196 232,183 C258,172 276,147 304,153 C330,159 344,129 370,132 C388,133 396,148 410,143 L410,310 L-10,310 Z" fill="url(#far-hill)"/>
@@ -544,9 +548,38 @@
       <g transform="translate(137 301)"><use class="breeze" href="#tuft"/></g>
       <g transform="translate(169 303) scale(0.8)"><use class="breeze" style="--delay:-1.4s" href="#tuft"/></g>
       <g transform="translate(231 302) scale(0.9)"><use class="breeze" style="--delay:-2.6s" href="#tuft"/></g>
-      <g transform="translate(275 303) scale(0.75)"><use class="breeze" style="--delay:-0.7s" href="#tuft"/></g>
+      <g transform="translate(281 303) scale(0.75)"><use class="breeze" style="--delay:-0.7s" href="#tuft"/></g>
       <g transform="translate(347 301)"><use class="breeze" style="--delay:-3.3s" href="#tuft"/></g>
       <g transform="translate(382 300) scale(0.85)"><use class="breeze" style="--delay:-2s" href="#tuft"/></g>
+
+      <!-- The painter, catching the night by lantern light -->
+      <g transform="translate(250 298)" stroke-linecap="round" stroke-linejoin="round">
+        <ellipse class="flicker" cx="5" cy="-10" rx="24" ry="19" fill="url(#lamp)"/>
+        <!-- Easel and canvas -->
+        <path d="M11,0 L17,-26 L24,0 M17,-26 L19,-2" fill="none" stroke="#7a5330" stroke-width="1.3"/>
+        <rect x="9" y="-25" width="17" height="13" fill="#24478c" stroke="#e6d3a3" stroke-width="1"/>
+        <path d="M11,-19 Q15,-25 19,-20 Q19,-17 16,-19" fill="none" stroke="#cfe2df" stroke-width="1"/>
+        <circle cx="23" cy="-22" r="1.5" fill="#ffd34d"/>
+        <path d="M10,-13 Q17,-18 25,-14" fill="none" stroke="#5f8fc0" stroke-width="1.4"/>
+        <path d="M11,-13 L12.5,-21 L14,-13 Z" fill="#09160e"/>
+        <!-- Figure in a straw hat -->
+        <path d="M-6,0 L-5,-9 M0,0 L-2,-9" fill="none" stroke="#0a1430" stroke-width="2.4"/>
+        <path d="M-8,-7 Q-8,-19 -3,-20 Q2,-19 1,-7 Z" fill="#1a2a55" stroke="#0a1430" stroke-width="0.8"/>
+        <circle cx="-3" cy="-23" r="3" fill="#c98a55"/>
+        <path d="M-2,-23 Q3,-22 0,-19 Q-3,-19 -3,-21 Z" fill="#b5561f"/>
+        <ellipse cx="-3" cy="-25.3" rx="6" ry="1.5" fill="#d9a93c"/>
+        <path d="M-6,-26 Q-3,-31 0,-26 Z" fill="#e8bd4e"/>
+        <g transform="translate(0 0)">
+          <g class="dab">
+            <path d="M-2,-16 L4,-14 L9,-18" fill="none" stroke="#2b477c" stroke-width="2.4"/>
+            <path d="M9,-18 L13,-20" fill="none" stroke="#e6d3a3" stroke-width="0.8"/>
+          </g>
+        </g>
+        <path d="M-8,-12 Q-8,-17 -4,-19" fill="none" stroke="#d9a93c" stroke-width="0.6" opacity="0.6"/>
+        <!-- Lantern -->
+        <path d="M3,-6 Q5,-9 7,-6" fill="none" stroke="#0a1430" stroke-width="0.8"/>
+        <rect class="flicker" x="3" y="-6" width="4" height="5" fill="#ffd34d" stroke="#8a5a1e" stroke-width="0.8"/>
+      </g>
 
       <!-- Cypress, swaying in the same wind that stirs the sky -->
       <g class="sway">
@@ -583,7 +616,7 @@
         <g class="blink"><circle cx="157" cy="291" r="3" opacity="0.22"/><circle cx="157" cy="291" r="0.9"/></g>
       </g>
       <g class="drift" style="--delay:-5.1s">
-        <g class="blink"><circle cx="252" cy="294" r="3.5" opacity="0.22"/><circle cx="252" cy="294" r="1.1"/></g>
+        <g class="blink"><circle cx="220" cy="292" r="3.5" opacity="0.22"/><circle cx="220" cy="292" r="1.1"/></g>
       </g>
       <g class="drift" style="--delay:-3.7s">
         <g class="blink"><circle cx="315" cy="296" r="3" opacity="0.22"/><circle cx="315" cy="296" r="0.9"/></g>
