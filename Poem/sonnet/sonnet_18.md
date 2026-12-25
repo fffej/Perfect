@@ -1,5 +1,9 @@
 # Sonnet 18
-*William Shakespeare* (first published 1609)
+### *Shall I compare thee to a summer’s day?*
+
+**William Shakespeare** · first published 1609
+
+---
 
 Shall I compare thee to a summer’s day?\
 Thou art more lovely and more temperate:\
@@ -21,4 +25,23 @@ When in eternal lines to time thou grow’st:
 
 ---
 
-<sub>*ow’st*: ownest, possess &nbsp;·&nbsp; *fair*: beauty &nbsp;·&nbsp; *untrimm’d*: stripped of its beauty</sub>
+## Glossary
+
+| Line | Word or phrase | Meaning |
+| ---: | :--- | :--- |
+| 2 | *temperate* | mild, even-tempered |
+| 4 | *lease* | allotted term |
+| 4 | *date* | duration |
+| 5 | *eye of heaven* | the sun |
+| 7 | *fair from fair* | every beautiful thing from its beauty |
+| 8 | *untrimm’d* | stripped of its beauty |
+| 10 | *ow’st* | ownest, possess |
+| 12 | *eternal lines* | immortal verses |
+
+## Reading the Sonnet
+
+- **Lines 1–8:** Summer falls short as a comparison: it can be rough, too hot, or overcast, and it soon ends, as all beauty does.
+- **Lines 9–12:** The turn (*volta*) comes with “But”: the beloved’s summer will not fade.
+- **Lines 13–14:** The couplet explains why: the poem itself will keep the beloved alive.
+
+**Form:** English (Shakespearean) sonnet in iambic pentameter, rhymed *ABAB CDCD EFEF GG*.
