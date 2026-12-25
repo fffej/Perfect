@@ -6,12 +6,13 @@
       .tw { animation: twinkle var(--dur, 4s) ease-in-out var(--delay, 0s) infinite; }
       .flow-a { animation: flowA 9s linear infinite; }
       .flow-b { animation: flowB 7s linear infinite; }
+      .flow-c { animation: flowC 12s linear infinite; }
       .breathe { animation: breathe 7s ease-in-out infinite; transform-box: view-box; transform-origin: 330px 60px; }
       .sway { animation: sway 11s ease-in-out infinite; transform-box: view-box; transform-origin: 66px 300px; }
       .lamp { animation: lamp 3.6s ease-in-out var(--delay, 0s) infinite; }
       @keyframes twinkle {
         0%, 100% { opacity: 1; }
-        50% { opacity: 0.5; }
+        50% { opacity: 0.45; }
       }
       @keyframes flowA {
         to { stroke-dashoffset: -85; }
@@ -19,17 +20,20 @@
       @keyframes flowB {
         to { stroke-dashoffset: -70; }
       }
+      @keyframes flowC {
+        to { stroke-dashoffset: -96; }
+      }
       @keyframes breathe {
         0%, 100% { transform: scale(1); }
         50% { transform: scale(1.04); }
       }
       @keyframes sway {
         0%, 100% { transform: skewX(0deg); }
-        50% { transform: skewX(0.6deg); }
+        50% { transform: skewX(0.7deg); }
       }
       @keyframes lamp {
         0%, 100% { opacity: 1; }
-        50% { opacity: 0.7; }
+        50% { opacity: 0.65; }
       }
     }
   </style>
@@ -108,11 +112,11 @@
   <!-- Swirling sky currents -->
   <g fill="none" stroke-linecap="round" stroke-linejoin="round" filter="url(#paint)">
     <!-- Broad background currents -->
-    <path d="M-10,110 C40,78 88,62 138,84 C188,106 170,50 222,34 C264,20 304,40 334,18 C358,4 382,10 410,0" stroke="#2c5898" stroke-width="20" opacity="0.7"/>
-    <path d="M-10,250 C50,210 100,236 150,206 C200,176 240,220 300,190 C340,170 380,176 410,160" stroke="#264c8a" stroke-width="22" opacity="0.6"/>
+    <path d="M-10,110 C40,78 88,62 138,84 C188,106 170,50 222,34 C264,20 304,40 334,18 C358,4 382,10 410,0" stroke="#2c5898" stroke-width="22" opacity="0.7"/>
+    <path d="M-10,250 C50,210 100,236 150,206 C200,176 240,220 300,190 C340,170 380,176 410,160" stroke="#264c8a" stroke-width="24" opacity="0.6"/>
     <path d="M-10,190 C30,160 60,176 100,160" stroke="#22457f" stroke-width="16" opacity="0.5"/>
-    <path d="M-10,40 C40,20 70,30 110,16" stroke="#224a8c" stroke-width="12" opacity="0.5"/>
-    <path d="M30,96 C70,64 110,78 136,56" stroke="#2a5494" stroke-width="10" opacity="0.45"/>
+    <path d="M-10,40 C40,20 70,30 110,16" stroke="#224a8c" stroke-width="13" opacity="0.5"/>
+    <path d="M30,96 C70,64 110,78 136,56" stroke="#2a5494" stroke-width="11" opacity="0.45"/>
     <path d="M160,290 C200,262 236,276 272,250 C300,230 340,236 410,214" stroke="#22457f" stroke-width="14" opacity="0.45"/>
     <path d="M-10,130 C20,112 46,118 70,104" stroke="#2a5494" stroke-width="9" opacity="0.5"/>
     <path d="M-10,220 C40,196 70,206 110,190" stroke="#2c5898" stroke-width="10" opacity="0.4"/>
@@ -120,18 +124,19 @@
     <path d="M200,290 C230,270 262,282 300,268 C330,258 360,262 410,248" stroke="#1d3f76" stroke-width="10" opacity="0.4"/>
 
     <!-- Main river: dark underlayer, body, flowing highlight -->
-    <path d="M0,166 C50,116 110,156 160,110 C205,70 250,100 236,140 C223,174 186,146 199,123 C211,103 241,115 271,100 C311,80 351,100 410,75" stroke="#173a72" stroke-width="22" opacity="0.5"/>
-    <path d="M0,162 C50,112 110,152 160,106 C205,66 250,96 236,136 C223,170 186,142 199,119 C211,99 241,111 271,96 C311,76 351,96 410,71" stroke="#4a7cc0" stroke-width="16"/>
+    <path d="M0,166 C50,116 110,156 160,110 C205,70 250,100 236,140 C223,174 186,146 199,123 C211,103 241,115 271,100 C311,80 351,100 410,75" stroke="#173a72" stroke-width="24" opacity="0.5"/>
+    <path d="M0,162 C50,112 110,152 160,106 C205,66 250,96 236,136 C223,170 186,142 199,119 C211,99 241,111 271,96 C311,76 351,96 410,71" stroke="#4a7cc0" stroke-width="17"/>
     <path class="flow-a" d="M0,162 C50,112 110,152 160,106 C205,66 250,96 236,136 C223,170 186,142 199,119 C211,99 241,111 271,96 C311,76 351,96 410,71" stroke="#8fb8e8" stroke-width="5" opacity="0.6" stroke-dasharray="40 14 22 9"/>
 
     <path d="M20,192 C70,146 120,196 180,166 C230,141 260,182 320,156 C350,144 375,146 410,136" stroke="#3a64a8" stroke-width="16" opacity="0.9"/>
     <path class="flow-b" d="M20,192 C70,146 120,196 180,166 C230,141 260,182 320,156 C350,144 375,146 410,136" stroke="#7aa6dc" stroke-width="4" opacity="0.5" stroke-dasharray="30 12 18 10"/>
 
     <path d="M-10,85 C30,130 60,120 90,150 C120,180 110,200 140,215" stroke="#4d7fc0" stroke-width="12" opacity="0.8"/>
+    <path class="flow-c" d="M-10,85 C30,130 60,120 90,150 C120,180 110,200 140,215" stroke="#9cc4ee" stroke-width="2.5" opacity="0.45" stroke-dasharray="46 22 30 18"/>
 
     <!-- Spiral around the moon -->
-    <path d="M300,72 C286,18 372,-2 384,50 C394,96 326,108 316,74 C308,48 342,36 354,58" stroke="#5f8fcc" stroke-width="8" opacity="0.7"/>
-    <path class="flow-a" d="M300,72 C286,18 372,-2 384,50 C394,96 326,108 316,74 C308,48 342,36 354,58" stroke="#a9cdf2" stroke-width="2" opacity="0.5" stroke-dasharray="30 18 26 11"/>
+    <path d="M300,72 C286,18 372,-2 384,50 C394,96 326,108 316,74 C308,48 342,36 354,58" stroke="#5f8fcc" stroke-width="9" opacity="0.7"/>
+    <path class="flow-a" d="M300,72 C286,18 372,-2 384,50 C394,96 326,108 316,74 C308,48 342,36 354,58" stroke="#a9cdf2" stroke-width="2.2" opacity="0.5" stroke-dasharray="30 18 26 11"/>
     <path d="M280,40 C300,24 330,30 340,14" stroke="#7aa6dc" stroke-width="4" opacity="0.55"/>
     <path d="M262,96 C250,70 276,56 290,68" stroke="#7aa6dc" stroke-width="3" opacity="0.4"/>
 
@@ -188,6 +193,7 @@
     <circle class="tw" style="--dur:3.2s;--delay:-2.4s" cx="18" cy="170" r="8"/>
     <circle cx="60" cy="150" r="7"/>
     <circle cx="250" cy="20" r="8"/>
+    <circle class="tw" style="--dur:4.6s;--delay:-0.9s" cx="200" cy="160" r="6"/>
   </g>
   <g fill="#fff0a0">
     <circle cx="40" cy="40" r="6"/><circle cx="100" cy="30" r="4.5"/><circle cx="160" cy="45" r="7"/>
@@ -195,7 +201,7 @@
     <circle cx="205" cy="68" r="3.5"/><circle cx="375" cy="170" r="3.5"/><circle cx="120" cy="120" r="3"/>
     <circle cx="350" cy="195" r="2.5"/><circle cx="18" cy="170" r="2.5"/><circle cx="190" cy="14" r="2.5"/>
     <circle cx="260" cy="150" r="2"/><circle cx="70" cy="200" r="2"/><circle cx="142" cy="78" r="1.8"/>
-    <circle cx="60" cy="150" r="2"/><circle cx="250" cy="20" r="2.5"/>
+    <circle cx="60" cy="150" r="2"/><circle cx="250" cy="20" r="2.5"/><circle cx="200" cy="160" r="2"/>
   </g>
   <g class="tw" style="--dur:6s;--delay:-3s" stroke="#fff6c4" stroke-width="1" stroke-linecap="round" opacity="0.75">
     <line x1="40" y1="30" x2="40" y2="50"/><line x1="30" y1="40" x2="50" y2="40"/>
@@ -241,7 +247,7 @@
     <circle cx="268" cy="260" r="8"/>
     <circle class="lamp" style="--delay:-1.9s" cx="287" cy="260" r="8"/>
     <circle class="lamp" style="--delay:-0.8s" cx="323" cy="254" r="8"/>
-    <circle cx="236" cy="212" r="4"/>
+    <circle class="lamp" style="--delay:-2.6s" cx="236" cy="212" r="5"/>
   </g>
   <g fill="#f7d046">
     <rect x="175" y="252" width="6" height="8"/><rect x="190" y="252" width="6" height="8"/>
@@ -270,7 +276,7 @@
   <!-- Cypress, flame-shaped -->
   <g class="sway">
     <g filter="url(#cypressPaint)">
-      <path d="M48,300 C22,256 24,204 36,160 C48,116 56,82 68,24 C82,80 96,128 100,180 C106,228 98,266 92,300 Z" fill="url(#cypress)"/>
+      <path d="M48,300 C20,262 22,206 34,160 C46,116 54,82 68,24 C82,80 98,126 102,180 C108,228 100,266 92,300 Z" fill="url(#cypress)"/>
       <g fill="none" stroke="#2c6b4a" stroke-linecap="round">
         <path d="M60,120 C62,160 60,200 64,240" stroke-width="3" opacity="0.7"/>
         <path d="M74,110 C76,150 78,190 84,230" stroke-width="3" opacity="0.7"/>
@@ -286,7 +292,7 @@
       </g>
     </g>
     <!-- Moonlit edges -->
-    <path d="M68,24 C62,46 58,58 46,96 C42,130 38,176 38,200" fill="none" stroke="#5f9f74" stroke-width="1.2" stroke-linecap="round" opacity="0.4"/>
+    <path d="M68,24 C62,46 58,58 46,96 C42,130 38,176 38,200" fill="none" stroke="#5f9f74" stroke-width="1.2" stroke-linecap="round" opacity="0.45"/>
     <path d="M72,40 C78,60 82,84 86,112" fill="none" stroke="#2f6e4e" stroke-width="1" stroke-linecap="round" opacity="0.3"/>
   </g>
 
