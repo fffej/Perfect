@@ -11,9 +11,9 @@
  * With the original constant 0x5f3759df, the worst-case relative error over
  * all positive normal floats is about 0.175%. The program checks special-case
  * behavior, prints sample values, then exhaustively tests every positive
- * normal float (about 2.1 billion values, typically tens of seconds).
+ * normal float (2,130,706,432 values; typically tens of seconds).
  *
- * Requires C11 and IEEE 754 binary32 floats (checked at compile time and at
+ * Requires C11 and IEEE 754 binary32 floats (verified at compile time and at
  * run time).
  *
  * Build:   cc -std=c11 -O2 -Wall -Wextra -Wpedantic -o rsqrt rsqrt.c -lm
@@ -107,7 +107,7 @@ static double rel_error(float x, float approx)
     return ((double)approx - exact) / exact;
 }
 
-/* Reports a failed check on stderr and passes the result through. */
+/* Prints a message to stderr if ok is false. Returns ok unchanged. */
 static int check(int ok, const char *msg)
 {
     if (!ok)
@@ -115,15 +115,19 @@ static int check(int ok, const char *msg)
     return ok;
 }
 
-/* Verifies the documented special-case behavior of Q_rsqrt. */
+/* Verifies the documented special-case behavior of Q_rsqrt. Reports every failure. */
 static int check_special_cases(void)
 {
-    return check(isnan(Q_rsqrt(NAN)),        "Q_rsqrt(NaN) is not NaN")
-        && check(isnan(Q_rsqrt(-1.0F)),      "Q_rsqrt(-1) is not NaN")
-        && check(isnan(Q_rsqrt(-INFINITY)),  "Q_rsqrt(-inf) is not NaN")
-        && check(Q_rsqrt(0.0F) == INFINITY,  "Q_rsqrt(+0) is not +inf")
-        && check(Q_rsqrt(-0.0F) == INFINITY, "Q_rsqrt(-0) is not +inf")
-        && check(Q_rsqrt(INFINITY) == 0.0F,  "Q_rsqrt(+inf) is not 0");
+    int ok = 1;
+
+    ok &= check(isnan(Q_rsqrt(NAN)),        "Q_rsqrt(NaN) is not NaN");
+    ok &= check(isnan(Q_rsqrt(-1.0F)),      "Q_rsqrt(-1) is not NaN");
+    ok &= check(isnan(Q_rsqrt(-INFINITY)),  "Q_rsqrt(-inf) is not NaN");
+    ok &= check(Q_rsqrt(0.0F) == INFINITY,  "Q_rsqrt(+0) is not +inf");
+    ok &= check(Q_rsqrt(-0.0F) == INFINITY, "Q_rsqrt(-0) is not +inf");
+    ok &= check(Q_rsqrt(INFINITY) == 0.0F,  "Q_rsqrt(+inf) is not 0");
+
+    return ok;
 }
 
 /* Prints a few hand-picked values so the approximation can be eyeballed. */
@@ -148,9 +152,10 @@ static void print_samples(void)
 }
 
 typedef struct {
-    uint32_t worst_bits;   /* bit pattern of the input with the largest error */
-    double   worst_rel;    /* signed relative error at worst_bits             */
-    double   max_abs_rel;  /* |worst_rel|                                     */
+    uint32_t worst_bits;   /* bit pattern of the finite input with the largest error */
+    double   worst_rel;    /* signed relative error at worst_bits                    */
+    double   max_abs_rel;  /* |worst_rel|                                            */
+    uint64_t nonfinite;    /* number of inputs whose result was NaN or infinite      */
 } SweepResult;
 
 /*
@@ -161,18 +166,25 @@ typedef struct {
  */
 static SweepResult sweep(void)
 {
-    SweepResult r = { FIRST_NORMAL_BITS, 0.0, 0.0 };
+    SweepResult r = { FIRST_NORMAL_BITS, 0.0, 0.0, 0 };
 
     fputs("sweeping", stderr);
     for (uint32_t b = FIRST_NORMAL_BITS; ; b++) {
         const float  x   = bits_to_float(b);
         const double rel = rel_error(x, Q_rsqrt(x));
 
-        if (fabs(rel) > r.max_abs_rel) {
+        /*
+         * A NaN or infinite error never compares greater than the current
+         * maximum, so it would be silently ignored. Count it separately.
+         */
+        if (!isfinite(rel)) {
+            r.nonfinite++;
+        } else if (fabs(rel) > r.max_abs_rel) {
             r.max_abs_rel = fabs(rel);
             r.worst_rel   = rel;
             r.worst_bits  = b;
         }
+
         if ((b & PROGRESS_MASK) == 0)
             fputc('.', stderr);
         if (b == LAST_NORMAL_BITS)
@@ -208,6 +220,12 @@ int main(void)
            "Q_rsqrt(x) = %.9g, 1/sqrt(x) = %.9g\n",
            (double)worst_x, r.worst_bits,
            (double)Q_rsqrt(worst_x), exact_rsqrt((double)worst_x));
+
+    if (r.nonfinite != 0) {
+        fprintf(stderr, "FAIL: %" PRIu64 " inputs produced NaN or infinity\n",
+                r.nonfinite);
+        return EXIT_FAILURE;
+    }
 
     if (r.max_abs_rel > MAX_REL_ERR) {
         fprintf(stderr, "FAIL: maximum error exceeds bound of %.1e\n",
