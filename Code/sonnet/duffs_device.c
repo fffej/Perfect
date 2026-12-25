@@ -1,13 +1,13 @@
 /*
  * Duff's device (Tom Duff, 1983) unrolls a loop and uses a switch to jump into
  * the middle of it, handling the remainder without a second loop. This is legal
- * because case labels may appear inside statements nested within their switch,
+ * because a case label may appear inside a statement nested within its switch,
  * including the body of a loop.
  *
  * Duff wrote to a memory-mapped output register, so his destination pointer was
  * never incremented, and his version required a positive count. This one copies
- * memory to memory and accepts a count of zero. It demonstrates the technique;
- * in real code, use memcpy(), which is clearer and which compilers and C
+ * memory to memory and accepts a count of zero. It demonstrates the technique.
+ * In real code, use memcpy(), which is clearer and which compilers and C
  * libraries can optimize for the target machine.
  *
  * Requires C99 or later. The program tests itself and exits with a nonzero
@@ -36,8 +36,8 @@
 #  define FALLTHROUGH ((void)0)
 #endif
 
-/* Number of copy statements in duff_copy's loop. This is not a tuning knob:
- * changing it also requires changing the case labels and copy statements. */
+/* Number of copy statements in duff_copy's loop. Changing it also requires
+ * changing the case labels and copy statements. */
 enum { UNROLL = 8 };
 
 /* Copy `count` elements (not bytes) from `from` to `to`. Both regions must hold
@@ -109,6 +109,7 @@ static bool check_length(size_t len)
     for (size_t i = 0; i < len; i++)
         source[i] = expected[GUARD + i] = (short)i;
 
+    /* Passing a null source when `len` is zero checks that it is not used. */
     duff_copy(actual + GUARD, source, len);
     free(source);
 
@@ -128,7 +129,7 @@ static bool check_length(size_t len)
 
 int main(void)
 {
-    /* An empty copy must accept two null pointers. */
+    /* An empty copy must also accept a null destination. */
     duff_copy(NULL, NULL, 0);
 
     /* Keep going after a failure to show which lengths are affected. */
