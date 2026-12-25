@@ -88,9 +88,8 @@ static bool check_length(size_t len)
     for (size_t i = 0; i < BUF_LEN; i++)
         actual[i] = expected[i] = SENTINEL;
 
-    /* An empty copy has no source or destination, so both stay null. */
+    /* An empty copy has no source data, so `from` stays null. */
     short *from = NULL;
-    short *to = NULL;
     if (len > 0) {
         /* An exact-size allocation lets a sanitizer catch reads on either
          * side of the source. */
@@ -99,14 +98,13 @@ static bool check_length(size_t len)
             fprintf(stderr, "FAIL: len=%zu: out of memory\n", len);
             return false;
         }
-        to = actual + GUARD;
     }
 
     /* Distinct values expose misplaced or repeated elements. */
     for (size_t i = 0; i < len; i++)
         from[i] = expected[GUARD + i] = (short)i;
 
-    duff_copy(to, from, len);
+    duff_copy(actual + GUARD, from, len);
     free(from);
 
     for (size_t i = 0; i < BUF_LEN; i++) {
@@ -125,6 +123,9 @@ static bool check_length(size_t len)
 
 int main(void)
 {
+    /* An empty copy must accept null pointers. */
+    duff_copy(NULL, NULL, 0);
+
     /* Keep going after a failure to show which lengths are affected. */
     int failures = 0;
     for (size_t len = 0; len <= MAX_LEN; len++) {
