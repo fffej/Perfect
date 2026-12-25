@@ -53,9 +53,7 @@ def note_g(how_many: int) -> list[Fraction]:
     The results agree with the usual modern recurrence, which works quite
     differently from Lovelace's method:
 
-    >>> from math import factorial
-    >>> def comb(n, k):
-    ...     return factorial(n) // (factorial(k) * factorial(n - k))
+    >>> from math import comb
     >>> modern = [Fraction(1)]
     >>> for m in range(1, 41):
     ...     total = sum(comb(m + 1, k) * modern[k] for k in range(m))
@@ -127,6 +125,10 @@ def _coefficients(n: int) -> Iterator[Fraction]:
     ['4', '14', '28/3']
     >>> list(_coefficients(1))
     []
+    >>> from math import comb
+    >>> direct = [Fraction(comb(20, k), k + 1) for k in range(1, 19, 2)]
+    >>> list(_coefficients(10)) == direct
+    True
     """
     coefficient = Fraction(n)  # A1 = 2n/2
     for k in range(1, 2 * n - 1, 2):
