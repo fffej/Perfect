@@ -13,11 +13,12 @@
  *             arithmetic operations
  * The straightforward 1.0f / sqrtf(x) is included as a baseline for accuracy.
  *
- * Errors are relative. Signed errors are positive when the result is too large
- * and negative when it is too small. The summaries also express the worst error
- * as a number of accurate bits, -log2(worst), shown as inf if no error was
- * measured. The last digits can vary with the compiler and its options, for
- * example if it uses fused multiply-add.
+ * Errors are relative to 1/sqrt(x) computed in double precision. Signed errors
+ * are positive when the result is too large and negative when it is too small.
+ * The summaries also express the worst error as a number of accurate bits,
+ * -log2(worst), shown as inf if no error was measured. The last digits can
+ * vary with the compiler and its options, for example if it uses fused
+ * multiply-add.
  *
  * For illustration only: on modern hardware, 1.0f / sqrtf(x) or a dedicated
  * reciprocal square root estimate instruction is usually the better choice.
@@ -393,9 +394,8 @@ static bool print_given_samples(int count, char **texts)
     float x = 0.0F;
 
     for (int i = 0; i < count; i++) {
-        if (!read_input(texts[i], &x)) {
-            all_valid = false;
-        }
+        /* Read first, so that every bad argument is reported. */
+        all_valid = read_input(texts[i], &x) && all_valid;
     }
     if (!all_valid) {
         return false;
@@ -403,8 +403,9 @@ static bool print_given_samples(int count, char **texts)
 
     print_sample_header();
     for (int i = 0; i < count; i++) {
-        /* Already validated, so the conversion cannot fail. */
-        print_sample(strtof(texts[i], NULL));
+        if (read_input(texts[i], &x)) {
+            print_sample(x);
+        }
     }
 
     return true;
