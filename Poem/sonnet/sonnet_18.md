@@ -27,7 +27,7 @@ When in eternal lines to time thou grow’st:
 
 ## The Poem in Brief
 
-Should I compare you to a summer’s day? You are lovelier and gentler than that. Summer is rough and short, and all beautiful things fade. But you will not, because you will live on in this poem for as long as there are people to read it.
+Should I compare you to a summer’s day? You are lovelier and gentler than that. Summer can be rough or scorching or overcast, and it is soon over. Everything beautiful fades in time. Your summer will not, because you will live in this poem for as long as there are people to read it.
 
 ## Words to Know
 
@@ -66,7 +66,7 @@ Should I compare you to a summer’s day? You are lovelier and gentler than that
 - **The language of property.** “Lease,” “date,” “possession” and “ow’st” treat beauty as something held for a term. Summer’s lease runs out; the beloved’s never does.
 - **Piling up, then pushing back.** “And” opens lines 4, 6 and 7, heaping one loss on another. “But” halts the slide, and “Nor,” used twice, holds it off.
 - **“Eternal,” twice.** The beloved’s “eternal summer” (line 9) depends on the poet’s “eternal lines” (line 12).
-- **Eyes above and below.** The fickle “eye of heaven” in line 5 gives way to the human “eyes” of line 13. The beloved’s survival now rests with readers.
+- **Eyes above and below.** The changeable “eye of heaven” in line 5 gives way to the human “eyes” of line 13. The beloved’s survival now rests with readers.
 - **A locking couplet.** “So long” is repeated, “this” meets “this,” and the *l* sounds run from “long” to “lives” to “life.” Every word has just one syllable, so the largest claim is made in the simplest language. Even while boasting of its own power, the poem ends on “thee.”
 
 ## Form and Sound
@@ -77,15 +77,15 @@ The meter is iambic pentameter: five two-syllable feet per line, each typically 
 
 > Shall **I** | com**pare** | thee **to** | a **sum** | mer’s **day**?
 
-This is the underlying pattern, not a script for performance: most readers put little weight on “to.” Line 3 departs from the pattern by stressing its very first syllable:
+This is the underlying pattern, not a script for performance: most readers put little weight on “to.” Line 3 departs from the pattern by opening with two stressed syllables, a foot called a *spondee*:
 
 > **Rough winds** | do **shake** | the **dar** | ling **buds** | of **May**
 
-The two heavy stresses of “Rough winds” open the line with a buffet.
+The paired stresses make the line begin with a buffet, like the wind it describes.
 
 ## Context
 
-Sonnet 18 belongs to the so-called “Fair Youth” sonnets (1–126), generally read as addressed to a young man, although this poem never specifies the beloved’s sex. The first seventeen chiefly urge him to have children so that his beauty will survive. Sonnets 15–17 begin to suggest that verse might preserve him too: Sonnet 15 ends “I engraft you new,” an image of grafting that returns in “thou grow’st.” In Sonnet 18, children drop out of the picture and poetry takes on the task alone.
+Sonnet 18 belongs to the so-called “Fair Youth” sonnets (1–126), generally read as addressed to a young man, although this poem never specifies the beloved’s sex. The first seventeen chiefly urge him to have children so that his beauty will survive. Sonnets 15–17 begin to suggest that verse might preserve him too: Sonnet 15 ends “I engraft you new,” an image of grafting that seems to return in “thou grow’st.” In Sonnet 18, children drop out of the picture and poetry takes on the task alone.
 
 The boast that poetry can outlast death was already old. Horace claimed to have built “a monument more lasting than bronze” (*Odes* 3.30), and Ovid closed the *Metamorphoses* by predicting that his fame would keep him alive. Poets also promised this survival to the people they loved: in Sonnet 75 of the *Amoretti* (1595), Edmund Spenser tells his beloved, “My verse your vertues rare shall eternize.” Shakespeare’s achievement lies less in the idea than in the force and simplicity with which he states it.
 
