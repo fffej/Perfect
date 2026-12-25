@@ -37,6 +37,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include <time.h>
 
 #if defined(__FAST_MATH__)
 #  error "Do not compile this program with -ffast-math"
@@ -104,7 +105,7 @@ static float Q_rsqrt(float x)
     if (!(x >= 0.0F))
         return NAN;
 
-    /* The bit trick does not map 0 or +inf to the right answer, so handle them first. */
+    /* The bit trick does not map 0 or +inf to the right answer. */
     if (x == 0.0F)
         return INFINITY;
     if (isinf(x))
@@ -191,6 +192,7 @@ typedef struct {
     double   max_abs_rel;  /* |worst_rel|                                     */
     double   min_rel;      /* most negative signed error seen                 */
     double   max_rel;      /* most positive signed error seen                 */
+    double   seconds;      /* CPU time spent in the sweep                     */
 } SweepResult;
 
 /*
@@ -208,6 +210,8 @@ static SweepResult sweep(void)
         .min_rel      = INFINITY,
         .max_rel      = -INFINITY,
     };
+
+    const clock_t start = clock();
 
     fputs("sweeping", stderr);
 
@@ -245,6 +249,7 @@ static SweepResult sweep(void)
     }
 
     fputc('\n', stderr);
+    r.seconds = (double)(clock() - start) / CLOCKS_PER_SEC;
     return r;
 }
 
@@ -266,7 +271,8 @@ int main(void)
 
     const SweepResult r = sweep();
 
-    printf("\ntested %" PRIu64 " positive normal floats\n", r.count);
+    printf("\ntested %" PRIu64 " positive normal floats in %.1f s\n",
+           r.count, r.seconds);
     printf("max relative error: %.4e (%.4f%%), signed at worst point: %+.4e\n",
            r.max_abs_rel, r.max_abs_rel * 100.0, r.worst_rel);
     printf("signed error range: [%+.4e, %+.4e]\n", r.min_rel, r.max_rel);
