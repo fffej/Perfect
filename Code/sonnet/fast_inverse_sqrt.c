@@ -3,32 +3,25 @@
  * guess by doing integer arithmetic on the bits of x, then refines it with
  * Newton-Raphson steps.
  *
- * This program measures how accurate the trick is. It compares the original
- * with a few variants, using 1.0f / sqrtf(x) as a baseline. The approximations
- * support only positive, normal, finite floats, not zero, negative, subnormal,
- * infinite or NaN inputs. float must be an IEEE 754 binary32 value with the
- * same byte order as uint32_t, which is checked at startup.
- *
- * As a guide to what to expect, the worst relative errors are roughly:
+ * This program measures the accuracy of the original and a few variants, with
+ * 1.0f / sqrtf(x) as a baseline. Worst relative errors are roughly:
  *
  *     first guess only                   3.4%
  *     original (one step)                0.175%
  *     one step with tuned constants      0.065%
  *     two steps                          0.0005%
  *
- * Errors are relative to 1/sqrt(x) computed in double precision. Fused
- * multiply-add would change the rounding of the variants, so the build command
- * below disables it. Without that option, some compilers and modes use it, and
- * the last digits can differ. Do not build with -ffast-math or
- * -ffinite-math-only, which let the compiler assume that there are no
- * infinities or NaNs.
+ * The approximations support only positive, normal, finite floats. For real
+ * work on modern hardware, 1.0f / sqrtf(x) or a dedicated reciprocal square
+ * root estimate instruction is usually the better choice.
  *
- * For illustration only: on modern hardware, 1.0f / sqrtf(x) or a dedicated
- * reciprocal square root estimate instruction is usually the better choice.
- *
- * Build (one line, so that it can be copied into a shell as it is):
+ * Build:
  *
  * cc -std=c11 -O2 -ffp-contract=off -Wall -Wextra -Wpedantic rsqrt.c -o rsqrt -lm
+ *
+ * Fused multiply-add would change the last digits of the results, hence
+ * -ffp-contract=off. Do not use -ffast-math or -ffinite-math-only, because
+ * input validation and the statistics rely on infinities and NaNs.
  *
  * Usage: ./rsqrt --help
  */
@@ -42,15 +35,12 @@
 #include <stdlib.h>
 #include <string.h>
 
-/* Input validation and the error statistics rely on infinities and NaNs. */
 #if defined(__FAST_MATH__) || \
     (defined(__FINITE_MATH_ONLY__) && __FINITE_MATH_ONLY__)
 #error "build without -ffast-math or -ffinite-math-only"
 #endif
 
-/* Clang fuses multiplications and additions by default, so disable that even
- * if the build command omits the option. GCC does not implement this pragma
- * and would warn about it. */
+/* Clang fuses by default. GCC would warn about this pragma. */
 #ifdef __clang__
 #pragma STDC FP_CONTRACT OFF
 #endif
@@ -66,8 +56,7 @@
 /* Width of the variant names in the reports; no name may be longer. */
 #define NAME_WIDTH 8
 
-/* Width of each error in the sample report, before the percent sign. It lines
- * the errors up under headings made of a name followed by " error". */
+/* Lines up each sample error, plus its percent sign, under "<name> error". */
 #define SAMPLE_ERROR_WIDTH (NAME_WIDTH + (int)sizeof " error" - 2)
 
 /* Measurements over at least this many floats report their progress. */
@@ -93,7 +82,7 @@ _Static_assert(DBL_MANT_DIG >= 53,
 
 typedef float (*rsqrt_fn)(float);
 
-/* Reinterpret between a float and its bits without breaking strict aliasing. */
+/* memcpy reinterprets the bits without breaking strict aliasing. */
 static inline uint32_t float_bits(float x)
 {
     uint32_t bits;
@@ -112,55 +101,49 @@ static inline float float_from_bits(uint32_t bits)
     return x;
 }
 
-/* Checks what the static assertions cannot: that the bits of a float, read as
- * a uint32_t, have the sign, exponent and significand where expected. */
+/* Checks what the static assertions cannot: that floats and uint32_t store
+ * the sign, exponent and significand in the expected places. */
 static bool float_layout_is_supported(void)
 {
     return float_bits(1.0F) == UINT32_C(0x3f800000) &&
            float_bits(-2.5F) == UINT32_C(0xc0200000);
 }
 
-/* Read as an integer, the bit pattern of a positive, normal float x is roughly
+/* Read as an integer, a positive, normal float x is roughly
  * 2^23 * (log2(x) + 127). Since log2(1/sqrt(x)) = -log2(x) / 2, the bits of
- * the result are roughly 1.5 * 127 * 2^23 minus half the bits of x. That
- * constant is 0x5f400000. The magic numbers used here are somewhat smaller,
- * to make up for the error in approximating the logarithm by a straight line
- * between powers of 2. */
+ * the result are roughly 0x5f400000 (1.5 * 127 * 2^23) minus half the bits of
+ * x. The magic numbers are somewhat smaller, to make up for approximating the
+ * logarithm by a straight line between powers of 2. */
 static inline float initial_guess(float x, uint32_t magic)
 {
     return float_from_bits(magic - (float_bits(x) >> 1));
 }
 
-/* One Newton-Raphson step on f(y) = 1/(y*y) - x. In exact arithmetic this
- * step never yields more than 1/sqrt(x), whatever positive guess it starts
- * from, so the errors lean to one side.
+/* One Newton-Raphson step on f(y) = 1/(y*y) - x. In exact arithmetic the
+ * result never exceeds 1/sqrt(x) for a positive y, so errors lean one way.
  *
- * x * y * y is evaluated before halving. It is close to 1 for a good guess,
- * whereas 0.5F * x would be subnormal for the smallest supported inputs.
+ * x * y * y is evaluated before halving: it is close to 1 for a good guess,
+ * whereas 0.5F * x would be subnormal for the smallest inputs.
  *
- * C allows intermediate results to carry extra precision, and a return
- * statement need not discard it. The casts here and in the other variants do,
- * so that the errors measured are those of float results. */
+ * The casts here and in the other variants discard any extra precision, so
+ * that the errors measured are those of float results. */
 static inline float newton_step(float x, float y)
 {
     return (float)(y * (1.5F - 0.5F * (x * y * y)));
 }
 
-/* The original first guess, without any refinement. */
 static float guess_rsqrt(float x)
 {
     return initial_guess(x, QUAKE_MAGIC);
 }
 
-/* The original: a first guess followed by one Newton-Raphson step. */
 static float classic_rsqrt(float x)
 {
     return newton_step(x, guess_rsqrt(x));
 }
 
-/* The original with only the magic number changed. After one step, its worst
- * error is just slightly smaller, which shows that there is little to gain
- * from the magic number alone. */
+/* Its worst error is only slightly below that of the original, so there is
+ * little to gain from the magic number alone. */
 static float lomont_rsqrt(float x)
 {
     return newton_step(x, initial_guess(x, LOMONT_MAGIC));
@@ -173,9 +156,9 @@ static float classic2_rsqrt(float x)
     return newton_step(x, classic_rsqrt(x));
 }
 
-/* Same structure and number of arithmetic operations as the original, but the
- * magic number and the coefficients of the refinement step, due to Jan Kadlec,
- * are tuned together, which makes the worst error about 2.7 times smaller. */
+/* As many arithmetic operations as the original, but Jan Kadlec tuned the
+ * magic number and step coefficients together, which makes the worst error
+ * about 2.7 times smaller. */
 static float tuned_rsqrt(float x)
 {
     const float y = initial_guess(x, TUNED_MAGIC);
@@ -183,8 +166,6 @@ static float tuned_rsqrt(float x)
     return (float)(y * (TUNED_SCALE * (TUNED_OFFSET - x * y * y)));
 }
 
-/* The baseline: a square root and a division, each rounded to single
- * precision. */
 static float library_rsqrt(float x)
 {
     const float root = sqrtf(x);
@@ -192,8 +173,7 @@ static float library_rsqrt(float x)
     return (float)(1.0F / root);
 }
 
-/* The functions to compare. All reports, and the list of variants in the
- * usage, are driven by this table. */
+/* Drives all reports and the list of variants in the usage. */
 static const struct variant {
     const char *name;
     rsqrt_fn rsqrt;
@@ -209,8 +189,7 @@ static const struct variant {
 
 #define VARIANT_COUNT ARRAY_LEN(variants)
 
-/* Double precision carries at least 29 more significand bits than float, so
- * the rounding errors of the reference are negligible here. */
+/* The rounding errors of double are negligible at float precision. */
 static double reference_rsqrt(float x)
 {
     return 1.0 / sqrt((double)x);
@@ -222,9 +201,8 @@ static double relative_error(float approx, double exact)
     return ((double)approx - exact) / exact;
 }
 
-/* Writes a float with FLT_DIG significant digits, adding more only if needed
- * to tell it apart from neighboring floats. As usual for %g, trailing zeros
- * are dropped. Returns text. */
+/* Writes a float with at least FLT_DIG significant digits, adding more only
+ * if needed to tell it apart from its neighbors. Returns text. */
 static const char *format_float(float x, char text[FLOAT_TEXT_SIZE])
 {
     for (int digits = FLT_DIG; digits <= FLT_DECIMAL_DIG; digits++) {
@@ -266,8 +244,8 @@ static void print_sample(float x)
 static void print_default_samples(void)
 {
     /* Spread over the whole supported range, to show that the errors do not
-     * grow or shrink with the size of the input. The rows for 1 and 4 show
-     * that multiplying x by 4 leaves the relative errors unchanged. */
+     * grow with the size of the input. The rows for 1 and 4 show that
+     * multiplying x by 4 leaves the relative errors unchanged. */
     static const float inputs[] = {
         FLT_MIN, 1e-20F, 0.01F, 0.5F, 1.0F, 2.0F, 4.0F, 100.0F, 1e20F, FLT_MAX
     };
@@ -278,9 +256,8 @@ static void print_default_samples(void)
     }
 }
 
-/* Converts a whole string to an input that the approximations support. Returns
- * NULL on success. Otherwise, returns a description of the problem and leaves
- * *x unchanged. */
+/* Converts a whole string to a supported input. Returns NULL on success.
+ * Otherwise, returns a description of the problem and leaves *x unchanged. */
 static const char *parse_input(const char *text, float *x)
 {
     char *end;
@@ -293,8 +270,7 @@ static const char *parse_input(const char *text, float *x)
     if (end == text || *end != '\0' || isnan(value)) {
         return "not a number";
     }
-    /* Testing the sign bit also catches negative inputs that strtof rounds to
-     * negative zero. */
+    /* The sign bit also catches negative inputs rounded to negative zero. */
     if (signbit(value)) {
         return "negative numbers are not supported";
     }
@@ -331,8 +307,7 @@ struct error_stats {
     float worst_x;        /* first input with the largest magnitude */
 };
 
-/* Includes the signed error found at x in the statistics. The error must not
- * be a NaN. */
+/* Includes the signed error found at x, which must not be a NaN. */
 static inline void add_error(struct error_stats *stats, float x, double error)
 {
     const double magnitude = fabs(error);
@@ -343,8 +318,7 @@ static inline void add_error(struct error_stats *stats, float x, double error)
         stats->worst = magnitude;
         stats->worst_x = x;
     }
-    /* Plain comparisons avoid the cost of calling fmin and fmax, which adds
-     * up over billions of inputs. */
+    /* Calls to fmin and fmax would add up over billions of inputs. */
     if (error < stats->lowest) {
         stats->lowest = error;
     }
@@ -353,18 +327,15 @@ static inline void add_error(struct error_stats *stats, float x, double error)
     }
 }
 
-/* Measures the errors of every variant over the count consecutive floats
- * starting at first, filling one element of stats per variant. The count must
- * not be zero, and all of those floats must be positive, normal and finite.
- * Consecutive positive floats have consecutive bit patterns, so counting
- * through the bits visits each one. All variants share one pass, so each
- * reference value is computed only once. */
+/* Fills one element of stats per variant with the errors over the count
+ * consecutive floats starting at first. The count must not be zero, and all
+ * of those floats must be positive, normal and finite, so that their bit
+ * patterns are consecutive too. */
 static void measure_errors(float first, uint32_t count,
                            struct error_stats *stats)
 {
     const uint32_t begin = float_bits(first);
-    /* Report about every tenth of a long measurement. For a short one, the
-     * step is too large for any report. */
+    /* Report about every tenth of a long measurement, never for a short one. */
     const uint32_t step = count >= PROGRESS_THRESHOLD ? count / 10 + 1 : count;
 
     for (size_t v = 0; v < VARIANT_COUNT; v++) {
@@ -416,9 +387,9 @@ static void print_summary_row(const char *name,
 /* Summarizes the errors over every float from first to last, inclusive. Both
  * must be positive, normal and finite, with first <= last.
  *
- * The mean and root mean square (RMS) errors give each float equal weight.
- * Floats are twice as dense in [1, 2) as in [2, 4), for example, so these
- * differ from averages over evenly spaced values of x. */
+ * The mean and RMS errors give each float equal weight. Floats are twice as
+ * dense in [1, 2) as in [2, 4), for example, so these differ from averages
+ * over evenly spaced values of x. */
 static void print_error_summaries(float first, float last)
 {
     const uint32_t count = float_bits(last) - float_bits(first) + 1;
@@ -430,9 +401,8 @@ static void print_error_summaries(float first, float last)
            "(%" PRIu32 " in total):\n",
            format_float(first, first_text), format_float(last, last_text),
            count);
-    /* Show the heading before the measurement, which can be slow. If the
-     * output cannot be written, skip the measurement; the caller reports the
-     * failure. */
+    /* Show the heading before the slow part. If it cannot be written, skip
+     * the measurement; finish_output reports the failure. */
     if (fflush(stdout) == EOF) {
         return;
     }
@@ -450,9 +420,9 @@ static void print_usage(const char *program)
     char max_text[FLOAT_TEXT_SIZE];
 
     printf("Usage: %s [X...]\n"
-           "       %s -r A B\n"
-           "       %s -a\n"
-           "       %s -h\n",
+           "       %s -r|--range A B\n"
+           "       %s -a|--all\n"
+           "       %s -h|--help\n",
            program, program, program, program);
     puts("Measure the accuracy of the fast inverse square root.\n"
          "\n"
@@ -500,14 +470,13 @@ static bool is_option(const char *arg, const char *short_name,
 }
 
 /* Compares the variants at the inputs given as text. Every input is checked
- * before anything is printed, to avoid a partial report. Returns false, after
- * describing all the bad arguments, if any of them is unsupported. */
+ * first, to report all the bad ones and avoid a partial report. Returns false
+ * if any of them is unsupported. */
 static bool print_given_samples(int count, char **texts)
 {
     bool all_valid = true;
     float x = 0.0F;
 
-    /* Keep going after a bad input, so that every one is reported. */
     for (int i = 0; i < count; i++) {
         if (!read_input(texts[i], &x)) {
             all_valid = false;
@@ -518,7 +487,7 @@ static bool print_given_samples(int count, char **texts)
     }
 
     print_sample_header();
-    /* Stop early if the output fails; the caller reports the failure. */
+    /* Stop early if the output fails; finish_output reports it. */
     for (int i = 0; i < count && !ferror(stdout); i++) {
         /* This cannot fail, since every input was checked above. */
         (void)parse_input(texts[i], &x);
@@ -556,9 +525,9 @@ static void print_default_report(void)
 {
     print_default_samples();
     putchar('\n');
-    /* For the approximations, the relative error repeats each time x is
-     * multiplied by 4 (apart from rounding effects at the extremes), so the
-     * floats in [1, 4) cover the whole pattern. */
+    /* The approximations' relative errors repeat each time x is multiplied by
+     * 4 (apart from rounding effects at the extremes), so [1, 4) covers the
+     * whole pattern. */
     print_error_summaries(1.0F, nextafterf(4.0F, 0.0F));
 }
 
@@ -605,8 +574,7 @@ static bool run(int argc, char **argv, const char *program)
 static int finish_output(void)
 {
     if (fflush(stdout) == EOF || ferror(stdout)) {
-        /* The failure may have happened in an earlier write, in which case
-         * errno can no longer be trusted to describe it. */
+        /* An earlier write may have failed, so errno cannot be trusted. */
         fputs("error writing to standard output\n", stderr);
         return EXIT_FAILURE;
     }
