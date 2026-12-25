@@ -29,19 +29,31 @@ When in eternal lines to time thou grow’st:
 
 | Line | Word or phrase | Meaning |
 | ---: | :--- | :--- |
-| 2 | *temperate* | mild, even-tempered |
+| 2 | *temperate* | mild; also self-controlled, even-tempered |
+| 3 | *darling* | dearly loved, tender |
 | 4 | *lease* | allotted term |
-| 4 | *date* | duration |
+| 4 | *date* | duration, or the day a term expires |
 | 5 | *eye of heaven* | the sun |
-| 7 | *fair from fair* | every beautiful thing from its beauty |
-| 8 | *untrimm’d* | stripped of its beauty |
-| 10 | *ow’st* | ownest, possess |
-| 12 | *eternal lines* | immortal verses |
+| 6 | *complexion* | face, appearance |
+| 7 | *fair from fair* | beautiful thing from its beauty |
+| 8 | *untrimm’d* | stripped of ornament or beauty |
+| 10 | *fair* | beauty |
+| 10 | *ow’st* | own, possess |
+| 11 | *shade* | shadow; the realm of the dead |
+| 12 | *lines* | lines of verse |
+| 12 | *to time thou grow’st* | you become inseparably joined to time |
 
 ## Reading the Sonnet
 
-- **Lines 1–8:** Summer falls short as a comparison: it can be rough, too hot, or overcast, and it soon ends, as all beauty does.
-- **Lines 9–12:** The turn (*volta*) comes with “But”: the beloved’s summer will not fade.
-- **Lines 13–14:** The couplet explains why: the poem itself will keep the beloved alive.
+- **Lines 1–4:** The speaker proposes a comparison and at once finds it inadequate: the beloved is lovelier and steadier than summer, with its rough winds and early end.
+- **Lines 5–8:** The complaint widens from summer to everything beautiful. The sun can scorch or be clouded over, and all beauty fades through chance or the course of nature.
+- **Lines 9–12:** The turn (*volta*) arrives with “But.” Unlike the real season, the beloved’s “eternal summer” will not fade, even in death.
+- **Lines 13–14:** The couplet reveals how: “this,” the poem itself, will keep the beloved alive as long as there are people to read it.
 
-**Form:** English (Shakespearean) sonnet in iambic pentameter, rhymed *ABAB CDCD EFEF GG*.
+The poem is as much about the power of poetry as about the beloved. We learn little about what this person looks like, and the sonnet never names them. It belongs to the sequence usually called the “Fair Youth” sonnets (1–126), which are generally read as addressed to a young man.
+
+## Form
+
+An English (Shakespearean) sonnet: three quatrains and a closing couplet, in iambic pentameter, rhymed *ABAB CDCD EFEF GG*.
+
+> shall **I** | com**PARE** | thee **TO** | a **SUM** | mer’s **DAY**?
