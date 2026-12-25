@@ -4,12 +4,14 @@
  * Computes 1/sqrt(x) by reinterpreting the bits of a float as an integer to
  * get a rough initial guess, then refining it with one Newton-Raphson step:
  *
- *     y0 = bits_to_float(MAGIC - (float_to_bits(x) >> 1))
+ *     i  = MAGIC - (bits(x) >> 1)
+ *     y0 = float_from_bits(i)
  *     y1 = y0 * (1.5 - 0.5 * x * y0 * y0)
  *
- * The worst-case relative error is about 0.175%. main() first checks the
- * special-case behavior, then tests every positive normal float (about 2.1
- * billion values, roughly a minute at -O2).
+ * The worst-case relative error over all positive normal floats is about
+ * 0.175%. main() checks the special-case behavior, then exhaustively tests
+ * every positive normal float (about 2.1 billion values, which takes tens of
+ * seconds on a typical machine).
  *
  * Requires C11 and IEEE 754 binary32 floats (checked at compile time).
  *
@@ -41,10 +43,10 @@ static_assert(FLT_RADIX == 2 && FLT_MANT_DIG == 24 && FLT_MAX_EXP == 128,
 /* Documented bound, with headroom over the measured worst case (~1.75e-3). */
 #define MAX_REL_ERR 2.0e-3
 
-/* Positive normal floats occupy bit patterns 0x00800000..0x7F7FFFFF inclusive. */
+/* Positive normal floats occupy bit patterns FIRST_NORMAL_BITS..LAST_NORMAL_BITS. */
 #define FIRST_NORMAL_BITS UINT32_C(0x00800000)
 #define LAST_NORMAL_BITS  UINT32_C(0x7F7FFFFF)
-#define NORMAL_COUNT      (UINT64_C(0x7F7FFFFF) - UINT64_C(0x00800000) + 1)
+#define NORMAL_COUNT      (UINT64_C(LAST_NORMAL_BITS) - FIRST_NORMAL_BITS + 1)
 
 /* A progress dot is written to stderr every 2^PROGRESS_SHIFT values. */
 #define PROGRESS_SHIFT 24
@@ -146,43 +148,31 @@ int main(void)
 
     /*
      * Exhaustive sweep over all positive normal floats. Their bit patterns
-     * are contiguous from FLT_MIN to FLT_MAX, so stepping through the bits
-     * visits each one exactly once. Subnormals, infinity, and NaN are
-     * excluded.
-     *
-     * The loop breaks after testing LAST_NORMAL_BITS before incrementing,
-     * so it cannot wrap around.
+     * are contiguous from FLT_MIN to FLT_MAX, so indexing from the first
+     * pattern visits each one exactly once, with no risk of overflow at the
+     * top of the range. Subnormals, infinity, and NaN are excluded.
      */
     double   max_rel    = 0.0;
     uint32_t worst_bits = FIRST_NORMAL_BITS;
-    uint64_t tested     = 0;
 
     fprintf(stderr, "sweeping");
-    for (uint32_t b = FIRST_NORMAL_BITS; ; b++) {
-        const float  x   = bits_to_float(b);
-        const double rel = fabs(rel_error(x, Q_rsqrt(x)));
+    for (uint64_t i = 0; i < NORMAL_COUNT; i++) {
+        const uint32_t b   = FIRST_NORMAL_BITS + (uint32_t)i;
+        const float    x   = bits_to_float(b);
+        const double   rel = fabs(rel_error(x, Q_rsqrt(x)));
 
-        tested++;
         if (rel > max_rel) {
             max_rel    = rel;
             worst_bits = b;
         }
-        if ((tested & ((UINT64_C(1) << PROGRESS_SHIFT) - 1)) == 0)
+        if ((i & ((UINT64_C(1) << PROGRESS_SHIFT) - 1)) == 0)
             fputc('.', stderr);
-
-        if (b == LAST_NORMAL_BITS)
-            break;
     }
     fputc('\n', stderr);
 
-    if (tested != NORMAL_COUNT) {
-        fprintf(stderr, "internal error: tested %" PRIu64 " values, expected %" PRIu64 "\n",
-                tested, (uint64_t)NORMAL_COUNT);
-        return EXIT_FAILURE;
-    }
-
-    const float worst_x      = bits_to_float(worst_bits);
-    const float worst_approx = Q_rsqrt(worst_x);
+    const uint64_t tested     = NORMAL_COUNT;
+    const float    worst_x      = bits_to_float(worst_bits);
+    const float    worst_approx = Q_rsqrt(worst_x);
 
     printf("\ntested %" PRIu64 " positive normal floats\n", tested);
     printf("max relative error: %.4e (%.4f%%)\n", max_rel, max_rel * 100.0);
