@@ -63,6 +63,8 @@ what counts as a word:
   Words are runs of letters and digits, which may contain apostrophes.
   Apostrophes at the start or end of a word are dropped. Those inside a
   word count towards --min-length, so "don't" has five characters.
+  A Catalan middle dot between two letters "l" is also part of the word,
+  and counts towards --min-length in the same way.
   Hyphens, underscores and other punctuation separate words, so "3.14"
   counts as "3" and "14". Case is ignored.
   Different forms of a word, such as "cat" and "cats", are counted separately.
@@ -198,7 +200,12 @@ def unicode_word_pattern() -> re.Pattern[str]:
 
     # Segments may be linked by a single internal apostrophe or joiner (e.g. "don't").
     # A mark may directly follow a joiner, as in the Bengali "ra, joiner, virama, ya".
-    link = rf"'{segment}|[{JOINERS}](?:{segment}|(?:{marked})+)"
+    # A middle dot links only two letters "l", as in Catalan. Elsewhere it separates.
+    link = (
+        rf"'{segment}"
+        rf"|(?<=l)\u00b7(?=l){segment}"
+        rf"|[{JOINERS}](?:{segment}|(?:{marked})+)"
+    )
     return re.compile(rf"{segment}(?:{link})*")
 
 
