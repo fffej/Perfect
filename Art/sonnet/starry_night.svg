@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 400 300" role="img" aria-labelledby="title desc">
   <title id="title">The Starry Night, after Van Gogh</title>
-  <desc id="desc">A swirling night sky of radiant stars, a crescent moon, the Milky Way and shooting stars, above moonlit snowy peaks and layered blue mountains. In the valley, a river runs under a stone bridge to a lamplit village with a church steeple, while paper lanterns rise, a windmill turns, wind ripples the meadows and sheep sleep on the hills. A heron, a rowboat, two villagers with a lantern and a painter at his easel share the night, and an owl blinks from a tall cypress that flickers like a dark green flame.</desc>
+  <desc id="desc">A swirling night sky of radiant stars, a crescent moon casting soft beams, the Milky Way and shooting stars, above moonlit snowy peaks and layered blue mountains dotted with far-off farm lights. A waterfall spills into a river that runs under a stone bridge to a lamplit village with a church steeple, while paper lanterns rise, a windmill turns, wind ripples the meadows and sheep sleep on the hills. A heron, a rowboat, two villagers with a lantern and a painter at his easel share the night, and an owl blinks from a tall cypress that flickers like a dark green flame.</desc>
   <style>
     @media (prefers-reduced-motion: no-preference) {
       .f10 { animation: f10 2.4s linear infinite; }
@@ -10,6 +10,7 @@
       .f21 { animation: f21 4.2s linear infinite; }
       .f22 { animation: f22 4s linear infinite; }
       .f25 { animation: f25 3.4s linear infinite; }
+      .fall { animation: f10 0.8s linear infinite; }
       .lick { animation: f22 8s linear infinite; }
       .lick-b { animation: f15 7s linear infinite; }
       .gust { animation: f8 3.6s linear infinite; }
@@ -191,6 +192,12 @@
       <stop offset="0" stop-color="#fff0a8" stop-opacity="0.3"/>
       <stop offset="0.45" stop-color="#b9d8b8" stop-opacity="0.14"/>
       <stop offset="1" stop-color="#8fbbd8" stop-opacity="0"/>
+    </radialGradient>
+    <!-- Moonbeams, clear of the disc and fading with distance -->
+    <radialGradient id="beam" cx="350" cy="50" r="270" gradientUnits="userSpaceOnUse">
+      <stop offset="0.12" stop-color="#fff3b8" stop-opacity="0"/>
+      <stop offset="0.35" stop-color="#e6edc4" stop-opacity="0.13"/>
+      <stop offset="1" stop-color="#b9d8d8" stop-opacity="0"/>
     </radialGradient>
 
     <!-- Golden star -->
@@ -633,6 +640,12 @@
       </g>
       <!-- A first dusting of snow on the nearer summits -->
       <path fill="#b4d0da" opacity="0.7" d="M349,139 Q359,131 370,132 Q384,133 394,145 L386,142 L382,147 L375,139 L369,144 L363,138 L357,143 L355,137 Z M286,159 Q295,151 304,153 Q314,155 322,159 L314,158 L309,163 L303,157 L297,163 L293,156 Z"/>
+      <!-- Lamps in lonely farmhouses, far up the slopes -->
+      <g fill="#ffd34d">
+        <path class="flicker" d="M146,204 h1.8 v1.8 h-1.8 Z M351,175 h1.8 v1.8 h-1.8 Z"/>
+        <path class="flicker-b" d="M151,206 h1.4 v1.4 h-1.4 Z M213,204 h1.8 v1.8 h-1.8 Z M393,170 h1.6 v1.6 h-1.6 Z"/>
+        <path class="flicker-c" d="M218,202.5 h1.4 v1.4 h-1.4 Z M356,177 h1.3 v1.3 h-1.3 Z"/>
+      </g>
       <!-- Mist settling in the valley -->
       <ellipse cx="190" cy="211" rx="120" ry="13" fill="url(#mist)"/>
       <path d="M-10,234 C80,192 150,230 220,214 C290,198 340,180 410,192 L410,310 L-10,310 Z" fill="url(#near-hill)"/>
@@ -653,6 +666,14 @@
         <path stroke="#9a8440" stroke-width="1.8" d="M140,232 Q168,238 205,227 M144,236 Q172,243 210,231 M330,229 Q362,214 400,218 M334,234 Q366,220 402,224"/>
         <path stroke="#d6c066" stroke-width="0.8" d="M146,234 Q170,240 202,230 M338,231 Q366,217 396,221"/>
       </g>
+
+      <!-- A waterfall tumbling off the mountain to feed the river -->
+      <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+        <path stroke="#14285a" stroke-width="5" d="M330,174 C326,179 329,184 324,188 C320,192 323,198 318,205"/>
+        <path stroke="#86acca" stroke-width="2.8" d="M330,174 C326,179 329,184 324,188 C320,192 323,198 318,205"/>
+        <path class="fall" stroke="#f0f8f2" stroke-width="1.4" stroke-dasharray="6 4" d="M330,174 C326,179 329,184 324,188 C320,192 323,198 318,205"/>
+      </g>
+      <ellipse class="flicker" cx="318" cy="205" rx="12" ry="5" fill="url(#pale-glow)" opacity="0.55"/>
 
       <!-- River winding down to the village -->
       <path d="M316,204 C306,210 266,212 268,221 C270,229 286,230 262,237 C232,245 196,245 168,272 L198,278 C210,256 248,252 274,242 C300,233 280,227 279,221 C278,215 310,210 320,204 Z" fill="url(#river)" stroke="#14285a" stroke-width="1.2" stroke-linejoin="round"/>
@@ -881,6 +902,8 @@
         <path fill="#0f1b3b" d="M230,221 L238,160 L246,221 Z"/>
       </g>
       <path d="M238,161 V153 M235,156 H241" fill="none" stroke="#0a1430" stroke-width="1.1" stroke-linecap="round"/>
+      <!-- A candle in the belfry -->
+      <path class="flicker-c" d="M236.6,194 V190 Q238,187.2 239.4,190 V194 Z" fill="#ffc43a" stroke="#8a5a1e" stroke-width="0.5"/>
       <!-- A lit clock, a few minutes short of midnight -->
       <circle class="flicker" cx="238" cy="208" r="7" fill="url(#lamp)"/>
       <circle cx="238" cy="208" r="3.4" fill="#ffe9a0" stroke="#e8861e" stroke-width="0.8"/>
@@ -1025,6 +1048,11 @@
 
     <!-- Moonlight washing across the whole scene -->
     <rect width="400" height="300" fill="url(#moonlight)" style="mix-blend-mode:screen"/>
+    <!-- Soft beams fanning down from the crescent -->
+    <g fill="url(#beam)" style="mix-blend-mode:screen">
+      <path class="pulse" d="M350,50 L63,112 L70,137 Z M350,50 L193,268 L229,285 Z"/>
+      <path class="pulse" style="--delay:-2.2s" d="M350,50 L106,174 L125,204 Z M350,50 L291,312 L322,315 Z"/>
+    </g>
     <rect width="400" height="300" filter="url(#impasto)" opacity="0.34" style="mix-blend-mode:multiply"/>
     <rect width="400" height="300" filter="url(#gloss)" opacity="0.16" style="mix-blend-mode:screen"/>
     <rect width="400" height="300" fill="url(#vignette)"/>
@@ -1051,6 +1079,7 @@
         <g class="flicker" fill="url(#bloom-warm)">
           <circle cx="192.5" cy="268" r="10"/>
           <circle cx="238" cy="232" r="7"/>
+          <circle cx="238" cy="191" r="5"/>
           <circle cx="294.5" cy="272.5" r="10"/>
           <circle cx="344" cy="267" r="10"/>
           <circle cx="256" cy="294" r="9"/>
