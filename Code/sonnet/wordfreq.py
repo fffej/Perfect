@@ -65,12 +65,14 @@ READ_SIZE = 64 * 1024
 
 # Characters which are never part of a word, so it is safe to split text after
 # any of them: ASCII whitespace and punctuation except the apostrophe, then the
-# no-break space, em dash, ideographic space, comma and full stop, and the
-# full-width comma. The non-ASCII ones help with long lines lacking ASCII ones.
+# no-break space, em dash, ellipsis, ideographic space, comma and full stop, and
+# the full-width exclamation mark, comma, full stop, colon, semicolon and question
+# mark. The non-ASCII ones help with long lines lacking ASCII ones.
 SEPARATORS = (
     string.whitespace
     + string.punctuation.replace("'", "")
-    + "\u00a0\u2014\u3000\u3001\u3002\uff0c"
+    + "\u00a0\u2014\u2026\u3000\u3001\u3002"
+    + "\uff01\uff0c\uff0e\uff1a\uff1b\uff1f"
 )
 
 # Byte order marks of encodings which are not supported. UTF-32 comes first,
@@ -515,7 +517,14 @@ def parse_arguments(
                 sys.stdout.flush()
         raise
 
-    args.paths = args.paths + literal_paths or [STDIN_PATH]
+    paths = args.paths + literal_paths
+
+    # Say what is missing, rather than complaining that standard input, which the
+    # user only asked for once, is being used twice.
+    if not paths and STDIN_PATH in args.stop_words:
+        parser.error('name a file to count when stop words come from "-"')
+
+    args.paths = paths or [STDIN_PATH]
 
     # Standard input can only be read once, so reject any attempt to use it twice.
     if (args.paths + args.stop_words).count(STDIN_PATH) > 1:
