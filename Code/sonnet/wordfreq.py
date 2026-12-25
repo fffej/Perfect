@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import argparse
+import codecs
 import contextlib
 import errno
 import functools
@@ -184,8 +185,12 @@ def describe_source(path: str) -> str:
 
 def describe_error(error: Exception) -> str:
     """Explain an error briefly, without the error number or file name."""
-    # The codec's byte position is relative to an internal buffer, so omit it.
     if isinstance(error, UnicodeDecodeError):
+        # Some tools write UTF-16, which usually starts with a byte order mark.
+        utf16_marks = (codecs.BOM_UTF16_LE, codecs.BOM_UTF16_BE)
+        if error.start == 0 and error.object.startswith(utf16_marks):
+            return "it looks like UTF-16 text; save it as UTF-8 and try again"
+        # The codec's byte position is relative to an internal buffer, so omit it.
         return "not valid UTF-8 text"
     return getattr(error, "strerror", None) or str(error)
 
