@@ -25,7 +25,7 @@ import sys
 from collections.abc import Iterator, Sequence
 from contextlib import contextmanager
 from fractions import Fraction
-from itertools import count, islice
+from itertools import count
 
 __all__ = ["note_g", "main"]
 
@@ -63,7 +63,8 @@ def note_g(how_many: int) -> list[Fraction]:
     """
     if how_many < 0:
         raise ValueError(f"how_many must be non-negative, not {how_many}")
-    return list(islice(_bernoulli_numbers(), how_many))
+    # Putting the range first stops zip from computing one number too many.
+    return [value for _, value in zip(range(how_many), _bernoulli_numbers())]
 
 
 def _bernoulli_numbers() -> Iterator[Fraction]:
@@ -90,7 +91,8 @@ def _bernoulli_numbers() -> Iterator[Fraction]:
 
     The last of these is the calculation set out in Lovelace's table.
 
-    >>> [str(b) for b in islice(_bernoulli_numbers(), 4)]
+    >>> numbers = _bernoulli_numbers()
+    >>> [str(next(numbers)) for _ in range(4)]
     ['1/6', '-1/30', '1/42', '-1/30']
     """
     earlier: list[Fraction] = []
@@ -126,8 +128,11 @@ def _coefficients(n: int) -> Iterator[Fraction]:
     >>> list(_coefficients(1))
     []
     >>> from math import comb
-    >>> direct = [Fraction(comb(20, k), k + 1) for k in range(1, 19, 2)]
-    >>> list(_coefficients(10)) == direct
+    >>> all(
+    ...     list(_coefficients(n))
+    ...     == [Fraction(comb(2 * n, k), k + 1) for k in range(1, 2 * n - 1, 2)]
+    ...     for n in range(1, 30)
+    ... )
     True
     """
     two_n = 2 * n
@@ -241,8 +246,7 @@ def main(argv: Sequence[str] | None = None) -> None:
 
     first_index = 2 if args.modern else 1
     with _unlimited_int_digits():
-        # A range has no upper size limit (unlike islice), and putting it
-        # first stops zip from computing one number more than is needed.
+        # As in note_g, the finite range goes first so that zip stops in time.
         indices = range(first_index, first_index + 2 * args.how_many, 2)
         for index, value in zip(indices, _bernoulli_numbers()):
             print(f"B{index} = {value}", flush=True)
