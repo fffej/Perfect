@@ -8,7 +8,18 @@ from collections.abc import Sequence
 from dataclasses import dataclass
 from typing import Final, Literal, get_args
 
-__all__ = ["Moon", "make_moon", "make_moons", "format_moons", "main"]
+__all__ = [
+    "BAR_CHAR",
+    "DEFAULT_COUNT",
+    "MAX_SIZE",
+    "MIN_SIZE",
+    "Moon",
+    "Mood",
+    "format_moons",
+    "main",
+    "make_moon",
+    "make_moons",
+]
 
 Mood = Literal["shy", "loud", "sleepy", "suspicious", "hopeful"]
 
@@ -20,12 +31,12 @@ MAX_SIZE: Final[int] = 9
 DEFAULT_COUNT: Final[int] = 5
 BAR_CHAR: Final[str] = "#"
 
-_DEFAULT_RNG: Final[random.Random] = random.Random()
+_SHARED_RNG: Final[random.Random] = random.Random()
 
 
 def _resolve_rng(rng: random.Random | None) -> random.Random:
     """Return `rng`, or the shared module-level generator if it is None."""
-    return _DEFAULT_RNG if rng is None else rng
+    return _SHARED_RNG if rng is None else rng
 
 
 def _require_int(value: object, field: str) -> int:
@@ -44,11 +55,11 @@ def _require_str(value: object, field: str) -> str:
     return value
 
 
-def _require_count(count: object) -> int:
-    """Return `count` if it is a non-negative int, otherwise raise an error."""
-    number = _require_int(count, "count")
+def _require_non_negative(value: object, field: str) -> int:
+    """Return `value` if it is a non-negative int, otherwise raise an error."""
+    number = _require_int(value, field)
     if number < 0:
-        raise ValueError(f"count must be non-negative, got {number}")
+        raise ValueError(f"{field} must be non-negative, got {number}")
     return number
 
 
@@ -94,7 +105,7 @@ def make_moon(rng: random.Random | None = None) -> Moon:
 
 def make_moons(count: int, rng: random.Random | None = None) -> list[Moon]:
     """Return a list of `count` randomly generated Moons."""
-    number = _require_count(count)
+    number = _require_non_negative(count, "count")
     rng = _resolve_rng(rng)
     return [make_moon(rng) for _ in range(number)]
 
