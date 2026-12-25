@@ -3,9 +3,9 @@
 
 This program prints Bernoulli numbers as exact fractions. Note G includes a
 table showing how Charles Babbage's proposed machine could compute one of
-these numbers from the earlier ones. The program follows the same
-mathematical method, but not the table step by step: each number is found
-from an equation involving the numbers before it.
+these numbers from the earlier ones: the fourth that this program prints.
+The program follows the same mathematical method, but not the table step by
+step: each number is found from an equation involving the numbers before it.
 
 Requires Python 3.8 or later.
 
@@ -16,15 +16,16 @@ Requires Python 3.8 or later.
     python3 <this file> --help        # list the options, with examples
     python3 -m doctest -v <this file> # run the examples in the docstrings
 
-For example, `python3 <this file> --working 2` prints:
+For example, `python3 <this file> --working 2` does the same as this:
 
-        0 = -1/6 + B1
-    B1 = 1/6
-
-        0 = -3/10 + 2*B1 + B3
-        0 = -3/10 + 2*(1/6) + B3
-        0 = 1/30 + B3
-    B3 = -1/30
+>>> main(["--working", "2"])
+    0 = -1/6 + B1
+B1 = 1/6
+<BLANKLINE>
+    0 = -3/10 + 2*B1 + B3
+    0 = -3/10 + 2*(1/6) + B3
+    0 = 1/30 + B3
+B3 = -1/30
 
 Lovelace's B1, B3, B5, ... are the numbers now usually called B2, B4, B6, ...
 This program uses her labels unless you ask for --modern ones.
@@ -352,7 +353,8 @@ def main(argv: Sequence[str] | None = None) -> None:
     B5 = 1/42
     B7 = -1/30
 
-    With the working shown, a blank line separates one number from the next:
+    With the working shown, a blank line separates one number from the next.
+    The short options can be combined:
 
     >>> main(["-mw", "2"])
         0 = -1/6 + B2
