@@ -1,6 +1,7 @@
 """Ada Lovelace's Note G (1843): Bernoulli numbers on the Analytical Engine."""
 
 import argparse
+import sys
 from collections.abc import Sequence
 from fractions import Fraction
 
@@ -10,8 +11,8 @@ def note_g(count: int) -> list[Fraction]:
 
     Her B1, B3, B5, ... are the modern B2, B4, B6, ...
 
-    >>> [str(b) for b in note_g(4)]
-    ['1/6', '-1/30', '1/42', '-1/30']
+    >>> [str(b) for b in note_g(7)]
+    ['1/6', '-1/30', '1/42', '-1/30', '5/66', '-691/2730', '7/6']
     >>> note_g(0)
     []
     >>> note_g(-1)
@@ -42,6 +43,8 @@ def _next_bernoulli(n: int, earlier: Sequence[Fraction]) -> Fraction:
 
     Fractions keep the results exact, with no floating-point rounding.
     """
+    # The published table inverts the division used to build A0 (operation 4),
+    # often called the first computer bug. This is the corrected order.
     total = Fraction(-(2 * n - 1), 2 * (2 * n + 1))  # A0
     coefficient = Fraction(n)  # A1
 
@@ -70,7 +73,12 @@ def _non_negative_int(text: str) -> int:
 
 
 def main(argv: Sequence[str] | None = None) -> None:
-    """Print Bernoulli numbers, taking arguments from `argv` or the command line."""
+    """Print Bernoulli numbers, taking arguments from `argv` or the command line.
+
+    >>> main(["2"])
+    B1 = 1/6
+    B3 = -1/30
+    """
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
         "count",
@@ -87,4 +95,8 @@ def main(argv: Sequence[str] | None = None) -> None:
 
 
 if __name__ == "__main__":
+    # Large Bernoulli numbers can exceed Python's default limit on the number
+    # of digits when converting an integer to text, so lift it for this script.
+    if hasattr(sys, "set_int_max_str_digits"):
+        sys.set_int_max_str_digits(0)
     main()
