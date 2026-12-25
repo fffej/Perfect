@@ -9,8 +9,8 @@ the same mathematical method, without following her table step by step, and
 prints the results as exact fractions.
 
 Lovelace's B1, B3, B5, ... are the numbers now usually called B2, B4, B6, ...
-This program uses her labels unless you ask for --modern ones. Her table
-computes B7, the fourth number in the sequence.
+This program uses her labels unless you ask for modern ones with --modern.
+Her table computes B7, the fourth number in the sequence.
 
 Usage (requires Python 3.8 or later, and only the standard library):
 
@@ -274,12 +274,14 @@ def _print_working(labels: Sequence[str], values: Sequence[Fraction]) -> None:
         0 = -1/42 + B5
     """
     *earlier, value = values
-    print(f"    {_equation(labels)}")
+    steps = [_equation(labels)]
     if earlier:
-        print(f"    {_equation(labels, earlier)}")
-        print(f"    {_equation(labels, earlier, multiplied=True)}")
+        steps.append(_equation(labels, earlier))
+        steps.append(_equation(labels, earlier, multiplied=True))
         # The known terms and the new number add up to zero.
-        print(f"    0 = {-value} + {labels[-1]}")
+        steps.append(f"0 = {-value} + {labels[-1]}")
+    for step in steps:
+        print(f"    {step}")
 
 
 def _non_negative_int(text: str) -> int:
