@@ -36,28 +36,31 @@ static void duff_copy(short *restrict to, const short *restrict from,
 }
 
 /* Check every length from 0 to MAX_LEN, which covers each remainder several
- * times, and confirm that nothing past the end is written. */
+ * times, and confirm that nothing outside the destination range is written. */
 int main(void)
 {
-    enum { MAX_LEN = 40, SENTINEL = -1 };
-    short from[MAX_LEN], to[MAX_LEN + 8];
-    const size_t capacity = sizeof to / sizeof to[0];
+    enum { MAX_LEN = 40, GUARD = 8, SENTINEL = -1 };
+    short from[MAX_LEN];
+    short buf[GUARD + MAX_LEN + GUARD];
+    const size_t capacity = sizeof buf / sizeof buf[0];
 
     for (size_t i = 0; i < MAX_LEN; i++)
         from[i] = (short)i;
 
     for (size_t len = 0; len <= MAX_LEN; len++) {
         for (size_t i = 0; i < capacity; i++)
-            to[i] = SENTINEL;
+            buf[i] = SENTINEL;
 
-        duff_copy(to, from, len);
+        duff_copy(buf + GUARD, from, len);
 
         for (size_t i = 0; i < capacity; i++) {
-            const short expected = i < len ? from[i] : SENTINEL;
+            const int copied = i >= GUARD && i < GUARD + len;
+            const short expected = copied ? from[i - GUARD] : SENTINEL;
 
-            if (to[i] != expected) {
-                fprintf(stderr, "FAIL: len=%zu, index=%zu: got %d, want %d\n",
-                        len, i, to[i], expected);
+            if (buf[i] != expected) {
+                fprintf(stderr,
+                        "FAIL: len=%zu, buffer index=%zu: got %d, want %d\n",
+                        len, i, buf[i], expected);
                 return EXIT_FAILURE;
             }
         }
