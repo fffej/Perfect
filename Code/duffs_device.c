@@ -14,17 +14,19 @@
  * source was not modified.
  */
 #include <assert.h>
+#include <stdarg.h>
 #include <stdbool.h>
 #include <stddef.h>
 #include <stdio.h>
 #include <stdlib.h>
 
 enum {
-    UNROLL  = 8,
-    MAX_LEN = 40,
-    GUARD   = 8,                                 /* sentinel words on each side */
-    BUF_LEN = GUARD + UNROLL + MAX_LEN + GUARD,  /* room for every dst offset */
-    SRC_LEN = UNROLL + MAX_LEN                   /* room for every src offset */
+    UNROLL      = 8,
+    MAX_LEN     = 40,
+    GUARD       = 8,                                /* sentinel words on each side */
+    BUF_LEN     = GUARD + UNROLL + MAX_LEN + GUARD, /* room for every dst offset */
+    SRC_LEN     = UNROLL + MAX_LEN,                 /* room for every src offset */
+    MAX_REPORTS = 20                                /* diagnostics printed at most */
 };
 
 /* The case labels in duff_copy() are written for exactly UNROLL == 8. */
@@ -47,8 +49,20 @@ static_assert(SENTINEL > SRC_STEP * (SRC_LEN - 1) + SRC_OFFSET,
 #define FALL_THROUGH ((void)0)
 #endif
 
-/* One unrolled copy step. */
-#define COPY_ONE (*to++ = *from++)
+static size_t reports_left = MAX_REPORTS;
+
+/* Prints a diagnostic, up to MAX_REPORTS in total. */
+static void report(const char *fmt, ...)
+{
+    if (reports_left == 0)
+        return;
+    reports_left--;
+
+    va_list ap;
+    va_start(ap, fmt);
+    vfprintf(stderr, fmt, ap);
+    va_end(ap);
+}
 
 static inline short source_value(size_t i)
 {
@@ -57,35 +71,35 @@ static inline short source_value(size_t i)
 
 static void duff_copy(short *restrict to, const short *restrict from, size_t count)
 {
-    /* Checked first. Otherwise the do-while body would run once, and the
-     * pass counter would wrap around. */
+    /* Zero must be handled first. Otherwise the do-while body would run once,
+     * and the pass counter would wrap around. */
     if (count == 0)
         return;
 
-    /* Number of passes through the do-while, rounded up. Written this way
-     * rather than (count + UNROLL - 1) / UNROLL so it cannot overflow. */
+    /* Passes through the do-while loop, rounded up. Written this way rather
+     * than (count + UNROLL - 1) / UNROLL so it cannot overflow. */
     size_t passes = count / UNROLL + (count % UNROLL != 0);
 
     /* Every case falls through on purpose. Entering at case r performs the
-     * r leftover copies, and the first pass of the loop finishes the rest. */
+     * r leftover copies. The first pass of the loop then performs the rest. */
     switch (count % UNROLL) {
     case 0:
         do {
-            COPY_ONE; FALL_THROUGH;
+            *to++ = *from++; FALL_THROUGH;
     case 7:
-            COPY_ONE; FALL_THROUGH;
+            *to++ = *from++; FALL_THROUGH;
     case 6:
-            COPY_ONE; FALL_THROUGH;
+            *to++ = *from++; FALL_THROUGH;
     case 5:
-            COPY_ONE; FALL_THROUGH;
+            *to++ = *from++; FALL_THROUGH;
     case 4:
-            COPY_ONE; FALL_THROUGH;
+            *to++ = *from++; FALL_THROUGH;
     case 3:
-            COPY_ONE; FALL_THROUGH;
+            *to++ = *from++; FALL_THROUGH;
     case 2:
-            COPY_ONE; FALL_THROUGH;
+            *to++ = *from++; FALL_THROUGH;
     case 1:
-            COPY_ONE;
+            *to++ = *from++;
         } while (--passes > 0);
     }
 }
@@ -95,15 +109,15 @@ static bool source_intact(const short *src_buf)
 {
     for (size_t i = 0; i < SRC_LEN; i++) {
         if (src_buf[i] != source_value(i)) {
-            fprintf(stderr, "source[%zu] was modified: %hd, expected %hd\n",
-                    i, src_buf[i], source_value(i));
+            report("source[%zu] was modified: %hd, expected %hd\n",
+                   i, src_buf[i], source_value(i));
             return false;
         }
     }
     return true;
 }
 
-/* Copies n shorts from src_buf + soff into buf + GUARD + doff, where buf is
+/* Copies n shorts from src_buf + soff to buf + GUARD + doff, where buf is
  * guarded on both sides by SENTINEL. Varying soff and doff varies the
  * alignment of the source and destination. Reports the first problem found
  * and returns false on failure. */
@@ -124,18 +138,16 @@ static bool check_copy(const short *src_buf, size_t soff, size_t n, size_t doff)
             size_t k = i - head;
             short expected = source_value(soff + k);
             if (buf[i] != expected) {
-                fprintf(stderr,
-                        "src offset %zu, count %zu, dst offset %zu: "
-                        "dst[%zu] = %hd, expected %hd\n",
-                        soff, n, doff, k, buf[i], expected);
+                report("src offset %zu, count %zu, dst offset %zu: "
+                       "dst[%zu] = %hd, expected %hd\n",
+                       soff, n, doff, k, buf[i], expected);
                 return false;
             }
         } else if (buf[i] != SENTINEL) {
-            fprintf(stderr,
-                    "src offset %zu, count %zu, dst offset %zu: %s (buf[%zu])\n",
-                    soff, n, doff,
-                    i < head ? "wrote before start" : "wrote past end",
-                    i);
+            report("src offset %zu, count %zu, dst offset %zu: %s (buf[%zu])\n",
+                   soff, n, doff,
+                   i < head ? "wrote before start" : "wrote past end",
+                   i);
             return false;
         }
     }
@@ -172,6 +184,9 @@ int main(void)
         return EXIT_SUCCESS;
     }
 
-    fprintf(stderr, "duff_copy: %zu of %zu cases failed\n", failures, total);
+    fprintf(stderr, "duff_copy: %zu of %zu cases failed", failures, total);
+    if (failures > MAX_REPORTS)
+        fprintf(stderr, " (only the first %d diagnostics are shown)", MAX_REPORTS);
+    fprintf(stderr, "\n");
     return EXIT_FAILURE;
 }
