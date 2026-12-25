@@ -111,13 +111,20 @@ Before opening the table, sum up the poem in one sentence. Then trace where your
 
 ### Untangling lines 6–8
 
-The grammar is famously knotted. The key is that *survive* here takes an object: the passions survive (outlive) the hand and the heart. *Them* in line 8 means the passions too. In plainer order:
+The grammar here is famously knotted. Before reading on, try to work out two things: *what* survives, and *whose* are the “hand” and the “heart”?
+
+<details>
+<summary>Untie the knot</summary>
+
+The key is that *survive* takes an object: the passions survive (outlive) the hand and the heart. *Them* in line 8 means the passions too. In plainer order:
 
 > The frown, lip and sneer show that the sculptor read those passions well. The passions, stamped on lifeless stone, still outlive both the hand that mocked them and the heart that fed them.
 
 The hand is the sculptor’s. The heart is usually taken to be the king’s, feeding his own pride and scorn. Both men are gone, but the sneer remains.
 
 “Mocked” matters here: in faithfully copying his ruler, the sculptor may also have been exposing him. The king may have ordered an image of command and received a portrait of arrogance.
+
+</details>
 
 ### The irony of line 11
 
