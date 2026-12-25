@@ -8,18 +8,18 @@ Could frame thy fearful symmetry?
 
 In what deeps, what starless skies,
 Smouldered first thy lantern eyes?
-On what wings through smoke and pyre
-Rose the thief who seized that fire?
+Who on wings of smoke would dare
+Steal the fire that kindled there?
 
 And what shoulder, & what art,
 Could twist the sinews of thy heart?
-And when that heart began to beat,
-What dread maker kept his feet?
+And when first it thundered red,
+Did its maker thrill, or dread?
 
 What the hammer? what the chain?
 In what furnace seethed thy brain?
-What the anvil? what iron hold
-Dared thy deadly terrors mould?
+What the anvil? what the tong
+Held thy terrors, white with song?
 
 When the stars threw down their spears
 And water'd heaven with their tears,
