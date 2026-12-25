@@ -64,7 +64,7 @@ def _modern_index(k: int) -> int:
 
 
 def _is_known_zero(m: int) -> bool:
-    """Return True if the modern B_m is known to be zero.
+    """Return True if the modern B_m is known to be zero without computation.
 
     Every odd index m >= 3 has B_m = 0. B_1 is not zero: under the convention
     used here it is -1/2, so it is computed like any other value.
@@ -78,8 +78,8 @@ def _is_known_zero(m: int) -> bool:
 def _next_bernoulli(m: int, values: Sequence[Fraction]) -> Fraction:
     """Return B_m given the previous values B_0, ..., B_{m-1}.
 
-    Solves sum_{j=0}^{m} C(m+1, j) * B_j = 0 for B_m. Terms known to be zero
-    are skipped.
+    Solves sum_{j=0}^{m} C(m+1, j) * B_j = 0 for B_m. Terms whose B_j is
+    known to be zero are skipped.
 
     >>> _next_bernoulli(1, [Fraction(1)])
     Fraction(-1, 2)
@@ -117,7 +117,7 @@ def _next_bernoulli(m: int, values: Sequence[Fraction]) -> Fraction:
 def bernoulli_up_to(m_max: int) -> list[Fraction]:
     """Return [B_0, B_1, ..., B_m_max] as exact Fractions.
 
-    The values satisfy the identity
+    Each value comes from the identity
 
         sum_{j=0}^{m} C(m+1, j) * B_j = 0     (m >= 1, with B_0 = 1)
 
