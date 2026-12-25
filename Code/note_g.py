@@ -22,6 +22,7 @@ Doctests:
 from __future__ import annotations
 
 import argparse
+from collections.abc import Sequence
 from fractions import Fraction
 from math import comb
 
@@ -37,34 +38,39 @@ DEFAULT_COUNT = 4
 DEFAULT_DIGITS = 6
 
 
-def _is_zero_index(m: int) -> bool:
-    """Return True if the Bernoulli number B_m is zero (odd m >= 3).
+def _is_odd_zero(m: int) -> bool:
+    """Return True if the modern Bernoulli number B_m is zero by definition.
 
-    >>> [m for m in range(8) if _is_zero_index(m)]
+    B_m vanishes for every odd m >= 3.
+
+    >>> [m for m in range(8) if _is_odd_zero(m)]
     [3, 5, 7]
     """
-    return m > 1 and m % 2 == 1
+    return m >= 3 and m % 2 == 1
 
 
 def bernoulli_up_to(m_max: int) -> list[Fraction]:
     """Return [B_0, B_1, ..., B_m_max] as exact Fractions.
 
-    Uses the identity sum_{j=0}^{m} C(m+1, j) * B_j = 0 for m >= 1, with B_0 = 1.
+    Uses the recurrence that follows from the identity
+
+        sum_{j=0}^{m} C(m+1, j) * B_j = 0     (m >= 1, with B_0 = 1, B_1 = -1/2)
+
     Since C(m+1, m) = m + 1, solving for B_m gives
 
         B_m = -(sum_{j<m} C(m+1, j) * B_j) / (m + 1).
 
-    This convention yields B_1 = -1/2. The B_n for n >= 2 are the same under
-    either sign convention for B_1, so the values Note G uses do not depend
-    on this choice.
-
-    Odd-indexed values B_m with m >= 3 are zero. They are skipped in the sum
-    and set directly rather than computed.
+    Odd-indexed values B_m with m >= 3 are zero, so they are set directly and
+    skipped in the sum. The identity requires B_1 = -1/2. The values for even
+    m >= 2 do not depend on the sign convention for B_1.
 
     >>> [str(b) for b in bernoulli_up_to(4)]
     ['1', '-1/2', '1/6', '0', '-1/30']
     >>> [str(b) for b in bernoulli_up_to(0)]
     ['1']
+    >>> b = bernoulli_up_to(8)
+    >>> all(sum(comb(m + 1, j) * b[j] for j in range(m + 1)) == 0 for m in range(1, 9))
+    True
     >>> bernoulli_up_to(-1)
     Traceback (most recent call last):
     ...
@@ -75,11 +81,11 @@ def bernoulli_up_to(m_max: int) -> list[Fraction]:
 
     b: list[Fraction] = [Fraction(1)]  # B_0
     for m in range(1, m_max + 1):
-        if _is_zero_index(m):
+        if _is_odd_zero(m):
             b.append(Fraction(0))
             continue
         total = sum(
-            (comb(m + 1, j) * b[j] for j in range(m) if not _is_zero_index(j)),
+            (comb(m + 1, j) * b[j] for j in range(m) if not _is_odd_zero(j)),
             Fraction(0),
         )
         b.append(-total / (m + 1))
@@ -105,6 +111,7 @@ def note_g(n: int) -> list[Fraction]:
     """
     if n < 0:
         raise ValueError("n must be non-negative")
+    # Slicing from index 2 with step 2 keeps B_2, B_4, ..., B_{2n}.
     return bernoulli_up_to(2 * n)[2::2]
 
 
@@ -135,9 +142,10 @@ def _format_decimal(value: Fraction, digits: int = DEFAULT_DIGITS) -> str:
         raise ValueError("digits must be at least 1")
 
     scale = 10**digits
-    # Nearest integer to |value| * scale, with ties rounded up in magnitude.
-    magnitude = abs(value.numerator) * scale
-    rounded = (2 * magnitude + value.denominator) // (2 * value.denominator)
+    # Round |value| * scale to the nearest integer, ties going up in magnitude.
+    # This is floor(x + 1/2) computed as (2*num + den) // (2*den).
+    numerator = abs(value.numerator) * scale
+    rounded = (2 * numerator + value.denominator) // (2 * value.denominator)
 
     int_part, frac_part = divmod(rounded, scale)
     # Drop the sign when the rounded result is zero, so "-0.000000" never appears.
@@ -194,7 +202,7 @@ def non_negative_int(text: str) -> int:
     return value
 
 
-def main(argv: list[str] | None = None) -> None:
+def main(argv: Sequence[str] | None = None) -> None:
     """Print Note G values with Ada's subscript and the modern subscript.
 
     >>> main(["3"])
