@@ -21,7 +21,7 @@ The lone and level sands stretch far away.”
 
 ## In brief
 
-A traveller describes a broken statue in the desert. Its inscription tells the mighty to look on the king’s works and despair, but no works are left to see. A monument built to display power has become evidence of its loss.
+A traveller describes a broken statue in the desert. Its inscription tells the mighty to look on the king’s works and despair, but there are no works left to see. A monument built to display power has become evidence of its loss.
 
 ## How the poem moves
 
@@ -41,7 +41,7 @@ A traveller describes a broken statue in the desert. Its inscription tells the m
 | 2 | *trunkless* | without a torso |
 | 4 | *visage* | face |
 | 6 | *read* | perceived, understood |
-| 7 | *survive* | outlive (its objects arrive in line 8) |
+| 7 | *survive* | outlive (what they outlive arrives in line 8) |
 | 8 | *mocked* | imitated, with a suggestion of “ridiculed” |
 | 8 | *fed* | nourished (the passions) |
 | 10 | *Ozymandias* | a Greek name for the pharaoh Ramesses II, derived from part of his throne name |
@@ -62,15 +62,15 @@ A traveller describes a broken statue in the desert. Its inscription tells the m
 
 **A restless sonnet.** The poem has fourteen lines, mainly in iambic pentameter (five beats to a line, in an unstressed–stressed pattern). Its interlocking rhyme scheme, *ABABACDCEDEFEF*, follows neither the Italian nor the English pattern but recalls both:
 
-- As in an Italian sonnet, there is a turn at line 9, from the face to the inscription.
+- As in many Italian sonnets, there is a turn at line 9, from the face to the inscription.
 - The alternating rhymes suggest the English form, though there is no closing couplet.
-- Rhyme carries across the break between the first eight lines and the last six, binding the two together.
+- Rhymes carry across the division between the first eight lines and the last six, binding the two together.
 
 Some rhymes are only approximate, such as *stone* / *frown* and *appear* / *despair*.
 
 **Voices within voices.** The speaker reports the words of a traveller, who in turn quotes the inscription. Even our picture of the king’s face comes by way of the sculptor. The once-mighty ruler reaches us only at several removes.
 
-**Sound and rhythm.** Several lines break the expected beat by opening on a stressed syllable: “**Stand** in the desert,” “**Look** on my Works,” “**Noth**ing beside remains.” The hard *c* sounds of “cold command” give the king’s expression a harsh edge. The short sentence “Nothing beside remains” punctures his boast and stops in the middle of line 12. The next sentence then flows across the line endings to the close, where the alliteration of “boundless and bare” and “lone and level” draws out an unbroken expanse.
+**Sound and rhythm.** Several lines disturb the expected beat by opening on a stressed syllable: “**Stand** in the desert,” “**Look** on my Works,” “**Noth**ing beside remains.” The hard *c* sounds of “cold command” give the king’s expression a harsh edge. The short sentence “Nothing beside remains” punctures his boast and stops in the middle of line 12. The next sentence then flows across the line endings to the close, where the alliteration of “boundless and bare” and “lone and level” draws out an unbroken expanse.
 
 ## Themes
 
@@ -81,11 +81,11 @@ Some rhymes are only approximate, such as *stone* / *frown* and *appear* / *desp
 
 ## Background
 
-Shelley wrote the poem in late 1817 in a friendly competition with the writer Horace Smith, who produced a sonnet on the same subject. Shelley’s first appeared in *The Examiner* on 11 January 1818, under the pen name “Glirastes”, and was later collected in *Rosalind and Helen* (1819).
+Shelley wrote the poem in late 1817 in a friendly competition with the writer Horace Smith, who produced a sonnet on the same subject. Shelley’s poem first appeared in *The Examiner* on 11 January 1818, under the pen name “Glirastes”, and was later collected in *Rosalind and Helen* (1819).
 
 The inscription echoes one recorded by the ancient Greek historian Diodorus Siculus: “King of Kings am I, Osymandias. If anyone would know how great I am and where I lie, let him surpass one of my works.” Shelley keeps the royal title and the challenge, but replaces the invitation to surpass the king with a command to despair.
 
-News that the British Museum was to receive a colossal bust of Ramesses II, known as the “Younger Memnon”, was also attracting interest at the time. The bust did not reach England until 1818, however, after the poem was written, so the sonnet should not be read as an eyewitness description of it.
+News that the British Museum was to receive a colossal bust of Ramesses II, known as the “Younger Memnon”, was also attracting interest at the time. However, the bust did not reach England until 1818, after the poem was written, so the sonnet should not be read as an eyewitness description of it.
 
 ## A companion poem
 
@@ -104,4 +104,4 @@ Smith takes us straight to the ruin, while Shelley places a traveller between us
 3. Why might Shelley place the inscription after the description of the broken statue? How would the effect change if it came first?
 4. Who holds the most power by the end of the poem: the ruler, the sculptor, the poet or time?
 5. What would be lost if the poem ended at line 11, with the inscription?
-6. Is it more effective to state a warning, as Smith does, or to leave it implied?
+6. Which is more effective: stating a warning, as Smith does, or leaving it implied, as Shelley does?
