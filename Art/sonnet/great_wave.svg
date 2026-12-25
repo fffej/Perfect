@@ -169,6 +169,8 @@
       <path d="M-3,-5 L2,1 M1,-6 L5,0" stroke="#8fb4cf" stroke-width="0.6" fill="none"/>
       <circle cx="-4" cy="-6" r="3" fill="#e8c9a0" stroke="#173a63" stroke-width="0.8"/>
       <path d="M-6.8,-7 Q-4,-10 -1.3,-7.4" stroke="#173a63" stroke-width="1.1" fill="none"/>
+      <!-- Twisted towel tied round the head -->
+      <path d="M-6.8,-6.6 Q-4,-8.4 -1.2,-6.8 M-1.2,-6.8 l1.8,-1" stroke="#f7f1df" stroke-width="0.8" fill="none" stroke-linecap="round"/>
       <path d="M-4,-9 q1,-2 3,-1" stroke="#1d1a16" stroke-width="0.9" fill="none" stroke-linecap="round"/>
       <path d="M-4,-2 Q-7,0 -9,1" stroke="#e8c9a0" stroke-width="1.2" fill="none" stroke-linecap="round"/>
       <circle cx="-8.8" cy="0.8" r="1" fill="#e8c9a0" stroke="#173a63" stroke-width="0.4"/>
@@ -221,6 +223,8 @@
         <path d="M226,232 C250,229 270,224 290,224"/>
         <path d="M184,235 q8,-3 16,0 M206,241 q10,-4 20,0 M258,233 q8,-3 16,0"/>
       </g>
+      <!-- Fine contour cuts that give the swell its roll -->
+      <path d="M150,234 C185,240 215,238 245,230 M262,240 C298,236 330,226 356,204 M350,240 C368,232 382,218 402,214" fill="none" stroke="#b9d0dc" stroke-width="0.5" stroke-linecap="round" opacity="0.6"/>
       <path d="M308,216 C332,204 345,180 368,173 C382,169 393,172 404,177 L404,190 Q394,184 390,190 Q386,180 378,188 Q374,180 366,190 Q360,186 355,198 Q346,194 342,206 Q332,202 328,213 Q318,208 308,216 Z" fill="url(#foam)" stroke="#173a63" stroke-width="0.8" stroke-linejoin="round"/>
       <use href="#claw" transform="translate(330,201) rotate(-46) scale(0.22)"/>
       <use href="#claw-long" transform="translate(348,188) rotate(-42) scale(0.3)"/>
@@ -373,6 +377,7 @@
         </g>
         <!-- Fine spume torn from the tips of the claws -->
         <path class="spume" d="M158,8 h0.1 M172,11 h0.1 M181,7 h0.1 M199,16 h0.1 M213,19 h0.1 M224,28 h0.1 M235,41 h0.1 M241,55 h0.1 M247,70 h0.1 M238,80 h0.1 M245,103 h0.1 M233,117 h0.1" fill="none" stroke="#fbf7ea" stroke-width="1.4" stroke-linecap="round"/>
+        <path class="spume" d="M165,6 h0.1 M190,11 h0.1 M207,13 h0.1 M229,34 h0.1 M240,48 h0.1 M251,63 h0.1 M244,75 h0.1 M236,93 h0.1 M252,111 h0.1" fill="none" stroke="#fbf7ea" stroke-width="0.8" stroke-linecap="round"/>
       </g>
     </g>
     <!-- Spray, drifting down toward Fuji like snow -->
@@ -488,7 +493,9 @@
         <!-- Foam breaking around the boats -->
         <use href="#claw" transform="translate(217,256) rotate(-24) scale(0.34)"/>
         <use href="#claw-long" transform="translate(234,258) rotate(12) scale(0.28)"/>
+        <use href="#claw" transform="translate(356,251) rotate(-34) scale(0.24)"/>
         <use href="#claw" transform="translate(377,246) rotate(-30) scale(0.34)"/>
+        <use href="#claw-long" transform="translate(393,241) rotate(-20) scale(0.28)"/>
         <path d="M0,270 C50,254 90,274 140,268 C190,262 220,279 280,274 C330,269 360,263 400,266" fill="none" stroke="#8fb4cf" stroke-width="1.8"/>
         <path class="stream" d="M6,262 C34,254 52,246 70,236 M150,262 C172,268 196,262 214,258 M270,266 C300,274 340,266 376,252" fill="none" stroke="#f7f1df" stroke-width="1.8" stroke-linecap="round" stroke-dasharray="0.1 7"/>
       </g>
