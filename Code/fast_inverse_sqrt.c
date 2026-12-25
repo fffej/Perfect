@@ -14,12 +14,10 @@
  * float (2,130,706,432 values; typically tens of seconds).
  *
  * Requirements:
- *   - C11 and IEEE 754 binary32 floats with FLT_EVAL_METHOD == 0. The
- *     constant layout is checked at compile time where possible and at run
- *     time for the bit encoding.
+ *   - C11 with IEEE 754 binary32 floats and FLT_EVAL_METHOD == 0.
  *   - Do not build with -ffast-math or -ffinite-math-only. Both assume no
  *     NaNs or infinities, which breaks the special-case checks. The build is
- *     rejected if either is enabled.
+ *     rejected if the compiler defines the corresponding macros.
  *
  * Build:   cc -std=c11 -O2 -Wall -Wextra -Wpedantic -o rsqrt rsqrt.c -lm
  * Compare: cc ... -DRSQRT_MAGIC=0x5f375a86 ...
@@ -52,9 +50,9 @@ static_assert(FLT_EVAL_METHOD == 0,
 
 /* Magic constant for the initial guess. Override with -DRSQRT_MAGIC=... */
 #ifndef RSQRT_MAGIC
-#define RSQRT_MAGIC UINT32_C(0x5f3759df)
+#define RSQRT_MAGIC 0x5f3759dfU
 #endif
-static_assert(RSQRT_MAGIC <= UINT32_MAX, "RSQRT_MAGIC must fit in 32 bits");
+static const uint32_t magic = RSQRT_MAGIC;
 
 /* Pass threshold, with headroom over the measured worst case (~1.75e-3). */
 #define MAX_REL_ERR 2.0e-3
@@ -67,7 +65,7 @@ static_assert(NORMAL_COUNT == UINT64_C(2130706432), "unexpected normal count");
 
 /* A progress dot is written to stderr every 2^PROGRESS_SHIFT values. */
 #define PROGRESS_SHIFT 24
-#define PROGRESS_MASK  ((UINT32_C(1) << PROGRESS_SHIFT) - 1)
+#define PROGRESS_MASK  ((UINT64_C(1) << PROGRESS_SHIFT) - 1)
 
 static uint32_t float_to_bits(float f)
 {
@@ -103,9 +101,8 @@ static float Q_rsqrt(float x)
     if (isinf(x))
         return 0.0F;
 
-    const float    half = 0.5F * x;
-    const uint32_t i    = (uint32_t)RSQRT_MAGIC - (float_to_bits(x) >> 1);
-    const float    y    = bits_to_float(i);
+    const float half = 0.5F * x;
+    const float y    = bits_to_float(magic - (float_to_bits(x) >> 1));
 
     return y * (1.5F - half * y * y);
 }
@@ -176,8 +173,7 @@ typedef struct {
 /*
  * Exhaustive sweep over all positive normal floats. Their bit patterns are
  * contiguous from FIRST_NORMAL_BITS to LAST_NORMAL_BITS, so each is visited
- * exactly once. The loop exits after LAST_NORMAL_BITS is processed, so the
- * counter never wraps around.
+ * exactly once.
  */
 static SweepResult sweep(void)
 {
@@ -185,10 +181,10 @@ static SweepResult sweep(void)
 
     fputs("sweeping", stderr);
 
-    uint32_t b = FIRST_NORMAL_BITS;
-    do {
-        const float  x   = bits_to_float(b);
-        const double rel = rel_error(x, Q_rsqrt(x));
+    for (uint64_t i = 0; i < NORMAL_COUNT; i++) {
+        const uint32_t b   = FIRST_NORMAL_BITS + (uint32_t)i;
+        const float    x   = bits_to_float(b);
+        const double   rel = rel_error(x, Q_rsqrt(x));
 
         /*
          * A NaN or infinite error never compares greater than the current
@@ -202,9 +198,9 @@ static SweepResult sweep(void)
             r.worst_bits  = b;
         }
 
-        if ((b & PROGRESS_MASK) == 0)
+        if ((i & PROGRESS_MASK) == 0)
             fputc('.', stderr);
-    } while (b++ != LAST_NORMAL_BITS);
+    }
 
     fputc('\n', stderr);
 
@@ -224,7 +220,7 @@ int main(void)
     if (!check_special_cases())
         return EXIT_FAILURE;
 
-    printf("magic: 0x%08" PRIx32 "\n\n", (uint32_t)RSQRT_MAGIC);
+    printf("magic: 0x%08" PRIx32 "\n\n", magic);
     print_samples();
 
     const SweepResult r = sweep();
