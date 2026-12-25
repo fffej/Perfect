@@ -368,6 +368,9 @@
             <path d="M28,212 q0,-16 8,-28 m-6,15 q-5,-5 -5,-11"/>
           </g>
           <ellipse cx="180" cy="86" rx="72" ry="36" fill="url(#hollow)" stroke="none"/>
+          <!-- Green light showing through the thin underside of the lip -->
+          <path d="M147,80 C172,61 210,69 229,93" stroke="#5fb0ad" stroke-width="6" opacity="0.55"/>
+          <path d="M151,82 C175,67 205,73 222,88 M160,82 C178,73 198,77 212,87" stroke="#b9d0dc" stroke-width="0.6" opacity="0.75"/>
           <!-- Light catching the inner face of the curl -->
           <path d="M147,79 C113,105 116,160 158,195 C198,229 270,232 330,218" stroke="#8fb4cf" stroke-width="4.5" opacity="0.75"/>
           <path d="M149,83 C119,108 122,157 161,190 C200,222 268,226 326,213" stroke="#f7f1df" stroke-width="0.8" opacity="0.6"/>
@@ -388,7 +391,10 @@
       </g>
       <!-- Surf boiling up at the foot of the curl -->
       <g class="churn">
-        <ellipse class="veil" cx="208" cy="204" rx="58" ry="22" fill="url(#veil)" transform="rotate(16 208 204)"/>
+        <!-- The tilt sits on a wrapper, so the animation does not overwrite it -->
+        <g transform="rotate(16 208 204)">
+          <ellipse class="veil" cx="208" cy="204" rx="58" ry="22" fill="url(#veil)"/>
+        </g>
         <g filter="url(#carve)">
           <path d="M166,202 Q170,193 178,201 Q185,195 190,209 Q198,202 205,216 Q213,208 221,221 Q230,213 238,224 Q248,218 256,227 Q266,221 276,228 Q290,222 308,223 C280,234 228,235 196,223 Q178,214 166,202 Z" fill="url(#foam)" stroke="#173a63" stroke-width="0.8" stroke-linejoin="round"/>
           <path d="M180,208 C200,224 236,231 282,230" fill="none" stroke="#8fb4cf" stroke-width="1.1" stroke-linecap="round"/>
