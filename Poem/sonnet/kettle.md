@@ -10,7 +10,7 @@ and rubbed out gate and bin and lane.
 I drowned two bags and watched them bleed
 from amber into harness brown,
 then, with a thumb that didn't need
-my eyes, I turned the chip away,
+my eyes, I turned your chip away,
 and while the glass was blind and grey,
 not waiting, gulped my own mug down.
 
