@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """Ada Lovelace's Note G (1843): Bernoulli numbers on the Analytical Engine.
 
-The output uses Lovelace's numbering: her B1, B3, B5, ... are the numbers
-now usually called B2, B4, B6, ... Results are exact fractions.
+By default the output uses Lovelace's numbering: her B1, B3, B5, ... are the
+numbers now usually called B2, B4, B6, ... Use --modern to label them the
+modern way. Results are exact fractions.
 """
 
 # Requires Python 3.8 or later.
@@ -18,7 +19,8 @@ from contextlib import contextmanager
 from fractions import Fraction
 from itertools import count, islice
 
-# Printing four numbers ends at B7, the one Lovelace's program targets.
+# Printing four numbers ends at B7 (modern B8), the one Lovelace's program
+# targets.
 _DEFAULT_COUNT = 4
 
 
@@ -175,6 +177,9 @@ def main(argv: Sequence[str] | None = None) -> None:
     >>> main(["2"])
     B1 = 1/6
     B3 = -1/30
+    >>> main(["--modern", "2"])
+    B2 = 1/6
+    B4 = -1/30
     >>> main(["0"])
     """
     parser = argparse.ArgumentParser(
@@ -191,12 +196,18 @@ def main(argv: Sequence[str] | None = None) -> None:
         default=_DEFAULT_COUNT,
         help="how many Bernoulli numbers to print (default: %(default)s)",
     )
+    parser.add_argument(
+        "--modern",
+        action="store_true",
+        help="label the results B2, B4, B6, ... as is usual today",
+    )
     args = parser.parse_args(argv)
 
+    first = 2 if args.modern else 1
     with _unlimited_int_digits():
         # A range has no upper size limit (unlike islice), and putting it
         # first stops zip from computing one number more than is needed.
-        indices = range(1, 2 * args.how_many, 2)
+        indices = range(first, first + 2 * args.how_many, 2)
         for index, value in zip(indices, _bernoulli_numbers()):
             print(f"B{index} = {value}", flush=True)
 
