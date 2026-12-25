@@ -45,6 +45,7 @@ This is an English, or Shakespearean, sonnet: three quatrains and a couplet. Its
 | 1 | *thee* (also *thou*, *thy*) | familiar forms of “you” and “your,” which could express intimacy |
 | 1 | *a summer’s day* | a day in summer; possibly also the summer season as a whole |
 | 2 | *temperate* | mild; also self-controlled |
+| 3 | *darling* | dearly loved, cherished |
 | 3 | *May* | under the calendar England then used, May ran into what is now early June |
 | 4 | *lease*, *date* | a term of tenancy, and when it expires |
 | 5 | *Sometime* | sometimes |
@@ -56,6 +57,7 @@ This is an English, or Shakespearean, sonnet: three quatrains and a couplet. Its
 | 11 | *shade* | shadow; the realm of the dead, perhaps echoing the “shadow of death” in Psalm 23 |
 | 12 | *lines* | lines of verse; possibly also lines of descent or the threads of life |
 | 12 | *to time thou grow’st* | you are grafted onto time and become inseparable from it |
+| 14 | *this* | this poem |
 
 ## Things to Notice
 
@@ -63,6 +65,7 @@ This is an English, or Shakespearean, sonnet: three quatrains and a couplet. Its
 - **Summer changes owners.** It begins as an outside standard. By line 9 it belongs to the beloved: “*thy* eternal summer.”
 - **The language of property.** “Lease,” “date,” “possession” and “ow’st” treat time and beauty as things held on terms. Summer’s lease runs out; the beloved’s hold on beauty never will.
 - **Piling up, then pushing back.** “And” opens lines 4, 6 and 7, heaping one loss on another. “But” halts the slide, and a repeated “Nor” holds it off.
+- **Death denied a boast.** Death appears as a braggart who will never get to claim this prize. His “shade” also answers the blazing and dimming sun of lines 5 and 6.
 - **Eternal, twice over.** The word describes the beloved’s summer (line 9) and then the poet’s lines (line 12). The first depends on the second.
 - **From one eye to many.** The changeable “eye of heaven” gives way to the human “eyes” of line 13. The beloved’s survival now rests with readers.
 - **A locking couplet.** “So long” and “this” are each repeated, and every word has just one syllable, so the largest claim is made in the simplest language. In the last line, “lives” turns into “life,” passing from the poem to the beloved. The final word is not “this” but “thee.”
