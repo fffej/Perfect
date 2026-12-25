@@ -61,10 +61,13 @@ static inline float initial_guess(float x, uint32_t magic)
 
 /* One Newton-Raphson step on f(y) = 1/(y*y) - x. In exact arithmetic this
  * step never yields more than 1/sqrt(x), whatever positive guess it starts
- * from, so the errors lean to one side. */
+ * from, so the errors lean to one side.
+ *
+ * x * y * y is evaluated before halving. It is close to 1 for a good guess,
+ * whereas 0.5F * x would be subnormal for the smallest supported inputs. */
 static inline float newton_step(float x, float y)
 {
-    return y * (1.5F - 0.5F * x * y * y);
+    return y * (1.5F - 0.5F * (x * y * y));
 }
 
 /* The original first guess, without any refinement. */
@@ -166,10 +169,10 @@ static void print_sample(float x)
 
 static void print_default_samples(void)
 {
-    /* Spread over many orders of magnitude, to show that the errors do not
+    /* Spread over the whole supported range, to show that the errors do not
      * grow or shrink with the size of the input. */
     static const float inputs[] = {
-        1e-20F, 0.01F, 0.5F, 1.0F, 2.0F, 100.0F, 1e20F
+        FLT_MIN, 1e-20F, 0.01F, 0.5F, 1.0F, 2.0F, 100.0F, 1e20F, FLT_MAX
     };
 
     print_sample_header();
@@ -260,8 +263,10 @@ static void print_usage(FILE *stream, const char *program)
             "Usage: %s          compare at sample inputs and summarize "
             "the errors\n"
             "       %s X...     compare at the given inputs only\n"
-            "       %s -h       show this usage (also --help)\n",
-            program, program, program);
+            "       %s -h       show this usage (also --help)\n"
+            "Each X must be a positive, normal, finite float "
+            "(%.9g to %.9g).\n",
+            program, program, program, FLT_MIN, FLT_MAX);
 }
 
 static bool is_help_option(const char *arg)
