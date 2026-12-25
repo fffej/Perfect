@@ -222,6 +222,15 @@ static bool looks_like_option(const char *text)
     return text[0] == '-' && end == text;
 }
 
+static void report_bad_input(const char *text)
+{
+    const char *problem = looks_like_option(text)
+        ? "unknown option, or option not used alone"
+        : "not a positive, normal, finite float";
+
+    fprintf(stderr, "%s: '%s'\n", problem, text);
+}
+
 struct error_stats {
     double lowest;  /* most negative signed error */
     double highest; /* most positive signed error */
@@ -330,11 +339,7 @@ static bool print_given_samples(int count, char **texts)
 
     for (int i = 0; i < count; i++) {
         if (!parse_input(texts[i], &x)) {
-            const char *problem = looks_like_option(texts[i])
-                ? "unknown option, or option not used alone"
-                : "not a positive, normal, finite float";
-
-            fprintf(stderr, "%s: '%s'\n", problem, texts[i]);
+            report_bad_input(texts[i]);
             all_valid = false;
         }
     }
@@ -344,9 +349,9 @@ static bool print_given_samples(int count, char **texts)
 
     print_sample_header();
     for (int i = 0; i < count; i++) {
-        if (parse_input(texts[i], &x)) {
-            print_sample(x);
-        }
+        /* Cannot fail: every input was checked above. */
+        (void)parse_input(texts[i], &x);
+        print_sample(x);
     }
 
     return true;
