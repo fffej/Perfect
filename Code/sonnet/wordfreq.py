@@ -351,9 +351,12 @@ def describe_error(error: Exception) -> str:
         return describe_decode_error(error)
 
     # Windows reports an attempt to open a directory as "Permission denied".
-    if isinstance(error, PermissionError) and error.filename is not None:
-        if os.path.isdir(error.filename):
-            return "Is a directory"
+    if (
+        isinstance(error, PermissionError)
+        and error.filename is not None
+        and os.path.isdir(error.filename)
+    ):
+        return "Is a directory"
 
     return getattr(error, "strerror", None) or str(error)
 
@@ -476,27 +479,8 @@ def single_word(value: str) -> str:
     raise argparse.ArgumentTypeError(message)
 
 
-def build_parser() -> argparse.ArgumentParser:
-    """Describe the command line interface."""
-    parser = argparse.ArgumentParser(
-        description=DESCRIPTION,
-        epilog=EPILOG,
-        formatter_class=argparse.RawDescriptionHelpFormatter,
-    )
-    parser.add_argument(
-        "paths",
-        nargs="*",
-        default=[],
-        metavar="path",
-        help='UTF-8 text files to count together; "-" means standard input (the default)',
-    )
-    parser.add_argument(
-        "-p",
-        "--percent",
-        action="store_true",
-        help="also show each word's share of all words read",
-    )
-
+def add_selection_options(parser: argparse.ArgumentParser) -> None:
+    """Add the options which choose the words to show."""
     selection = parser.add_argument_group("choosing which words to show")
     amount = selection.add_mutually_exclusive_group()
     amount.add_argument(
@@ -556,6 +540,29 @@ def build_parser() -> argparse.ArgumentParser:
             "(may be repeated)"
         ),
     )
+
+
+def build_parser() -> argparse.ArgumentParser:
+    """Describe the command line interface."""
+    parser = argparse.ArgumentParser(
+        description=DESCRIPTION,
+        epilog=EPILOG,
+        formatter_class=argparse.RawDescriptionHelpFormatter,
+    )
+    parser.add_argument(
+        "paths",
+        nargs="*",
+        default=[],
+        metavar="path",
+        help='UTF-8 text files to count together; "-" means standard input (the default)',
+    )
+    parser.add_argument(
+        "-p",
+        "--percent",
+        action="store_true",
+        help="also show each word's share of all words read",
+    )
+    add_selection_options(parser)
     return parser
 
 
@@ -612,9 +619,7 @@ def parse_arguments(
 
 def collect_ignored(words: Iterable[str], paths: Iterable[str]) -> set[str]:
     """Combine individually ignored words with those found in stop word files."""
-    ignored = set(words)
-    ignored.update(iter_words(read_inputs(paths)))
-    return ignored
+    return set(words).union(iter_words(read_inputs(paths)))
 
 
 def run(argv: Sequence[str] | None) -> None:
