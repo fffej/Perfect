@@ -1,13 +1,13 @@
 /*
  * Duff's device (Tom Duff, 1983), with an exhaustive test.
  *
- * duff_copy(to, from, count) copies `count` shorts from `from` to `to`, unrolled
- * UNROLL ways. A switch on count % UNROLL jumps into the middle of a do-while
- * loop. The first pass copies the remainder, or a full UNROLL when the remainder
- * is zero. Every later pass copies a full UNROLL. Source and destination must
- * not overlap, as the `restrict` qualifiers promise.
+ * duff_copy(to, from, count) copies `count` shorts, unrolled UNROLL ways. A
+ * switch on count % UNROLL jumps into the middle of a do-while loop. The first
+ * pass copies the remainder, or a full UNROLL when the remainder is zero. Every
+ * later pass copies a full UNROLL. `to` and `from` must not overlap, as the
+ * `restrict` qualifiers promise.
  *
- * The test runs every count in [0, MAX_LEN] from every source offset in
+ * The test runs every count n in [0, MAX_LEN] from every source offset in
  * [0, UNROLL) to every destination offset in [0, UNROLL): TOTAL_CASES cases.
  * Each case checks two things:
  *
@@ -46,11 +46,11 @@ enum {
 
     /* Sentinel shorts kept before dst[0] and after the copy area. */
     GUARD       = 8,
-    MAX_HEAD    = GUARD + UNROLL - 1,       /* largest index of dst[0] within buf */
-    SRC_LIMIT   = UNROLL - 1 + MAX_LEN,     /* source indices are below this */
+    MAX_HEAD    = GUARD + UNROLL - 1,       /* largest index of dst[0] in buf */
+    SRC_LIMIT   = UNROLL - 1 + MAX_LEN,     /* every source index is below this */
 
-    /* The furthest slot written is dst[MAX_LEN] at MAX_HEAD + MAX_LEN, so the
-     * trailing guard starts one slot after that. */
+    /* The out-of-bounds mutants can write at dst[MAX_LEN], which is index
+     * MAX_HEAD + MAX_LEN. The trailing guard starts just after that slot. */
     BUF_LEN     = MAX_HEAD + MAX_LEN + 1 + GUARD,
 
     MAX_REPORTS = 20,                       /* mismatches printed per suite */
@@ -76,13 +76,13 @@ static_assert(UNROLL == 8, "duff_copy's case labels are written for UNROLL == 8"
 static_assert(MAX_LEN >= 2 * UNROLL, "MAX_LEN must cover several passes");
 
 /* The out-of-bounds mutants write one short before and one short after the
- * copy, so the buffer needs room on both sides of dst. */
+ * copy, so the buffer needs guard room on both sides of dst. */
 static_assert(GUARD >= 1, "GUARD must hold the out-of-bounds writes of the mutants");
 
 /* Source values must be distinct, so the step must be positive. */
 static_assert(SRC_STEP > 0, "source values must be distinct");
 
-/* The step is positive, so the smallest source value is SRC_OFFSET and the
+/* With a positive step, the smallest source value is SRC_OFFSET and the
  * largest is SRC_TOP. Both must fit in a short. */
 static_assert(SRC_OFFSET >= SHRT_MIN && SRC_TOP <= SHRT_MAX,
               "source values must fit in a short");
@@ -173,6 +173,12 @@ static short source_value(size_t i)
 static size_t head_of(const copy_case *c)
 {
     return GUARD + c->doff;
+}
+
+/* Number of source shorts a case reads, including the ones before soff. */
+static size_t src_extent_of(const copy_case *c)
+{
+    return c->soff + c->n;
 }
 
 /* Copies count shorts from `from` to `to`.
@@ -327,13 +333,13 @@ static bool source_intact(const short *src, size_t alloc, size_t len, char *why)
         if (i < len) {
             const short expected = source_value(i);
             if (src[i] != expected) {
-                snprintf(why, WHY_LEN, "source[%zu] modified: %d, expected %d",
-                         i, (int)src[i], (int)expected);
+                snprintf(why, WHY_LEN, "source[%zu] modified: %hd, expected %hd",
+                         i, src[i], expected);
                 return false;
             }
         } else if (src[i] != SENTINEL) {
-            snprintf(why, WHY_LEN, "spare source slot modified: %d, expected sentinel %d",
-                     (int)src[i], SENTINEL);
+            snprintf(why, WHY_LEN, "spare source slot modified: %hd, expected sentinel %d",
+                     src[i], SENTINEL);
             return false;
         }
     }
@@ -353,14 +359,14 @@ static bool destination_ok(const short *buf, const copy_case *c, char *why)
             const size_t k = i - head;
             const short expected = source_value(c->soff + k);
             if (buf[i] != expected) {
-                snprintf(why, WHY_LEN, "dst[%zu] = %d, expected %d",
-                         k, (int)buf[i], (int)expected);
+                snprintf(why, WHY_LEN, "dst[%zu] = %hd, expected %hd",
+                         k, buf[i], expected);
                 return false;
             }
         } else if (buf[i] != SENTINEL) {
-            snprintf(why, WHY_LEN, "%s: buf[%zu] = %d, expected sentinel %d",
+            snprintf(why, WHY_LEN, "%s: buf[%zu] = %hd, expected sentinel %d",
                      i < head ? "wrote before dst" : "wrote past dst",
-                     i, (int)buf[i], SENTINEL);
+                     i, buf[i], SENTINEL);
             return false;
         }
     }
@@ -375,8 +381,8 @@ static bool destination_ok(const short *buf, const copy_case *c, char *why)
  * sized for AddressSanitizer to catch an overread. */
 static bool run_case(const copy_case *c, copy_fn copy, char *why)
 {
-    /* Exact extent of the copy's input. */
-    const size_t src_len = c->soff + c->n;
+    /* Number of shorts the source block holds. */
+    const size_t src_len = src_extent_of(c);
 
     /* malloc(0) may return NULL, which would look like an allocation failure,
      * so an empty source block gets one short. */
