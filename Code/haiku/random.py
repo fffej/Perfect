@@ -51,7 +51,7 @@ def _require_int(value: object, field: str) -> int:
     return value
 
 
-def _require_str(value: object, field: str) -> str:
+def _require_non_empty_str(value: object, field: str) -> str:
     """Return `value` if it is a non-empty str, otherwise raise an error."""
     if not isinstance(value, str):
         raise TypeError(f"{field} must be a str, got {type(value).__name__}")
@@ -77,8 +77,8 @@ class Moon:
     size: int
 
     def __post_init__(self) -> None:
-        _require_str(self.name, "name")
-        _require_str(self.mood, "mood")
+        _require_non_empty_str(self.name, "name")
+        _require_non_empty_str(self.mood, "mood")
         if self.mood not in _MOOD_SET:
             raise ValueError(f"mood must be one of {MOODS}, got {self.mood!r}")
         _require_int(self.size, "size")
@@ -100,13 +100,19 @@ class Moon:
         return f"{title}\n{indent}{bar}"
 
 
+def _make_name(rng: random.Random) -> str:
+    """Return a random moon name built from the STARTS and ENDS syllables."""
+    return rng.choice(STARTS) + rng.choice(ENDS)
+
+
 def make_moon(rng: random.Random | None = None) -> Moon:
     """Return a randomly generated Moon."""
     rng = _resolve_rng(rng)
-    name = rng.choice(STARTS) + rng.choice(ENDS)
-    mood = rng.choice(MOODS)
-    size = rng.randint(MIN_SIZE, MAX_SIZE)
-    return Moon(name, mood, size)
+    return Moon(
+        name=_make_name(rng),
+        mood=rng.choice(MOODS),
+        size=rng.randint(MIN_SIZE, MAX_SIZE),
+    )
 
 
 def make_moons(count: int, rng: random.Random | None = None) -> list[Moon]:
