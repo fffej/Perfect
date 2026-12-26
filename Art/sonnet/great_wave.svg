@@ -451,10 +451,8 @@
       <rect x="100" y="160" width="310" height="120" filter="url(#mottle)" clip-path="url(#far-clip)" opacity="0.4"/>
       <!-- Shadow thrown across the sea by the overhanging wave -->
       <ellipse cx="212" cy="236" rx="112" ry="20" fill="url(#hollow)" clip-path="url(#far-clip)" opacity="0.6"/>
-      <g fill="none" stroke="#173a63" stroke-width="3" stroke-linecap="round">
-        <path d="M318,226 C346,214 362,192 396,188"/>
-        <path d="M338,234 C360,224 375,206 400,203"/>
-      </g>
+      <!-- Tapered troughs, swelling in the middle and dying away at the tips -->
+      <path d="M314,227 C345,215 362,190 398,187 C366,197 350,221 314,227 Z M336,236 C358,227 374,206 401,202 C379,212 364,232 336,236 Z" fill="#173a63"/>
       <g fill="none" stroke="#8fb4cf" stroke-width="0.9" stroke-linecap="round">
         <path d="M313,222 C340,210 357,188 392,181"/>
         <path d="M326,232 C350,220 368,199 400,196"/>
@@ -502,19 +500,20 @@
         <rect width="400" height="280" filter="url(#mottle)" clip-path="url(#wave-clip)" opacity="0.6"/>
         <!-- Water stripes following the curl, held inside the body of the wave -->
         <g fill="none" stroke-linecap="round" clip-path="url(#wave-clip)">
-          <g stroke="#0d2947" stroke-width="7">
-            <path d="M2,190 C15,120 60,62 135,48"/>
-            <path d="M12,244 C22,165 52,104 115,72"/>
-            <path d="M54,252 C52,190 68,140 103,108"/>
-            <path d="M104,246 C90,212 89,170 107,138"/>
-            <path d="M128,222 C178,262 270,256 400,236"/>
+          <!-- Broad dark ribbons, tapered like strokes cut with a knife -->
+          <g fill="#0b2442" stroke="none">
+            <path d="M2,194 C12,116 58,59 138,47 C68,72 22,129 2,194 Z"/>
+            <path d="M12,250 C19,163 50,99 119,70 C62,112 30,171 12,250 Z"/>
+            <path d="M54,256 C48,190 65,137 105,106 C76,147 61,193 54,256 Z"/>
+            <path d="M105,249 C85,213 84,167 109,135 C98,172 96,212 105,249 Z"/>
+            <path d="M126,220 C178,269 274,261 402,236 C276,251 184,251 126,220 Z"/>
           </g>
           <ellipse cx="160" cy="54" rx="84" ry="40" fill="url(#glass)" stroke="none"/>
-          <g stroke="#4f87b0" stroke-width="3">
-            <path d="M6,218 C14,142 56,86 122,62"/>
-            <path d="M38,250 C38,184 60,128 106,96"/>
-            <path d="M90,248 C78,204 82,162 104,128"/>
-            <path d="M134,212 C180,248 265,246 400,227"/>
+          <g fill="#4f87b0" stroke="none">
+            <path d="M6,222 C12,141 54,84 125,61 C61,91 19,146 6,222 Z"/>
+            <path d="M38,253 C35,183 58,126 108,94 C64,132 43,187 38,253 Z"/>
+            <path d="M91,250 C75,204 79,160 105,126 C86,164 83,204 91,250 Z"/>
+            <path d="M132,210 C180,252 268,250 402,227 C266,243 182,244 132,210 Z"/>
           </g>
           <g stroke="#8fb4cf" stroke-width="1.8">
             <path d="M4,166 C22,104 70,52 140,40"/>
@@ -525,6 +524,8 @@
             <path d="M165,238 C145,225 130,208 123,190"/>
             <path d="M150,207 C200,240 280,232 334,224"/>
           </g>
+          <!-- Beads of foam riding the ridges of the back -->
+          <path d="M5,196 C16,122 60,66 134,51 M16,246 C26,168 55,108 114,76 M57,252 C55,192 70,143 101,112" stroke="#f7f1df" stroke-width="1.2" stroke-dasharray="0.1 4.2" opacity="0.75"/>
           <!-- Comb-like hatching, cut across the grain of the rising water -->
           <g stroke="#6f9fc2" stroke-width="4.5" stroke-linecap="butt" stroke-dasharray="0.45 3.8" opacity="0.5">
             <path d="M20,232 C24,160 56,100 112,74"/>
@@ -721,15 +722,15 @@
       </g>
     </g>
     <!-- Spray, drifting down toward Fuji like snow -->
-    <g fill="#fbf7ea" stroke="#6f86a0" stroke-width="0.4" stroke-opacity="0.7">
+    <g fill="#fbf7ea" stroke="#6f86a0" stroke-width="0.3" stroke-opacity="0.6">
       <g class="drift">
-        <circle cx="243" cy="60" r="2.3"/><circle cx="252" cy="80" r="1.8"/><circle cx="240" cy="112" r="2.6"/>
-        <circle cx="226" cy="121" r="1.6"/><circle cx="250" cy="100" r="1.3"/><circle cx="228" cy="35" r="1.8"/>
-        <circle cx="239" cy="47" r="1.2"/><circle cx="213" cy="132" r="1.2"/><circle cx="260" cy="122" r="1.5"/>
-        <circle cx="198" cy="103" r="1.7"/><circle cx="210" cy="24" r="1.1"/><circle cx="265" cy="91" r="1"/>
-        <circle cx="184" cy="98" r="1.1"/><circle cx="209" cy="112" r="0.9"/><circle cx="231" cy="139" r="1"/>
-        <circle cx="248" cy="134" r="0.8"/><circle cx="270" cy="138" r="1.1"/><circle cx="191" cy="122" r="0.9"/>
-        <circle cx="222" cy="150" r="0.8"/><circle cx="237" cy="158" r="0.7"/>
+        <circle cx="243" cy="60" r="2.1"/><circle cx="252" cy="80" r="1.6"/><circle cx="240" cy="112" r="2.2"/>
+        <circle cx="226" cy="121" r="1.4"/><circle cx="250" cy="100" r="1.1"/><circle cx="228" cy="35" r="1.6"/>
+        <circle cx="239" cy="47" r="1"/><circle cx="213" cy="132" r="1"/><circle cx="260" cy="122" r="1.2"/>
+        <circle cx="198" cy="103" r="1.4"/><circle cx="210" cy="24" r="0.9"/><circle cx="265" cy="91" r="0.8"/>
+        <circle cx="184" cy="98" r="0.9"/><circle cx="209" cy="112" r="0.7"/><circle cx="231" cy="139" r="0.8"/>
+        <circle cx="248" cy="134" r="0.6"/><circle cx="270" cy="138" r="0.8"/><circle cx="191" cy="122" r="0.7"/>
+        <circle cx="222" cy="150" r="0.6"/><circle cx="237" cy="158" r="0.5"/>
       </g>
       <g class="drift drift-late">
         <circle cx="258" cy="149" r="0.6"/><circle cx="206" cy="146" r="0.7"/><circle cx="276" cy="156" r="0.7"/>
@@ -837,13 +838,8 @@
       <g filter="url(#carve)">
         <use href="#fore-shape" fill="url(#fore)" stroke="#081c33" stroke-width="1.2"/>
         <rect x="-4" y="198" width="408" height="88" filter="url(#mottle)" clip-path="url(#fore-clip)" opacity="0.45"/>
-        <g fill="none" stroke="#2d638f" stroke-width="3" stroke-linecap="round">
-          <path d="M30,262 C58,250 78,232 90,218"/>
-          <path d="M65,268 C82,252 92,238 96,224"/>
-          <path d="M125,265 C112,248 104,236 99,222"/>
-          <path d="M188,272 C215,262 235,262 258,270"/>
-          <path d="M312,275 C342,272 368,260 398,252"/>
-        </g>
+        <!-- Tapered ribbons matching those of the great wave -->
+        <path d="M30,263 C56,250 76,232 91,216 C81,237 60,256 30,263 Z M64,269 C80,252 90,238 96,222 C97,241 86,258 64,269 Z M126,267 C110,249 102,236 98,220 C107,234 117,248 126,267 Z M186,273 C212,260 238,261 260,271 C236,266 212,266 186,273 Z M310,276 C340,271 366,259 400,251 C370,265 346,276 310,276 Z" fill="#2d638f"/>
         <!-- The same comb hatching on the small peak, tying the two waves together -->
         <path d="M14,268 C46,256 72,236 90,214 M150,268 C130,254 112,236 101,216" fill="none" stroke="#6f9fc2" stroke-width="4" stroke-dasharray="0.45 3.6" opacity="0.45" clip-path="url(#fore-clip)"/>
         <g fill="none" stroke="#8fb4cf" stroke-width="0.6" stroke-linecap="round" opacity="0.7">
