@@ -381,7 +381,7 @@ static void measure_errors(float first, uint32_t count,
 
 static void print_summary_header(void)
 {
-    printf("%-*s %9s %4s %14s %9s %9s %9s %9s\n",
+    printf("%-*s %9s %4s %14s %8s %8s %8s %8s\n",
            NAME_WIDTH, "variant", "worst", "bits", "worst at x", "mean",
            "RMS", "lowest", "highest");
 }
@@ -392,7 +392,8 @@ static void print_summary_row(const char *name,
 {
     char worst_text[FLOAT_TEXT_SIZE];
 
-    printf("%-*s %9.4g %4.1f %14s %9.3g %9.3g %+9.3g %+9.3g\n",
+    /* Two digits in the last four columns keep rows within 80 columns. */
+    printf("%-*s %9.4g %4.1f %14s %8.2g %8.2g %+8.2g %+8.2g\n",
            NAME_WIDTH, name, 100.0 * stats->worst, -log2(stats->worst),
            format_float(stats->worst_x, worst_text),
            100.0 * stats->total / count,
