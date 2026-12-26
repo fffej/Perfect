@@ -728,27 +728,20 @@ def select_words(args: argparse.Namespace) -> tuple[list[tuple[str, int]], int]:
     return results, sum(counts.values())
 
 
-def count_and_write(
-    parser: argparse.ArgumentParser, args: argparse.Namespace
-) -> None:
-    """Count the words and write the results to standard output."""
-    results, total = select_words(args)
-    with handle_output_errors(parser):
-        write_counts(
-            results,
-            sys.stdout,
-            total=total if args.percent else None,
-            as_json=args.json,
-        )
-
-
 def run(argv: Sequence[str] | None) -> None:
     """Parse the arguments, count the words and print the results."""
     parser = build_parser()
     args = parse_arguments(parser, argv)
 
     try:
-        count_and_write(parser, args)
+        results, total = select_words(args)
+        with handle_output_errors(parser):
+            write_counts(
+                results,
+                sys.stdout,
+                total=total if args.percent else None,
+                as_json=args.json,
+            )
     except ReadError as error:
         fail(parser, str(error))
     except MemoryError:
