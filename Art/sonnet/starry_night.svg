@@ -156,8 +156,8 @@
       <stop offset="1" stop-color="#5b3f9e" stop-opacity="0"/>
     </radialGradient>
     <radialGradient id="swirl-light">
-      <stop offset="0" stop-color="#8fd0e0" stop-opacity="0.5"/>
-      <stop offset="0.55" stop-color="#4f92cc" stop-opacity="0.28"/>
+      <stop offset="0" stop-color="#8fd0e0" stop-opacity="0.58"/>
+      <stop offset="0.55" stop-color="#4f92cc" stop-opacity="0.3"/>
       <stop offset="1" stop-color="#4f92cc" stop-opacity="0"/>
     </radialGradient>
     <linearGradient id="distant-hill" x1="0" y1="110" x2="0" y2="210" gradientUnits="userSpaceOnUse">
@@ -325,7 +325,7 @@
     </filter>
     <radialGradient id="vignette" cx="0.5" cy="0.45" r="0.72">
       <stop offset="0.65" stop-color="#030618" stop-opacity="0"/>
-      <stop offset="1" stop-color="#030618" stop-opacity="0.5"/>
+      <stop offset="1" stop-color="#030618" stop-opacity="0.48"/>
     </radialGradient>
     <clipPath id="frame">
       <rect width="400" height="300"/>
@@ -403,7 +403,7 @@
     <ellipse cx="260" cy="95" rx="120" ry="60" fill="url(#violet)" opacity="0.6"/>
 
     <!-- A turquoise radiance that makes the great swirl the heart of the sky -->
-    <ellipse class="pulse" cx="194" cy="124" rx="125" ry="82" fill="url(#swirl-light)"/>
+    <ellipse class="pulse" cx="194" cy="124" rx="132" ry="86" fill="url(#swirl-light)"/>
 
     <!-- The Milky Way, a faint river of light behind the wind -->
     <g transform="rotate(-23 140 55)">
@@ -417,7 +417,7 @@
 
     <g filter="url(#brush)">
       <!-- Short dabs that keep the open sky from looking flat -->
-      <g fill="none" stroke-linecap="round" stroke-width="1.7" stroke-dasharray="3 6" opacity="0.6">
+      <g fill="none" stroke-linecap="round" stroke-width="1.7" stroke-dasharray="3 6" opacity="0.52">
         <g stroke="#3a62ad">
           <use href="#upper" x="2" y="3"/>
           <use href="#upper" x="-4" y="35"/>
@@ -487,7 +487,7 @@
       </g>
 
       <!-- Little eddies breaking off the currents -->
-      <g opacity="0.75">
+      <g opacity="0.62">
         <use href="#curl" transform="translate(66 108) scale(0.85)"/>
         <use href="#curl" transform="translate(170 50) scale(-0.55 0.55)"/>
         <use href="#curl" transform="translate(326 98) scale(0.75)"/>
@@ -497,10 +497,16 @@
       <!-- The great swirl -->
       <g fill="none" stroke-linecap="round">
         <!-- A luminous wake that lifts the curls off the sky -->
-        <g stroke="#6fc4d8" stroke-width="32" opacity="0.14">
+        <g stroke="#6fc4d8" stroke-width="34" opacity="0.17">
           <use href="#swirl"/>
           <use href="#eddy"/>
           <use href="#tail"/>
+        </g>
+        <!-- Outlying strokes that carry the motion out into the open sky -->
+        <g class="f21" stroke="#8fbbd8" stroke-width="1.6" stroke-dasharray="8 13" opacity="0.55">
+          <use href="#swirl" y="-14"/>
+          <use href="#eddy" y="14"/>
+          <use href="#tail" y="-15"/>
         </g>
         <!-- Shadow beneath the thick paint -->
         <g stroke="#081146" stroke-width="23" opacity="0.55">
@@ -576,7 +582,7 @@
       </g>
 
       <!-- Light welling up at the hearts of the two curls -->
-      <g opacity="0.65">
+      <g opacity="0.75">
         <circle class="pulse" cx="191" cy="128" r="23" fill="url(#pale-glow)"/>
         <circle class="pulse" style="--delay:-2.4s" cx="266" cy="133" r="19" fill="url(#glow)"/>
       </g>
@@ -1047,7 +1053,8 @@
       <!-- A lit clock, a few minutes short of midnight -->
       <circle class="flicker" cx="238" cy="208" r="7" fill="url(#lamp)"/>
       <circle cx="238" cy="208" r="3.4" fill="#ffe9a0" stroke="#e8861e" stroke-width="0.8"/>
-      <path d="M238,208 L236.7,205.7 M238,208 L237.9,206.1" fill="none" stroke="#3a2412" stroke-width="0.6" stroke-linecap="round"/>
+      <path d="M238,208 L237.8,206.3" fill="none" stroke="#3a2412" stroke-width="0.8" stroke-linecap="round"/>
+      <path d="M238,208 L236.6,205.6" fill="none" stroke="#3a2412" stroke-width="0.5" stroke-linecap="round"/>
       <path d="M237,169 L232,219 M165,259 L185,242 M259,263 L285,247 M317,257 L336,239 M137,268 L150,256 M355,269 L373,256" fill="none" stroke="#8fb3dc" stroke-width="1.3" stroke-linecap="round"/>
       <!-- Warm moonlight on the slopes that face the moon -->
       <path d="M239,169 L245,219 M150,256 L162,267 M214,254 L226,266 M185,242 L204,258 M240,243 L258,256 M285,247 L310,262 M336,239 L354,256 M373,256 L390,268" fill="none" stroke="#d9dfb0" stroke-width="0.9" stroke-linecap="round" opacity="0.7"/>
@@ -1217,7 +1224,7 @@
       <path class="pulse" d="M350,50 L63,112 L70,137 Z M350,50 L193,268 L229,285 Z"/>
       <path class="pulse" style="--delay:-2.2s" d="M350,50 L106,174 L125,204 Z M350,50 L291,312 L322,315 Z"/>
     </g>
-    <rect width="400" height="300" filter="url(#impasto)" opacity="0.29" style="mix-blend-mode:multiply"/>
+    <rect width="400" height="300" filter="url(#impasto)" opacity="0.26" style="mix-blend-mode:multiply"/>
     <rect width="400" height="300" filter="url(#gloss)" opacity="0.18" style="mix-blend-mode:screen"/>
     <rect width="400" height="300" fill="url(#grade)" opacity="0.32" style="mix-blend-mode:soft-light"/>
     <rect width="400" height="300" fill="url(#vignette)"/>
@@ -1239,6 +1246,8 @@
         <circle class="pulse" style="--delay:-2s" cx="64" cy="66" r="9"/>
         <circle class="pulse" style="--delay:-5s" cx="387" cy="98" r="10"/>
         <circle class="pulse" cx="128" cy="147" r="24"/>
+        <!-- The heart of the great swirl glows along with the stars -->
+        <g opacity="0.55"><circle class="pulse" cx="191" cy="128" r="30"/></g>
       </g>
       <g opacity="0.5">
         <g class="flicker" fill="url(#bloom-warm)">
