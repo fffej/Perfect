@@ -309,7 +309,9 @@
     <g id="rower">
       <path d="M-7,1 C-7,-6 -1,-8 3,-5 C6,-3 7,0 7,1 Z" fill="#1d466f" stroke="#102c48" stroke-width="0.6"/>
       <path d="M-3,-5 L2,1 M1,-6 L5,0" stroke="#8fb4cf" stroke-width="0.6" fill="none"/>
-      <circle cx="-4" cy="-6" r="3" fill="#e8c9a0" stroke="#173a63" stroke-width="0.8"/>
+      <!-- Sunrise catching the curve of the back -->
+      <path d="M-1,-6.3 Q4,-6 6,-1" stroke="#e9a983" stroke-width="0.6" fill="none" stroke-linecap="round"/>
+      <circle cx="-4" cy="-6" r="3.2" fill="#e8c9a0" stroke="#173a63" stroke-width="0.8"/>
       <path d="M-6.8,-7 Q-4,-10 -1.3,-7.4" stroke="#173a63" stroke-width="1.1" fill="none"/>
       <!-- Twisted towel tied round the head -->
       <path d="M-6.8,-6.6 Q-4,-8.4 -1.2,-6.8 M-1.2,-6.8 l1.8,-1" stroke="#f7f1df" stroke-width="0.8" fill="none" stroke-linecap="round"/>
@@ -437,23 +439,26 @@
       </g>
       <!-- Low coastal hills, one range behind the other -->
       <path d="M140,227 L140,216 C154,213 164,219 176,217 C188,214 198,223 214,227 Z M278,227 C294,224 304,214 318,216 C330,218 340,207 354,210 C370,214 382,204 404,209 L404,227 Z" fill="url(#ridge)" opacity="0.6"/>
-      <!-- A thin halo of morning air that sets the peak apart from the sky -->
-      <path d="M178,227 C213,216 236,199 251,176 Q253,173.5 256,175 Q259,173 261,176 C276,199 303,217 344,227" fill="none" stroke="#f9e2bd" stroke-width="3" stroke-linejoin="round" opacity="0.4"/>
-      <path d="M178,227 C213,216 236,199 251,176 Q253,173.5 256,175 Q259,173 261,176 C276,199 303,217 344,227 Z" fill="url(#fuji)" stroke="#10243d" stroke-width="0.6"/>
-      <!-- The flank turned away from the sunrise -->
-      <path d="M258,175 L261,176 C276,199 303,217 344,227 L292,227 C280,208 268,191 258,175 Z" fill="#06172e" opacity="0.3"/>
-      <path d="M240,191 L251,176 Q253,173.5 256,175 Q259,173 261,176 L273,192 L267,189 L265,197 L260,188 L256,198 L252,189 L247,195 L246,188 Z" fill="#fbf7ea"/>
-      <path d="M259,177 L273,192 L267,189 L265,197 L262,187 Z" fill="#cfd8da"/>
-      <!-- Rosy first light on the sunward face of the snow -->
-      <path class="dawn" d="M240,191 L251,176 Q253,173.5 256,175 L252,189 L247,195 L246,188 Z" fill="#e9a983" opacity="0.55"/>
-      <!-- Gullies cut into the snow below the summit -->
-      <path d="M253.5,176 L250,184 M256,176 L256.5,186 M258.5,177 L263,184" fill="none" stroke="#8ea6b8" stroke-width="0.5" stroke-linecap="round"/>
-      <path d="M247,195 L242,204 M256,198 L255,209 M265,197 L271,206 M240,191 L233,199 M273,192 L280,200" stroke="#e8e4d6" stroke-width="0.7" stroke-linecap="round" opacity="0.7"/>
-      <path d="M250,200 C240,209 228,216 214,221 M262,201 C274,212 290,219 310,223" fill="none" stroke="#10243d" stroke-width="0.6" stroke-linecap="round" opacity="0.45"/>
-      <!-- Pale light along the windward slope -->
-      <path d="M190,223 C216,213 233,200 242,189" fill="none" stroke="#e9c3a8" stroke-width="0.7" stroke-linecap="round" opacity="0.75"/>
-      <!-- Forest stippled along the lower slopes -->
-      <path d="M207,222 h0.1 M214,221 h0.1 M219,223 h0.1 M224,219 h0.1 M229,222 h0.1 M235,218 h0.1 M241,221 h0.1 M247,219 h0.1 M254,222 h0.1 M261,220 h0.1 M268,222 h0.1 M275,219 h0.1 M282,222 h0.1 M291,221 h0.1 M299,223 h0.1 M309,224 h0.1" fill="none" stroke="#132b3f" stroke-width="1.6" stroke-linecap="round" opacity="0.55"/>
+      <!-- The mountain, enlarged a little about its base so it holds its own against the wave -->
+      <g transform="translate(256,227) scale(1.1) translate(-256,-227)">
+        <!-- A thin halo of morning air that sets the peak apart from the sky -->
+        <path d="M178,227 C213,216 236,199 251,176 Q253,173.5 256,175 Q259,173 261,176 C276,199 303,217 344,227" fill="none" stroke="#f9e2bd" stroke-width="3" stroke-linejoin="round" opacity="0.4"/>
+        <path d="M178,227 C213,216 236,199 251,176 Q253,173.5 256,175 Q259,173 261,176 C276,199 303,217 344,227 Z" fill="url(#fuji)" stroke="#10243d" stroke-width="0.6"/>
+        <!-- The flank turned away from the sunrise -->
+        <path d="M258,175 L261,176 C276,199 303,217 344,227 L292,227 C280,208 268,191 258,175 Z" fill="#06172e" opacity="0.3"/>
+        <path d="M240,191 L251,176 Q253,173.5 256,175 Q259,173 261,176 L273,192 L267,189 L265,197 L260,188 L256,198 L252,189 L247,195 L246,188 Z" fill="#fbf7ea"/>
+        <path d="M259,177 L273,192 L267,189 L265,197 L262,187 Z" fill="#cfd8da"/>
+        <!-- Rosy first light on the sunward face of the snow -->
+        <path class="dawn" d="M240,191 L251,176 Q253,173.5 256,175 L252,189 L247,195 L246,188 Z" fill="#e9a983" opacity="0.55"/>
+        <!-- Gullies cut into the snow below the summit -->
+        <path d="M253.5,176 L250,184 M256,176 L256.5,186 M258.5,177 L263,184" fill="none" stroke="#8ea6b8" stroke-width="0.5" stroke-linecap="round"/>
+        <path d="M247,195 L242,204 M256,198 L255,209 M265,197 L271,206 M240,191 L233,199 M273,192 L280,200" stroke="#e8e4d6" stroke-width="0.7" stroke-linecap="round" opacity="0.7"/>
+        <path d="M250,200 C240,209 228,216 214,221 M262,201 C274,212 290,219 310,223" fill="none" stroke="#10243d" stroke-width="0.6" stroke-linecap="round" opacity="0.45"/>
+        <!-- Pale light along the windward slope -->
+        <path d="M190,223 C216,213 233,200 242,189" fill="none" stroke="#e9c3a8" stroke-width="0.7" stroke-linecap="round" opacity="0.75"/>
+        <!-- Forest stippled along the lower slopes -->
+        <path d="M207,222 h0.1 M214,221 h0.1 M219,223 h0.1 M224,219 h0.1 M229,222 h0.1 M235,218 h0.1 M241,221 h0.1 M247,219 h0.1 M254,222 h0.1 M261,220 h0.1 M268,222 h0.1 M275,219 h0.1 M282,222 h0.1 M291,221 h0.1 M299,223 h0.1 M309,224 h0.1" fill="none" stroke="#132b3f" stroke-width="1.6" stroke-linecap="round" opacity="0.55"/>
+      </g>
       <!-- Open water beneath the mountain -->
       <path d="M140,227 C200,225.5 300,228 404,225 L404,262 L140,262 Z" fill="url(#offing)"/>
       <!-- A headland with shore pines and the roofs of a fishing village -->
@@ -734,6 +739,9 @@
           </g>
         </g>
         <g filter="url(#carve)">
+          <!-- A rim of blue water behind the claws, so the white foam reads against the pale sky -->
+          <path d="M138,20.5 C196,9 246,46 231,97 C228,58 196,28 138,20.5 Z" fill="url(#deep)" stroke="#0b223b" stroke-width="0.8" stroke-linejoin="round"/>
+          <path d="M160,20 C202,24 232,50 234,80" fill="none" stroke="#8fb4cf" stroke-width="0.9" stroke-linecap="round"/>
           <!-- Fingers hanging from the lip into the hollow -->
           <use href="#claw-long" transform="translate(211,79) rotate(98) scale(0.45)"/>
           <use href="#claw" transform="translate(189,68) rotate(92) scale(0.4)"/>
@@ -816,10 +824,10 @@
         <circle cx="239" cy="47" r="1"/><circle cx="213" cy="132" r="1"/><circle cx="260" cy="118" r="1"/>
         <circle cx="198" cy="103" r="1.4"/><circle cx="210" cy="24" r="0.9"/><circle cx="265" cy="91" r="0.8"/>
         <circle cx="184" cy="98" r="0.9"/><circle cx="209" cy="112" r="0.7"/><circle cx="231" cy="139" r="0.8"/>
-        <circle cx="191" cy="122" r="0.7"/><circle cx="222" cy="150" r="0.6"/>
+        <circle cx="191" cy="122" r="0.7"/>
       </g>
       <g class="drift drift-late" opacity="0.8">
-        <circle cx="206" cy="146" r="0.7"/><circle cx="229" cy="169" r="0.6"/><circle cx="171" cy="90" r="0.8"/>
+        <circle cx="206" cy="146" r="0.7"/><circle cx="171" cy="90" r="0.8"/>
         <circle cx="160" cy="101" r="0.6"/><circle cx="215" cy="91" r="1.4"/><circle cx="255" cy="68" r="0.8"/>
         <circle cx="234" cy="97" r="0.9"/><circle cx="218" cy="30" r="0.7"/><circle cx="233" cy="72" r="1"/>
         <circle cx="246" cy="91" r="0.6"/>
@@ -875,6 +883,8 @@
     <!-- Near boat with crouching rowers -->
     <g class="bob bob-near">
       <path d="M230,244 C258,268 330,272 384,232 C352,282 258,284 230,244 Z" fill="#0a203b" opacity="0.5"/>
+      <!-- The wake dragged out astern -->
+      <path d="M382,234 q9,-2 18,-9 M378,242 q12,0 24,-7 M366,252 q14,1 28,-5" fill="none" stroke="#c9dbe2" stroke-width="0.9" stroke-linecap="round" stroke-dasharray="7 3 2 3" opacity="0.8"/>
       <path d="M220,224 C248,250 318,258 392,214 L384,232 C330,272 258,268 230,244 Z" fill="url(#wood-near)" stroke="#4a321c" stroke-width="1.4" stroke-linejoin="round"/>
       <!-- Shaded inside of the hull -->
       <path d="M222,226 C250,251 318,259 390,216 L389,219 C320,261 253,254 224,230 Z" fill="#4a321c" opacity="0.55"/>
