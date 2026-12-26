@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 400 300" role="img" aria-labelledby="title desc">
   <title id="title">The Starry Night, after Van Gogh</title>
-  <desc id="desc">A swirling night sky with slowly turning whirlpools and small eddies of paint, radiant stars, a haloed crescent moon casting soft beams while a skein of wild geese crosses it, the Milky Way and shooting stars, above moonlit snowy peaks and layered blue mountains dotted with far-off farm lights. A waterfall splashes into a river that mirrors the moon and lanterns and runs under a stone bridge to a lamplit village with a church steeple and a cobbled street, where warm light spills from the doorways, while paper lanterns rise, a windmill turns, wind ripples the meadows, carries leaves from the trees and sheep sleep on the hills. A fox, a heron, a rowboat, a rooftop cat, two villagers with a lantern and a painter at his easel share the night, and an owl blinks from a tall moonlit cypress that flickers like a dark green flame.</desc>
+  <desc id="desc">A swirling night sky with slowly turning whirlpools and small eddies of paint, radiant stars, a haloed crescent moon casting soft beams while a skein of wild geese crosses it, the Milky Way and shooting stars, above moonlit snowy peaks and layered blue mountains dotted with far-off farm lights. A waterfall splashes into a river that mirrors the moon and lanterns and runs under a stone bridge to a lamplit village with a church steeple and a cobbled street, where warm light spills from the doorways, while paper lanterns rise, a windmill turns, wind ripples the meadows, carries leaves from the trees and sheep sleep on the hills. A fox, a heron, a rowboat, a rooftop cat, two villagers with a lantern and a painter at his easel with his dog beside him share the night, and an owl blinks from a tall moonlit cypress that flickers like a dark green flame.</desc>
   <style>
     @media (prefers-reduced-motion: no-preference) {
       .f10 { animation: f10 2.4s linear infinite; }
@@ -28,6 +28,7 @@
       .sway-small { animation: sway 5.4s ease-in-out -2s infinite alternate; transform-origin: 30px 310px; }
       .breeze { animation: breeze 4.2s ease-in-out var(--delay, 0s) infinite alternate; transform-box: fill-box; transform-origin: 50% 100%; }
       .tail { animation: tail 3.6s ease-in-out infinite alternate; transform-origin: 196px 251px; }
+      .wag { animation: tail 0.7s ease-in-out infinite alternate; transform-origin: -4px -1px; }
       .dab { animation: dab 3.2s ease-in-out infinite alternate; transform-origin: -2px -16px; }
       .bob { animation: bob 3.4s ease-in-out infinite alternate; }
       .peer { animation: peer 12s ease-in-out infinite; transform-origin: -2px -8px; }
@@ -415,6 +416,10 @@
     <g transform="rotate(-23 140 55)">
       <ellipse cx="140" cy="55" rx="190" ry="27" fill="url(#mist)" opacity="0.8"/>
       <ellipse cx="125" cy="51" rx="115" ry="11" fill="url(#mist)"/>
+      <!-- Coloured clouds of starlight, split by a dark lane of dust -->
+      <ellipse cx="76" cy="56" rx="48" ry="13" fill="url(#violet)"/>
+      <ellipse cx="172" cy="52" rx="52" ry="11" fill="url(#swirl-light)" opacity="0.45"/>
+      <path d="M20,58 C55,49 80,62 115,54 S178,49 225,58" fill="none" stroke="#06041d" stroke-width="2.6" stroke-linecap="round" stroke-dasharray="14 4 6 3" opacity="0.4"/>
       <g fill="none" stroke="#e4f0e6" stroke-linecap="round">
         <path stroke-width="0.7" opacity="0.65" d="M22,52h0 M41,60h0 M57,47h0 M70,55h0 M86,43h0 M99,62h0 M108,50h0 M121,57h0 M134,45h0 M149,61h0 M163,51h0 M178,58h0 M192,47h0 M211,55h0 M230,50h0 M252,59h0"/>
         <path stroke-width="0.4" opacity="0.7" d="M33,56h0 M48,51h0 M64,63h0 M79,50h0 M92,54h0 M103,45h0 M114,61h0 M128,52h0 M141,56h0 M156,46h0 M170,63h0 M185,53h0 M201,61h0 M220,46h0 M241,54h0 M265,51h0"/>
@@ -997,6 +1002,8 @@
           <circle class="flicker" cx="4" cy="-4" r="1.3" fill="#ffd34d"/>
         </g>
         <path d="M-11,4 h5 M7,4 h6 M-4,6 h9" fill="none" stroke="#cfe2df" stroke-width="0.7" stroke-linecap="round" opacity="0.8"/>
+        <!-- Its lantern trembling on the water -->
+        <path class="flicker" d="M2,7.5 h4 M3,9.5 h2" fill="none" stroke="#ffd34d" stroke-width="0.8" stroke-linecap="round"/>
       </g>
 
       <!-- Low mist drifting behind the rooftops -->
@@ -1153,6 +1160,18 @@
       <g transform="translate(281 303) scale(0.75)"><use class="breeze" style="--delay:-0.7s" href="#tuft"/></g>
       <g transform="translate(347 301)"><use class="breeze" style="--delay:-3.3s" href="#tuft"/></g>
       <g transform="translate(382 300) scale(0.85)"><use class="breeze" style="--delay:-2s" href="#tuft"/></g>
+
+      <!-- The painter's dog, keeping him company -->
+      <g transform="translate(231 297)" stroke-linecap="round" stroke-linejoin="round">
+        <ellipse cx="0" cy="0.5" rx="9" ry="1.6" fill="#050b1c" opacity="0.55"/>
+        <path class="wag" d="M-4,-1 Q-8,-1 -8,-5" fill="none" stroke="#8a5f3c" stroke-width="1.6"/>
+        <path d="M-4,0 C-5,-5 -2,-8 1,-8 L2,-11 Q3,-13.5 5,-12.5 L8.5,-11 L8,-9.5 L5,-9 C6,-6 5,-3 5,0 Z" fill="#6b4a32" stroke="#0a1430" stroke-width="0.7"/>
+        <path d="M2.8,-12 Q0.8,-10.5 1.8,-8.5" fill="none" stroke="#3a2412" stroke-width="1.5"/>
+        <path d="M3,0 V-4 M-2,0 Q-3,-4 1,-4" fill="none" stroke="#0a1430" stroke-width="0.6"/>
+        <path d="M5,-8.5 Q5.8,-5 4.6,-1" fill="none" stroke="#e9a93a" stroke-width="0.8"/>
+        <circle cx="4.8" cy="-11.2" r="0.45" fill="#0a1430"/>
+        <circle cx="8.4" cy="-10.8" r="0.6" fill="#0a1430"/>
+      </g>
 
       <!-- The painter, catching the night by lantern light -->
       <g transform="translate(250 298) scale(1.2)" stroke-linecap="round" stroke-linejoin="round">
