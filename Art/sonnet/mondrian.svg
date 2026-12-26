@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" viewBox="-80 -84 560 720" role="group" aria-labelledby="title" aria-describedby="desc">
   <title id="title">Composition with Red, Blue and Yellow, after Mondrian</title>
-  <desc id="desc">A painting in a pale wooden frame on a deep grey gallery wall, lit by a brass picture lamp, with a museum label below, an oak floor and a crimson rope barrier. A large red square sits at the upper right, a smaller blue square at the lower left and a small yellow rectangle at the lower right, divided by black bars on off-white. Dust drifts in the lamplight and now and then a moth visits. Point at, tap or focus the painting to look closely and see its brushwork and fine cracks, the label to read it, or the lamp to switch it off and see the gallery by moonlight. Stay a moment in the dark and a cat comes to sit before the painting, then looks round at you and slowly blinks. Stay longer still and it curls up to sleep, one ear twitching as it dreams. Tap the wall or floor to return.</desc>
+  <desc id="desc">A painting in a pale wooden frame on a deep grey gallery wall, lit by a brass picture lamp, with a museum label below, an oak floor and a crimson rope barrier. A large red square sits at the upper right, a smaller blue square at the lower left and a small yellow rectangle at the lower right, divided by black bars on off-white. Dust drifts in the lamplight and now and then a moth visits. Point at, tap or focus the painting to look closely and see its brushwork and fine cracks, the label to read it, or the lamp to switch it off and see the gallery by moonlight. Stay a moment in the dark and a cat comes to sit before the painting, then looks round at you and slowly blinks. Stay longer still and it curls up to sleep, one ear and the tip of its tail twitching as it dreams. Tap the wall or floor to return.</desc>
   <style>
     /* Repeated taps should work the room, not select its lettering */
     svg { user-select: none; -webkit-user-select: none; touch-action: manipulation; }
@@ -98,6 +98,14 @@
       74% { transform: rotate(-2deg); }
       75.5% { transform: rotate(9deg); }
     }
+    /* ...and the very tip of the tail follows something in a dream */
+    .cat-tip { transform-origin: -6px -1px; animation: dream 17s ease-in-out infinite; }
+    @keyframes dream {
+      0%, 40%, 52%, 100% { transform: rotate(0deg); }
+      43% { transform: rotate(18deg); }
+      46% { transform: rotate(1deg); }
+      49% { transform: rotate(12deg); }
+    }
     .cat-eyes { opacity: 0; transform-origin: 0 -46px; }
     /* A first look, a quick blink, then the slow one that cats save for friends */
     @keyframes glance {
@@ -119,6 +127,16 @@
       88.5% { transform: rotate(6deg); }
       92% { transform: rotate(-3.5deg); }
       95.5% { transform: rotate(1.5deg); }
+    }
+    /* Once tugged, the chain swings and comes slowly to rest */
+    @keyframes tug {
+      0%, 100% { transform: rotate(0deg); }
+      12% { transform: rotate(-15deg); }
+      28% { transform: rotate(11deg); }
+      44% { transform: rotate(-7.5deg); }
+      60% { transform: rotate(4.5deg); }
+      75% { transform: rotate(-2.5deg); }
+      88% { transform: rotate(1deg); }
     }
     /* Looking closely: the room recedes from the painting. The short delay
        keeps a passing pointer from making the room flicker. */
@@ -154,7 +172,7 @@
     }
     .pull { transition: transform 0.3s cubic-bezier(0.3, 1.8, 0.5, 1); }
     svg:has(#lamp-switch:hover) .pull, svg:has(#lamp-switch:focus) .pull { transform: translateY(3px); }
-    svg:has(#lamp-switch:hover) .sway, svg:has(#lamp-switch:focus) .sway { animation: none; }
+    svg:has(#lamp-switch:hover) .sway, svg:has(#lamp-switch:focus) .sway { animation: tug 3.2s ease-in-out; }
     svg:has(#lamp-switch:hover) .lit, svg:has(#lamp-switch:focus) .lit { opacity: 0; transition-delay: 0.15s; }
     svg:has(#lamp-switch:hover) .ember, svg:has(#lamp-switch:focus) .ember { animation: cooling 1.8s ease-out 0.15s backwards; }
     svg:has(#lamp-switch:hover) .dusk, svg:has(#lamp-switch:focus) .dusk { opacity: 0.5; transition-delay: 0.15s; }
@@ -179,7 +197,8 @@
     .ring { opacity: 0; }
     .card:focus-visible .ring { opacity: 1; }
     @media (prefers-reduced-motion: reduce) {
-      .mote, .moth, .wings, .resting, .lit, .ember, .sway, .cloud, .cat-body, .cat-asleep, .cat-tail, .cat-ear { animation: none; }
+      .mote, .moth, .wings, .resting, .lit, .ember, .sway, .cloud, .cat-body, .cat-asleep, .cat-tail, .cat-ear, .cat-tip { animation: none; }
+      svg:has(#lamp-switch:hover) .sway, svg:has(#lamp-switch:focus) .sway { animation: none; }
       svg:has(#lamp-switch:hover) .ember, svg:has(#lamp-switch:focus) .ember { animation: none; }
       /* Without motion, the cat simply holds its look */
       svg:has(#lamp-switch:hover) .cat-eyes, svg:has(#lamp-switch:focus) .cat-eyes { animation: none; opacity: 1; }
@@ -825,8 +844,10 @@
         <path class="cat-tail" fill="none" stroke="#0c0d12" stroke-width="5" stroke-linecap="round" d="M12,-3 C27,0 36,-4 34,-15"/>
         <g class="cat-body">
           <use href="#cat-shape" fill="#0c0d12"/>
-          <!-- Moonlight along the side that faces the window -->
-          <path fill="none" stroke="#c9d8fa" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" opacity="0.8" d="M-17,-1 C-21,-14 -14,-29 -8,-35 C-12,-39 -12,-45 -10,-49 L-11,-59 L-4,-53"/>
+          <!-- Moonlight along the side that faces the window, fading as clouds pass -->
+          <g class="cloud">
+            <path fill="none" stroke="#c9d8fa" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" opacity="0.8" d="M-17,-1 C-21,-14 -14,-29 -8,-35 C-12,-39 -12,-45 -10,-49 L-11,-59 L-4,-53"/>
+          </g>
         </g>
       </g>
       <!-- Later, curled up with its tail drawn round and its eyes shut -->
@@ -837,10 +858,13 @@
           <circle cx="-16" cy="-10" r="9.5" fill="#0c0d12"/>
           <path fill="#0c0d12" d="M-24,-15 L-24,-25 L-17,-19 Z"/>
           <path class="cat-ear" fill="#0c0d12" d="M-14,-19 L-8,-25 L-7,-15 Z"/>
-          <path fill="none" stroke="#0c0d12" stroke-width="5.5" stroke-linecap="round" d="M23,-5 C25,1 5,0 -13,-1.5"/>
-          <g fill="none" stroke="#c9d8fa" stroke-linecap="round" stroke-linejoin="round">
-            <path stroke-width="1.1" opacity="0.8" d="M-23,-4 C-27,-8 -26,-13 -24,-16 L-24,-25 L-17,-19 M-7,-20 Q-3,-23 4,-23"/>
-            <path stroke-width="0.6" opacity="0.45" d="M-21,-10 q2,1.6 4,0 M-14,-10 q2,1.6 4,0 M-10,-3.8 Q7,-1.5 22,-7"/>
+          <path fill="none" stroke="#0c0d12" stroke-width="5.5" stroke-linecap="round" d="M23,-5 C25,1 8,0.2 -6,-1"/>
+          <path class="cat-tip" fill="none" stroke="#0c0d12" stroke-width="5.5" stroke-linecap="round" d="M-6,-1 Q-10,-1.3 -14,-2.5"/>
+          <g class="cloud">
+            <g fill="none" stroke="#c9d8fa" stroke-linecap="round" stroke-linejoin="round">
+              <path stroke-width="1.1" opacity="0.8" d="M-23,-4 C-27,-8 -26,-13 -24,-16 L-24,-25 L-17,-19 M-7,-20 Q-3,-23 4,-23"/>
+              <path stroke-width="0.6" opacity="0.45" d="M-21,-10 q2,1.6 4,0 M-14,-10 q2,1.6 4,0 M-10,-3.8 Q7,-1.5 22,-7"/>
+            </g>
           </g>
         </g>
       </g>
@@ -914,7 +938,9 @@
   <rect class="dusk" x="-720" y="-384" width="1840" height="1520" fill="#0b1020" pointer-events="none"/>
   <!-- The resting moth's small shadow, cast away from the window -->
   <g class="moon" pointer-events="none">
-    <use href="#moth-wings" transform="translate(-19 116) rotate(28) scale(1.15)" fill="#04060c" opacity="0.6" filter="url(#moth-blur)"/>
+    <g class="cloud">
+      <use href="#moth-wings" transform="translate(-19 116) rotate(28) scale(1.15)" fill="#04060c" opacity="0.6" filter="url(#moth-blur)"/>
+    </g>
   </g>
   <!-- Moonlight through an unseen window, its panes slanting across wall and frame -->
   <g class="moon" style="mix-blend-mode:screen" pointer-events="none">
