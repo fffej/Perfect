@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="400" height="300" viewBox="0 0 400 300" role="img" aria-labelledby="title desc">
   <title id="title">Cottage from golden hour to twilight</title>
-  <desc id="desc">A cozy cottage clad in ivy and climbing roses, with candlelit windows, a stone-arched fanlit door, twinkling string lights, a swinging rooster weathervane and a smoking chimney, beside a lantern-lit path and nodding sunflowers. By day, a soft rainbow fades over the hills, swallows swoop, cloud shadows glide over the meadows and dew sparkles on the lawn. The sun slowly sets, the clouds blush pink, the snowy peaks catch a rosy alpenglow, the sky and pond flush rose and violet, and the scene deepens into a starry, lamp-lit twilight with an aurora, a rising moon mirrored in the pond, the Milky Way, fireworks that tint the sky, roof, snow and pond with their colours and end in a small finale, village windows, glowing balloon burners, rising sky lanterns, chimney sparks, a neighbour waving from the window, fireflies, bats, a shooting star, a warm glow on the cottage walls and moonlight on the roof, tree and pond before a misty dawn. A moth circles the porch lamp. A robin sings on the fence, near a cat on a red cushion that opens its eyes after dark, a listening rabbit, a turning hedgehog, a creeping snail, a blinking owl and a swaying jar lantern above a child on a tree swing, and a duck with her duckling on a rippling pond where a frog sits, a dragonfly darts and a fish leaps. An apple drops from the tree, bees hum around a straw hive and foreground grasses sway in the breeze. Sheep graze by a little village church, a lamb hops and a windmill turns on hedged hills before layered snow-capped mountains, while geese flap across the sky in formation and hot air balloons drift by.</desc>
+  <desc id="desc">A cozy cottage clad in ivy and climbing roses, with candlelit windows, a stone-arched fanlit door, twinkling string lights, a swinging rooster weathervane and a smoking chimney, beside a lantern-lit path and nodding sunflowers. By day, warm low sunlight washes the valley, a soft rainbow fades over the hills, swallows swoop, cloud shadows glide over the meadows and dew sparkles on the lawn. The sun slowly sets, the clouds blush pink, the snowy peaks catch a rosy alpenglow, the sky, tree and pond flush rose and violet, and the scene deepens into a starry, lamp-lit twilight with an aurora, a rising moon mirrored in the pond, the Milky Way, fireworks that shed falling glitter, tint the sky, roof, snow and pond with their colours and end in a small finale, village windows, glowing balloon burners, rising sky lanterns, chimney sparks, a neighbour waving from the window, fireflies, bats, a shooting star, a warm glow on the cottage walls and moonlight on the roof, tree and pond before a misty dawn. A moth circles the porch lamp. A robin sings on the fence, near a cat on a red cushion that opens its eyes after dark, a listening rabbit, a turning hedgehog, a creeping snail, a blinking owl and a swaying jar lantern above a child on a tree swing, and a duck with her duckling on a glinting pond where a frog sits, a dragonfly darts and a fish leaps. An apple drops from the tree, bees hum around a straw hive and foreground grasses sway in the breeze. Sheep graze by a little village church, a lamb hops and a windmill turns on hedged hills before layered snow-capped mountains, while geese flap across the sky in formation and hot air balloons drift by.</desc>
   <defs>
     <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0" stop-color="#1f3774"/>
@@ -79,6 +79,11 @@
       <stop offset="0" stop-color="#fff" stop-opacity="0"/>
       <stop offset="1" stop-color="#fff"/>
     </linearGradient>
+    <radialGradient id="sunwash" cx="338" cy="70" r="330" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ffc069" stop-opacity="0.26"/>
+      <stop offset="0.55" stop-color="#ff9d6c" stop-opacity="0.1"/>
+      <stop offset="1" stop-color="#ff9d6c" stop-opacity="0"/>
+    </radialGradient>
     <radialGradient id="hearth" cx="0.5" cy="0.55" r="0.55">
       <stop offset="0" stop-color="#ffb45a" stop-opacity="0.4"/>
       <stop offset="1" stop-color="#ffb45a" stop-opacity="0"/>
@@ -755,7 +760,9 @@
       <circle cx="319" cy="152" r="23"/>
       <circle cx="293" cy="159" r="20"/>
     </g>
-    <path d="M296 102 Q320 108 325 130 M323 134 Q345 144 345 165" fill="none" stroke="#ffe08a" stroke-width="2.5" stroke-linecap="round" opacity="0.6"/>
+    <path d="M296 102 Q320 108 325 130 M323 134 Q345 144 345 165" fill="none" stroke="#ffe08a" stroke-width="2.5" stroke-linecap="round" opacity="0.6">
+      <animate attributeName="stroke" values="#ffe08a;#ffe08a;#ff8f7a;#c4d2ff;#c4d2ff;#ffb59a;#ffe08a" keyTimes="0;0.28;0.44;0.6;0.8;0.91;1" dur="48s" repeatCount="indefinite"/>
+    </path>
     <path d="M278 112 q4 -4 8 -1 M268 126 q4 -4 8 -1 M304 134 q4 -4 8 -1 M250 148 q4 -4 8 -1 M325 150 q4 -4 8 -1 M285 154 q4 -4 8 -1" fill="none" stroke="#d6ef7c" stroke-width="1.5" stroke-linecap="round" opacity="0.8"/>
     <g fill="#e53935">
       <circle cx="262" cy="170" r="4.5"/>
@@ -841,7 +848,10 @@
       </path>
     </g>
   </g>
-  <path d="M282 263 h16 M318 273 h16 M300 274 h9" stroke="#fff" stroke-width="1.2" stroke-linecap="round" opacity="0.6"/>
+  <path d="M282 263 h16 M318 273 h16 M300 274 h9" stroke="#fff" stroke-width="1.2" stroke-linecap="round" opacity="0.6">
+    <animate attributeName="opacity" values="0.65;0.25;0.65" dur="3.2s" repeatCount="indefinite"/>
+    <animateTransform attributeName="transform" type="translate" values="-2 0;3 0;-2 0" dur="6.4s" repeatCount="indefinite"/>
+  </path>
   <ellipse cx="339" cy="266" rx="9" ry="3.5" fill="none" stroke="#fff" stroke-width="0.8" opacity="0">
     <animate attributeName="rx" values="8;14" dur="4s" repeatCount="indefinite"/>
     <animate attributeName="ry" values="3;5" dur="4s" repeatCount="indefinite"/>
@@ -1063,6 +1073,11 @@
     </path>
   </g>
 
+  <!-- Low golden sunlight washing over the whole valley -->
+  <rect width="400" height="300" fill="url(#sunwash)">
+    <animate attributeName="opacity" values="1;1;0;0;1" keyTimes="0;0.32;0.54;0.84;1" dur="48s" repeatCount="indefinite"/>
+  </rect>
+
   <!-- Twilight falls -->
   <rect width="400" height="300" fill="#121a52" opacity="0">
     <animate attributeName="opacity" values="0;0;0.52;0.52;0" keyTimes="0;0.3;0.55;0.8;1" dur="48s" repeatCount="indefinite"/>
@@ -1155,7 +1170,7 @@
         <animate attributeName="opacity" values="0;0;1;0;0" keyTimes="0;0.68;0.685;0.712;1" dur="48s" repeatCount="indefinite"/>
       </g>
     </g>
-    <!-- Bursts that open and then sag as they fade -->
+    <!-- Bursts that open, sag as they fade and leave glitter drifting down -->
     <g transform="translate(66 80)" color="#ff8fb1">
       <g opacity="0">
         <use href="#burst"/>
@@ -1163,6 +1178,10 @@
         <animateTransform attributeName="transform" type="scale" values="0.15;0.15;0.9;1.1;1.1" keyTimes="0;0.64;0.66;0.695;1" additive="sum" dur="48s" repeatCount="indefinite"/>
         <animate attributeName="opacity" values="0;0;1;0.85;0;0" keyTimes="0;0.64;0.643;0.665;0.695;1" dur="48s" repeatCount="indefinite"/>
       </g>
+      <path d="M-22 6h0 M-13 17h0 M-2 24h0 M9 19h0 M21 9h0 M-7 4h0 M12 -3h0 M-17 -8h0" stroke="#ffd0de" stroke-width="1.6" stroke-linecap="round" opacity="0">
+        <animateTransform attributeName="transform" type="translate" values="0 0;0 0;0 18;0 18" keyTimes="0;0.665;0.715;1" dur="48s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values="0;0;0.9;0.3;0.8;0;0" keyTimes="0;0.665;0.673;0.682;0.691;0.715;1" dur="48s" repeatCount="indefinite"/>
+      </path>
     </g>
     <g transform="translate(240 90) scale(0.8)" color="#8ff0e0">
       <g opacity="0">
@@ -1171,6 +1190,10 @@
         <animateTransform attributeName="transform" type="scale" values="0.15;0.15;0.9;1.1;1.1" keyTimes="0;0.675;0.695;0.73;1" additive="sum" dur="48s" repeatCount="indefinite"/>
         <animate attributeName="opacity" values="0;0;1;0.85;0;0" keyTimes="0;0.675;0.678;0.7;0.73;1" dur="48s" repeatCount="indefinite"/>
       </g>
+      <path d="M-22 6h0 M-13 17h0 M-2 24h0 M9 19h0 M21 9h0 M-7 4h0 M12 -3h0 M-17 -8h0" stroke="#d4fff7" stroke-width="1.8" stroke-linecap="round" opacity="0">
+        <animateTransform attributeName="transform" type="translate" values="0 0;0 0;0 18;0 18" keyTimes="0;0.7;0.75;1" dur="48s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values="0;0;0.9;0.3;0.8;0;0" keyTimes="0;0.7;0.708;0.717;0.726;0.75;1" dur="48s" repeatCount="indefinite"/>
+      </path>
     </g>
     <g transform="translate(207 50) scale(1.15)" color="#ffd36b">
       <g opacity="0">
@@ -1179,6 +1202,10 @@
         <animateTransform attributeName="transform" type="scale" values="0.15;0.15;0.9;1.1;1.1" keyTimes="0;0.71;0.73;0.77;1" additive="sum" dur="48s" repeatCount="indefinite"/>
         <animate attributeName="opacity" values="0;0;1;0.85;0;0" keyTimes="0;0.71;0.713;0.737;0.77;1" dur="48s" repeatCount="indefinite"/>
       </g>
+      <path d="M-22 6h0 M-13 17h0 M-2 24h0 M9 19h0 M21 9h0 M-7 4h0 M12 -3h0 M-17 -8h0" stroke="#fff0bd" stroke-width="1.5" stroke-linecap="round" opacity="0">
+        <animateTransform attributeName="transform" type="translate" values="0 0;0 0;0 20;0 20" keyTimes="0;0.737;0.792;1" dur="48s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values="0;0;0.9;0.3;0.8;0;0" keyTimes="0;0.737;0.746;0.756;0.766;0.792;1" dur="48s" repeatCount="indefinite"/>
+      </path>
     </g>
     <!-- A little finale -->
     <g transform="translate(96 56) scale(0.6)" color="#ffd36b">
