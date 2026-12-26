@@ -375,8 +375,9 @@ static void measure_errors(float first, uint32_t count,
         }
 
         if (i > 0 && i % step == 0) {
-            fprintf(stderr, "measured about %" PRIu32 "%% of the floats\n",
-                    100 / PROGRESS_PARTS * (i / step));
+            /* 64 bits, because 100 * i can overflow 32 bits. */
+            fprintf(stderr, "measured %" PRIu64 "%% of the floats\n",
+                    UINT64_C(100) * i / count);
         }
     }
 }
@@ -508,8 +509,9 @@ static bool print_given_samples(int count, char *const *texts)
     for (int i = 0; i < count; i++) {
         float unused;
 
-        /* Unlike &&, this never skips the call after an earlier failure. */
-        all_valid &= read_input(texts[i], &unused);
+        if (!read_input(texts[i], &unused)) {
+            all_valid = false;
+        }
     }
     if (!all_valid) {
         return false;
