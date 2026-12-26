@@ -289,9 +289,15 @@ def expand_wildcards(paths: Iterable[str]) -> list[str]:
         # A file which exists is taken literally, as names may contain brackets.
         if os.name != "nt" or path == STDIN_PATH or os.path.exists(path):
             expanded.append(path)
-        else:
-            # Keep a pattern which matches nothing, to report it as unreadable.
-            expanded.extend(sorted(glob.glob(path)) or [path])
+            continue
+
+        # A pattern can match a file named "-", which mustn't mean standard input.
+        matches = [
+            os.path.join(os.curdir, match) if match == STDIN_PATH else match
+            for match in sorted(glob.glob(path))
+        ]
+        # Keep a pattern which matches nothing, to report it as unreadable.
+        expanded.extend(matches or [path])
     return expanded
 
 
