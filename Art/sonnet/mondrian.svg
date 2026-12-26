@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" viewBox="-80 -84 560 720" role="group" aria-labelledby="title" aria-describedby="desc">
   <title id="title">Composition with Red, Blue and Yellow, after Mondrian</title>
-  <desc id="desc">A painting in a pale wooden frame on a deep grey gallery wall, lit by a brass picture lamp, with a museum label below, an oak floor and a crimson rope barrier. A large red square sits at the upper right, a smaller blue square at the lower left and a small yellow rectangle at the lower right, divided by black bars on off-white. Dust drifts in the lamplight and now and then a moth visits. Point at, tap or focus the painting to look closely and see its brushwork and fine cracks, the label to read it, or the lamp to switch it off and see the gallery by moonlight. Stay a moment in the dark and a cat comes to sit before the painting, then looks round at you. Tap the wall or floor to return.</desc>
+  <desc id="desc">A painting in a pale wooden frame on a deep grey gallery wall, lit by a brass picture lamp, with a museum label below, an oak floor and a crimson rope barrier. A large red square sits at the upper right, a smaller blue square at the lower left and a small yellow rectangle at the lower right, divided by black bars on off-white. Dust drifts in the lamplight and now and then a moth visits. Point at, tap or focus the painting to look closely and see its brushwork and fine cracks, the label to read it, or the lamp to switch it off and see the gallery by moonlight. Stay a moment in the dark and a cat comes to sit before the painting, then looks round at you. Stay longer still and it curls up to sleep. Tap the wall or floor to return.</desc>
   <style>
     /* The picture lamp comes up once, like a filament warming: the hood first,
        then the light on the painting, then the dust it catches. Each lit element
@@ -70,9 +70,13 @@
       78% { transform: scaleX(0.95); }
     }
     /* The night visitor comes only once the room has been dark a moment.
-       It breathes, its tail flicks, and soon after arriving it looks round. */
+       It breathes, its tail flicks, and soon after arriving it looks round.
+       Much later it curls up and sleeps. */
     .visitor { opacity: 0; transition: opacity 0.4s ease; }
+    .sitter, .sleeper { transition: opacity 0.4s ease; }
+    .sleeper { opacity: 0; }
     .cat-body { animation: breathe 4.2s ease-in-out infinite; }
+    .cat-asleep { animation: breathe 6.5s ease-in-out infinite; }
     @keyframes breathe {
       0%, 100% { transform: scale(1, 1); }
       45% { transform: scale(1.008, 1.016); }
@@ -144,6 +148,8 @@
     svg:has(#lamp-switch:hover) .moon, svg:has(#lamp-switch:focus) .moon { opacity: 1; transition: opacity 2.4s ease 0.65s; }
     svg:has(#lamp-switch:hover) .visitor, svg:has(#lamp-switch:focus) .visitor { opacity: 1; transition: opacity 1.6s ease 2.6s; }
     svg:has(#lamp-switch:hover) .cat-eyes, svg:has(#lamp-switch:focus) .cat-eyes { animation: glance 13s linear 4.6s infinite; }
+    svg:has(#lamp-switch:hover) .sitter, svg:has(#lamp-switch:focus) .sitter { opacity: 0; transition: opacity 2.4s ease 28s; }
+    svg:has(#lamp-switch:hover) .sleeper, svg:has(#lamp-switch:focus) .sleeper { opacity: 1; transition: opacity 2.4s ease 28.8s; }
     @keyframes cooling {
       from { opacity: 0.9; }
       to { opacity: 0; }
@@ -158,12 +164,15 @@
     .ring { opacity: 0; }
     .card:focus-visible .ring { opacity: 1; }
     @media (prefers-reduced-motion: reduce) {
-      .mote, .moth, .wings, .resting, .lit, .ember, .sway, .cloud, .cat-body, .cat-tail { animation: none; }
+      .mote, .moth, .wings, .resting, .lit, .ember, .sway, .cloud, .cat-body, .cat-asleep, .cat-tail { animation: none; }
       svg:has(#lamp-switch:hover) .ember, svg:has(#lamp-switch:focus) .ember { animation: none; }
-      svg:has(#lamp-switch:hover) .cat-eyes, svg:has(#lamp-switch:focus) .cat-eyes { animation: none; }
-      .lit, .dusk, .drain, .hush, .rake, .card, .card-dim, .pull, .visitor { transition: none; }
+      /* Without motion, the cat simply holds its look */
+      svg:has(#lamp-switch:hover) .cat-eyes, svg:has(#lamp-switch:focus) .cat-eyes { animation: none; opacity: 1; }
+      .lit, .dusk, .drain, .hush, .rake, .card, .card-dim, .pull, .visitor, .sitter, .sleeper { transition: none; }
       svg:has(#lamp-switch:hover) .drain, svg:has(#lamp-switch:focus) .drain { transition: none; }
       svg:has(#lamp-switch:hover) .visitor, svg:has(#lamp-switch:focus) .visitor { transition: none; }
+      svg:has(#lamp-switch:hover) .sitter, svg:has(#lamp-switch:focus) .sitter,
+      svg:has(#lamp-switch:hover) .sleeper, svg:has(#lamp-switch:focus) .sleeper { transition-duration: 0.01s; }
       .moon, svg:has(#lamp-switch:hover) .moon, svg:has(#lamp-switch:focus) .moon { transition: none; }
       .glint { display: none; }
     }
@@ -793,15 +802,31 @@
   <!-- After hours a cat slips under the rope and sits to look at the painting -->
   <g class="moon" transform="translate(326 608)" pointer-events="none">
     <g class="visitor">
-      <!-- Its moon shadow stretches away from the window, and the floor mirrors it faintly -->
-      <use href="#cat-shape" transform="skewX(65) scale(1 -0.25)" fill="#05060a" opacity="0.35" filter="url(#contact)"/>
-      <use href="#cat-shape" transform="scale(1 -0.45)" fill="#05060a" opacity="0.3" filter="url(#contact)"/>
-      <ellipse cx="10" cy="0" rx="28" ry="4.5" fill="#05060a" opacity="0.6" filter="url(#contact)"/>
-      <path class="cat-tail" fill="none" stroke="#0c0d12" stroke-width="5" stroke-linecap="round" d="M12,-3 C27,0 36,-4 34,-15"/>
-      <g class="cat-body">
-        <use href="#cat-shape" fill="#0c0d12"/>
-        <!-- Moonlight along the side that faces the window -->
-        <path fill="none" stroke="#c9d8fa" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" opacity="0.8" d="M-17,-1 C-21,-14 -14,-29 -8,-35 C-12,-39 -12,-45 -10,-49 L-11,-59 L-4,-53"/>
+      <g class="sitter">
+        <!-- Its moon shadow stretches away from the window, and the floor mirrors it faintly -->
+        <use href="#cat-shape" transform="skewX(65) scale(1 -0.25)" fill="#05060a" opacity="0.35" filter="url(#contact)"/>
+        <use href="#cat-shape" transform="scale(1 -0.45)" fill="#05060a" opacity="0.3" filter="url(#contact)"/>
+        <ellipse cx="10" cy="0" rx="28" ry="4.5" fill="#05060a" opacity="0.6" filter="url(#contact)"/>
+        <path class="cat-tail" fill="none" stroke="#0c0d12" stroke-width="5" stroke-linecap="round" d="M12,-3 C27,0 36,-4 34,-15"/>
+        <g class="cat-body">
+          <use href="#cat-shape" fill="#0c0d12"/>
+          <!-- Moonlight along the side that faces the window -->
+          <path fill="none" stroke="#c9d8fa" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" opacity="0.8" d="M-17,-1 C-21,-14 -14,-29 -8,-35 C-12,-39 -12,-45 -10,-49 L-11,-59 L-4,-53"/>
+        </g>
+      </g>
+      <!-- Later, curled up with its tail drawn round and its eyes shut -->
+      <g class="sleeper">
+        <ellipse cx="7" cy="0" rx="34" ry="4.5" fill="#05060a" opacity="0.6" filter="url(#contact)"/>
+        <g class="cat-asleep">
+          <path fill="#0c0d12" d="M-24,0 C-27,-12 -14,-24 3,-23 C19,-22 28,-12 26,0 Z"/>
+          <circle cx="-16" cy="-10" r="9.5" fill="#0c0d12"/>
+          <path fill="#0c0d12" d="M-24,-15 L-24,-25 L-17,-19 Z M-14,-19 L-8,-25 L-7,-15 Z"/>
+          <path fill="none" stroke="#0c0d12" stroke-width="5.5" stroke-linecap="round" d="M23,-5 C25,1 5,0 -13,-1.5"/>
+          <g fill="none" stroke="#c9d8fa" stroke-linecap="round" stroke-linejoin="round">
+            <path stroke-width="1.1" opacity="0.8" d="M-23,-4 C-27,-8 -26,-13 -24,-16 L-24,-25 L-17,-19 M-7,-20 Q-3,-23 4,-23"/>
+            <path stroke-width="0.6" opacity="0.45" d="M-21,-10 q2,1.6 4,0 M-14,-10 q2,1.6 4,0 M-10,-3.8 Q7,-1.5 22,-7"/>
+          </g>
+        </g>
       </g>
     </g>
   </g>
@@ -922,16 +947,23 @@
     </g>
   </g>
 
-  <!-- The cat's eyes, above the evening shade, when it looks round -->
+  <!-- The cat's eyes and whiskers, above the evening shade, when it looks round -->
   <g class="moon" transform="translate(326 608)" pointer-events="none">
     <g class="visitor">
-      <g class="cat-body">
-        <g class="cat-eyes">
-          <g fill="#d9e88a">
-            <ellipse cx="-4" cy="-46" rx="2" ry="1.4"/>
-            <ellipse cx="4" cy="-46" rx="2" ry="1.4"/>
+      <g class="sitter">
+        <g class="cat-body">
+          <g class="cat-eyes">
+            <g fill="#d9e88a">
+              <ellipse cx="-4" cy="-46" rx="2" ry="1.4"/>
+              <ellipse cx="4" cy="-46" rx="2" ry="1.4"/>
+            </g>
+            <path stroke="#10120c" stroke-width="0.8" d="M-4,-47.3 V-44.7 M4,-47.3 V-44.7"/>
+            <g fill="#fbffe8">
+              <circle cx="-4.8" cy="-46.6" r="0.4"/>
+              <circle cx="3.2" cy="-46.6" r="0.4"/>
+            </g>
+            <path fill="none" stroke="#c9d8fa" stroke-width="0.4" stroke-opacity="0.6" stroke-linecap="round" d="M-5,-42.5 Q-10,-44 -16,-43 M-5,-41.5 Q-10,-41.5 -15,-39 M5,-42.5 Q10,-44 16,-43 M5,-41.5 Q10,-41.5 15,-39"/>
           </g>
-          <path stroke="#10120c" stroke-width="0.8" d="M-4,-47.3 V-44.7 M4,-47.3 V-44.7"/>
         </g>
       </g>
     </g>
