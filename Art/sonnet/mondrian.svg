@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" viewBox="-80 -84 560 720" role="group" aria-labelledby="title" aria-describedby="desc">
   <title id="title">Composition with Red, Blue and Yellow, after Mondrian</title>
-  <desc id="desc">A painting in a pale wooden frame on a deep grey gallery wall, lit by a brass picture lamp, with a museum label below, an oak floor and a crimson rope barrier. A large red square sits at the upper right, a smaller blue square at the lower left and a small yellow rectangle at the lower right, divided by black bars on off-white. Dust drifts in the lamplight and now and then a moth visits. Point at, tap or focus the painting to look closely and see its brushwork and fine cracks, the label to read it, or the lamp to switch it off and see the gallery by moonlight, which slants in from a high window. As your eyes grow used to the dark, the red sinks almost to black while the blue lingers. Stay a moment and a cat comes to sit before the painting, then pricks an ear, looks round at you and slowly blinks, its eyes shining in the polished floor. Stay longer still and it curls up to sleep, one ear and the tip of its tail twitching as it dreams of the painting, in full colour, with the moth in it. Wait through the night and dawn comes: the light from the window turns to rose and gold, colour returns to the painting, and a long patch of early sun crosses the floor to the sleeping cat. Tap the wall or floor to return. If the cat has visited, the returning light finds its dusty paw prints on the floor, which slowly fade.</desc>
+  <desc id="desc">A painting in a pale wooden frame on a deep grey gallery wall, lit by a brass picture lamp, with a museum label below, an oak floor and a crimson rope barrier. A large red square sits at the upper right, a smaller blue square at the lower left and a small yellow rectangle at the lower right, divided by black bars on off-white. Dust drifts in the lamplight and now and then a moth visits. Point at, tap or focus the painting to look closely and see its brushwork and fine cracks, the label to read it, or the lamp to switch it off and see the gallery by moonlight, which slants in from a high window. As your eyes grow used to the dark, the red sinks almost to black while the blue lingers. Stay a moment and a cat comes to sit before the painting, then pricks an ear, looks round at you and slowly blinks, its eyes shining in the polished floor. Stay longer still and it curls up to sleep, one ear and the tip of its tail twitching as it dreams of the painting, in full colour, with the moth in it. Wait through the night and dawn comes: the moonlight pales, the light from the window turns to rose and gold, colour returns to the painting, and a long patch of early sun crosses the floor to the sleeping cat. Tap the wall or floor to return. If the cat has visited, the returning light finds its dusty paw prints on the floor, which slowly fade.</desc>
   <style>
     /* Repeated taps should work the room, not select its lettering */
     svg { user-select: none; -webkit-user-select: none; touch-action: manipulation; }
@@ -180,10 +180,12 @@
        the filament cools, the room settles into evening and the moon comes through.
        The chain answers at once; the light waits a moment, so that a passing
        pointer does not plunge the room into darkness. */
-    .dusk, .drain { opacity: 0; transition: opacity 0.9s ease; }
+    .dusk, .drain { opacity: 0; transition: opacity 0.9s ease, fill-opacity 0.9s ease; }
     .moon, .dawn { opacity: 0; transition: opacity 0.7s ease; }
+    .moonlight { transition: opacity 0.7s ease; }
     /* In dim light the eye loses red first and holds on to blue */
     .adapt { opacity: 0; transition: opacity 0.7s ease; }
+    .adapt rect { transition: fill-opacity 0.7s ease; }
     /* Now and then a cloud crosses the moon */
     .cloud { animation: cloud 23s ease-in-out 6s infinite; }
     @keyframes cloud {
@@ -198,10 +200,13 @@
     svg:has(#lamp-switch:hover) .knob-glint, svg:has(#lamp-switch:focus) .knob-glint { animation: tug 3.2s ease-in-out; }
     svg:has(#lamp-switch:hover) .lit, svg:has(#lamp-switch:focus) .lit { opacity: 0; transition-delay: 0.15s; }
     svg:has(#lamp-switch:hover) .ember, svg:has(#lamp-switch:focus) .ember { animation: cooling 1.8s ease-out 0.15s backwards; }
-    svg:has(#lamp-switch:hover) .dusk, svg:has(#lamp-switch:focus) .dusk { opacity: 0.5; transition-delay: 0.15s; }
+    /* Each shade arrives in its own time, and much later thins again for daybreak.
+       Both are transitions, so switching the lamp back on is smooth at any hour. */
+    svg:has(#lamp-switch:hover) .dusk, svg:has(#lamp-switch:focus) .dusk { opacity: 0.5; fill-opacity: 0.2; transition: opacity 0.9s ease 0.15s, fill-opacity 24s ease-in-out 70s; }
     /* As eyes adjust to the dark, the colour slowly drains from the room */
-    svg:has(#lamp-switch:hover) .drain, svg:has(#lamp-switch:focus) .drain { opacity: 0.55; transition: opacity 3.6s ease 0.8s; }
+    svg:has(#lamp-switch:hover) .drain, svg:has(#lamp-switch:focus) .drain { opacity: 0.55; fill-opacity: 0.2; transition: opacity 3.6s ease 0.8s, fill-opacity 24s ease-in-out 70s; }
     svg:has(#lamp-switch:hover) .adapt, svg:has(#lamp-switch:focus) .adapt { opacity: 1; transition: opacity 5s ease 1.2s; }
+    svg:has(#lamp-switch:hover) .adapt rect, svg:has(#lamp-switch:focus) .adapt rect { fill-opacity: 0.2; transition: fill-opacity 24s ease-in-out 70s; }
     svg:has(#lamp-switch:hover) .moon, svg:has(#lamp-switch:focus) .moon { opacity: 1; transition: opacity 2.4s ease 0.65s; }
     svg:has(#lamp-switch:hover) .visitor, svg:has(#lamp-switch:focus) .visitor { opacity: 1; transition: opacity 1.6s ease 2.6s; }
     svg:has(#lamp-switch:hover) .prints, svg:has(#lamp-switch:focus) .prints { opacity: 1; transition: opacity 0.6s ease 3.4s; }
@@ -210,15 +215,10 @@
     svg:has(#lamp-switch:hover) .sitter, svg:has(#lamp-switch:focus) .sitter { opacity: 0; transition: opacity 2.4s ease 28s; }
     svg:has(#lamp-switch:hover) .sleeper, svg:has(#lamp-switch:focus) .sleeper { opacity: 1; transition: opacity 2.4s ease 28.8s; }
     svg:has(#lamp-switch:hover) .reverie, svg:has(#lamp-switch:focus) .reverie { animation: reverie 17s ease-in-out 35s infinite; }
-    /* For those who keep watch, day breaks: warm light comes through the window
-       and the night's shade and greyness slowly lift */
+    /* For those who keep watch, day breaks: the moonlight pales as warm light
+       comes through the window */
     svg:has(#lamp-switch:hover) .dawn, svg:has(#lamp-switch:focus) .dawn { opacity: 1; transition: opacity 24s ease-in-out 70s; }
-    svg:has(#lamp-switch:hover) .drain, svg:has(#lamp-switch:focus) .drain,
-    svg:has(#lamp-switch:hover) .dusk, svg:has(#lamp-switch:focus) .dusk,
-    svg:has(#lamp-switch:hover) .adapt rect, svg:has(#lamp-switch:focus) .adapt rect { animation: daybreak 24s ease-in-out 70s forwards; }
-    @keyframes daybreak {
-      to { fill-opacity: 0.2; }
-    }
+    svg:has(#lamp-switch:hover) .moonlight, svg:has(#lamp-switch:focus) .moonlight { opacity: 0; transition: opacity 24s ease-in-out 70s; }
     @keyframes cooling {
       from { opacity: 0.9; }
       to { opacity: 0; }
@@ -242,17 +242,18 @@
       svg:has(#lamp-switch:hover) .cat-eyes, svg:has(#lamp-switch:focus) .cat-eyes { animation: none; opacity: 1; }
       /* ...and its dream simply appears once it is asleep */
       svg:has(#lamp-switch:hover) .reverie, svg:has(#lamp-switch:focus) .reverie { animation: none; opacity: 0.9; transition: opacity 0.01s linear 35s; }
-      .lit, .dusk, .drain, .adapt, .hush, .rake, .card, .card-dim, .pull, .visitor, .sitter, .sleeper, .reverie, .dawn { transition: none; }
-      svg:has(#lamp-switch:hover) .drain, svg:has(#lamp-switch:focus) .drain { transition: none; }
+      .lit, .dusk, .drain, .adapt, .adapt rect, .hush, .rake, .card, .card-dim, .pull, .visitor, .sitter, .sleeper, .reverie, .dawn, .moonlight { transition: none; }
+      /* Daybreak still waits its turn, but arrives all at once */
+      svg:has(#lamp-switch:hover) .dusk, svg:has(#lamp-switch:focus) .dusk,
+      svg:has(#lamp-switch:hover) .drain, svg:has(#lamp-switch:focus) .drain,
+      svg:has(#lamp-switch:hover) .adapt rect, svg:has(#lamp-switch:focus) .adapt rect { transition: fill-opacity 0.01s linear 70s; }
+      svg:has(#lamp-switch:hover) .moonlight, svg:has(#lamp-switch:focus) .moonlight { transition: opacity 0.01s linear 70s; }
       svg:has(#lamp-switch:hover) .adapt, svg:has(#lamp-switch:focus) .adapt { transition: none; }
       svg:has(#lamp-switch:hover) .visitor, svg:has(#lamp-switch:focus) .visitor { transition: none; }
       svg:has(#lamp-switch:hover) .sitter, svg:has(#lamp-switch:focus) .sitter,
       svg:has(#lamp-switch:hover) .sleeper, svg:has(#lamp-switch:focus) .sleeper { transition-duration: 0.01s; }
       .moon, svg:has(#lamp-switch:hover) .moon, svg:has(#lamp-switch:focus) .moon { transition: none; }
       svg:has(#lamp-switch:hover) .dawn, svg:has(#lamp-switch:focus) .dawn { transition-duration: 0.01s; }
-      svg:has(#lamp-switch:hover) .drain, svg:has(#lamp-switch:focus) .drain,
-      svg:has(#lamp-switch:hover) .dusk, svg:has(#lamp-switch:focus) .dusk,
-      svg:has(#lamp-switch:hover) .adapt rect, svg:has(#lamp-switch:focus) .adapt rect { animation-duration: 0.01s; }
       .glint { display: none; }
     }
   </style>
@@ -933,8 +934,10 @@
           <path fill="#0c0d12" d="M-17,0 C-21,-14 -14,-29 -8,-35 C-12,-39 -12,-45 -10,-49 L-11,-59 L-4,-53 Q0,-54.5 4,-53 L10,-49 C12,-45 12,-39 8,-35 C14,-29 21,-14 17,0 Z"/>
           <path class="cat-prick" fill="#0c0d12" d="M3.5,-52.5 L11,-59 L10.2,-48 Z"/>
           <!-- Moonlight along the side that faces the window, fading as clouds pass -->
-          <g class="cloud">
-            <path fill="none" stroke="#c9d8fa" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" opacity="0.8" d="M-17,-1 C-21,-14 -14,-29 -8,-35 C-12,-39 -12,-45 -10,-49 L-11,-59 L-4,-53"/>
+          <g class="moonlight">
+            <g class="cloud">
+              <path fill="none" stroke="#c9d8fa" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" opacity="0.8" d="M-17,-1 C-21,-14 -14,-29 -8,-35 C-12,-39 -12,-45 -10,-49 L-11,-59 L-4,-53"/>
+            </g>
           </g>
         </g>
       </g>
@@ -948,10 +951,12 @@
           <path class="cat-ear" fill="#0c0d12" d="M-14,-19 L-8,-25 L-7,-15 Z"/>
           <path fill="none" stroke="#0c0d12" stroke-width="5.5" stroke-linecap="round" d="M23,-5 C25,1 8,0.2 -6,-1"/>
           <path class="cat-tip" fill="none" stroke="#0c0d12" stroke-width="5.5" stroke-linecap="round" d="M-6,-1 Q-10,-1.3 -14,-2.5"/>
-          <g class="cloud">
-            <g fill="none" stroke="#c9d8fa" stroke-linecap="round" stroke-linejoin="round">
-              <path stroke-width="1.1" opacity="0.8" d="M-23,-4 C-27,-8 -26,-13 -24,-16 L-24,-25 L-17,-19 M-7,-20 Q-3,-23 4,-23"/>
-              <path stroke-width="0.6" opacity="0.45" d="M-21,-10 q2,1.6 4,0 M-14,-10 q2,1.6 4,0 M-10,-3.8 Q7,-1.5 22,-7"/>
+          <g class="moonlight">
+            <g class="cloud">
+              <g fill="none" stroke="#c9d8fa" stroke-linecap="round" stroke-linejoin="round">
+                <path stroke-width="1.1" opacity="0.8" d="M-23,-4 C-27,-8 -26,-13 -24,-16 L-24,-25 L-17,-19 M-7,-20 Q-3,-23 4,-23"/>
+                <path stroke-width="0.6" opacity="0.45" d="M-21,-10 q2,1.6 4,0 M-14,-10 q2,1.6 4,0 M-10,-3.8 Q7,-1.5 22,-7"/>
+              </g>
             </g>
           </g>
         </g>
@@ -1031,31 +1036,35 @@
   </g>
   <!-- The resting moth's small shadow, cast away from the window -->
   <g class="moon" pointer-events="none">
-    <g class="cloud">
-      <use href="#moth-wings" transform="translate(-19 116) rotate(28) scale(1.15)" fill="#04060c" opacity="0.6" filter="url(#moth-blur)"/>
+    <g class="moonlight">
+      <g class="cloud">
+        <use href="#moth-wings" transform="translate(-19 116) rotate(28) scale(1.15)" fill="#04060c" opacity="0.6" filter="url(#moth-blur)"/>
+      </g>
     </g>
   </g>
   <!-- Moonlight through an unseen window, its panes slanting across wall and frame -->
   <g class="moon" style="mix-blend-mode:screen" pointer-events="none">
     <g class="cloud">
-      <!-- The beam itself, faintly visible on its way down from the window -->
-      <path fill="url(#shaft)" filter="url(#shaft-soft)" d="M-240,-150 L-190,-185 L73,100 V394 L-52,338 Z"/>
-      <g filter="url(#moon-soft)">
-        <path transform="translate(-52 44) skewY(24)" fill="#8ea6dc" opacity="0.15" d="M0,0 H58 V92 H0 Z M67,0 H125 V92 H67 Z M0,101 H58 V193 H0 Z M67,101 H125 V193 H67 Z M0,202 H58 V294 H0 Z M67,202 H125 V294 H67 Z"/>
-      </g>
-      <!-- A cool reflection lingering in the varnish -->
-      <rect x="28" y="28" width="344" height="344" fill="url(#sheen)" opacity="0.7"/>
-      <!-- Dust that the moon finds within its own shaft of light -->
-      <g fill="url(#moon-speck)">
-        <circle class="mote" cx="-34" cy="88" r="1.2"/>
-        <circle class="mote" cx="-8" cy="142" r="0.9"/>
-        <circle class="mote" cx="31" cy="121" r="1.4"/>
-        <circle class="mote" cx="-23" cy="203" r="1"/>
-        <circle class="mote" cx="46" cy="228" r="0.8"/>
-        <circle class="mote" cx="9" cy="261" r="1.3"/>
-        <circle class="mote" cx="-39" cy="297" r="0.9"/>
-        <circle class="mote" cx="57" cy="312" r="1.1"/>
-        <circle class="mote" cx="22" cy="349" r="0.8"/>
+      <g class="moonlight">
+        <!-- The beam itself, faintly visible on its way down from the window -->
+        <path fill="url(#shaft)" filter="url(#shaft-soft)" d="M-240,-150 L-190,-185 L73,100 V394 L-52,338 Z"/>
+        <g filter="url(#moon-soft)">
+          <path transform="translate(-52 44) skewY(24)" fill="#8ea6dc" opacity="0.15" d="M0,0 H58 V92 H0 Z M67,0 H125 V92 H67 Z M0,101 H58 V193 H0 Z M67,101 H125 V193 H67 Z M0,202 H58 V294 H0 Z M67,202 H125 V294 H67 Z"/>
+        </g>
+        <!-- A cool reflection lingering in the varnish -->
+        <rect x="28" y="28" width="344" height="344" fill="url(#sheen)" opacity="0.7"/>
+        <!-- Dust that the moon finds within its own shaft of light -->
+        <g fill="url(#moon-speck)">
+          <circle class="mote" cx="-34" cy="88" r="1.2"/>
+          <circle class="mote" cx="-8" cy="142" r="0.9"/>
+          <circle class="mote" cx="31" cy="121" r="1.4"/>
+          <circle class="mote" cx="-23" cy="203" r="1"/>
+          <circle class="mote" cx="46" cy="228" r="0.8"/>
+          <circle class="mote" cx="9" cy="261" r="1.3"/>
+          <circle class="mote" cx="-39" cy="297" r="0.9"/>
+          <circle class="mote" cx="57" cy="312" r="1.1"/>
+          <circle class="mote" cx="22" cy="349" r="0.8"/>
+        </g>
       </g>
       <!-- The moth has left the cooling lamp and settled in the moonlight -->
       <g transform="translate(-23 112) rotate(28)" opacity="0.75">
@@ -1064,24 +1073,26 @@
         </g>
         <use href="#moth-body"/>
       </g>
-      <!-- The last of the window falls across the polished floor -->
-      <path filter="url(#polish)" fill="#8ea6dc" opacity="0.14" d="M-36,592 H18 L48,630 H-14 Z M30,592 H82 L120,630 H62 Z"/>
-      <!-- Cool edges on the side of things that faces the window -->
-      <g fill="none" stroke="#b7c8ee" stroke-linecap="round">
-        <path stroke-width="0.9" stroke-opacity="0.45" d="M0.5,399 V0.5 H130"/>
-        <path stroke-width="1.1" stroke-opacity="0.55" d="M123,-36 C124,-46 134,-51 148,-51.5"/>
-        <path stroke-width="1" stroke-opacity="0.3" d="M-36,547 Q82,593 200,593"/>
-        <path stroke-width="0.9" stroke-opacity="0.4" d="M-39.3,557 V613"/>
-      </g>
-      <!-- A point of light on the chain's knob, the label's pins and each post -->
-      <g fill="#dbe5ff">
-        <g class="knob-glint">
-          <circle cx="255.6" cy="-8.4" r="0.9" opacity="0.8"/>
+      <g class="moonlight">
+        <!-- The last of the window falls across the polished floor -->
+        <path filter="url(#polish)" fill="#8ea6dc" opacity="0.14" d="M-36,592 H18 L48,630 H-14 Z M30,592 H82 L120,630 H62 Z"/>
+        <!-- Cool edges on the side of things that faces the window -->
+        <g fill="none" stroke="#b7c8ee" stroke-linecap="round">
+          <path stroke-width="0.9" stroke-opacity="0.45" d="M0.5,399 V0.5 H130"/>
+          <path stroke-width="1.1" stroke-opacity="0.55" d="M123,-36 C124,-46 134,-51 148,-51.5"/>
+          <path stroke-width="1" stroke-opacity="0.3" d="M-36,547 Q82,593 200,593"/>
+          <path stroke-width="0.9" stroke-opacity="0.4" d="M-39.3,557 V613"/>
         </g>
-        <circle cx="74.3" cy="441.3" r="0.7" opacity="0.7"/>
-        <circle cx="324.3" cy="441.3" r="0.7" opacity="0.45"/>
-        <circle cx="-38.5" cy="535" r="1.2" opacity="0.7"/>
-        <circle cx="433.5" cy="535" r="1.2" opacity="0.45"/>
+        <!-- A point of light on the chain's knob, the label's pins and each post -->
+        <g fill="#dbe5ff">
+          <g class="knob-glint">
+            <circle cx="255.6" cy="-8.4" r="0.9" opacity="0.8"/>
+          </g>
+          <circle cx="74.3" cy="441.3" r="0.7" opacity="0.7"/>
+          <circle cx="324.3" cy="441.3" r="0.7" opacity="0.45"/>
+          <circle cx="-38.5" cy="535" r="1.2" opacity="0.7"/>
+          <circle cx="433.5" cy="535" r="1.2" opacity="0.45"/>
+        </g>
       </g>
     </g>
   </g>
