@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 400 300" role="img" aria-labelledby="title desc">
   <title id="title">The Starry Night, after Van Gogh</title>
-  <desc id="desc">A swirling night sky with slowly turning whirlpools and small eddies of paint, radiant stars, a haloed crescent moon casting soft beams while a skein of wild geese crosses it, the Milky Way and shooting stars, above moonlit snowy peaks and layered blue mountains dotted with far-off farm lights. A waterfall splashes into a river that runs under a stone bridge to a lamplit village with a church steeple and a cobbled street, where warm light spills from the doorways, while paper lanterns rise, a windmill turns, wind ripples the meadows, carries leaves from the trees and sheep sleep on the hills. A fox, a heron, a rowboat, a rooftop cat, two villagers with a lantern and a painter at his easel share the night, and an owl blinks from a tall moonlit cypress that flickers like a dark green flame.</desc>
+  <desc id="desc">A swirling night sky with slowly turning whirlpools and small eddies of paint, radiant stars, a haloed crescent moon casting soft beams while a skein of wild geese crosses it, the Milky Way and shooting stars, above moonlit snowy peaks and layered blue mountains dotted with far-off farm lights. A waterfall splashes into a river that mirrors the moon and lanterns and runs under a stone bridge to a lamplit village with a church steeple and a cobbled street, where warm light spills from the doorways, while paper lanterns rise, a windmill turns, wind ripples the meadows, carries leaves from the trees and sheep sleep on the hills. A fox, a heron, a rowboat, a rooftop cat, two villagers with a lantern and a painter at his easel share the night, and an owl blinks from a tall moonlit cypress that flickers like a dark green flame.</desc>
   <style>
     @media (prefers-reduced-motion: no-preference) {
       .f10 { animation: f10 2.4s linear infinite; }
@@ -215,6 +215,12 @@
       <stop offset="0" stop-color="#ffc94a" stop-opacity="0.65"/>
       <stop offset="1" stop-color="#ffc94a" stop-opacity="0"/>
     </radialGradient>
+    <!-- A pool of shadow that lets the lit village stand forward -->
+    <radialGradient id="dusk">
+      <stop offset="0" stop-color="#050a20" stop-opacity="0.6"/>
+      <stop offset="0.6" stop-color="#050a20" stop-opacity="0.35"/>
+      <stop offset="1" stop-color="#050a20" stop-opacity="0"/>
+    </radialGradient>
     <!-- Light falling out of an open doorway, fading across the ground -->
     <linearGradient id="spill" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0" stop-color="#ffd562" stop-opacity="0.55"/>
@@ -417,7 +423,7 @@
 
     <g filter="url(#brush)">
       <!-- Short dabs that keep the open sky from looking flat -->
-      <g fill="none" stroke-linecap="round" stroke-width="1.7" stroke-dasharray="3 6" opacity="0.52">
+      <g fill="none" stroke-linecap="round" stroke-width="1.7" stroke-dasharray="3 6" opacity="0.46">
         <g stroke="#3a62ad">
           <use href="#upper" x="2" y="3"/>
           <use href="#upper" x="-4" y="35"/>
@@ -496,6 +502,12 @@
 
       <!-- The great swirl -->
       <g fill="none" stroke-linecap="round">
+        <!-- A deep indigo trough that gives the wake something to shine against -->
+        <g stroke="#08104a" stroke-width="46" opacity="0.14">
+          <use href="#swirl"/>
+          <use href="#eddy"/>
+          <use href="#tail"/>
+        </g>
         <!-- A luminous wake that lifts the curls off the sky -->
         <g stroke="#6fc4d8" stroke-width="34" opacity="0.17">
           <use href="#swirl"/>
@@ -782,6 +794,8 @@
 
       <!-- River winding down to the village -->
       <path d="M316,204 C306,210 266,212 268,221 C270,229 286,230 262,237 C232,245 196,245 168,272 L198,278 C210,256 248,252 274,242 C300,233 280,227 279,221 C278,215 310,210 320,204 Z" fill="url(#river)" stroke="#14285a" stroke-width="1.2" stroke-linejoin="round"/>
+      <!-- A soft pool of moonlight resting on the water -->
+      <ellipse class="pulse" cx="258" cy="241" rx="22" ry="6" fill="url(#bloom-warm)" opacity="0.65" transform="rotate(-18 258 241)"/>
       <g fill="none" stroke-linecap="round">
         <path class="f17" stroke="#cfe2df" stroke-width="1" stroke-dasharray="6 11" d="M317,205 C302,212 271,214 274,221 C276,229 292,231 268,239 C236,249 204,248 182,273"/>
         <path class="f15" stroke="#f0e27a" stroke-width="1.3" stroke-dasharray="3 12" d="M310,208 C292,213 272,216 276,224 C280,232 274,235 254,242 C228,249 208,254 192,273"/>
@@ -790,6 +804,8 @@
         <path class="flicker-b" stroke="#ffd34d" stroke-width="1" d="M246,247 h10 M239,251 h6 M226,254 h9 M216,257 h5 M205,262 h8 M196,267 h5 M186,272 h9"/>
         <!-- The bridge lantern, mirrored in the water -->
         <path class="flicker-c" stroke="#ffc94a" stroke-width="1" d="M270.5,229 h5 M272,231.5 h3 M270,234 h4"/>
+        <!-- Warm glimmers from the sky lanterns -->
+        <path class="flicker-b" stroke="#f6a23a" stroke-width="0.9" d="M214,253 h4 M215,255.5 h2.5 M200,262 h3 M201,264.5 h2"/>
         <!-- Starlight trembling on the current -->
         <g stroke="#fffdf0" stroke-width="0.9">
           <path class="blink" d="M295,211 h3 M234,249 h4"/>
@@ -963,6 +979,7 @@
 
       <!-- Little stone bridge -->
       <path d="M259,227 Q273,211 289,222 L288,226 L280,225 Q273,215 267,228 Z" fill="#46608a" stroke="#0a1430" stroke-width="0.9" stroke-linejoin="round"/>
+      <path d="M262.5,224 l2,2 M266,220 l1.8,2.6 M271,217 l0.6,2.6 M277,217 l-0.6,2.8 M283,219.5 l-1.6,3" fill="none" stroke="#1b2c52" stroke-width="0.6" stroke-linecap="round"/>
       <path d="M260,224 Q273,209 288,219" fill="none" stroke="#b9c9c2" stroke-width="1" stroke-linecap="round" stroke-dasharray="3 1.5"/>
       <!-- Lantern on the bridge -->
       <circle class="flicker-c" cx="273" cy="209" r="7" fill="url(#lamp)"/>
@@ -992,6 +1009,9 @@
         </g>
       </g>
 
+      <!-- Shadow gathered around the village, so its windows burn brighter -->
+      <ellipse cx="266" cy="272" rx="150" ry="30" fill="url(#dusk)"/>
+
       <!-- Trees behind the village -->
       <use href="#bush" transform="translate(134 262)"/>
       <use href="#bush" transform="translate(166 252) scale(0.9)"/>
@@ -1014,6 +1034,7 @@
       <ellipse cx="362" cy="272" rx="38" ry="22" fill="url(#lamp)"/>
 
       <!-- Chimney smoke, drifting with the wind -->
+      <path fill="none" stroke="#7f9fc4" stroke-width="4" stroke-linecap="round" opacity="0.18" d="M195.5,242 C193,235 204,235 202,228 S211,222 215,217 M297.5,244 C295,237 306,236 304,230 S314,225 319,220 M345.5,237 C343,230 354,230 352,224 S361,218 366,214"/>
       <path class="f10" fill="none" stroke="#a9c4dc" stroke-width="1.8" stroke-linecap="round" stroke-dasharray="6 4" opacity="0.55" d="M195.5,242 C193,235 204,235 202,228 S211,222 215,217 M297.5,244 C295,237 306,236 304,230 S314,225 319,220 M345.5,237 C343,230 354,230 352,224 S361,218 366,214"/>
 
       <!-- Chimneys, tucked behind the roofs -->
