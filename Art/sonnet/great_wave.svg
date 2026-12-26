@@ -52,7 +52,7 @@
       50% { transform: translate(0, 2.2px) rotate(0.7deg); }
     }
     @keyframes heave { 50% { transform: translate(0, 1.6px); } }
-    @keyframes drift { 50% { transform: translate(2px, 3px); opacity: 0.65; } }
+    @keyframes drift { 50% { transform: translate(2px, 3px); opacity: 0.55; } }
     @keyframes fall {
       0% { transform: translate(-3px, -7px); opacity: 0; }
       20%, 70% { opacity: 1; }
@@ -506,6 +506,8 @@
 
     <!-- Great wave. The moving strokes sit outside the carved layers, so those filters need not be redrawn for them -->
     <g class="surge">
+      <!-- A breath of pale light that lifts the dark back of the wave away from the sky -->
+      <path d="M0,112 C25,58 78,18 140,20 C188,21 224,48 230,94" fill="none" stroke="#fbf3dc" stroke-width="6" opacity="0.35"/>
       <g filter="url(#carve)">
         <use href="#wave-shape" fill="url(#deep)" stroke="#0b223b" stroke-width="1.6"/>
         <rect width="400" height="280" filter="url(#mottle)" clip-path="url(#wave-clip)" opacity="0.6"/>
@@ -620,7 +622,7 @@
         <use href="#crest-shape" transform="translate(1.5,4)" fill="#061a30" opacity="0.45" clip-path="url(#wave-clip)"/>
         <use href="#crest-shape" fill="url(#foam)" stroke="#173a63" stroke-width="1" stroke-linejoin="round"/>
         <!-- First light warming the sunward shoulder of the crest -->
-        <path class="dawn" d="M150,23 C192,26 220,50 227,86" fill="none" stroke="#eda77c" stroke-width="2.2" stroke-linecap="round" opacity="0.7"/>
+        <path d="M150,23 C192,26 220,50 227,86" fill="none" stroke="#eda77c" stroke-width="2.2" stroke-linecap="round" opacity="0.7"/>
         <!-- Cool shadow where the scallops turn under -->
         <path d="M216,79 Q208,73 198,71 Q195,61 186,66 Q180,52 168,60 Q158,45 145,55 Q130,40 118,54 Q100,45 91,65 Q72,60 67,82 Q49,82 45,105 Q28,105 25,127 Q11,129 3,141" fill="none" stroke="#b9d0dc" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" opacity="0.85"/>
         <!-- Foam dripping from each scallop of the crest -->
@@ -697,21 +699,28 @@
           <use href="#claw" transform="translate(201,43) rotate(28) scale(1.4)"/>
           <use href="#claw-long" transform="translate(218,65) rotate(46) scale(1.2)"/>
           <use href="#claw" transform="translate(225,89) rotate(66) scale(1.1)"/>
-          <!-- Claws upon claws: little ones breaking from the big ones, flickering out of step -->
-          <g class="flick">
+        </g>
+        <!-- Claws upon claws: little ones breaking from the big ones, flickering out of step.
+             Each cluster is carved on its own, inside the moving group -->
+        <g class="flick">
+          <g filter="url(#carve)">
             <use href="#claw" transform="translate(137,19) rotate(-30) scale(0.3)"/>
             <use href="#claw" transform="translate(195,28) rotate(2) scale(0.45)"/>
             <use href="#claw" transform="translate(234,72) rotate(34) scale(0.4)"/>
             <use href="#claw" transform="translate(196,70) rotate(48) scale(0.8)"/>
             <use href="#claw" transform="translate(144,55) rotate(24) scale(0.6)"/>
           </g>
-          <g class="flick flick-late">
+        </g>
+        <g class="flick flick-late">
+          <g filter="url(#carve)">
             <use href="#claw-long" transform="translate(165,18) rotate(-12) scale(0.36)"/>
             <use href="#claw-long" transform="translate(220,46) rotate(20) scale(0.42)"/>
             <use href="#claw-long" transform="translate(212,80) rotate(72) scale(0.6)"/>
             <use href="#claw-long" transform="translate(170,61) rotate(34) scale(0.65)"/>
             <use href="#claw" transform="translate(116,56) rotate(12) scale(0.5)"/>
           </g>
+        </g>
+        <g filter="url(#carve)">
           <!-- The smallest hooks of all, at the very tips -->
           <use href="#claw" transform="translate(160,27) rotate(48) scale(0.18)"/>
           <use href="#claw-long" transform="translate(191,39) rotate(64) scale(0.2)"/>
@@ -753,13 +762,13 @@
         <circle cx="248" cy="134" r="0.6"/><circle cx="270" cy="138" r="0.8"/><circle cx="191" cy="122" r="0.7"/>
         <circle cx="222" cy="150" r="0.6"/><circle cx="237" cy="158" r="0.5"/>
       </g>
-      <g class="drift drift-late">
+      <g class="drift drift-late" opacity="0.8">
         <circle cx="258" cy="149" r="0.6"/><circle cx="206" cy="146" r="0.7"/><circle cx="276" cy="156" r="0.7"/>
         <circle cx="229" cy="169" r="0.6"/><circle cx="171" cy="90" r="0.8"/><circle cx="160" cy="101" r="0.6"/>
         <circle cx="215" cy="91" r="1.4"/><circle cx="255" cy="68" r="0.8"/><circle cx="234" cy="97" r="0.9"/>
         <circle cx="218" cy="30" r="0.7"/><circle cx="233" cy="72" r="1"/><circle cx="246" cy="91" r="0.6"/>
       </g>
-      <g class="drift drift-slow">
+      <g class="drift drift-slow" opacity="0.65">
         <circle cx="220" cy="106" r="0.7"/><circle cx="195" cy="88" r="0.7"/><circle cx="282" cy="112" r="0.7"/>
         <circle cx="292" cy="141" r="0.6"/><circle cx="181" cy="112" r="0.6"/><circle cx="244" cy="163" r="0.5"/>
         <circle cx="196" cy="24" r="0.8"/><circle cx="161" cy="10" r="0.7"/><circle cx="186" cy="13" r="1"/>
@@ -878,7 +887,7 @@
         <use href="#swell-foam" fill="url(#foam)" stroke="#173a63" stroke-width="0.8" stroke-linejoin="round"/>
         <path d="M64,229 C75,223 84,213 94,208 C105,213 112,222 120,229" fill="none" stroke="#8fb4cf" stroke-width="1.1" stroke-linecap="round"/>
         <!-- Sunrise touching the tip of the small peak -->
-        <path class="dawn" d="M87,206 Q94,202 102,208 C109,215 116,222 124,230" fill="none" stroke="#eda77c" stroke-width="1.4" stroke-linecap="round" opacity="0.75"/>
+        <path d="M87,206 Q94,202 102,208 C109,215 116,222 124,230" fill="none" stroke="#eda77c" stroke-width="1.4" stroke-linecap="round" opacity="0.75"/>
         <use href="#claw" transform="translate(77,212) rotate(-38) scale(0.3)"/>
         <use href="#claw-long" transform="translate(91,204) rotate(-6) scale(0.3)"/>
         <use href="#claw" transform="translate(106,212) rotate(38) scale(0.45)"/>
@@ -902,7 +911,7 @@
     </g>
 
     <!-- Title cartouche, read in columns from right to left, with the signature to its left -->
-    <g transform="translate(7.5,1.3) scale(0.82)">
+    <g transform="translate(7.5,1) scale(0.95)">
       <rect x="9.2" y="8.4" width="31" height="53" fill="#10243d" opacity="0.28"/>
       <rect x="8" y="7" width="31" height="53" fill="#f4ead0" stroke="#3a2e1f" stroke-width="0.9"/>
       <rect x="10" y="9" width="27" height="49" fill="none" stroke="#3a2e1f" stroke-width="0.4"/>
