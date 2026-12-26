@@ -55,7 +55,8 @@ output:
   With --percent, another space and the word's share of all words follow.
   That share is of every word read, including those left out of the results.
   It is rounded to one decimal place. A share which would round to zero
-  is shown as <0.1%%.
+  is shown as <0.1%%, and one short of the whole which would round up to
+  it is shown as >99.9%%.
   Words with equal counts are listed in code point order.
   Nothing is printed if there are no words to show.
   The output is UTF-8 text.
@@ -440,6 +441,9 @@ def format_share(count: int, total: int) -> str:
     # Don't suggest that a word which was counted has no share at all.
     if count and share == "0.0%":
         return "<0.1%"
+    # Nor that a word is the only one when there are others.
+    if count < total and share == "100.0%":
+        return ">99.9%"
     return share
 
 
