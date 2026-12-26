@@ -1,8 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="840" height="600" viewBox="-10 -10 420 300" role="img" aria-labelledby="print-title print-desc">
   <title id="print-title">The Great Wave off Kanagawa, after Hokusai</title>
-  <desc id="print-desc">A towering wave with claws of foam curls over three rowing boats at dawn. Small in the distance, snow-capped Mount Fuji stands clear above a blue line of coastal hills and a pine-clad headland, beside a rising red sun whose light lies in a broken path across the sea. A waning moon, fading stars, drifting clouds and flights of plovers fill the sky. The picture is mounted on a margin of old, lightly foxed paper.</desc>
+  <desc id="print-desc">A towering wave with claws of foam curls over three rowing boats at dawn. Small in the distance, snow-capped Mount Fuji stands clear above a blue line of coastal hills and a pine-clad headland, where cooking smoke rises from a fishing village, beside a rising red sun whose light lies in a broken path across the sea. A bale and a broken oar, lost overboard, float in the near water. A waning moon, fading stars, drifting clouds and flights of plovers fill the sky. The picture is mounted on a margin of old, lightly foxed paper.</desc>
   <style>
-    /* A slow swell: the great wave gathers and its claws reach and flicker, water drips from the curl, spray bursts from the lip at the height of each surge, the boats pitch and the oars sweep, the sun lifts and its rays breathe, the moon pales, the stars twinkle, the sea ripples, and the clouds, mist and plovers slide */
+    /* A slow swell: the great wave gathers and its claws reach and flicker, water drips from the curl, spray bursts from the lip at the height of each surge, the boats pitch and the oars sweep, lost cargo bobs, the sun lifts and its rays breathe, smoke curls from the village, the moon pales, the stars twinkle and one falls, the sea ripples, and the clouds, mist and plovers slide */
     @media (prefers-reduced-motion: no-preference) {
       .surge { animation: surge 6s ease-in-out -1s infinite; transform-origin: 0px 280px; }
       .grasp { animation: grasp 6s ease-in-out -0.4s infinite; transform-origin: 140px 90px; }
@@ -41,8 +41,11 @@
       .veil { animation: veil 6s ease-in-out -1s infinite; }
       .dawn { animation: splash 16s ease-in-out infinite; }
       .sunrise { animation: sunrise 32s ease-in-out infinite; }
+      .smoke { animation: smoke 4s linear infinite; }
+      .meteor { animation: meteor 17s ease-in -3s infinite; }
     }
     .glint { stroke-dasharray: 26 400; stroke-dashoffset: 26; }
+    .meteor { opacity: 0; }
     @keyframes surge { 50% { transform: scale(1.012, 1.018); } }
     @keyframes grasp { 50% { transform: rotate(0.9deg); } }
     @keyframes flick { 50% { transform: translate(0.8px, 1.1px); } }
@@ -84,6 +87,12 @@
     @keyframes ripple { to { stroke-dashoffset: -40; } }
     @keyframes veil { 50% { opacity: 0.3; transform: translate(2px, -3px); } }
     @keyframes sunrise { 50% { transform: translate(0, -4px); } }
+    @keyframes smoke { to { stroke-dashoffset: -16; } }
+    @keyframes meteor {
+      0%, 88% { transform: translate(0, 0); opacity: 0; }
+      90% { opacity: 0.9; }
+      95%, 100% { transform: translate(-34px, 17px); opacity: 0; }
+    }
   </style>
   <defs>
     <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
@@ -240,6 +249,11 @@
       <stop offset="0" stop-color="#e2c088"/>
       <stop offset="1" stop-color="#ab8250"/>
     </linearGradient>
+    <!-- The tail of a falling star -->
+    <linearGradient id="trail" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="14" y2="-7">
+      <stop offset="0" stop-color="#fffaea"/>
+      <stop offset="1" stop-color="#fffaea" stop-opacity="0"/>
+    </linearGradient>
     <clipPath id="frame"><rect width="400" height="280"/></clipPath>
     <path id="wave-shape" d="M0,280 L0,112 C25,58 78,18 140,20 C188,21 224,48 230,94 C210,68 172,60 147,79 C113,105 116,160 158,195 C198,229 270,232 330,218 C360,210 385,214 400,222 L400,280 Z"/>
     <clipPath id="wave-clip"><use href="#wave-shape"/></clipPath>
@@ -362,6 +376,10 @@
         <circle cx="253" cy="27" r="0.45"/><circle cx="317" cy="12" r="0.5"/><circle cx="388" cy="27" r="0.4"/>
       </g>
     </g>
+    <!-- Now and then, a falling star -->
+    <g transform="translate(316,7)">
+      <path class="meteor" d="M0,0 L14,-7" fill="none" stroke="url(#trail)" stroke-width="0.8" stroke-linecap="round"/>
+    </g>
     <!-- A waning moon, its lit edge turned down toward the coming sun -->
     <g transform="translate(372,27)">
       <circle cx="-2" cy="1" r="13" fill="url(#veil)" opacity="0.4"/>
@@ -444,6 +462,11 @@
       <use href="#pine" transform="translate(314,221.5)"/>
       <use href="#pine" transform="translate(319,222.5) scale(0.7)"/>
       <path d="M300,226.5 l2.2,-2 l2.2,2 Z M304.5,226.8 l2,-1.7 l2,1.7 Z" fill="#e3d3ad" stroke="#24445c" stroke-width="0.3" stroke-linejoin="round"/>
+      <!-- Cooking smoke from the first fires of the day, leaning with the wind -->
+      <g fill="none" stroke="#f4ead0" stroke-linecap="round" opacity="0.75">
+        <path class="smoke" d="M302.2,224 C301,220 304,218 301.5,215 S299,211 294,209" stroke-width="0.8" stroke-dasharray="6 2"/>
+        <path class="smoke" d="M306.5,224.5 C306,222 308,220 306,218 S303,215 300,214" stroke-width="0.5" stroke-dasharray="5 3"/>
+      </g>
       <!-- Warm glow lying on the sea beneath the sun -->
       <ellipse class="dawn" cx="217" cy="233" rx="34" ry="11" fill="url(#daybreak)" opacity="0.8"/>
       <!-- Long low swells running in from the horizon, wider spaced as they near -->
@@ -692,6 +715,8 @@
         <use href="#tendril" transform="translate(85,40) rotate(-38) scale(0.55)"/>
         <use href="#tendril" transform="translate(110,25) rotate(-24) scale(0.6)"/>
       </g>
+      <!-- Spindrift blown back off the shoulder of the wave -->
+      <path class="spume" d="M46,38 h0.1 M57,29 h0.1 M68,23 h0.1 M77,15 h0.1 M89,16 h0.1 M101,9 h0.1 M114,12 h0.1 M128,8 h0.1" fill="none" stroke="#fbf7ea" stroke-width="1.3" stroke-linecap="round"/>
       <!-- The reaching lip -->
       <g class="grasp">
         <!-- A breath of blown mist behind the breaking lip -->
@@ -756,6 +781,14 @@
           <use href="#tendril" transform="translate(211,35) rotate(24) scale(0.7)"/>
           <use href="#tendril" transform="translate(231,58) rotate(42) scale(0.6)"/>
           <use href="#tendril" transform="translate(238,99) rotate(80) scale(0.5)"/>
+        </g>
+        <!-- Sunlight sparkling in the wet tips of the foam -->
+        <g fill="#ffdca6">
+          <g class="twinkle">
+            <use href="#star" transform="translate(207,34) scale(1.1)"/>
+            <use href="#star" transform="translate(233,94) scale(0.8)"/>
+          </g>
+          <use class="twinkle twinkle-late" href="#star" transform="translate(229,62) scale(0.9)"/>
         </g>
         <!-- Wind tearing fine threads from the lip -->
         <path class="spume" d="M186,9 q12,0 21,6 M217,22 q10,6 15,15 M236,48 q7,8 8,18" fill="none" stroke="#fbf7ea" stroke-width="0.5" stroke-linecap="round" stroke-dasharray="5 2 1.5 2" opacity="0.8"/>
@@ -923,6 +956,17 @@
         <use href="#claw" transform="translate(377,246) rotate(-30) scale(0.34)"/>
         <use href="#claw-long" transform="translate(393,241) rotate(-20) scale(0.28)"/>
         <path d="M0,270 C50,254 90,274 140,268 C190,262 220,279 280,274 C330,269 360,263 400,266" fill="none" stroke="#8fb4cf" stroke-width="1.8"/>
+      </g>
+      <!-- A bale and a broken oar swept overboard, riding low in the water -->
+      <g transform="translate(36,259)">
+        <g class="bob bob-far">
+          <use href="#bale" transform="rotate(-14)"/>
+          <path d="M12,6 L28,1" fill="none" stroke="#8a6638" stroke-width="1.3" stroke-linecap="round"/>
+          <path d="M23,2.6 L28,1" fill="none" stroke="#8a6638" stroke-width="2.6" stroke-linecap="round"/>
+          <!-- Water lapping over the lower half of the bale -->
+          <path d="M-9,2.5 q4.5,-2.5 9,0 t9,0 q-2,4 -9,4 t-9,-4 Z" fill="#163a5e"/>
+          <path d="M-10,2.8 q5,-2.5 10,0 t10,0 M15,7 q4,-1.5 8,0" fill="none" stroke="#f7f1df" stroke-width="0.8" stroke-linecap="round"/>
+        </g>
       </g>
       <!-- Mist and spray lifting off the small peak -->
       <ellipse class="veil" cx="92" cy="200" rx="36" ry="13" fill="url(#veil)"/>
