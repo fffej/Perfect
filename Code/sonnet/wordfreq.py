@@ -166,9 +166,12 @@ IGNORABLE = (
     "\u0640" + VARIATION_SELECTORS
 )
 
-# Applied to non-ASCII text before counting.
+# Applied to non-ASCII text before counting. The single character for a Catalan
+# "l" with a middle dot is spelled out, to match the more usual two characters.
 TRANSLATION = str.maketrans(
-    dict.fromkeys(APOSTROPHE_VARIANTS, "'") | dict.fromkeys(IGNORABLE)
+    dict.fromkeys(APOSTROPHE_VARIANTS, "'")
+    | dict.fromkeys(IGNORABLE)
+    | {"\u0140": "l\u00b7"}
 )
 
 
