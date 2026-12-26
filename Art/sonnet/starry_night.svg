@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 400 300" role="img" aria-labelledby="title desc">
   <title id="title">The Starry Night, after Van Gogh</title>
-  <desc id="desc">A swirling night sky with slowly turning whirlpools of paint, radiant stars, a haloed crescent moon casting soft beams, the Milky Way and shooting stars, above moonlit snowy peaks and layered blue mountains dotted with far-off farm lights. A waterfall splashes into a river that runs under a stone bridge to a lamplit village with a church steeple, while paper lanterns rise, a windmill turns, wind ripples the meadows, carries leaves from the trees and sheep sleep on the hills. A fox, a heron, a rowboat, a rooftop cat, two villagers with a lantern and a painter at his easel share the night, and an owl blinks from a tall moonlit cypress that flickers like a dark green flame.</desc>
+  <desc id="desc">A swirling night sky with slowly turning whirlpools of paint, radiant stars, a haloed crescent moon casting soft beams, the Milky Way and shooting stars, above moonlit snowy peaks and layered blue mountains dotted with far-off farm lights. A waterfall splashes into a river that runs under a stone bridge to a lamplit village with a church steeple, where warm light spills from the doorways, while paper lanterns rise, a windmill turns, wind ripples the meadows, carries leaves from the trees and sheep sleep on the hills. A fox, a heron, a rowboat, a rooftop cat, two villagers with a lantern and a painter at his easel share the night, and an owl blinks from a tall moonlit cypress that flickers like a dark green flame.</desc>
   <style>
     @media (prefers-reduced-motion: no-preference) {
       .f10 { animation: f10 2.4s linear infinite; }
@@ -34,6 +34,7 @@
       .cloud { animation: cloud 34s ease-in-out var(--delay, 0s) infinite alternate; }
       .shoot { animation: shoot 11s ease-in 3s infinite; }
       .shoot-b { animation: shoot 17s ease-in 9.5s infinite; }
+      .shoot-c { animation: shoot 23s ease-in 15s infinite; }
       .moon-spin { transform-origin: 350px 50px; }
       .drift { animation: drift 8s ease-in-out var(--delay, 0s) infinite alternate; }
       .blink { animation: blink 2.3s ease-in-out var(--delay, 0s) infinite alternate; }
@@ -204,6 +205,11 @@
       <stop offset="0" stop-color="#ffc94a" stop-opacity="0.65"/>
       <stop offset="1" stop-color="#ffc94a" stop-opacity="0"/>
     </radialGradient>
+    <!-- Light falling out of an open doorway, fading across the ground -->
+    <linearGradient id="spill" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffd562" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#ffb52a" stop-opacity="0"/>
+    </linearGradient>
     <radialGradient id="moonlight" cx="350" cy="50" r="300" gradientUnits="userSpaceOnUse">
       <stop offset="0" stop-color="#fff0a8" stop-opacity="0.3"/>
       <stop offset="0.45" stop-color="#b9d8b8" stop-opacity="0.14"/>
@@ -597,6 +603,7 @@
       <!-- Occasional shooting stars (hidden when motion is reduced) -->
       <path class="shoot" d="M236,6 Q272,14 306,38" pathLength="100" fill="none" stroke="#fffbe2" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="24 200" opacity="0"/>
       <path class="shoot-b" d="M134,4 Q104,18 82,46" pathLength="100" fill="none" stroke="#e4f0e6" stroke-width="1.2" stroke-linecap="round" stroke-dasharray="24 200" opacity="0"/>
+      <path class="shoot-c" d="M398,82 Q368,88 344,112" pathLength="100" fill="none" stroke="#fffbe2" stroke-width="1" stroke-linecap="round" stroke-dasharray="24 200" opacity="0"/>
 
       <!-- Stars, each twinkling on its own beat -->
       <use href="#star" transform="translate(30 34) rotate(20)"/>
@@ -978,7 +985,7 @@
       <!-- A lit clock, a few minutes short of midnight -->
       <circle class="flicker" cx="238" cy="208" r="7" fill="url(#lamp)"/>
       <circle cx="238" cy="208" r="3.4" fill="#ffe9a0" stroke="#e8861e" stroke-width="0.8"/>
-      <path d="M238,208 V205.9 M238,208 L236.6,205.6" fill="none" stroke="#3a2412" stroke-width="0.6" stroke-linecap="round"/>
+      <path d="M238,208 L236.7,205.7 M238,208 L237.9,206.1" fill="none" stroke="#3a2412" stroke-width="0.6" stroke-linecap="round"/>
       <path d="M237,169 L232,219 M165,259 L185,242 M259,263 L285,247 M317,257 L336,239 M137,268 L150,256 M355,269 L373,256" fill="none" stroke="#8fb3dc" stroke-width="1.3" stroke-linecap="round"/>
       <!-- Warm moonlight on the slopes that face the moon -->
       <path d="M239,169 L245,219 M150,256 L162,267 M214,254 L226,266 M185,242 L204,258 M240,243 L258,256 M285,247 L310,262 M336,239 L354,256 M373,256 L390,268" fill="none" stroke="#d9dfb0" stroke-width="0.9" stroke-linecap="round" opacity="0.7"/>
@@ -991,6 +998,8 @@
 
       <!-- Doors -->
       <path fill="#0c1530" d="M182,284 v-7 q3,-4 6,0 v7 Z M281,286 v-8 q3.5,-4 7,0 v8 Z M335,285 v-8 q3,-4 6,0 v8 Z"/>
+      <!-- Each left a little ajar to the night -->
+      <path class="flicker" fill="#ffc43a" d="M185.5,284 v-8.6 q1.6,0.2 2.3,1.8 v6.8 Z M285,286 v-9.8 q1.8,0.2 2.8,2 v7.8 Z M338.5,285 v-9.8 q1.6,0.2 2.3,2 v7.8 Z"/>
 
       <!-- Soft halos around the larger windows -->
       <g class="flicker-b" fill="url(#lamp)">
@@ -1022,7 +1031,10 @@
         <path stroke="#7fa3a0" stroke-width="1" d="M140,282 Q149,277 156,284 M222,290 Q233,283 244,292 M330,291 Q338,286 345,294 M388,281 Q396,275 403,282"/>
       </g>
 
-      <!-- Lamplight pooling on the ground outside -->
+      <!-- Lamplight falling from the doorways and pooling on the ground outside -->
+      <g class="flicker" fill="url(#spill)">
+        <path d="M183,285 H188 L191,296 H175 Z M283,287 H288 L290,297 H272 Z M336,286 H341 L343,297 H325 Z"/>
+      </g>
       <g opacity="0.7">
         <g class="flicker" fill="url(#lamp)">
           <ellipse cx="185" cy="289" rx="13" ry="4"/>
