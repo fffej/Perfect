@@ -60,7 +60,7 @@
 /* Large enough for any float written by format_float. */
 #define FLOAT_TEXT_SIZE 32
 
-/* Width of the variant names in the reports; no name may be longer. */
+/* Width of the variant names in the reports. */
 #define NAME_WIDTH 8
 
 /* Measurements over at least PROGRESS_THRESHOLD floats report their progress,
@@ -177,18 +177,32 @@ static float library_rsqrt(float x)
     return 1.0F / sqrtf(x);
 }
 
+/* The name, function and description of every variant, in report order. */
+#define VARIANT_LIST(X)                                                      \
+    X("guess", guess_rsqrt, "Quake III first guess, unrefined")              \
+    X("classic", classic_rsqrt, "Quake III, one Newton-Raphson step")        \
+    X("lomont", lomont_rsqrt, "Chris Lomont's magic number, one step")       \
+    X("classic2", classic2_rsqrt, "Quake III, two Newton-Raphson steps")     \
+    X("tuned", tuned_rsqrt, "Jan Kadlec's constants, one tuned step")        \
+    X("sqrtf", library_rsqrt, "1.0f / sqrtf(x), the accuracy baseline")
+
+/* A longer name would push the report columns out of line. */
+#define CHECK_NAME(name, function, description)                              \
+    _Static_assert(sizeof name - 1 <= NAME_WIDTH,                            \
+                   "variant name is too long: " name);
+VARIANT_LIST(CHECK_NAME)
+#undef CHECK_NAME
+
 /* Drives all reports and the list of variants. */
 static const struct variant {
     const char *name;
     rsqrt_fn rsqrt;
     const char *description;
 } variants[] = {
-    { "guess", guess_rsqrt, "Quake III first guess, unrefined" },
-    { "classic", classic_rsqrt, "Quake III, one Newton-Raphson step" },
-    { "lomont", lomont_rsqrt, "Chris Lomont's magic number, one step" },
-    { "classic2", classic2_rsqrt, "Quake III, two Newton-Raphson steps" },
-    { "tuned", tuned_rsqrt, "Jan Kadlec's constants, one tuned step" },
-    { "sqrtf", library_rsqrt, "1.0f / sqrtf(x), the accuracy baseline" },
+#define VARIANT_ENTRY(name, function, description)                           \
+    { name, function, description },
+    VARIANT_LIST(VARIANT_ENTRY)
+#undef VARIANT_ENTRY
 };
 
 #define VARIANT_COUNT ARRAY_LEN(variants)
