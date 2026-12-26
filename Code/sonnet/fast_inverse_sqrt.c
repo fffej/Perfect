@@ -219,7 +219,8 @@ static const char *format_float(float x, char text[FLOAT_TEXT_SIZE])
     return text;
 }
 
-/* Explains the short names used in the report headings and rows. */
+/* Explains the short names used in the report headings and rows, followed by
+ * a blank line. */
 static void print_variants(void)
 {
     puts("Variants compared:");
@@ -227,6 +228,7 @@ static void print_variants(void)
         printf("  %-*s  %s\n", NAME_WIDTH, variants[v].name,
                variants[v].description);
     }
+    putchar('\n');
 }
 
 static void print_sample_header(void)
@@ -462,8 +464,7 @@ static void print_usage(void)
            "  %s --range 1 2\n\n",
            program_name, program_name);
     print_variants();
-    puts("\n"
-         "Errors are relative to 1/sqrt(x) computed in double precision, and "
+    puts("Errors are relative to 1/sqrt(x) computed in double precision, and "
          "shown in\n"
          "percent. A positive signed error means the result is too large. The "
          "bits\n"
@@ -514,6 +515,7 @@ static bool print_given_samples(int count, char *const *texts)
         return false;
     }
 
+    print_variants();
     print_sample_header();
     /* Stop early if the output fails; finish_output reports it. */
     for (int i = 0; i < count && !ferror(stdout); i++) {
@@ -546,6 +548,7 @@ static bool print_given_range(const char *first_text, const char *last_text)
         return false;
     }
 
+    print_variants();
     print_error_summaries(first, last);
 
     return true;
@@ -554,7 +557,6 @@ static bool print_given_range(const char *first_text, const char *last_text)
 static void print_default_report(void)
 {
     print_variants();
-    putchar('\n');
     print_default_samples();
     putchar('\n');
     /* The approximations' relative errors repeat each time x is multiplied by
@@ -599,6 +601,7 @@ static bool run(int argc, char *const *argv)
     if (range) {
         return print_given_range(argv[2], argv[3]);
     }
+    print_variants();
     print_error_summaries(FLT_MIN, FLT_MAX);
 
     return true;
