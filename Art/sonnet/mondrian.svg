@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" viewBox="-80 -84 560 720" role="group" aria-labelledby="title" aria-describedby="desc">
   <title id="title">Composition with Red, Blue and Yellow, after Mondrian</title>
-  <desc id="desc">A painting in a pale wooden frame on a deep grey gallery wall, lit by a brass picture lamp, with a museum label below, an oak floor and a crimson rope barrier. A large red square sits at the upper right, a smaller blue square at the lower left and a small yellow rectangle at the lower right, divided by black bars on off-white. Dust drifts in the lamplight and now and then a moth visits. Point at, tap or focus the painting to look closely and see its brushwork and fine cracks, the label to read it, or the lamp to switch it off and see the gallery by moonlight. Stay a moment in the dark and a cat comes to sit before the painting, then pricks an ear, looks round at you and slowly blinks, its eyes shining in the polished floor. Stay longer still and it curls up to sleep, one ear and the tip of its tail twitching as it dreams. Tap the wall or floor to return.</desc>
+  <desc id="desc">A painting in a pale wooden frame on a deep grey gallery wall, lit by a brass picture lamp, with a museum label below, an oak floor and a crimson rope barrier. A large red square sits at the upper right, a smaller blue square at the lower left and a small yellow rectangle at the lower right, divided by black bars on off-white. Dust drifts in the lamplight and now and then a moth visits. Point at, tap or focus the painting to look closely and see its brushwork and fine cracks, the label to read it, or the lamp to switch it off and see the gallery by moonlight. As your eyes grow used to the dark, the red sinks almost to black while the blue lingers. Stay a moment and a cat comes to sit before the painting, then pricks an ear, looks round at you and slowly blinks, its eyes shining in the polished floor. Stay longer still and it curls up to sleep, one ear and the tip of its tail twitching as it dreams. Tap the wall or floor to return.</desc>
   <style>
     /* Repeated taps should work the room, not select its lettering */
     svg { user-select: none; -webkit-user-select: none; touch-action: manipulation; }
@@ -171,6 +171,8 @@
        pointer does not plunge the room into darkness. */
     .dusk, .drain { opacity: 0; transition: opacity 0.9s ease; }
     .moon { opacity: 0; transition: opacity 0.7s ease; }
+    /* In dim light the eye loses red first and holds on to blue */
+    .adapt { opacity: 0; transition: opacity 0.7s ease; }
     /* Now and then a cloud crosses the moon */
     .cloud { animation: cloud 23s ease-in-out 6s infinite; }
     @keyframes cloud {
@@ -187,6 +189,7 @@
     svg:has(#lamp-switch:hover) .dusk, svg:has(#lamp-switch:focus) .dusk { opacity: 0.5; transition-delay: 0.15s; }
     /* As eyes adjust to the dark, the colour slowly drains from the room */
     svg:has(#lamp-switch:hover) .drain, svg:has(#lamp-switch:focus) .drain { opacity: 0.55; transition: opacity 3.6s ease 0.8s; }
+    svg:has(#lamp-switch:hover) .adapt, svg:has(#lamp-switch:focus) .adapt { opacity: 1; transition: opacity 5s ease 1.2s; }
     svg:has(#lamp-switch:hover) .moon, svg:has(#lamp-switch:focus) .moon { opacity: 1; transition: opacity 2.4s ease 0.65s; }
     svg:has(#lamp-switch:hover) .visitor, svg:has(#lamp-switch:focus) .visitor { opacity: 1; transition: opacity 1.6s ease 2.6s; }
     svg:has(#lamp-switch:hover) .cat-eyes, svg:has(#lamp-switch:focus) .cat-eyes { animation: glance 13s linear 4.6s infinite; }
@@ -213,8 +216,9 @@
       svg:has(#lamp-switch:hover) .cat-prick, svg:has(#lamp-switch:focus) .cat-prick { animation: none; }
       /* Without motion, the cat simply holds its look */
       svg:has(#lamp-switch:hover) .cat-eyes, svg:has(#lamp-switch:focus) .cat-eyes { animation: none; opacity: 1; }
-      .lit, .dusk, .drain, .hush, .rake, .card, .card-dim, .pull, .visitor, .sitter, .sleeper { transition: none; }
+      .lit, .dusk, .drain, .adapt, .hush, .rake, .card, .card-dim, .pull, .visitor, .sitter, .sleeper { transition: none; }
       svg:has(#lamp-switch:hover) .drain, svg:has(#lamp-switch:focus) .drain { transition: none; }
+      svg:has(#lamp-switch:hover) .adapt, svg:has(#lamp-switch:focus) .adapt { transition: none; }
       svg:has(#lamp-switch:hover) .visitor, svg:has(#lamp-switch:focus) .visitor { transition: none; }
       svg:has(#lamp-switch:hover) .sitter, svg:has(#lamp-switch:focus) .sitter,
       svg:has(#lamp-switch:hover) .sleeper, svg:has(#lamp-switch:focus) .sleeper { transition-duration: 0.01s; }
@@ -949,6 +953,11 @@
   <rect class="drain" x="-720" y="-384" width="1840" height="1520" fill="#808080" style="mix-blend-mode:saturation" pointer-events="none"/>
   <!-- Evening light for when the picture lamp is off -->
   <rect class="dusk" x="-720" y="-384" width="1840" height="1520" fill="#0b1020" pointer-events="none"/>
+  <!-- The night-adapted eye: the red plane sinks toward black, the blue seems to lift -->
+  <g class="adapt" pointer-events="none">
+    <rect x="112.3" y="28" width="259.7" height="254.6" fill="#05060c" opacity="0.4"/>
+    <rect x="28" y="294.6" width="75.7" height="77.4" fill="#4f78d8" opacity="0.18" style="mix-blend-mode:screen"/>
+  </g>
   <!-- The resting moth's small shadow, cast away from the window -->
   <g class="moon" pointer-events="none">
     <g class="cloud">
