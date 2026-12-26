@@ -728,26 +728,11 @@ def select_words(args: argparse.Namespace) -> tuple[list[tuple[str, int]], int]:
     return results, sum(counts.values())
 
 
-def run(argv: Sequence[str] | None) -> None:
-    """Parse the arguments, count the words and print the results."""
-    parser = build_parser()
-    args = parse_arguments(parser, argv)
-
-    selected = None
-    try:
-        selected = select_words(args)
-    except ReadError as error:
-        fail(parser, str(error))
-    except MemoryError:
-        # Report this after leaving the handler. Until then, the traceback keeps
-        # the counts alive, leaving little memory for writing the message.
-        pass
-
-    if selected is None:
-        # Very varied or endless input can need more memory than is available.
-        fail(parser, "not enough memory to count the words")
-
-    results, total = selected
+def count_and_write(
+    parser: argparse.ArgumentParser, args: argparse.Namespace
+) -> None:
+    """Count the words and write the results to standard output."""
+    results, total = select_words(args)
     with handle_output_errors(parser):
         write_counts(
             results,
@@ -755,6 +740,27 @@ def run(argv: Sequence[str] | None) -> None:
             total=total if args.percent else None,
             as_json=args.json,
         )
+
+
+def run(argv: Sequence[str] | None) -> None:
+    """Parse the arguments, count the words and print the results."""
+    parser = build_parser()
+    args = parse_arguments(parser, argv)
+
+    try:
+        count_and_write(parser, args)
+    except ReadError as error:
+        fail(parser, str(error))
+    except MemoryError:
+        # Report this after leaving the handler. Until then, the traceback keeps
+        # the counts alive, leaving little memory for writing the message.
+        pass
+    else:
+        return
+
+    # Very varied or endless input, or a very large set of results, can need more
+    # memory than is available.
+    fail(parser, "not enough memory to process the words")
 
 
 def main(argv: Sequence[str] | None = None) -> None:
