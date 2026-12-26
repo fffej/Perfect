@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" viewBox="-80 -84 560 720" role="group" aria-labelledby="title" aria-describedby="desc">
   <title id="title">Composition with Red, Blue and Yellow, after Mondrian</title>
-  <desc id="desc">A painting in a pale wooden frame on a deep grey gallery wall, lit by a brass picture lamp, with a museum label below, an oak floor and a crimson rope barrier. A large red square sits at the upper right, a smaller blue square at the lower left and a small yellow rectangle at the lower right, divided by black bars on off-white. Dust drifts in the lamplight and now and then a moth visits. Point at, tap or focus the painting to look closely and see its brushwork and fine cracks, the label to read it, or the lamp to switch it off and see the gallery by moonlight. Stay a moment in the dark and a cat comes to sit before the painting, then looks round at you and slowly blinks. Stay longer still and it curls up to sleep, one ear and the tip of its tail twitching as it dreams. Tap the wall or floor to return.</desc>
+  <desc id="desc">A painting in a pale wooden frame on a deep grey gallery wall, lit by a brass picture lamp, with a museum label below, an oak floor and a crimson rope barrier. A large red square sits at the upper right, a smaller blue square at the lower left and a small yellow rectangle at the lower right, divided by black bars on off-white. Dust drifts in the lamplight and now and then a moth visits. Point at, tap or focus the painting to look closely and see its brushwork and fine cracks, the label to read it, or the lamp to switch it off and see the gallery by moonlight. Stay a moment in the dark and a cat comes to sit before the painting, then pricks an ear, looks round at you and slowly blinks, its eyes shining in the polished floor. Stay longer still and it curls up to sleep, one ear and the tip of its tail twitching as it dreams. Tap the wall or floor to return.</desc>
   <style>
     /* Repeated taps should work the room, not select its lettering */
     svg { user-select: none; -webkit-user-select: none; touch-action: manipulation; }
@@ -107,6 +107,8 @@
       49% { transform: rotate(12deg); }
     }
     .cat-eyes { opacity: 0; transform-origin: 0 -46px; }
+    /* The eyes' reflection closes about its own centre, down in the floor */
+    .cat-shine { transform-origin: 0 20.7px; }
     /* A first look, a quick blink, then the slow one that cats save for friends */
     @keyframes glance {
       0% { opacity: 0; transform: scaleY(1); }
@@ -118,6 +120,13 @@
       34.5% { transform: scaleY(1); }
       39% { opacity: 1; }
       42%, 100% { opacity: 0; transform: scaleY(1); }
+    }
+    /* An ear turns back a moment before the eyes follow it round */
+    .cat-prick { transform-origin: 7px -51px; }
+    @keyframes prick {
+      0%, 46%, 100% { transform: rotate(0deg); }
+      3% { transform: rotate(19deg); }
+      6%, 39% { transform: rotate(13deg); }
     }
     /* Every so often a draught stirs the pull chain, hinting that it can be used */
     .sway { transform-origin: 248px -34px; animation: sway 12s ease-in-out 5s infinite; }
@@ -181,6 +190,7 @@
     svg:has(#lamp-switch:hover) .moon, svg:has(#lamp-switch:focus) .moon { opacity: 1; transition: opacity 2.4s ease 0.65s; }
     svg:has(#lamp-switch:hover) .visitor, svg:has(#lamp-switch:focus) .visitor { opacity: 1; transition: opacity 1.6s ease 2.6s; }
     svg:has(#lamp-switch:hover) .cat-eyes, svg:has(#lamp-switch:focus) .cat-eyes { animation: glance 13s linear 4.6s infinite; }
+    svg:has(#lamp-switch:hover) .cat-prick, svg:has(#lamp-switch:focus) .cat-prick { animation: prick 13s ease-in-out 4.1s infinite; }
     svg:has(#lamp-switch:hover) .sitter, svg:has(#lamp-switch:focus) .sitter { opacity: 0; transition: opacity 2.4s ease 28s; }
     svg:has(#lamp-switch:hover) .sleeper, svg:has(#lamp-switch:focus) .sleeper { opacity: 1; transition: opacity 2.4s ease 28.8s; }
     @keyframes cooling {
@@ -200,6 +210,7 @@
       .mote, .moth, .wings, .resting, .lit, .ember, .sway, .cloud, .cat-body, .cat-asleep, .cat-tail, .cat-ear, .cat-tip { animation: none; }
       svg:has(#lamp-switch:hover) .sway, svg:has(#lamp-switch:focus) .sway { animation: none; }
       svg:has(#lamp-switch:hover) .ember, svg:has(#lamp-switch:focus) .ember { animation: none; }
+      svg:has(#lamp-switch:hover) .cat-prick, svg:has(#lamp-switch:focus) .cat-prick { animation: none; }
       /* Without motion, the cat simply holds its look */
       svg:has(#lamp-switch:hover) .cat-eyes, svg:has(#lamp-switch:focus) .cat-eyes { animation: none; opacity: 1; }
       .lit, .dusk, .drain, .hush, .rake, .card, .card-dim, .pull, .visitor, .sitter, .sleeper { transition: none; }
@@ -843,7 +854,9 @@
         <ellipse cx="10" cy="0" rx="28" ry="4.5" fill="#05060a" opacity="0.6" filter="url(#contact)"/>
         <path class="cat-tail" fill="none" stroke="#0c0d12" stroke-width="5" stroke-linecap="round" d="M12,-3 C27,0 36,-4 34,-15"/>
         <g class="cat-body">
-          <use href="#cat-shape" fill="#0c0d12"/>
+          <!-- The same outline as its shadow, but with one ear free to turn -->
+          <path fill="#0c0d12" d="M-17,0 C-21,-14 -14,-29 -8,-35 C-12,-39 -12,-45 -10,-49 L-11,-59 L-4,-53 Q0,-54.5 4,-53 L10,-49 C12,-45 12,-39 8,-35 C14,-29 21,-14 17,0 Z"/>
+          <path class="cat-prick" fill="#0c0d12" d="M3.5,-52.5 L11,-59 L10.2,-48 Z"/>
           <!-- Moonlight along the side that faces the window, fading as clouds pass -->
           <g class="cloud">
             <path fill="none" stroke="#c9d8fa" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" opacity="0.8" d="M-17,-1 C-21,-14 -14,-29 -8,-35 C-12,-39 -12,-45 -10,-49 L-11,-59 L-4,-53"/>
@@ -993,6 +1006,13 @@
   <g class="moon" transform="translate(326 608)" pointer-events="none">
     <g class="visitor">
       <g class="sitter">
+        <!-- A faint answering shine in the polished floor, blinking in step -->
+        <g class="cat-eyes cat-shine">
+          <g fill="#d9e88a" opacity="0.2">
+            <ellipse cx="-4" cy="20.7" rx="2.4" ry="0.9"/>
+            <ellipse cx="4" cy="20.7" rx="2.4" ry="0.9"/>
+          </g>
+        </g>
         <g class="cat-body">
           <g class="cat-eyes">
             <g fill="#d9e88a">
