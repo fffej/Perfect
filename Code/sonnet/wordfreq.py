@@ -54,7 +54,8 @@ output:
   Each line is a word, a space and its count, most frequent first.
   With --percent, another space and the word's share of all words follow.
   That share is of every word read, including those left out of the results.
-  It is rounded to one decimal place, so a rare word can show as 0.0%%.
+  It is rounded to one decimal place. A share which would round to zero
+  is shown as <0.1%%.
   Words with equal counts are listed in code point order.
   Nothing is printed if there are no words to show.
   The output is UTF-8 text.
@@ -433,11 +434,20 @@ def read_inputs(paths: Iterable[str]) -> Iterator[str]:
 # Output
 
 
+def format_share(count: int, total: int) -> str:
+    """Format a count as a percentage of the total."""
+    share = f"{count / total:.1%}"
+    # Don't suggest that a word which was counted has no share at all.
+    if count and share == "0.0%":
+        return "<0.1%"
+    return share
+
+
 def format_line(word: str, count: int, total: int | None) -> str:
     """Format one result, adding its share of the total if one is given."""
     if total is None:
         return f"{word} {count}\n"
-    return f"{word} {count} {count / total:.1%}\n"
+    return f"{word} {count} {format_share(count, total)}\n"
 
 
 def write_counts(
