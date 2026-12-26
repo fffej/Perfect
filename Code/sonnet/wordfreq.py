@@ -113,6 +113,9 @@ SEPARATORS = (
     + "\u0085\u2028\u2029"
     # No-break space, guillemets, en and em dashes, quotation marks and ellipsis.
     + "\u00a0\u00ab\u00bb\u2013\u2014\u2018\u201c\u201d\u2026"
+    # Other Unicode spaces, including the thin and narrow no-break spaces.
+    + "\u1680\u2000\u2001\u2002\u2003\u2004\u2005\u2006\u2007\u2008\u2009\u200a"
+    + "\u202f\u205f"
     # Zero-width space, which marks word boundaries in some scripts, such as Khmer.
     + "\u200b"
     # Hyphen, non-breaking hyphen, figure dash and horizontal bar.
@@ -463,12 +466,11 @@ def format_line(word: str, count: int, total: int | None) -> str:
 
 def format_json(items: Iterable[tuple[str, int]], total: int | None) -> str:
     """Format the results as a JSON array, adding shares if a total is given."""
-    records: list[dict[str, str | int | float]] = []
-    for word, count in items:
-        record: dict[str, str | int | float] = {"word": word, "count": count}
-        if total is not None:
-            record["share"] = count / total
-        records.append(record)
+    records = [
+        {"word": word, "count": count}
+        | ({} if total is None else {"share": count / total})
+        for word, count in items
+    ]
     return json.dumps(records, ensure_ascii=False, indent=2) + "\n"
 
 
