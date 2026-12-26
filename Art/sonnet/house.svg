@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="400" height="300" viewBox="0 0 400 300" role="img" aria-labelledby="title desc">
   <title id="title">Cottage from golden hour to twilight</title>
-  <desc id="desc">A cozy cottage clad in ivy and climbing roses, with candlelit windows, a stone-arched fanlit door, twinkling string lights, a swinging rooster weathervane and a smoking chimney, beside a lantern-lit path and nodding sunflowers. By day, warm low sunlight washes the valley, a soft rainbow fades over the hills, swallows swoop, cloud shadows glide over the meadows and dew sparkles on the lawn. The sun slowly sets, the clouds blush pink, the snowy peaks catch a rosy alpenglow, the sky, tree and pond flush rose and violet, and the scene deepens into a starry, lamp-lit twilight with an aurora, a rising moon mirrored in the pond, the Milky Way, fireworks that shed falling glitter, tint the sky, roof, snow and pond with their colours and end in a small finale, village windows, glowing balloon burners, rising sky lanterns, chimney sparks, a neighbour waving from the window, fireflies, bats, a shooting star, a warm glow on the cottage walls and moonlight on the roof, tree and pond before a misty dawn. A moth circles the porch lamp. A robin sings on the fence, near a cat on a red cushion that opens its eyes after dark, a listening rabbit, a turning hedgehog, a creeping snail, a blinking owl and a swaying jar lantern above a child on a tree swing, and a duck with her duckling on a glinting pond where a frog sits, a dragonfly darts and a fish leaps. An apple drops from the tree, bees hum around a straw hive and foreground grasses sway in the breeze. Sheep graze by a little village church, a lamb hops and a windmill turns on hedged hills before layered snow-capped mountains, while geese flap across the sky in formation and hot air balloons drift by.</desc>
+  <desc id="desc">A cozy cottage clad in ivy and climbing roses, with candlelit windows, a stone-arched fanlit door, twinkling string lights, a swinging rooster weathervane and a smoking chimney, beside a lantern-lit path and nodding sunflowers. By day, warm low sunlight washes the valley, a soft rainbow fades over the hills, swallows swoop, cloud shadows glide over the meadows and dew sparkles on the lawn. The sun slowly sinks in an arc, the clouds blush pink, the snowy peaks catch a rosy alpenglow, the sky, tree and pond flush rose and violet, and the scene deepens into a starry, lamp-lit twilight with an aurora, a rising moon mirrored in the pond, the Milky Way, fireworks that shed falling glitter, tint the sky, roof, snow and pond with their colours and end in a small finale, village windows, glowing balloon burners, rising sky lanterns, chimney sparks, a neighbour waving from the window, fireflies, bats, a shooting star, a warm glow on the cottage walls and moonlight on the roof, tree and pond before a misty dawn. A moth circles the porch lamp. A robin sings on the fence, near a cat on a red cushion that opens its eyes after dark, a listening rabbit, a turning hedgehog, a creeping snail, a blinking owl and a swaying jar lantern above a child on a tree swing, and a duck with her duckling on a glinting pond where a frog flicks its tongue at a darting dragonfly and a fish leaps. An apple drops from the tree, bees hum around a straw hive and foreground grasses sway in the breeze. Sheep graze by a little village church, a lamb hops and a windmill turns on hedged hills before layered snow-capped mountains, while geese flap across the sky in formation and hot air balloons drift by.</desc>
   <defs>
     <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0" stop-color="#1f3774"/>
@@ -142,6 +142,9 @@
       <path d="M0 4.5 H18 M5 0 V4.5 M14 4.5 V9" stroke="#64493f" stroke-width="0.8"/>
       <path d="M7 1.5 h5 M2 6 h5" stroke="#b59a8c" stroke-width="0.8" stroke-linecap="round"/>
     </pattern>
+    <pattern id="blades" width="23" height="17" patternUnits="userSpaceOnUse">
+      <path d="M3 7 q0 -3 -1.5 -4 M3 7 q0 -3 1.5 -4.5 M15 15 q0 -3 -1.5 -4 M15 15 q0 -2.5 2 -3.5" fill="none" stroke="#e3f58a" stroke-width="0.7" stroke-linecap="round"/>
+    </pattern>
     <clipPath id="pond">
       <ellipse cx="312" cy="263" rx="45" ry="13"/>
     </clipPath>
@@ -255,7 +258,7 @@
     </path>
     <animate attributeName="opacity" values="1;1;0;0;1" keyTimes="0;0.3;0.48;0.82;1" dur="48s" repeatCount="indefinite"/>
   </g>
-  <!-- Setting sun, its halo fading once it is behind the peaks -->
+  <!-- Sun, sinking to the right and rising again from the left -->
   <g>
     <animate attributeName="opacity" values="1;1;0;0;1" keyTimes="0;0.42;0.6;0.8;1" dur="48s" repeatCount="indefinite"/>
     <circle cx="338" cy="58" r="82" fill="url(#glow)">
@@ -271,7 +274,7 @@
     <circle cx="338" cy="58" r="18" fill="#fff08a">
       <animate attributeName="fill" values="#fff08a;#fff08a;#ffa552;#ffa552;#fff08a" keyTimes="0;0.3;0.52;0.82;1" dur="48s" repeatCount="indefinite"/>
     </circle>
-    <animateTransform attributeName="transform" type="translate" values="0 0;0 0;0 96;0 96;0 0" keyTimes="0;0.3;0.55;0.8;1" dur="48s" repeatCount="indefinite"/>
+    <animateTransform attributeName="transform" type="translate" values="0 0;0 0;14 38;28 96;-28 96;-14 38;0 0" keyTimes="0;0.3;0.43;0.6;0.8;0.91;1" dur="48s" repeatCount="indefinite"/>
   </g>
 
   <!-- A soft rainbow left over from a morning shower, opposite the sun -->
@@ -420,6 +423,7 @@
   </g>
 
   <path d="M0 214 Q110 194 220 216 T400 210 V300 H0 Z" fill="url(#grass)"/>
+  <path d="M0 214 Q110 194 220 216 T400 210 V300 H0 Z" fill="url(#blades)" opacity="0.35"/>
   <path d="M0 214 Q110 194 220 216 T400 210" fill="none" stroke="#e8f08a" stroke-width="1.5" opacity="0.55"/>
   <path d="M0 262 Q90 236 190 270 T400 256 V300 H0 Z" fill="#1f5a2c" opacity="0.18"/>
 
@@ -642,6 +646,7 @@
   </g>
 
   <!-- Fence -->
+  <ellipse cx="38" cy="249" rx="40" ry="2.5" fill="#123d1c" opacity="0.25"/>
   <g fill="#fff8ec" stroke="#cbb99a" stroke-width="0.8">
     <path d="M0 229 H76 V233 H0 Z M0 240 H76 V244 H0 Z"/>
     <path d="M12 249 V225 l3 -4 l3 4 V249 Z M26 249 V225 l3 -4 l3 4 V249 Z M40 249 V225 l3 -4 l3 4 V249 Z M54 249 V225 l3 -4 l3 4 V249 Z M68 249 V225 l3 -4 l3 4 V249 Z"/>
@@ -866,6 +871,11 @@
   </g>
   <path d="M336.5 260.3h0 M341.5 260.3h0" stroke="#1b2e12" stroke-width="1.4" stroke-linecap="round"/>
   <path d="M337 264 q2 1.3 4 0" fill="none" stroke="#33691e" stroke-width="0.7"/>
+  <!-- A hopeful flick at the dragonfly, which always gets away -->
+  <path d="M339 264 L339 264" fill="none" stroke="#ff6f91" stroke-width="1.3" stroke-linecap="round" opacity="0">
+    <animate attributeName="d" values="M339 264 L339 264;M339 264 L339 264;M339 264 L335.5 246;M339 264 L339 264;M339 264 L339 264" keyTimes="0;0.48;0.515;0.55;1" dur="8s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="0;1;0" keyTimes="0;0.48;0.55" calcMode="discrete" dur="8s" repeatCount="indefinite"/>
+  </path>
   <circle cx="347" cy="267" r="2" fill="#ff9ec0"/>
   <!-- Stones around the bank -->
   <g fill="#b5a58c">
@@ -965,6 +975,7 @@
 
   <!-- Pumpkins by the fence -->
   <g transform="translate(-36 1)">
+    <ellipse cx="115" cy="246" rx="12" ry="2" fill="#123d1c" opacity="0.3"/>
     <g stroke="#b9521a" stroke-width="0.8" fill="#f58a2e">
       <ellipse cx="118" cy="240" rx="7" ry="5.5"/>
       <ellipse cx="118" cy="240" rx="3" ry="5.5" fill="none"/>
