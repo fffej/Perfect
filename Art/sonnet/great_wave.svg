@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="840" height="600" viewBox="-10 -10 420 300" role="img" aria-labelledby="print-title print-desc">
   <title id="print-title">The Great Wave off Kanagawa, after Hokusai</title>
-  <desc id="print-desc">A towering wave with flickering claws and fine lace of foam curls over three rowing boats, dripping into its own hollow and flinging spray as it breaks into churning surf at its foot, with snow-capped Mount Fuji small in the distance, one flank in shadow and its reflection broken on a band of moving open sea where two tiny sails pass, against a dark sky where a thin waning moon and the last stars fade and a red sun lifts out of the haze, fanning faint rays across the sky, warming the crest and the gunwales and laying a broken path of light across the water toward the viewer, beneath banks of pale cloud and drifting mist, while a small flight of plovers crosses the sky and the rowers pull at their oars through a net of drifting foam, their straw-wrapped cargo lashed in the sterns. The picture is mounted on a margin of old, lightly foxed paper flecked with fibres.</desc>
+  <desc id="print-desc">A towering wave with claws of foam curls over three rowing boats at dawn. Small in the distance, snow-capped Mount Fuji stands beside a rising red sun, whose light lies in a broken path across the sea. A waning moon, fading stars, drifting clouds and a flight of plovers fill the sky. The picture is mounted on a margin of old, lightly foxed paper.</desc>
   <style>
     /* A slow swell: the great wave gathers and its claws reach and flicker, water drips from the curl, spray bursts from the lip at the height of each surge, the boats pitch and the oars sweep, the sun lifts and its rays breathe, the moon pales, the stars twinkle, the sea ripples, and the clouds, mist and plovers slide */
     @media (prefers-reduced-motion: no-preference) {
@@ -420,6 +420,8 @@
       <path d="M190,223 C216,213 233,200 242,189" fill="none" stroke="#e9c3a8" stroke-width="0.7" stroke-linecap="round" opacity="0.75"/>
       <!-- Open water beneath the mountain -->
       <path d="M140,227 C200,225.5 300,228 404,225 L404,262 L140,262 Z" fill="url(#offing)"/>
+      <!-- Warm glow lying on the sea beneath the sun -->
+      <ellipse class="dawn" cx="217" cy="233" rx="34" ry="11" fill="url(#daybreak)" opacity="0.8"/>
       <!-- Long low swells running in from the horizon, wider spaced as they near -->
       <g class="ripple" fill="none" stroke="#a9c0c6" stroke-linecap="round" opacity="0.5">
         <path d="M142,229 H404" stroke-width="0.35" stroke-dasharray="5 7 2 6"/>
@@ -454,6 +456,8 @@
     <g filter="url(#carve)">
       <use href="#far-shape" fill="url(#swell)" stroke="#10304f" stroke-width="0.9"/>
       <rect x="100" y="160" width="310" height="120" filter="url(#mottle)" clip-path="url(#far-clip)" opacity="0.4"/>
+      <!-- Sea haze, pushing the far swell back into the distance -->
+      <ellipse cx="330" cy="208" rx="100" ry="30" fill="url(#mist)" clip-path="url(#far-clip)" opacity="0.35"/>
       <!-- Shadow thrown across the sea by the overhanging wave -->
       <ellipse cx="212" cy="236" rx="112" ry="20" fill="url(#hollow)" clip-path="url(#far-clip)" opacity="0.6"/>
       <!-- Tapered troughs, swelling in the middle and dying away at the tips -->
@@ -562,6 +566,8 @@
           <!-- Green light showing through the thin underside of the lip -->
           <path d="M147,80 C172,61 210,69 229,93" stroke="#5fb0ad" stroke-width="6" opacity="0.55"/>
           <path d="M151,82 C175,67 205,73 222,88 M160,82 C178,73 198,77 212,87" stroke="#b9d0dc" stroke-width="0.6" opacity="0.75"/>
+          <!-- A band of deep shade that rounds the barrel of the curl -->
+          <path d="M141,75 C103,106 107,164 153,201 C195,237 268,241 334,226" stroke="#061a30" stroke-width="9" opacity="0.4"/>
           <!-- Light catching the inner face of the curl -->
           <path d="M147,79 C113,105 116,160 158,195 C198,229 270,232 330,218" stroke="#8fb4cf" stroke-width="4.5" opacity="0.75"/>
           <path d="M149,83 C119,108 122,157 161,190 C200,222 268,226 326,213" stroke="#f7f1df" stroke-width="0.8" opacity="0.6"/>
@@ -853,6 +859,8 @@
       <g filter="url(#carve)">
         <use href="#fore-shape" fill="url(#fore)" stroke="#081c33" stroke-width="1.2"/>
         <rect x="-4" y="198" width="408" height="88" filter="url(#mottle)" clip-path="url(#fore-clip)" opacity="0.45"/>
+        <!-- Depth pooling along the bottom edge of the print -->
+        <rect x="-4" y="236" width="408" height="50" fill="url(#abyss)" clip-path="url(#fore-clip)"/>
         <!-- Tapered ribbons matching those of the great wave -->
         <path d="M30,263 C56,250 76,232 91,216 C81,237 60,256 30,263 Z M64,269 C80,252 90,238 96,222 C97,241 86,258 64,269 Z M126,267 C110,249 102,236 98,220 C107,234 117,248 126,267 Z M186,273 C212,260 238,261 260,271 C236,266 212,266 186,273 Z M310,276 C340,271 366,259 400,251 C370,265 346,276 310,276 Z" fill="#2d638f"/>
         <!-- The same comb hatching on the small peak, tying the two waves together -->
@@ -869,6 +877,8 @@
         <use href="#swell-foam" transform="translate(0,3.5)" fill="#061a30" opacity="0.45"/>
         <use href="#swell-foam" fill="url(#foam)" stroke="#173a63" stroke-width="0.8" stroke-linejoin="round"/>
         <path d="M64,229 C75,223 84,213 94,208 C105,213 112,222 120,229" fill="none" stroke="#8fb4cf" stroke-width="1.1" stroke-linecap="round"/>
+        <!-- Sunrise touching the tip of the small peak -->
+        <path class="dawn" d="M87,206 Q94,202 102,208 C109,215 116,222 124,230" fill="none" stroke="#eda77c" stroke-width="1.4" stroke-linecap="round" opacity="0.75"/>
         <use href="#claw" transform="translate(77,212) rotate(-38) scale(0.3)"/>
         <use href="#claw-long" transform="translate(91,204) rotate(-6) scale(0.3)"/>
         <use href="#claw" transform="translate(106,212) rotate(38) scale(0.45)"/>
@@ -893,6 +903,7 @@
 
     <!-- Title cartouche, read in columns from right to left, with the signature to its left -->
     <g transform="translate(7.5,1.3) scale(0.82)">
+      <rect x="9.2" y="8.4" width="31" height="53" fill="#10243d" opacity="0.28"/>
       <rect x="8" y="7" width="31" height="53" fill="#f4ead0" stroke="#3a2e1f" stroke-width="0.9"/>
       <rect x="10" y="9" width="27" height="49" fill="none" stroke="#3a2e1f" stroke-width="0.4"/>
       <g font-family="'Yu Mincho', 'Hiragino Mincho ProN', 'Noto Serif CJK JP', 'Noto Serif JP', serif" fill="#1d1a16" text-anchor="middle" lang="ja">
