@@ -60,8 +60,11 @@
 /* Large enough for any float written by format_float. */
 #define FLOAT_TEXT_SIZE 32
 
-/* Width of the variant names in the reports. */
+/* Widths of report columns. FLOAT_WIDTH fits the longest text that
+ * format_float writes for a supported input, such as 1.17549435e-38. */
 #define NAME_WIDTH 8
+#define FLOAT_WIDTH 14
+#define EXACT_WIDTH 11
 
 /* Measurements over at least PROGRESS_THRESHOLD floats report their progress,
  * dividing the work into PROGRESS_PARTS nearly equal parts. */
@@ -88,7 +91,7 @@ _Static_assert(DBL_MANT_DIG >= 53,
 
 typedef float (*rsqrt_fn)(float);
 
-/* The name that usage and error messages refer to the program by. */
+/* The name that usage, progress and error messages refer to the program by. */
 static const char *program_name = "rsqrt";
 
 /* memcpy reinterprets the bits without breaking strict aliasing. */
@@ -253,7 +256,7 @@ static void print_variants(void)
 static void print_sample_header(void)
 {
     puts("Signed relative error in percent at each input:");
-    printf("%14s %11s", "x", "exact");
+    printf("%*s %*s", FLOAT_WIDTH, "x", EXACT_WIDTH, "exact");
     for (size_t v = 0; v < VARIANT_COUNT; v++) {
         printf(" %*s", NAME_WIDTH, variants[v].name);
     }
@@ -265,7 +268,8 @@ static void print_sample(float x)
     const double exact = reference_rsqrt(x);
     char text[FLOAT_TEXT_SIZE];
 
-    printf("%14s %11.6g", format_float(x, text), exact);
+    printf("%*s %*.6g", FLOAT_WIDTH, format_float(x, text),
+           EXACT_WIDTH, exact);
     for (size_t v = 0; v < VARIANT_COUNT; v++) {
         const float approx = variants[v].rsqrt(x);
 
@@ -395,17 +399,17 @@ static void measure_errors(float first, uint32_t count,
 
         if (i > 0 && i % step == 0) {
             /* 64 bits, because 100 * i can overflow 32 bits. */
-            fprintf(stderr, "measured %" PRIu64 "%% of the floats\n",
-                    UINT64_C(100) * i / count);
+            fprintf(stderr, "%s: measured %" PRIu64 "%% of the floats\n",
+                    program_name, UINT64_C(100) * i / count);
         }
     }
 }
 
 static void print_summary_header(void)
 {
-    printf("%-*s %9s %4s %14s %8s %8s %8s %8s\n",
-           NAME_WIDTH, "variant", "worst", "bits", "worst at x", "mean",
-           "RMS", "lowest", "highest");
+    printf("%-*s %9s %4s %*s %8s %8s %8s %8s\n",
+           NAME_WIDTH, "variant", "worst", "bits", FLOAT_WIDTH, "worst at x",
+           "mean", "RMS", "lowest", "highest");
 }
 
 /* Prints one row of the summary, for statistics gathered over count inputs. */
@@ -415,9 +419,9 @@ static void print_summary_row(const char *name,
     char worst_text[FLOAT_TEXT_SIZE];
 
     /* Two digits in the last four columns keep rows within 80 columns. */
-    printf("%-*s %9.4g %4.1f %14s %8.2g %8.2g %+8.2g %+8.2g\n",
+    printf("%-*s %9.4g %4.1f %*s %8.2g %8.2g %+8.2g %+8.2g\n",
            NAME_WIDTH, name, to_percent(stats->worst), -log2(stats->worst),
-           format_float(stats->worst_x, worst_text),
+           FLOAT_WIDTH, format_float(stats->worst_x, worst_text),
            to_percent(stats->total / count),
            to_percent(sqrt(stats->total_squared / count)),
            to_percent(stats->lowest), to_percent(stats->highest));
