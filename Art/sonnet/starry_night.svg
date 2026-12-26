@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 400 300" role="img" aria-labelledby="title desc">
   <title id="title">The Starry Night, after Van Gogh</title>
-  <desc id="desc">A swirling night sky with slowly turning whirlpools of paint, radiant stars, a haloed crescent moon casting soft beams while a skein of wild geese crosses it, the Milky Way and shooting stars, above moonlit snowy peaks and layered blue mountains dotted with far-off farm lights. A waterfall splashes into a river that runs under a stone bridge to a lamplit village with a church steeple, where warm light spills from the doorways, while paper lanterns rise, a windmill turns, wind ripples the meadows, carries leaves from the trees and sheep sleep on the hills. A fox, a heron, a rowboat, a rooftop cat, two villagers with a lantern and a painter at his easel share the night, and an owl blinks from a tall moonlit cypress that flickers like a dark green flame.</desc>
+  <desc id="desc">A swirling night sky with slowly turning whirlpools and small eddies of paint, radiant stars, a haloed crescent moon casting soft beams while a skein of wild geese crosses it, the Milky Way and shooting stars, above moonlit snowy peaks and layered blue mountains dotted with far-off farm lights. A waterfall splashes into a river that runs under a stone bridge to a lamplit village with a church steeple and a cobbled street, where warm light spills from the doorways, while paper lanterns rise, a windmill turns, wind ripples the meadows, carries leaves from the trees and sheep sleep on the hills. A fox, a heron, a rowboat, a rooftop cat, two villagers with a lantern and a painter at his easel share the night, and an owl blinks from a tall moonlit cypress that flickers like a dark green flame.</desc>
   <style>
     @media (prefers-reduced-motion: no-preference) {
       .f10 { animation: f10 2.4s linear infinite; }
@@ -285,6 +285,20 @@
     <path id="tail" d="M222,92 C250,72 300,84 322,108 S375,136 410,108"/>
     <!-- One arm of a turning whirlpool -->
     <path id="arm" d="M2,-2 C7,0 6,8 -1,9 C-10,10 -15,1 -12,-7 C-9,-15 2,-18 11,-14"/>
+    <!-- A small eddy of wind, to fill the quiet patches of sky -->
+    <g id="curl" fill="none" stroke-linecap="round">
+      <g class="whirl">
+        <g stroke="#8fbbd8" stroke-width="2" stroke-dasharray="7 3">
+          <use href="#arm"/>
+          <use href="#arm" transform="rotate(180)"/>
+        </g>
+        <g stroke="#3a62ad" stroke-width="2.6" stroke-dasharray="9 4">
+          <use href="#arm" transform="rotate(90) scale(1.2)"/>
+          <use href="#arm" transform="rotate(270) scale(1.2)"/>
+        </g>
+      </g>
+      <circle r="2" stroke="#cfe2df" stroke-width="1.2"/>
+    </g>
 
     <filter id="brush" x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters="sRGB">
       <feTurbulence type="fractalNoise" baseFrequency="0.09" numOctaves="2" seed="7" result="noise"/>
@@ -470,6 +484,14 @@
           <use href="#middle" x="-6" y="49"/>
           <use href="#low" x="4" y="-18"/>
         </g>
+      </g>
+
+      <!-- Little eddies breaking off the currents -->
+      <g opacity="0.75">
+        <use href="#curl" transform="translate(66 108) scale(0.85)"/>
+        <use href="#curl" transform="translate(170 50) scale(-0.55 0.55)"/>
+        <use href="#curl" transform="translate(326 98) scale(0.75)"/>
+        <use href="#curl" transform="translate(383 134) scale(-0.6 0.6)"/>
       </g>
 
       <!-- The great swirl -->
@@ -1071,6 +1093,13 @@
         <path stroke="#7fa3a0" stroke-width="1" d="M140,282 Q149,277 156,284 M222,290 Q233,283 244,292 M330,291 Q338,286 345,294 M388,281 Q396,275 403,282"/>
       </g>
 
+      <!-- A cobbled street running past the doorsteps -->
+      <g fill="none" stroke-linecap="round">
+        <path d="M152,292 Q200,287 245,292 T350,291 T400,292" stroke="#1b2c52" stroke-width="9" opacity="0.75"/>
+        <path d="M154,290 Q200,285.5 245,290 T350,289 T398,290" stroke="#5d769a" stroke-width="2" stroke-dasharray="3 3.5" opacity="0.8"/>
+        <path d="M152,294 Q200,289.5 245,294 T350,293 T398,294" stroke="#46608a" stroke-width="2.2" stroke-dasharray="4 3" opacity="0.8"/>
+      </g>
+
       <!-- Lamplight falling from the doorways and pooling on the ground outside -->
       <g class="flicker" fill="url(#spill)">
         <path d="M183,285 H188 L191,296 H175 Z M283,287 H288 L290,297 H272 Z M336,286 H341 L343,297 H325 Z"/>
@@ -1134,6 +1163,9 @@
 
       <!-- Cypress, swaying in the same wind that stirs the sky -->
       <g class="sway">
+        <!-- A breath of pale air that lifts the tree off the night -->
+        <use href="#cypress-shape" fill="none" stroke="#8fd0e0" stroke-width="10" stroke-linejoin="round" opacity="0.1"/>
+        <use href="#cypress-shape" fill="none" stroke="#b9d8b8" stroke-width="5" stroke-linejoin="round" opacity="0.14"/>
         <use href="#cypress-shape" fill="#09160e" stroke="#09160e" stroke-width="2" stroke-linejoin="round"/>
         <!-- Flickering tongues that break up its outline -->
         <path fill="none" stroke="#0c1c12" stroke-width="3" stroke-linecap="round" d="M62,88 Q52,78 60,62 M50,132 Q38,122 46,108 M40,186 Q28,174 36,160 M30,234 Q17,222 24,208 M86,86 Q96,76 90,64 M94,136 Q106,126 100,112 M110,178 Q122,168 116,154 M114,228 Q126,216 118,204"/>
