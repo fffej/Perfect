@@ -83,7 +83,7 @@ what counts as a word:
   such as "well-known" leaves out both "well" and "known".
 
 exit status:
-  0    success
+  0    success, including when the reader of the output stops early
   1    reading, counting or writing failed
   2    invalid arguments
   130  interrupted
@@ -186,6 +186,9 @@ TRANSLATION = str.maketrans(
     | {"\u0140": "l\u00b7"}
 )
 
+# A word and the number of times it occurs.
+WordCount = tuple[str, int]
+
 
 class ReadError(Exception):
     """An input could not be read or decoded."""
@@ -266,7 +269,7 @@ def is_long_enough(word: str, min_length: int) -> bool:
     return len(word) >= min_length and word_length(word) >= min_length
 
 
-def rank(item: tuple[str, int]) -> tuple[int, str]:
+def rank(item: WordCount) -> tuple[int, str]:
     """Order by descending count, then by word in code point order."""
     word, count = item
     return -count, word
@@ -279,7 +282,7 @@ def most_common(
     min_length: int = 1,
     min_count: int = 1,
     ignored: Collection[str] = (),
-) -> list[tuple[str, int]]:
+) -> list[WordCount]:
     """Return the most frequent eligible words, or all of them if limit is None."""
     excluded = frozenset(ignored)
     eligible = (
@@ -464,7 +467,7 @@ def format_line(word: str, count: int, total: int | None) -> str:
     return f"{word} {count} {format_share(count, total)}\n"
 
 
-def format_json(items: Iterable[tuple[str, int]], total: int | None) -> str:
+def format_json(items: Iterable[WordCount], total: int | None) -> str:
     """Format the results as a JSON array, adding shares if a total is given."""
     records = [
         {"word": word, "count": count}
@@ -475,7 +478,7 @@ def format_json(items: Iterable[tuple[str, int]], total: int | None) -> str:
 
 
 def write_counts(
-    items: Iterable[tuple[str, int]],
+    items: Iterable[WordCount],
     stream: TextIO | None,
     *,
     total: int | None = None,
@@ -715,7 +718,7 @@ def parse_arguments(
     return args
 
 
-def select_words(args: argparse.Namespace) -> tuple[list[tuple[str, int]], int]:
+def select_words(args: argparse.Namespace) -> tuple[list[WordCount], int]:
     """Count the inputs, returning the chosen words and the total number of words."""
     # Read the stop words first, to report any problem before the slower counting.
     ignored = {*args.ignore, *iter_words(read_inputs(args.stop_words))}
