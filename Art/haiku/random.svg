@@ -1,0 +1,257 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="300" viewBox="0 0 400 300" role="img" aria-labelledby="title desc" focusable="false">
+  <title id="title">Sunset over layered purple hills</title>
+  <desc id="desc">A sun sinks behind layered purple hills beneath a golden sky, with soft clouds, flowing ribbons, distant birds, a ringed planet, sparkles, and two floating cards.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0.35" y2="1">
+      <stop offset="0" stop-color="#fff6cc"/>
+      <stop offset="0.3" stop-color="#fde99a"/>
+      <stop offset="0.6" stop-color="#eeb94a"/>
+      <stop offset="1" stop-color="#8f5a10"/>
+    </linearGradient>
+    <radialGradient id="sun" cx="0.38" cy="0.32" r="0.75">
+      <stop offset="0" stop-color="#ffd2ad"/>
+      <stop offset="0.5" stop-color="#e0601f"/>
+      <stop offset="1" stop-color="#7a2104"/>
+    </radialGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#fff8d6" stop-opacity="0.9"/>
+      <stop offset="0.4" stop-color="#fff3b0" stop-opacity="0.3"/>
+      <stop offset="1" stop-color="#fff3b0" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="planetHalo" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#c45a8a" stop-opacity="0.35"/>
+      <stop offset="1" stop-color="#c45a8a" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="planetShade" cx="0.35" cy="0.3" r="0.8">
+      <stop offset="0" stop-color="#c24f85"/>
+      <stop offset="1" stop-color="#4a1030"/>
+    </radialGradient>
+    <linearGradient id="haze" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff3c4" stop-opacity="0"/>
+      <stop offset="1" stop-color="#fff3c4" stop-opacity="0.35"/>
+    </linearGradient>
+    <linearGradient id="hillFarthest" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f3cfe6"/>
+      <stop offset="1" stop-color="#c79ad8"/>
+    </linearGradient>
+    <linearGradient id="hillFar" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#c49ad6"/>
+      <stop offset="1" stop-color="#7a4f9f"/>
+    </linearGradient>
+    <linearGradient id="hillMid" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#6a4696"/>
+      <stop offset="1" stop-color="#3d2468"/>
+    </linearGradient>
+    <linearGradient id="hillNear" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#4d2d7c"/>
+      <stop offset="1" stop-color="#1e1034"/>
+    </linearGradient>
+    <linearGradient id="sheen" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.3"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="cloud" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff8e0" stop-opacity="0.9"/>
+      <stop offset="1" stop-color="#fff8e0" stop-opacity="0.1"/>
+    </linearGradient>
+    <linearGradient id="cloudLit" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#ffe9a8" stop-opacity="0"/>
+      <stop offset="1" stop-color="#ffe9a8" stop-opacity="0.6"/>
+    </linearGradient>
+    <linearGradient id="ribbonTeal" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#2f8c83"/>
+      <stop offset="1" stop-color="#8fe3d4"/>
+    </linearGradient>
+    <linearGradient id="ribbonPink" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#e8b0f0"/>
+      <stop offset="1" stop-color="#b064c4"/>
+    </linearGradient>
+    <linearGradient id="ribbonGold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#e09a24"/>
+      <stop offset="1" stop-color="#ffd978"/>
+    </linearGradient>
+    <linearGradient id="cardGreen" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#84e699"/>
+      <stop offset="1" stop-color="#4bbd68"/>
+    </linearGradient>
+    <linearGradient id="cardBlue" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#84aeee"/>
+      <stop offset="1" stop-color="#5282cc"/>
+    </linearGradient>
+    <linearGradient id="cardShine" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.45"/>
+      <stop offset="0.5" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="cardEdge" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.6"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0.1"/>
+    </linearGradient>
+    <radialGradient id="vignette" cx="0.5" cy="0.45" r="0.75">
+      <stop offset="0.6" stop-color="#1e1034" stop-opacity="0"/>
+      <stop offset="1" stop-color="#1e1034" stop-opacity="0.3"/>
+    </radialGradient>
+    <path id="spark" d="M0 -4Q0.6 -0.6 4 0Q0.6 0.6 0 4Q-0.6 0.6 -4 0Q-0.6 -0.6 0 -4Z" fill="#ffffff"/>
+    <filter id="soft" x="-25%" y="-40%" width="150%" height="200%">
+      <feDropShadow dx="0" dy="4" stdDeviation="4" flood-color="#2a1747" flood-opacity="0.35"/>
+    </filter>
+    <filter id="ribbonGlow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="3"/>
+    </filter>
+    <filter id="cloudSoft" x="-20%" y="-50%" width="140%" height="200%">
+      <feGaussianBlur stdDeviation="1.2"/>
+    </filter>
+    <filter id="bloom" x="-150%" y="-150%" width="400%" height="400%">
+      <feGaussianBlur stdDeviation="9"/>
+    </filter>
+    <filter id="grain" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+    </filter>
+    <clipPath id="frame">
+      <rect width="400" height="300" rx="16"/>
+    </clipPath>
+  </defs>
+
+  <g clip-path="url(#frame)">
+    <rect width="400" height="300" fill="url(#bg)"/>
+    <rect width="400" height="150" fill="url(#sheen)"/>
+
+    <!-- Sparkles (varied warm/cool tints and sizes) -->
+    <g>
+      <use href="#spark" fill="#ffffff" transform="translate(34 150) scale(0.5)" opacity="0.7"/>
+      <use href="#spark" fill="#fff3b0" transform="translate(128 30) scale(0.4)" opacity="0.6"/>
+      <use href="#spark" fill="#ffffff" transform="translate(372 58) scale(0.6)" opacity="0.65"/>
+      <use href="#spark" fill="#ffe2f5" transform="translate(20 190) scale(0.35)" opacity="0.5"/>
+      <use href="#spark" fill="#ffffff" transform="translate(190 22) scale(0.45)" opacity="0.55"/>
+      <use href="#spark" fill="#fff3b0" transform="translate(214 124) scale(0.3)" opacity="0.45"/>
+      <use href="#spark" fill="#ffffff" transform="translate(96 16) scale(0.25)" opacity="0.4"/>
+      <use href="#spark" fill="#fff3b0" transform="translate(360 210) scale(0.3)" opacity="0.5"/>
+      <use href="#spark" fill="#ffffff" transform="translate(246 100) scale(0.2)" opacity="0.4"/>
+    </g>
+
+    <!-- Sun glow, bloom, rays, and halo -->
+    <circle cx="300" cy="200" r="150" fill="url(#glow)"/>
+    <circle cx="300" cy="200" r="36" fill="#fff3b0" opacity="0.6" filter="url(#bloom)"/>
+    <g stroke="#fff3b0" stroke-width="2" stroke-linecap="round" fill="none" opacity="0.2">
+      <path d="M256.7 192.4L181.8 179.2"/>
+      <path d="M261.9 178L196.1 140"/>
+      <path d="M271.7 166.3L222.9 108.1"/>
+      <path d="M285 158.7L259 87.2"/>
+      <path d="M300 156L300 80"/>
+      <path d="M315 158.7L341 87.2"/>
+      <path d="M328.3 166.3L377.1 108.1"/>
+      <path d="M338.1 178L403.9 140"/>
+      <path d="M343.3 192.4L418.2 179.2"/>
+    </g>
+    <circle cx="300" cy="200" r="50" fill="none" stroke="#fff3b0" stroke-width="1" opacity="0.2"/>
+
+    <!-- Distant ridge (atmospheric perspective, sits behind the sun) -->
+    <path d="M0 204Q70 192 140 202T270 196T400 200L400 300L0 300Z" fill="url(#hillFarthest)" opacity="0.4"/>
+
+    <!-- Sun disc -->
+    <circle cx="300" cy="200" r="30" fill="url(#sun)"/>
+    <ellipse cx="290" cy="188" rx="8" ry="5" fill="#ffffff" opacity="0.3" transform="rotate(-25 290 188)"/>
+
+    <!-- Clouds: soft body with sun-lit highlights -->
+    <g filter="url(#cloudSoft)">
+      <g fill="url(#cloud)">
+        <ellipse cx="78" cy="80" rx="52" ry="7"/>
+        <ellipse cx="104" cy="70" rx="28" ry="6"/>
+        <ellipse cx="60" cy="86" rx="24" ry="4"/>
+        <ellipse cx="150" cy="112" rx="60" ry="6"/>
+        <ellipse cx="176" cy="104" rx="30" ry="5"/>
+        <ellipse cx="356" cy="150" rx="50" ry="6"/>
+        <ellipse cx="330" cy="142" rx="26" ry="4"/>
+      </g>
+      <g fill="url(#cloudLit)">
+        <ellipse cx="78" cy="78" rx="44" ry="3"/>
+        <ellipse cx="150" cy="110" rx="50" ry="2.5"/>
+        <ellipse cx="356" cy="148" rx="42" ry="2.5"/>
+      </g>
+    </g>
+
+    <!-- Distant ringed planet -->
+    <circle cx="62" cy="44" r="24" fill="url(#planetHalo)"/>
+    <path d="M42 44A20 5 0 0 1 82 44" fill="none" stroke="#e8b0f0" stroke-width="1.2" opacity="0.4" transform="rotate(-14 62 44)"/>
+    <circle cx="62" cy="44" r="10" fill="url(#planetShade)"/>
+    <path d="M42 44A20 5 0 0 0 82 44" fill="none" stroke="#e8b0f0" stroke-width="1.2" opacity="0.7" transform="rotate(-14 62 44)"/>
+
+    <!-- Birds (three depths) -->
+    <g fill="none" stroke="#5a3a6e" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M92 118q5-5 10 0q5-5 10 0" stroke-width="1.5"/>
+      <path d="M118 96q4-4 8 0q4-4 8 0" stroke-width="1.5"/>
+      <path d="M176 84q3-3 6 0q3-3 6 0" stroke-width="1.5"/>
+      <path d="M212 70q2-2 4 0q2-2 4 0" stroke-width="1" opacity="0.7"/>
+      <path d="M226 62q1.5-1.5 3 0q1.5-1.5 3 0" stroke-width="1" opacity="0.6"/>
+    </g>
+
+    <!-- Hills: far (overlaps the sun, rim-lit) -->
+    <path d="M0 220Q70 202 140 218T270 212T400 214L400 300L0 300Z" fill="url(#hillFar)"/>
+    <path d="M0 220Q70 202 140 218T270 212T400 214" fill="none" stroke="#ffe2a8" stroke-width="1.2" opacity="0.5"/>
+    <ellipse cx="300" cy="226" rx="64" ry="10" fill="url(#glow)" opacity="0.5"/>
+    <rect x="0" y="196" width="400" height="74" fill="url(#haze)"/>
+
+    <!-- Hills: mid -->
+    <path d="M0 254Q90 232 176 250T320 244T400 246L400 300L0 300Z" fill="url(#hillMid)"/>
+    <path d="M0 254Q90 232 176 250T320 244T400 246" fill="none" stroke="#e8b0f0" stroke-width="0.8" opacity="0.35"/>
+
+    <!-- Hills: near -->
+    <path d="M0 280Q80 262 160 274T300 268T400 272L400 300L0 300Z" fill="url(#hillNear)"/>
+    <path d="M0 280Q80 262 160 274T300 268T400 272" fill="none" stroke="#ffd978" stroke-width="0.6" opacity="0.25"/>
+
+    <!-- Cypress silhouettes for foreground depth -->
+    <g fill="#120a22" opacity="0.85">
+      <path d="M46 276C43 262 44 250 46 240C48 250 49 262 46 276Z"/>
+      <path d="M58 278C55 266 56 256 58 248C60 256 61 266 58 278Z"/>
+      <path d="M342 272C339 258 340 246 342 236C344 246 345 258 342 272Z"/>
+    </g>
+
+    <!-- Ribbons (soft glow underlay, then crisp stroke) -->
+    <g fill="none" stroke-linecap="round">
+      <g filter="url(#ribbonGlow)" opacity="0.35">
+        <path d="M250 40C220 90 200 120 176 150" stroke="#8fe3d4" stroke-width="8"/>
+        <path d="M130 110C118 160 150 200 146 236" stroke="#e8b0f0" stroke-width="7"/>
+        <path d="M100 110C180 80 270 90 340 56" stroke="#a070c0" stroke-width="6"/>
+        <path d="M150 222L200 168" stroke="#ffd978" stroke-width="11"/>
+      </g>
+      <path d="M250 40C220 90 200 120 176 150" stroke="url(#ribbonTeal)" stroke-width="4" opacity="0.9"/>
+      <path d="M130 110C118 160 150 200 146 236" stroke="url(#ribbonPink)" stroke-width="3" opacity="0.9"/>
+      <path d="M100 110C180 80 270 90 340 56" stroke="#6a4688" stroke-width="6" opacity="0.85"/>
+      <path d="M150 222L200 168" stroke="url(#ribbonGold)" stroke-width="7"/>
+    </g>
+    <g fill="#ffffff" opacity="0.5">
+      <circle cx="250" cy="40" r="1.8"/>
+      <circle cx="340" cy="56" r="1.8"/>
+    </g>
+
+    <!-- Vignette and film grain -->
+    <rect width="400" height="300" fill="url(#vignette)"/>
+    <rect width="400" height="300" filter="url(#grain)" opacity="0.05" style="mix-blend-mode:overlay"/>
+
+    <!-- Floating cards (gently tilted for motion) -->
+    <g filter="url(#soft)">
+      <rect x="140" y="146" width="84" height="30" rx="7" fill="url(#cardGreen)" transform="rotate(-6 182 161)"/>
+      <rect x="226" y="222" width="74" height="28" rx="7" fill="url(#cardBlue)" transform="rotate(4 263 236)"/>
+    </g>
+    <g transform="rotate(-6 182 161)">
+      <rect x="140" y="146" width="84" height="30" rx="7" fill="url(#cardShine)"/>
+      <rect x="140.5" y="146.5" width="83" height="29" rx="6.5" fill="none" stroke="url(#cardEdge)"/>
+      <g fill="#ffffff">
+        <circle cx="154" cy="161" r="5" opacity="0.6"/>
+        <rect x="166" y="156" width="46" height="3" rx="1.5" opacity="0.55"/>
+        <rect x="166" y="163" width="30" height="3" rx="1.5" opacity="0.4"/>
+      </g>
+    </g>
+    <g transform="rotate(4 263 236)">
+      <rect x="226" y="222" width="74" height="28" rx="7" fill="url(#cardShine)"/>
+      <rect x="226.5" y="222.5" width="73" height="27" rx="6.5" fill="none" stroke="url(#cardEdge)"/>
+      <g fill="#ffffff">
+        <circle cx="240" cy="236" r="5" opacity="0.6"/>
+        <rect x="252" y="231" width="38" height="3" rx="1.5" opacity="0.55"/>
+        <rect x="252" y="238" width="24" height="3" rx="1.5" opacity="0.4"/>
+      </g>
+    </g>
+  </g>
+
+  <rect width="398" height="298" x="1" y="1" rx="15" fill="none" stroke="#ffffff" stroke-opacity="0.3"/>
+</svg>

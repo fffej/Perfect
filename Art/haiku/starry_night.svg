@@ -1,0 +1,316 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="300" viewBox="0 0 400 300" role="img" aria-labelledby="title desc">
+  <title id="title">The Starry Night, after Van Gogh</title>
+  <desc id="desc">A night sky of swirling blue brushwork over a sleeping village, with a glowing moon, bright stars and a dark cypress in the foreground.</desc>
+  <style>
+    @media (prefers-reduced-motion: no-preference) {
+      .tw { animation: twinkle var(--dur, 4s) ease-in-out var(--delay, 0s) infinite; }
+      .flow-a { animation: flowA 9s linear infinite; }
+      .flow-b { animation: flowB 7s linear infinite; }
+      .flow-c { animation: flowC 12s linear infinite; }
+      .breathe { animation: breathe 7s ease-in-out infinite; transform-box: view-box; transform-origin: 330px 60px; }
+      .sway { animation: sway 11s ease-in-out infinite; transform-box: view-box; transform-origin: 66px 300px; }
+      .lamp { animation: lamp 3.6s ease-in-out var(--delay, 0s) infinite; }
+      .shimmer { animation: shimmer 5s ease-in-out infinite; }
+      @keyframes twinkle {
+        0%, 100% { opacity: 1; }
+        50% { opacity: 0.45; }
+      }
+      @keyframes flowA {
+        to { stroke-dashoffset: -85; }
+      }
+      @keyframes flowB {
+        to { stroke-dashoffset: -70; }
+      }
+      @keyframes flowC {
+        to { stroke-dashoffset: -116; }
+      }
+      @keyframes breathe {
+        0%, 100% { transform: scale(1); }
+        50% { transform: scale(1.04); }
+      }
+      @keyframes sway {
+        0%, 100% { transform: skewX(0deg); }
+        50% { transform: skewX(0.7deg); }
+      }
+      @keyframes lamp {
+        0%, 100% { opacity: 1; }
+        50% { opacity: 0.65; }
+      }
+      @keyframes shimmer {
+        0%, 100% { opacity: 0.35; }
+        50% { opacity: 0.6; }
+      }
+    }
+  </style>
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0a1748"/>
+      <stop offset="0.35" stop-color="#15357a"/>
+      <stop offset="0.7" stop-color="#1f4f94"/>
+      <stop offset="1" stop-color="#2e66ab"/>
+    </linearGradient>
+    <radialGradient id="halo" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#f7e27a" stop-opacity="0.9"/>
+      <stop offset="0.2" stop-color="#f7e27a" stop-opacity="0.45"/>
+      <stop offset="0.5" stop-color="#f7e27a" stop-opacity="0.12"/>
+      <stop offset="1" stop-color="#f7e27a" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#fff6c4" stop-opacity="0.95"/>
+      <stop offset="0.4" stop-color="#fff3b0" stop-opacity="0.4"/>
+      <stop offset="1" stop-color="#fff3b0" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="windowGlow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#ffe27a" stop-opacity="0.95"/>
+      <stop offset="1" stop-color="#ffe27a" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="moonFace" cx="0.4" cy="0.38" r="0.7">
+      <stop offset="0" stop-color="#fff4b0"/>
+      <stop offset="0.6" stop-color="#f7d046"/>
+      <stop offset="1" stop-color="#e8b92e"/>
+    </radialGradient>
+    <radialGradient id="horizonGlow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#3f74b8" stop-opacity="0.35"/>
+      <stop offset="1" stop-color="#3f74b8" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="vignette" cx="0.5" cy="0.5" r="0.75">
+      <stop offset="0.5" stop-color="#02060f" stop-opacity="0"/>
+      <stop offset="1" stop-color="#02060f" stop-opacity="0.75"/>
+    </radialGradient>
+    <linearGradient id="hill" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2f5b96"/>
+      <stop offset="1" stop-color="#15305c"/>
+    </linearGradient>
+    <linearGradient id="ground" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#18386b"/>
+      <stop offset="1" stop-color="#08152b"/>
+    </linearGradient>
+    <linearGradient id="cypress" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#16402e"/>
+      <stop offset="0.5" stop-color="#0c2118"/>
+      <stop offset="1" stop-color="#081710"/>
+    </linearGradient>
+    <filter id="paint" filterUnits="userSpaceOnUse" x="-20" y="-20" width="440" height="340">
+      <feTurbulence type="fractalNoise" baseFrequency="0.03 0.07" numOctaves="3" seed="7" result="noise"/>
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="12" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <filter id="cypressPaint" filterUnits="userSpaceOnUse" x="0" y="0" width="120" height="300">
+      <feTurbulence type="fractalNoise" baseFrequency="0.05 0.12" numOctaves="3" seed="11" result="noise"/>
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="7" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <filter id="bloom" x="-100%" y="-100%" width="300%" height="300%">
+      <feGaussianBlur stdDeviation="6"/>
+    </filter>
+    <filter id="reflect" x="-20%" y="-50%" width="140%" height="200%">
+      <feGaussianBlur stdDeviation="1.2"/>
+    </filter>
+    <filter id="grain" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" seed="3" stitchTiles="stitch" result="n"/>
+      <feColorMatrix in="n" type="matrix" values="0 0 0 0 0.5  0 0 0 0 0.5  0 0 0 0 0.5  0 0 0 0.6 -0.22"/>
+    </filter>
+  </defs>
+
+  <!-- Sky -->
+  <rect width="400" height="300" fill="url(#sky)"/>
+  <ellipse cx="200" cy="200" rx="230" ry="40" fill="url(#horizonGlow)"/>
+
+  <!-- Swirling sky currents -->
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round" filter="url(#paint)">
+    <!-- Broad background currents -->
+    <path d="M-10,110 C40,78 88,62 138,84 C188,106 170,50 222,34 C264,20 304,40 334,18 C358,4 382,10 410,0" stroke="#2c5898" stroke-width="22" opacity="0.7"/>
+    <path d="M-10,250 C50,210 100,236 150,206 C200,176 240,220 300,190 C340,170 380,176 410,160" stroke="#264c8a" stroke-width="24" opacity="0.6"/>
+    <path d="M-10,190 C30,160 60,176 100,160" stroke="#22457f" stroke-width="16" opacity="0.5"/>
+    <path d="M-10,40 C40,20 70,30 110,16" stroke="#224a8c" stroke-width="13" opacity="0.5"/>
+    <path d="M30,96 C70,64 110,78 136,56" stroke="#2a5494" stroke-width="11" opacity="0.45"/>
+    <path d="M160,290 C200,262 236,276 272,250 C300,230 340,236 410,214" stroke="#22457f" stroke-width="14" opacity="0.45"/>
+    <path d="M-10,130 C20,112 46,118 70,104" stroke="#2a5494" stroke-width="9" opacity="0.5"/>
+    <path d="M-10,220 C40,196 70,206 110,190" stroke="#2c5898" stroke-width="10" opacity="0.4"/>
+    <path d="M180,-6 C206,22 240,8 262,-4" stroke="#2c5898" stroke-width="9" opacity="0.45"/>
+    <path d="M200,290 C230,270 262,282 300,268 C330,258 360,262 410,248" stroke="#1d3f76" stroke-width="10" opacity="0.4"/>
+
+    <!-- Main river: dark underlayer, body, flowing highlight -->
+    <path d="M0,166 C50,116 110,156 160,110 C205,70 250,100 236,140 C223,174 186,146 199,123 C211,103 241,115 271,100 C311,80 351,100 410,75" stroke="#173a72" stroke-width="24" opacity="0.5"/>
+    <path d="M0,162 C50,112 110,152 160,106 C205,66 250,96 236,136 C223,170 186,142 199,119 C211,99 241,111 271,96 C311,76 351,96 410,71" stroke="#4a7cc0" stroke-width="17"/>
+    <path class="flow-a" d="M0,162 C50,112 110,152 160,106 C205,66 250,96 236,136 C223,170 186,142 199,119 C211,99 241,111 271,96 C311,76 351,96 410,71" stroke="#8fb8e8" stroke-width="5" opacity="0.6" stroke-dasharray="40 14 22 9"/>
+
+    <path d="M20,192 C70,146 120,196 180,166 C230,141 260,182 320,156 C350,144 375,146 410,136" stroke="#3a64a8" stroke-width="16" opacity="0.9"/>
+    <path class="flow-b" d="M20,192 C70,146 120,196 180,166 C230,141 260,182 320,156 C350,144 375,146 410,136" stroke="#7aa6dc" stroke-width="4" opacity="0.5" stroke-dasharray="30 12 18 10"/>
+
+    <path d="M-10,85 C30,130 60,120 90,150 C120,180 110,200 140,215" stroke="#4d7fc0" stroke-width="12" opacity="0.8"/>
+    <path class="flow-c" d="M-10,85 C30,130 60,120 90,150 C120,180 110,200 140,215" stroke="#9cc4ee" stroke-width="2.5" opacity="0.45" stroke-dasharray="46 22 30 18"/>
+
+    <!-- Spiral around the moon -->
+    <path d="M300,72 C286,18 372,-2 384,50 C394,96 326,108 316,74 C308,48 342,36 354,58" stroke="#5f8fcc" stroke-width="9" opacity="0.7"/>
+    <path class="flow-a" d="M300,72 C286,18 372,-2 384,50 C394,96 326,108 316,74 C308,48 342,36 354,58" stroke="#a9cdf2" stroke-width="2.2" opacity="0.5" stroke-dasharray="30 18 26 11"/>
+    <path d="M280,40 C300,24 330,30 340,14" stroke="#7aa6dc" stroke-width="4" opacity="0.55"/>
+    <path d="M262,96 C250,70 276,56 290,68" stroke="#7aa6dc" stroke-width="3" opacity="0.4"/>
+
+    <!-- Light brushstrokes -->
+    <path d="M120,40 C160,18 202,48 190,80 C182,104 150,96 158,76 C164,62 182,68 186,80" stroke="#b6d2f0" stroke-width="5"/>
+    <path d="M250,120 C280,103 322,110 348,128" stroke="#b6d2f0" stroke-width="4" opacity="0.75"/>
+    <path d="M200,200 C232,183 262,192 292,178" stroke="#6a98d2" stroke-width="6" opacity="0.8"/>
+    <path d="M60,250 C92,234 122,240 152,226" stroke="#4a78b8" stroke-width="5" opacity="0.6"/>
+    <path d="M300,60 C320,48 340,52 352,64" stroke="#9fc2ea" stroke-width="3.5" opacity="0.8"/>
+    <path d="M150,140 C168,128 186,132 196,146" stroke="#9fc2ea" stroke-width="3" opacity="0.6"/>
+    <path d="M30,140 C44,128 58,132 66,144" stroke="#9fc2ea" stroke-width="3" opacity="0.5"/>
+    <path d="M90,220 C110,208 128,212 140,204" stroke="#9fc2ea" stroke-width="2.5" opacity="0.45"/>
+
+    <!-- Fine dabs -->
+    <path d="M10,60 C18,54 26,56 32,62" stroke="#8fb6e4" stroke-width="2.5" opacity="0.6"/>
+    <path d="M220,160 C232,152 244,154 252,162" stroke="#8fb6e4" stroke-width="2.5" opacity="0.5"/>
+    <path d="M370,110 C380,104 390,106 396,112" stroke="#8fb6e4" stroke-width="2.5" opacity="0.6"/>
+    <path d="M90,80 C98,74 106,76 112,82" stroke="#8fb6e4" stroke-width="2" opacity="0.5"/>
+    <path d="M160,250 C170,246 180,247 186,252" stroke="#8fb6e4" stroke-width="1.5" opacity="0.3"/>
+    <path d="M330,230 C340,226 350,227 358,232" stroke="#8fb6e4" stroke-width="1.5" opacity="0.35"/>
+  </g>
+
+  <!-- Moon: bloom, halo, rays and face, breathing together -->
+  <g class="breathe">
+    <circle cx="330" cy="60" r="95" fill="url(#halo)"/>
+    <circle cx="330" cy="60" r="34" fill="#fff3b0" opacity="0.5" filter="url(#bloom)"/>
+    <g stroke="#f7e27a" stroke-width="1.2" stroke-linecap="round" opacity="0.4">
+      <line x1="330" y1="28" x2="330" y2="12"/>
+      <line x1="330" y1="92" x2="330" y2="108"/>
+      <line x1="298" y1="60" x2="282" y2="60"/>
+      <line x1="362" y1="60" x2="378" y2="60"/>
+      <line x1="309" y1="39" x2="298" y2="28"/>
+      <line x1="351" y1="81" x2="362" y2="92"/>
+      <line x1="351" y1="39" x2="362" y2="28"/>
+      <line x1="309" y1="81" x2="298" y2="92"/>
+    </g>
+    <circle cx="330" cy="60" r="26" fill="url(#moonFace)"/>
+    <circle cx="324" cy="54" r="6" fill="#e0ad22" opacity="0.4"/>
+    <circle cx="338" cy="68" r="4" fill="#e0ad22" opacity="0.4"/>
+    <circle cx="334" cy="48" r="2.5" fill="#e0ad22" opacity="0.3"/>
+  </g>
+
+  <!-- Stars -->
+  <g fill="url(#glow)">
+    <circle class="tw" style="--dur:4s" cx="40" cy="40" r="22"/>
+    <circle class="tw" style="--dur:5.5s;--delay:-1.7s" cx="160" cy="45" r="24"/>
+    <circle class="tw" style="--dur:4.4s;--delay:-3.1s" cx="275" cy="85" r="22"/>
+    <circle class="tw" style="--dur:3.2s;--delay:-2.4s" cx="30" cy="110" r="16"/>
+    <circle class="tw" style="--dur:5s;--delay:-0.4s" cx="100" cy="30" r="13"/>
+    <circle class="tw" style="--dur:5.5s;--delay:-1.7s" cx="235" cy="35" r="15"/>
+    <circle class="tw" style="--dur:4.8s;--delay:-2.2s" cx="120" cy="120" r="10"/>
+    <circle class="tw" style="--dur:3.6s;--delay:-0.7s" cx="375" cy="170" r="11"/>
+    <circle class="tw" style="--dur:4.2s;--delay:-1.4s" cx="205" cy="68" r="9"/>
+    <circle class="tw" style="--dur:3.2s;--delay:-2.4s" cx="18" cy="170" r="8"/>
+    <circle class="tw" style="--dur:4.9s;--delay:-3.6s" cx="60" cy="150" r="7"/>
+    <circle class="tw" style="--dur:3.9s;--delay:-0.2s" cx="250" cy="20" r="8"/>
+    <circle class="tw" style="--dur:4.6s;--delay:-0.9s" cx="200" cy="160" r="6"/>
+    <circle class="tw" style="--dur:3.8s;--delay:-1.2s" cx="88" cy="190" r="7"/>
+    <circle class="tw" style="--dur:5.2s;--delay:-2.9s" cx="150" cy="8" r="6"/>
+  </g>
+  <g fill="#fff0a0">
+    <circle cx="40" cy="40" r="6"/><circle cx="100" cy="30" r="4.5"/><circle cx="160" cy="45" r="7"/>
+    <circle cx="235" cy="35" r="5"/><circle cx="275" cy="85" r="7"/><circle cx="30" cy="110" r="5"/>
+    <circle cx="205" cy="68" r="3.5"/><circle cx="375" cy="170" r="3.5"/><circle cx="120" cy="120" r="3"/>
+    <circle cx="350" cy="195" r="2.5"/><circle cx="18" cy="170" r="2.5"/><circle cx="190" cy="14" r="2.5"/>
+    <circle cx="260" cy="150" r="2"/><circle cx="70" cy="200" r="2"/><circle cx="142" cy="78" r="1.8"/>
+    <circle cx="60" cy="150" r="2"/><circle cx="250" cy="20" r="2.5"/><circle cx="200" cy="160" r="2"/>
+    <circle cx="88" cy="190" r="2.2"/><circle cx="150" cy="8" r="2"/>
+  </g>
+  <g class="tw" style="--dur:6s;--delay:-3s" stroke="#fff6c4" stroke-width="1" stroke-linecap="round" opacity="0.75">
+    <line x1="40" y1="30" x2="40" y2="50"/><line x1="30" y1="40" x2="50" y2="40"/>
+    <line x1="160" y1="34" x2="160" y2="56"/><line x1="149" y1="45" x2="171" y2="45"/>
+    <line x1="275" y1="74" x2="275" y2="96"/><line x1="264" y1="85" x2="286" y2="85"/>
+    <line x1="100" y1="22" x2="100" y2="38"/><line x1="92" y1="30" x2="108" y2="30"/>
+    <line x1="250" y1="12" x2="250" y2="28"/><line x1="242" y1="20" x2="258" y2="20"/>
+    <line x1="375" y1="160" x2="375" y2="180"/><line x1="365" y1="170" x2="385" y2="170"/>
+  </g>
+
+  <!-- Distant hills -->
+  <path d="M0,215 C60,175 130,205 200,192 C270,180 335,165 400,185 L400,300 L0,300 Z" fill="url(#hill)"/>
+  <g fill="none" stroke="#3e6aa8" stroke-width="2" stroke-linecap="round" opacity="0.6">
+    <path d="M30,205 C60,195 90,198 120,204"/>
+    <path d="M240,190 C270,182 300,184 330,178"/>
+    <path d="M140,200 C160,194 178,196 192,200" stroke-width="1.5" opacity="0.5"/>
+    <path d="M300,198 C320,192 340,194 364,190" stroke-width="1.5" opacity="0.45"/>
+  </g>
+
+  <!-- Village -->
+  <g fill="#0b1830">
+    <rect x="165" y="240" width="38" height="32"/>
+    <polygon points="160,240 184,218 208,240"/>
+    <rect x="215" y="232" width="30" height="40"/>
+    <polygon points="212,232 230,212 248,232"/>
+    <rect x="256" y="246" width="44" height="26"/>
+    <polygon points="252,246 278,226 304,246"/>
+    <rect x="312" y="238" width="36" height="34"/>
+    <polygon points="309,238 330,218 351,238"/>
+    <rect x="282" y="222" width="5" height="10"/>
+    <!-- Church -->
+    <rect x="232" y="200" width="8" height="20"/>
+    <polygon points="230,200 236,176 242,200"/>
+    <rect x="234.5" y="168" width="3" height="10"/>
+    <rect x="233" y="170" width="6" height="2"/>
+  </g>
+
+  <!-- Window glows and lit panes; panes share the glow's flicker timing -->
+  <g fill="url(#windowGlow)">
+    <circle class="lamp" style="--delay:0s" cx="178" cy="256" r="8"/>
+    <circle class="lamp" style="--delay:-1.9s" cx="193" cy="256" r="8"/>
+    <circle class="lamp" style="--delay:-0.8s" cx="226" cy="248" r="8"/>
+    <circle class="lamp" style="--delay:-2.9s" cx="268" cy="260" r="8"/>
+    <circle class="lamp" style="--delay:-1.9s" cx="287" cy="260" r="8"/>
+    <circle class="lamp" style="--delay:-0.8s" cx="323" cy="254" r="8"/>
+    <circle class="lamp" style="--delay:-2.6s" cx="236" cy="212" r="5"/>
+  </g>
+  <g fill="#f7d046">
+    <rect class="lamp" style="--delay:0s" x="175" y="252" width="6" height="8"/>
+    <rect class="lamp" style="--delay:-1.9s" x="190" y="252" width="6" height="8"/>
+    <rect class="lamp" style="--delay:-0.8s" x="223" y="244" width="6" height="8"/>
+    <rect class="lamp" style="--delay:-2.9s" x="265" y="256" width="6" height="8"/>
+    <rect class="lamp" style="--delay:-1.9s" x="284" y="256" width="6" height="8"/>
+    <rect class="lamp" style="--delay:-0.8s" x="320" y="250" width="6" height="8"/>
+    <rect class="lamp" style="--delay:-2.6s" x="235" y="208" width="2.5" height="5"/>
+  </g>
+
+  <!-- Foreground ground -->
+  <path d="M0,265 C90,250 160,270 240,262 C300,256 350,268 400,258 L400,300 L0,300 Z" fill="url(#ground)"/>
+  <g fill="none" stroke="#24497f" stroke-width="2" stroke-linecap="round" opacity="0.5">
+    <path d="M120,285 C150,280 180,284 210,279"/>
+    <path d="M250,292 C280,287 310,291 340,286"/>
+    <path d="M20,280 C50,276 80,281 100,277" stroke-width="1.5" opacity="0.4"/>
+    <path d="M190,270 C210,266 230,268 250,265" stroke-width="1.5" opacity="0.35"/>
+  </g>
+
+  <!-- Moon reflection on the ground, gently shimmering -->
+  <g fill="none" stroke="#f7e27a" stroke-linecap="round" filter="url(#reflect)">
+    <path class="shimmer" d="M318,274 C324,273 332,273 342,274" stroke-width="2.5" opacity="0.35"/>
+    <path class="shimmer" style="animation-delay:-1.5s" d="M322,281 C328,280 336,280 346,281" stroke-width="2" opacity="0.35"/>
+    <path class="shimmer" style="animation-delay:-3s" d="M316,288 C324,287 332,287 340,288" stroke-width="1.5" opacity="0.35"/>
+  </g>
+
+  <!-- Cypress, flame-shaped -->
+  <g class="sway">
+    <g filter="url(#cypressPaint)">
+      <path d="M48,300 C20,262 22,206 34,160 C46,116 54,82 68,24 C82,80 98,126 102,180 C108,228 100,266 92,300 Z" fill="url(#cypress)"/>
+      <g fill="none" stroke="#2c6b4a" stroke-linecap="round">
+        <path d="M60,120 C62,160 60,200 64,240" stroke-width="3" opacity="0.7"/>
+        <path d="M74,110 C76,150 78,190 84,230" stroke-width="3" opacity="0.7"/>
+        <path d="M52,140 C54,180 52,220 56,260" stroke-width="2" opacity="0.5"/>
+        <path d="M66,60 C68,90 70,110 68,130" stroke-width="2" opacity="0.6"/>
+        <path d="M42,190 C44,220 46,250 44,280" stroke-width="2" opacity="0.4"/>
+        <path d="M88,200 C88,230 90,260 92,290" stroke-width="2" opacity="0.4"/>
+        <path d="M58,80 C60,100 62,108 62,120" stroke="#3f8a5e" stroke-width="1.5" opacity="0.5"/>
+        <path d="M76,70 C78,88 80,100 80,114" stroke="#3f8a5e" stroke-width="1.5" opacity="0.4"/>
+        <path d="M48,226 C50,246 52,266 54,286" stroke="#3f8a5e" stroke-width="1.2" opacity="0.35"/>
+        <path d="M80,150 C82,176 84,200 86,226" stroke="#3f8a5e" stroke-width="1.2" opacity="0.3"/>
+        <path d="M66,36 C68,48 69,56 68,66" stroke="#6fb088" stroke-width="1.5" opacity="0.5"/>
+        <path d="M56,170 C64,164 72,168 76,176" stroke="#3f8a5e" stroke-width="1.2" opacity="0.35"/>
+        <path d="M44,96 C52,104 58,112 60,124" stroke="#3f8a5e" stroke-width="1.2" opacity="0.3"/>
+      </g>
+    </g>
+    <!-- Moonlit edges -->
+    <path d="M68,24 C62,46 58,58 46,96 C42,130 38,176 38,200" fill="none" stroke="#5f9f74" stroke-width="1.2" stroke-linecap="round" opacity="0.45"/>
+    <path d="M72,40 C78,60 82,84 86,112" fill="none" stroke="#2f6e4e" stroke-width="1" stroke-linecap="round" opacity="0.3"/>
+  </g>
+
+  <!-- Vignette -->
+  <rect width="400" height="300" fill="url(#vignette)"/>
+
+  <!-- Canvas grain -->
+  <rect width="400" height="300" fill="#000" filter="url(#grain)" aria-hidden="true" style="pointer-events:none"/>
+</svg>

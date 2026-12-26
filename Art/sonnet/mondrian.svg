@@ -1,0 +1,1177 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" viewBox="-80 -84 560 720" role="group" aria-labelledby="title" aria-describedby="desc">
+  <title id="title">Composition with Red, Blue and Yellow, after Mondrian</title>
+  <desc id="desc">A painting in a pale wooden frame on a deep grey gallery wall, lit by a brass picture lamp, with a museum label below, an oak floor and a crimson rope barrier. A large red square sits at the upper right, a smaller blue square at the lower left and a small yellow rectangle at the lower right, divided by black bars on off-white. Dust drifts in the lamplight and now and then a moth visits. Point at, tap or focus the painting to look closely and see its brushwork and fine cracks, the label to read it, or the lamp to switch it off and see the gallery by moonlight, which slants in from a high window. As your eyes grow used to the dark, the red sinks almost to black while the blue lingers. Stay a moment and a cat comes to sit before the painting, then pricks an ear, looks round at you and slowly blinks, its eyes shining in the polished floor. Stay longer still and it curls up to sleep, one ear and the tip of its tail twitching as it dreams of the painting, in full colour, with the moth in it. Wait through the night and dawn comes: the moonlight pales, the light from the window turns to rose and gold, colour returns to the painting, and a long patch of early sun crosses the floor to the sleeping cat. Tap the wall or floor to return. If the cat has visited, the returning light finds its dusty paw prints on the floor, which slowly fade.</desc>
+  <style>
+    /* Repeated taps should work the room, not select its lettering */
+    svg { user-select: none; -webkit-user-select: none; touch-action: manipulation; }
+    /* The picture lamp comes up once, like a filament warming: the hood first,
+       then the light on the painting, then the dust it catches. Each lit element
+       fades to its own resting opacity, so the light holds steady afterwards. */
+    .lit { animation: warm-up 2.6s cubic-bezier(0.45, 0, 0.25, 1) 0.5s backwards; transition: opacity 0.7s ease; }
+    .lit.later { animation-delay: 0.95s; }
+    .lit.last { animation-delay: 2.2s; animation-duration: 3.4s; }
+    @keyframes warm-up {
+      from { opacity: 0; }
+    }
+    /* The amber of a cold filament, gone once the lamp is up */
+    .ember { opacity: 0; animation: ember 2.4s ease-in-out 0.15s; }
+    @keyframes ember {
+      0% { opacity: 0; }
+      30% { opacity: 0.95; }
+      100% { opacity: 0; }
+    }
+    .mote { opacity: 0.35; animation: drift 16s ease-in-out infinite alternate; }
+    .mote:nth-of-type(3n) { animation-duration: 21s; animation-delay: -8s; }
+    .mote:nth-of-type(3n+1) { animation-duration: 18s; animation-delay: -13s; }
+    .mote:nth-of-type(4n) { animation-direction: alternate-reverse; animation-delay: -4s; }
+    .mote:nth-of-type(5n) { animation-duration: 27s; animation-delay: -19s; }
+    .mote:nth-of-type(7n+2) { animation-name: eddy; }
+    .mote:nth-of-type(7n+5) { animation-name: eddy; animation-duration: 24s; }
+    @keyframes drift {
+      0% { transform: translate(0, 0); opacity: 0.05; }
+      45% { opacity: 0.8; }
+      70% { opacity: 0.25; }
+      100% { transform: translate(9px, 22px); opacity: 0.55; }
+    }
+    @keyframes eddy {
+      0% { transform: translate(0, 0); opacity: 0.1; }
+      35% { transform: translate(-8px, 3px); opacity: 0.7; }
+      65% { transform: translate(-10px, -7px); opacity: 0.2; }
+      100% { transform: translate(-19px, -12px); opacity: 0.6; }
+    }
+    /* A moth drawn to the lamp: it wanders in, loops under the hood and leaves.
+       Its shadow shares the same path, so the two stay in step. */
+    .moth { opacity: 0; animation: visit 36s linear 9s infinite backwards; }
+    .wings { animation: flutter 0.11s ease-in-out infinite alternate; }
+    @keyframes visit {
+      0% { transform: translate(372px, 70px); opacity: 0; }
+      3% { transform: translate(338px, 34px); opacity: 0.9; }
+      6% { transform: translate(296px, 40px); }
+      9% { transform: translate(268px, 2px); }
+      12% { transform: translate(240px, -14px); }
+      14.5% { transform: translate(262px, 6px); }
+      17% { transform: translate(230px, 20px); }
+      20% { transform: translate(196px, -6px); }
+      23% { transform: translate(224px, -18px); }
+      26% { transform: translate(252px, 0); }
+      29% { transform: translate(218px, 14px); }
+      32% { transform: translate(184px, -10px); }
+      36% { transform: translate(168px, 34px); }
+      40% { transform: translate(122px, 16px); opacity: 0.9; }
+      45%, 100% { transform: translate(66px, 62px); opacity: 0; }
+    }
+    @keyframes flutter {
+      from { transform: scaleX(1); }
+      to { transform: scaleX(0.3); }
+    }
+    /* By moonlight it rests, only now and then easing its wings */
+    .resting { animation: settle 9s ease-in-out infinite; }
+    @keyframes settle {
+      0%, 70%, 86%, 100% { transform: scaleX(1); }
+      74%, 82% { transform: scaleX(0.7); }
+      78% { transform: scaleX(0.95); }
+    }
+    /* The night visitor comes only once the room has been dark a moment.
+       It breathes, its tail flicks, and soon after arriving it looks round.
+       Much later it curls up and sleeps. */
+    .visitor { opacity: 0; transition: opacity 0.4s ease; }
+    .sitter, .sleeper { transition: opacity 0.4s ease; }
+    .sleeper { opacity: 0; }
+    .cat-body { animation: breathe 4.2s ease-in-out infinite; }
+    .cat-asleep { animation: breathe 6.5s ease-in-out infinite; }
+    @keyframes breathe {
+      0%, 100% { transform: scale(1, 1); }
+      45% { transform: scale(1.008, 1.016); }
+    }
+    .cat-tail { transform-origin: 12px -3px; animation: flick 7s ease-in-out infinite; }
+    @keyframes flick {
+      0%, 58%, 90%, 100% { transform: rotate(0deg); }
+      66% { transform: rotate(-13deg); }
+      74% { transform: rotate(3deg); }
+      82% { transform: rotate(-6deg); }
+    }
+    /* Asleep, one ear still listens */
+    .cat-ear { transform-origin: -10px -17px; animation: twitch 11s ease-in-out infinite; }
+    @keyframes twitch {
+      0%, 71%, 77%, 100% { transform: rotate(0deg); }
+      72.5% { transform: rotate(14deg); }
+      74% { transform: rotate(-2deg); }
+      75.5% { transform: rotate(9deg); }
+    }
+    /* ...and the very tip of the tail follows something in a dream */
+    .cat-tip { transform-origin: -6px -1px; animation: dream 17s ease-in-out infinite; }
+    @keyframes dream {
+      0%, 40%, 52%, 100% { transform: rotate(0deg); }
+      43% { transform: rotate(18deg); }
+      46% { transform: rotate(1deg); }
+      49% { transform: rotate(12deg); }
+    }
+    /* What it follows: the painting, remembered in colour, and the moth */
+    .reverie { opacity: 0; transition: opacity 0.4s ease; }
+    @keyframes reverie {
+      0% { opacity: 0; transform: translate(3px, 6px); }
+      16%, 58% { opacity: 0.9; transform: translate(0, 0); }
+      76%, 100% { opacity: 0; transform: translate(-2px, -4px); }
+    }
+    .cat-eyes { opacity: 0; transform-origin: 0 -46px; }
+    /* The eyes' reflection closes about its own centre, down in the floor */
+    .cat-shine { transform-origin: 0 20.7px; }
+    /* A first look, a quick blink, then the slow one that cats save for friends */
+    @keyframes glance {
+      0% { opacity: 0; transform: scaleY(1); }
+      3%, 20% { opacity: 1; }
+      21.5% { opacity: 0; }
+      23% { opacity: 1; }
+      26% { transform: scaleY(1); }
+      29.5%, 31% { transform: scaleY(0.12); }
+      34.5% { transform: scaleY(1); }
+      39% { opacity: 1; }
+      42%, 100% { opacity: 0; transform: scaleY(1); }
+    }
+    /* An ear turns back a moment before the eyes follow it round */
+    .cat-prick { transform-origin: 7px -51px; }
+    @keyframes prick {
+      0%, 46%, 100% { transform: rotate(0deg); }
+      3% { transform: rotate(19deg); }
+      6%, 39% { transform: rotate(13deg); }
+    }
+    /* The prints it leaves behind show as the light returns, linger, then fade */
+    .prints { opacity: 0; transition: opacity 8s ease-in 2.5s; }
+    /* Every so often a draught stirs the pull chain, hinting that it can be used */
+    .sway { transform-origin: 248px -34px; animation: sway 12s ease-in-out 5s infinite; }
+    @keyframes sway {
+      0%, 82%, 100% { transform: rotate(0deg); }
+      85% { transform: rotate(-9deg); }
+      88.5% { transform: rotate(6deg); }
+      92% { transform: rotate(-3.5deg); }
+      95.5% { transform: rotate(1.5deg); }
+    }
+    /* Once tugged, the chain swings and comes slowly to rest */
+    @keyframes tug {
+      0%, 100% { transform: rotate(0deg); }
+      12% { transform: rotate(-15deg); }
+      28% { transform: rotate(11deg); }
+      44% { transform: rotate(-7.5deg); }
+      60% { transform: rotate(4.5deg); }
+      75% { transform: rotate(-2.5deg); }
+      88% { transform: rotate(1deg); }
+    }
+    /* The moon's point of light on the knob swings with it, about the same pivot */
+    .knob-glint { transform-origin: 256.6px -36.6px; }
+    /* Looking closely: the room recedes from the painting. The short delay
+       keeps a passing pointer from making the room flicker. */
+    #look, .card, #lamp-switch, .backdrop { outline: none; -webkit-tap-highlight-color: transparent; }
+    #look, .card { cursor: zoom-in; }
+    #lamp-switch { cursor: pointer; }
+    .hush { opacity: 0; transition: opacity 0.9s ease; }
+    #look:hover + .hush, #look:focus + .hush { opacity: 1; transition-delay: 0.15s; }
+    /* ...a raking light picks out the brushwork and the cracks of age... */
+    .rake { opacity: 0; transition: opacity 1.4s ease; }
+    #look:hover ~ .rake, #look:focus ~ .rake { opacity: 1; transition-delay: 0.35s; }
+    /* ...and one slow glint crosses the varnish, as when a viewer shifts their weight */
+    .glint { opacity: 0; }
+    #look:hover ~ .glint .band, #look:focus ~ .glint .band { animation: sweep 2.2s cubic-bezier(0.4, 0, 0.3, 1) 0.35s both; }
+    #look:hover ~ .glint, #look:focus ~ .glint { opacity: 1; }
+    @keyframes sweep {
+      from { transform: translateX(0); }
+      to { transform: translateX(640px); }
+    }
+    /* Switching the picture lamp off: its light, shadows and dust go with it,
+       the filament cools, the room settles into evening and the moon comes through.
+       The chain answers at once; the light waits a moment, so that a passing
+       pointer does not plunge the room into darkness. */
+    .dusk, .drain { opacity: 0; transition: opacity 0.9s ease, fill-opacity 0.9s ease; }
+    .moon, .dawn { opacity: 0; transition: opacity 0.7s ease; }
+    .moonlight { transition: opacity 0.7s ease; }
+    /* In dim light the eye loses red first and holds on to blue */
+    .adapt { opacity: 0; transition: opacity 0.7s ease; }
+    .adapt rect { transition: fill-opacity 0.7s ease; }
+    /* Now and then a cloud crosses the moon */
+    .cloud { animation: cloud 23s ease-in-out 6s infinite; }
+    @keyframes cloud {
+      0%, 48%, 100% { opacity: 1; }
+      64% { opacity: 0.4; }
+      74% { opacity: 0.7; }
+      82% { opacity: 0.55; }
+    }
+    .pull { transition: transform 0.3s cubic-bezier(0.3, 1.8, 0.5, 1); }
+    svg:has(#lamp-switch:hover) .pull, svg:has(#lamp-switch:focus) .pull { transform: translateY(3px); }
+    svg:has(#lamp-switch:hover) .sway, svg:has(#lamp-switch:focus) .sway,
+    svg:has(#lamp-switch:hover) .knob-glint, svg:has(#lamp-switch:focus) .knob-glint { animation: tug 3.2s ease-in-out; }
+    svg:has(#lamp-switch:hover) .lit, svg:has(#lamp-switch:focus) .lit { opacity: 0; transition-delay: 0.15s; }
+    svg:has(#lamp-switch:hover) .ember, svg:has(#lamp-switch:focus) .ember { animation: cooling 1.8s ease-out 0.15s backwards; }
+    /* Each shade arrives in its own time, and much later thins again for daybreak.
+       Both are transitions, so switching the lamp back on is smooth at any hour. */
+    svg:has(#lamp-switch:hover) .dusk, svg:has(#lamp-switch:focus) .dusk { opacity: 0.5; fill-opacity: 0.2; transition: opacity 0.9s ease 0.15s, fill-opacity 24s ease-in-out 70s; }
+    /* As eyes adjust to the dark, the colour slowly drains from the room */
+    svg:has(#lamp-switch:hover) .drain, svg:has(#lamp-switch:focus) .drain { opacity: 0.55; fill-opacity: 0.2; transition: opacity 3.6s ease 0.8s, fill-opacity 24s ease-in-out 70s; }
+    svg:has(#lamp-switch:hover) .adapt, svg:has(#lamp-switch:focus) .adapt { opacity: 1; transition: opacity 5s ease 1.2s; }
+    svg:has(#lamp-switch:hover) .adapt rect, svg:has(#lamp-switch:focus) .adapt rect { fill-opacity: 0.2; transition: fill-opacity 24s ease-in-out 70s; }
+    svg:has(#lamp-switch:hover) .moon, svg:has(#lamp-switch:focus) .moon { opacity: 1; transition: opacity 2.4s ease 0.65s; }
+    svg:has(#lamp-switch:hover) .visitor, svg:has(#lamp-switch:focus) .visitor { opacity: 1; transition: opacity 1.6s ease 2.6s; }
+    svg:has(#lamp-switch:hover) .prints, svg:has(#lamp-switch:focus) .prints { opacity: 1; transition: opacity 0.6s ease 3.4s; }
+    svg:has(#lamp-switch:hover) .cat-eyes, svg:has(#lamp-switch:focus) .cat-eyes { animation: glance 13s linear 4.6s infinite; }
+    svg:has(#lamp-switch:hover) .cat-prick, svg:has(#lamp-switch:focus) .cat-prick { animation: prick 13s ease-in-out 4.1s infinite; }
+    svg:has(#lamp-switch:hover) .sitter, svg:has(#lamp-switch:focus) .sitter { opacity: 0; transition: opacity 2.4s ease 28s; }
+    svg:has(#lamp-switch:hover) .sleeper, svg:has(#lamp-switch:focus) .sleeper { opacity: 1; transition: opacity 2.4s ease 28.8s; }
+    svg:has(#lamp-switch:hover) .reverie, svg:has(#lamp-switch:focus) .reverie { animation: reverie 17s ease-in-out 35s infinite; }
+    /* For those who keep watch, day breaks: the moonlight pales as warm light
+       comes through the window */
+    svg:has(#lamp-switch:hover) .dawn, svg:has(#lamp-switch:focus) .dawn { opacity: 1; transition: opacity 24s ease-in-out 70s; }
+    svg:has(#lamp-switch:hover) .moonlight, svg:has(#lamp-switch:focus) .moonlight { opacity: 0; transition: opacity 24s ease-in-out 70s; }
+    @keyframes cooling {
+      from { opacity: 0.9; }
+      to { opacity: 0; }
+    }
+    /* Leaning in to read the label, which also comes out of the shade */
+    .card { transform-origin: 200px 483px; transition: transform 0.45s cubic-bezier(0.3, 0, 0.2, 1); }
+    .card:hover, .card:focus { transform: scale(1.35); transition-delay: 0.1s; }
+    .card-dim { transition: opacity 0.45s ease; }
+    .card:hover .card-dim, .card:focus .card-dim { opacity: 0.15; }
+    /* A clear marker for anyone moving through the scene by keyboard */
+    #look:focus-visible, #lamp-switch:focus-visible { stroke: #ffe9bd; stroke-width: 1.5px; }
+    .ring { opacity: 0; }
+    .card:focus-visible .ring { opacity: 1; }
+    @media (prefers-reduced-motion: reduce) {
+      .mote, .moth, .wings, .resting, .lit, .ember, .sway, .cloud, .cat-body, .cat-asleep, .cat-tail, .cat-ear, .cat-tip { animation: none; }
+      svg:has(#lamp-switch:hover) .sway, svg:has(#lamp-switch:focus) .sway,
+      svg:has(#lamp-switch:hover) .knob-glint, svg:has(#lamp-switch:focus) .knob-glint { animation: none; }
+      svg:has(#lamp-switch:hover) .ember, svg:has(#lamp-switch:focus) .ember { animation: none; }
+      svg:has(#lamp-switch:hover) .cat-prick, svg:has(#lamp-switch:focus) .cat-prick { animation: none; }
+      /* Without motion, the cat simply holds its look */
+      svg:has(#lamp-switch:hover) .cat-eyes, svg:has(#lamp-switch:focus) .cat-eyes { animation: none; opacity: 1; }
+      /* ...and its dream simply appears once it is asleep */
+      svg:has(#lamp-switch:hover) .reverie, svg:has(#lamp-switch:focus) .reverie { animation: none; opacity: 0.9; transition: opacity 0.01s linear 35s; }
+      .lit, .dusk, .drain, .adapt, .adapt rect, .hush, .rake, .card, .card-dim, .pull, .visitor, .sitter, .sleeper, .reverie, .dawn, .moonlight { transition: none; }
+      /* Daybreak still waits its turn, but arrives all at once */
+      svg:has(#lamp-switch:hover) .dusk, svg:has(#lamp-switch:focus) .dusk,
+      svg:has(#lamp-switch:hover) .drain, svg:has(#lamp-switch:focus) .drain,
+      svg:has(#lamp-switch:hover) .adapt rect, svg:has(#lamp-switch:focus) .adapt rect { transition: fill-opacity 0.01s linear 70s; }
+      svg:has(#lamp-switch:hover) .moonlight, svg:has(#lamp-switch:focus) .moonlight { transition: opacity 0.01s linear 70s; }
+      svg:has(#lamp-switch:hover) .adapt, svg:has(#lamp-switch:focus) .adapt { transition: none; }
+      svg:has(#lamp-switch:hover) .visitor, svg:has(#lamp-switch:focus) .visitor { transition: none; }
+      svg:has(#lamp-switch:hover) .sitter, svg:has(#lamp-switch:focus) .sitter,
+      svg:has(#lamp-switch:hover) .sleeper, svg:has(#lamp-switch:focus) .sleeper { transition-duration: 0.01s; }
+      .moon, svg:has(#lamp-switch:hover) .moon, svg:has(#lamp-switch:focus) .moon { transition: none; }
+      svg:has(#lamp-switch:hover) .dawn, svg:has(#lamp-switch:focus) .dawn { transition-duration: 0.01s; }
+      .glint { display: none; }
+    }
+  </style>
+  <defs>
+    <clipPath id="canvas">
+      <rect width="400" height="400"/>
+    </clipPath>
+    <!-- The painted surface as it sits within the frame -->
+    <clipPath id="picture">
+      <rect x="28" y="28" width="344" height="344"/>
+    </clipPath>
+    <linearGradient id="glint-band" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#fff6e0" stop-opacity="0"/>
+      <stop offset="0.5" stop-color="#fff6e0" stop-opacity="0.16"/>
+      <stop offset="0.62" stop-color="#fff6e0" stop-opacity="0.04"/>
+      <stop offset="0.72" stop-color="#fff6e0" stop-opacity="0.09"/>
+      <stop offset="1" stop-color="#fff6e0" stop-opacity="0"/>
+    </linearGradient>
+    <clipPath id="floor-area">
+      <rect x="-720" y="584" width="1840" height="552"/>
+    </clipPath>
+    <!-- Mitred halves of the frame, so the wood grain follows each strip -->
+    <clipPath id="rails">
+      <path d="M0,0 H400 L200,200 Z M0,400 H400 L200,200 Z"/>
+    </clipPath>
+    <clipPath id="stiles">
+      <path d="M0,0 L200,200 L0,400 Z M400,0 L200,200 L400,400 Z"/>
+    </clipPath>
+    <!-- The flat of the frame, outside the canvas, where colour can bounce -->
+    <clipPath id="frame-flat">
+      <path clip-rule="evenodd" d="M8,8 H392 V392 H8 Z M28,28 V372 H372 V28 Z"/>
+    </clipPath>
+    <!-- The black bars by direction, so each is brushed along its length -->
+    <clipPath id="upright-bars">
+      <rect x="88" y="-5" width="10" height="410"/>
+      <rect x="368" y="303" width="10" height="102"/>
+    </clipPath>
+    <clipPath id="level-bars">
+      <rect x="-5" y="126" width="93" height="15"/>
+      <rect x="-5" y="296" width="410" height="14"/>
+      <rect x="378" y="346" width="27" height="18"/>
+    </clipPath>
+    <!-- The grid: bar weights vary, as in the 1930 painting; ends run past the canvas -->
+    <g id="bars">
+      <rect x="88" y="-5" width="10" height="410"/>
+      <rect x="-5" y="126" width="98" height="15"/>
+      <rect x="-5" y="296" width="410" height="14"/>
+      <rect x="368" y="303" width="10" height="102"/>
+      <rect x="373" y="346" width="32" height="18"/>
+    </g>
+    <!-- Canvas grain: centred on mid-grey so soft-light adds texture with little shift in colour -->
+    <filter id="grain" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="3" seed="7" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+      <feComponentTransfer>
+        <feFuncR type="linear" slope="1.8" intercept="-0.4"/>
+        <feFuncG type="linear" slope="1.8" intercept="-0.4"/>
+        <feFuncB type="linear" slope="1.8" intercept="-0.4"/>
+        <feFuncA type="linear" slope="0" intercept="1"/>
+      </feComponentTransfer>
+    </filter>
+    <!-- Linen weave: short upright and level threads laid over one another -->
+    <filter id="weave" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency="0.55 0.07" numOctaves="2" seed="51" result="warp"/>
+      <feTurbulence type="fractalNoise" baseFrequency="0.07 0.55" numOctaves="2" seed="53" result="weft"/>
+      <feComposite in="warp" in2="weft" operator="arithmetic" k2="0.5" k3="0.5"/>
+      <feColorMatrix type="saturate" values="0"/>
+      <feComponentTransfer>
+        <feFuncR type="linear" slope="2.4" intercept="-0.7"/>
+        <feFuncG type="linear" slope="2.4" intercept="-0.7"/>
+        <feFuncB type="linear" slope="2.4" intercept="-0.7"/>
+        <feFuncA type="linear" slope="0" intercept="1"/>
+      </feComponentTransfer>
+    </filter>
+    <!-- Broad, faint variation in thickness, for paint and plaster -->
+    <filter id="mottle" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency="0.018" numOctaves="4" seed="17"/>
+      <feColorMatrix type="saturate" values="0"/>
+      <feComponentTransfer>
+        <feFuncR type="linear" slope="1.6" intercept="-0.3"/>
+        <feFuncG type="linear" slope="1.6" intercept="-0.3"/>
+        <feFuncB type="linear" slope="1.6" intercept="-0.3"/>
+        <feFuncA type="linear" slope="0" intercept="1"/>
+      </feComponentTransfer>
+    </filter>
+    <!-- Brushwork in two directions: stretched noise, lit to make shallow ridges -->
+    <filter id="brush-across" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency="0.012 0.22" numOctaves="3" seed="11" result="noise"/>
+      <feDiffuseLighting in="noise" surfaceScale="1.6" diffuseConstant="0.707" lighting-color="#fff">
+        <feDistantLight azimuth="250" elevation="45"/>
+      </feDiffuseLighting>
+    </filter>
+    <filter id="brush-down" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency="0.22 0.012" numOctaves="3" seed="23" result="noise"/>
+      <feDiffuseLighting in="noise" surfaceScale="1.6" diffuseConstant="0.707" lighting-color="#fff">
+        <feDistantLight azimuth="200" elevation="45"/>
+      </feDiffuseLighting>
+    </filter>
+    <!-- Darker streaks of wood figure, running along each strip -->
+    <filter id="wood-across" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency="0.007 0.35" numOctaves="3" seed="41"/>
+      <feColorMatrix type="matrix" values="0 0 0 0 0.45  0 0 0 0 0.36  0 0 0 0 0.22  3 0 0 0 -1.35"/>
+    </filter>
+    <filter id="wood-down" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency="0.35 0.007" numOctaves="3" seed="43"/>
+      <feColorMatrix type="matrix" values="0 0 0 0 0.45  0 0 0 0 0.36  0 0 0 0 0.22  3 0 0 0 -1.35"/>
+    </filter>
+    <!-- Fine age cracks: only the lowest values of the noise are kept, leaving thin lines -->
+    <filter id="cracks" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+      <feTurbulence type="turbulence" baseFrequency="0.035 0.05" numOctaves="2" seed="31"/>
+      <feColorMatrix type="matrix" values="0 0 0 0 0.33  0 0 0 0 0.29  0 0 0 0 0.22  -22 0 0 0 1"/>
+    </filter>
+    <!-- Slight waver so the bar edges look painted by hand -->
+    <filter id="hand" filterUnits="userSpaceOnUse" x="-10" y="-10" width="420" height="420" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency="0.09" numOctaves="2" seed="5" result="waver"/>
+      <feDisplacementMap in="SourceGraphic" in2="waver" scale="1.2" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <!-- Soft shadows: the frame on the wall, and the canvas on the frame -->
+    <filter id="ambient" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="22"/>
+    </filter>
+    <filter id="cast" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="8"/>
+    </filter>
+    <filter id="shadow" x="-15%" y="-15%" width="130%" height="130%">
+      <feGaussianBlur stdDeviation="5"/>
+    </filter>
+    <filter id="contact" x="-5%" y="-10%" width="110%" height="120%">
+      <feGaussianBlur stdDeviation="1.2"/>
+    </filter>
+    <filter id="card-shadow" x="-10%" y="-30%" width="120%" height="160%">
+      <feGaussianBlur stdDeviation="3.5"/>
+    </filter>
+    <filter id="moth-blur" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="1.1"/>
+    </filter>
+    <filter id="lamp-shadow" filterUnits="userSpaceOnUse" x="90" y="-60" width="220" height="100">
+      <feGaussianBlur stdDeviation="4"/>
+    </filter>
+    <filter id="glow" filterUnits="userSpaceOnUse" x="110" y="-50" width="180" height="50">
+      <feGaussianBlur stdDeviation="2.4"/>
+    </filter>
+    <filter id="beam-soft" filterUnits="userSpaceOnUse" x="-80" y="-84" width="560" height="640">
+      <feGaussianBlur stdDeviation="18"/>
+    </filter>
+    <filter id="moon-soft" filterUnits="userSpaceOnUse" x="-80" y="-10" width="220" height="480">
+      <feGaussianBlur stdDeviation="3.5"/>
+    </filter>
+    <filter id="shaft-soft" filterUnits="userSpaceOnUse" x="-320" y="-240" width="460" height="700">
+      <feGaussianBlur stdDeviation="12"/>
+    </filter>
+    <filter id="bounce" filterUnits="userSpaceOnUse" x="-20" y="-20" width="440" height="440">
+      <feGaussianBlur stdDeviation="9"/>
+    </filter>
+    <!-- Smeared reflections in the polished floor -->
+    <filter id="polish" filterUnits="userSpaceOnUse" x="-80" y="570" width="560" height="80">
+      <feGaussianBlur stdDeviation="9 3"/>
+    </filter>
+    <!-- The moonbeam in the dusty air, gathering as it nears the wall -->
+    <linearGradient id="shaft" gradientUnits="userSpaceOnUse" x1="-210" y1="-140" x2="60" y2="250">
+      <stop offset="0" stop-color="#8ea6dc" stop-opacity="0"/>
+      <stop offset="0.55" stop-color="#8ea6dc" stop-opacity="0.08"/>
+      <stop offset="1" stop-color="#8ea6dc" stop-opacity="0.035"/>
+    </linearGradient>
+    <!-- The same window at daybreak, its light turned gold -->
+    <linearGradient id="dawn-shaft" gradientUnits="userSpaceOnUse" x1="-210" y1="-140" x2="60" y2="250">
+      <stop offset="0" stop-color="#ffc48a" stop-opacity="0"/>
+      <stop offset="0.55" stop-color="#ffc48a" stop-opacity="0.13"/>
+      <stop offset="1" stop-color="#ffc48a" stop-opacity="0.06"/>
+    </linearGradient>
+    <!-- Rose light filling the room from the window side -->
+    <linearGradient id="dawn-sky" gradientUnits="userSpaceOnUse" x1="-80" y1="-84" x2="460" y2="640">
+      <stop offset="0" stop-color="#ffb487" stop-opacity="0.24"/>
+      <stop offset="0.5" stop-color="#d98f98" stop-opacity="0.13"/>
+      <stop offset="1" stop-color="#77739c" stop-opacity="0.07"/>
+    </linearGradient>
+    <!-- Very gentle light from above and a little to the left -->
+    <linearGradient id="light" x1="0" y1="0" x2="0.6" y2="1">
+      <stop offset="0" stop-color="#fff6e0" stop-opacity="0.11"/>
+      <stop offset="0.5" stop-color="#fff6e0" stop-opacity="0"/>
+      <stop offset="1" stop-color="#000" stop-opacity="0.08"/>
+    </linearGradient>
+    <!-- Paint pooled a shade deeper toward the edges of each colour plane -->
+    <radialGradient id="glaze" cx="0.42" cy="0.38" r="0.75">
+      <stop offset="0" stop-color="#fff2d0" stop-opacity="0.08"/>
+      <stop offset="0.5" stop-color="#fff2d0" stop-opacity="0"/>
+      <stop offset="1" stop-color="#2a0c00" stop-opacity="0.14"/>
+    </radialGradient>
+    <!-- A broad, faint band of reflected light across the varnish -->
+    <linearGradient id="sheen" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="400" y2="300">
+      <stop offset="0.12" stop-color="#fff" stop-opacity="0"/>
+      <stop offset="0.3" stop-color="#fff" stop-opacity="0.05"/>
+      <stop offset="0.42" stop-color="#fff" stop-opacity="0.008"/>
+      <stop offset="0.5" stop-color="#fff" stop-opacity="0.025"/>
+      <stop offset="0.64" stop-color="#fff" stop-opacity="0"/>
+    </linearGradient>
+    <!-- The picture lamp's light falling off toward the foot of the painting -->
+    <linearGradient id="falloff" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0.35" stop-color="#3a3020" stop-opacity="0"/>
+      <stop offset="1" stop-color="#3a3020" stop-opacity="0.14"/>
+    </linearGradient>
+    <!-- The label sits below the lamp's reach, so it is shaded a little -->
+    <linearGradient id="card-shade" x1="0" y1="0" x2="0.25" y2="1">
+      <stop offset="0" stop-color="#3a3020" stop-opacity="0.05"/>
+      <stop offset="1" stop-color="#3a3020" stop-opacity="0.16"/>
+    </linearGradient>
+    <!-- The fan of light spilling from the hood onto the wall -->
+    <linearGradient id="beam" gradientUnits="userSpaceOnUse" x1="0" y1="-33" x2="0" y2="400">
+      <stop offset="0" stop-color="#ffe9bd" stop-opacity="0.46"/>
+      <stop offset="0.35" stop-color="#ffe9bd" stop-opacity="0.2"/>
+      <stop offset="0.7" stop-color="#ffe9bd" stop-opacity="0.06"/>
+      <stop offset="1" stop-color="#ffe9bd" stop-opacity="0"/>
+    </linearGradient>
+    <!-- Deep warm-grey gallery wall, so the pale frame and whites stand out -->
+    <radialGradient id="wall" gradientUnits="userSpaceOnUse" cx="200" cy="100" r="460">
+      <stop offset="0" stop-color="#9e988d"/>
+      <stop offset="0.5" stop-color="#6a6660"/>
+      <stop offset="1" stop-color="#2a2928"/>
+    </radialGradient>
+    <!-- Oak floor, shaded where it meets the wall -->
+    <linearGradient id="oak" gradientUnits="userSpaceOnUse" x1="0" y1="584" x2="0" y2="636">
+      <stop offset="0" stop-color="#4e3a25"/>
+      <stop offset="0.3" stop-color="#86663f"/>
+      <stop offset="1" stop-color="#a47f50"/>
+    </linearGradient>
+    <!-- Soft shade cast onto the floor by the skirting board -->
+    <linearGradient id="floor-shade" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#120d07" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#120d07" stop-opacity="0"/>
+    </linearGradient>
+    <!-- Corners of the room falling into shade -->
+    <radialGradient id="vignette" gradientUnits="userSpaceOnUse" cx="200" cy="200" r="460">
+      <stop offset="0.55" stop-color="#0d0c0b" stop-opacity="0"/>
+      <stop offset="1" stop-color="#0d0c0b" stop-opacity="0.44"/>
+    </radialGradient>
+    <!-- The deeper shade that gathers while the painting is being looked at -->
+    <radialGradient id="hush" gradientUnits="userSpaceOnUse" cx="200" cy="190" r="420">
+      <stop offset="0.5" stop-color="#0b0a09" stop-opacity="0"/>
+      <stop offset="0.72" stop-color="#0b0a09" stop-opacity="0.48"/>
+      <stop offset="1" stop-color="#0b0a09" stop-opacity="0.72"/>
+    </radialGradient>
+    <!-- Warm pool thrown by the picture lamp -->
+    <radialGradient id="lamp">
+      <stop offset="0" stop-color="#fff0cc" stop-opacity="0.6"/>
+      <stop offset="0.25" stop-color="#fff0cc" stop-opacity="0.47"/>
+      <stop offset="0.5" stop-color="#fff0cc" stop-opacity="0.27"/>
+      <stop offset="0.75" stop-color="#fff0cc" stop-opacity="0.09"/>
+      <stop offset="1" stop-color="#fff0cc" stop-opacity="0"/>
+    </radialGradient>
+    <!-- A soft-edged speck of dust -->
+    <radialGradient id="speck">
+      <stop offset="0" stop-color="#fffaea" stop-opacity="1"/>
+      <stop offset="0.45" stop-color="#fff4d6" stop-opacity="0.7"/>
+      <stop offset="1" stop-color="#fff4d6" stop-opacity="0"/>
+    </radialGradient>
+    <!-- The same speck, seen by moonlight -->
+    <radialGradient id="moon-speck">
+      <stop offset="0" stop-color="#e4ecff" stop-opacity="0.9"/>
+      <stop offset="0.45" stop-color="#b7c8ee" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#b7c8ee" stop-opacity="0"/>
+    </radialGradient>
+    <!-- A moth with its wings spread, centred on its body -->
+    <path id="moth-wings" d="M0,-1.5 C-3,-6 -9,-5.5 -7.5,-1.5 C-6.5,0.5 -4,0.8 -2.5,0.8 C-6,2.5 -4.5,6.5 -1,3.5 L0,2 L1,3.5 C4.5,6.5 6,2.5 2.5,0.8 C4,0.8 6.5,0.5 7.5,-1.5 C9,-5.5 3,-6 0,-1.5 Z"/>
+    <g id="moth-body" stroke-linecap="round">
+      <path stroke="#6d5d42" stroke-width="1.6" d="M0,-2 V3"/>
+      <path fill="none" stroke="#6d5d42" stroke-width="0.5" d="M-0.4,-2.5 Q-1,-5 -3,-6 M0.4,-2.5 Q1,-5 3,-6"/>
+    </g>
+    <!-- A seated cat seen from behind, its base at the origin -->
+    <path id="cat-shape" d="M-17,0 C-21,-14 -14,-29 -8,-35 C-12,-39 -12,-45 -10,-49 L-11,-59 L-4,-53 Q0,-54.5 4,-53 L11,-59 L10,-49 C12,-45 12,-39 8,-35 C14,-29 21,-14 17,0 Z"/>
+    <!-- One paw print, heading left, foreshortened on the floor -->
+    <g id="paw">
+      <path d="M-1.6,0.6 C-1.2,-0.9 0.4,-0.6 1.6,-0.7 C3,-0.6 3,1.8 1.6,1.9 C0.4,1.8 -1.2,2.1 -1.6,0.6 Z"/>
+      <ellipse cx="-2.4" cy="-1.3" rx="1" ry="0.6"/>
+      <ellipse cx="-3.9" cy="-0.1" rx="1" ry="0.6"/>
+      <ellipse cx="-3.9" cy="1.4" rx="1" ry="0.6"/>
+      <ellipse cx="-2.4" cy="2.5" rx="1" ry="0.6"/>
+    </g>
+    <!-- Rounded brass of the lamp hood -->
+    <linearGradient id="brass" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#6e5526"/>
+      <stop offset="0.2" stop-color="#d6bb72"/>
+      <stop offset="0.3" stop-color="#fbedbb"/>
+      <stop offset="0.45" stop-color="#c9a755"/>
+      <stop offset="0.76" stop-color="#79602a"/>
+      <stop offset="0.9" stop-color="#5a431b"/>
+      <stop offset="1" stop-color="#9a7c38"/>
+    </linearGradient>
+    <!-- Darkening toward the turned-away ends of the hood -->
+    <linearGradient id="hood-ends" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#2e2008" stop-opacity="0.55"/>
+      <stop offset="0.2" stop-color="#2e2008" stop-opacity="0"/>
+      <stop offset="0.75" stop-color="#2e2008" stop-opacity="0"/>
+      <stop offset="1" stop-color="#2e2008" stop-opacity="0.65"/>
+    </linearGradient>
+    <!-- Domed head of a brass pin -->
+    <radialGradient id="pin" cx="0.35" cy="0.3" r="0.75">
+      <stop offset="0" stop-color="#fff3c4"/>
+      <stop offset="0.45" stop-color="#c3a153"/>
+      <stop offset="1" stop-color="#543f18"/>
+    </radialGradient>
+    <!-- Upright brass of the barrier posts, lit from the side facing the painting -->
+    <linearGradient id="pole" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#4d3916"/>
+      <stop offset="0.3" stop-color="#b79a50"/>
+      <stop offset="0.45" stop-color="#fbedbb"/>
+      <stop offset="0.65" stop-color="#a5863c"/>
+      <stop offset="1" stop-color="#3f2e10"/>
+    </linearGradient>
+    <!-- One barrier post, standing on a weighted round foot -->
+    <g id="post">
+      <ellipse cx="0" cy="621" rx="21" ry="5.5" fill="#3f2e10"/>
+      <ellipse cx="0" cy="618" rx="21" ry="5.5" fill="url(#pole)"/>
+      <ellipse cx="0" cy="616" rx="9" ry="2.6" fill="url(#brass)"/>
+      <rect x="-3.8" y="545" width="7.6" height="71" fill="url(#pole)"/>
+      <rect x="-6" y="546" width="12" height="8" rx="1.5" fill="url(#pole)"/>
+      <rect x="-5" y="543" width="10" height="3" rx="1.2" fill="url(#brass)"/>
+      <circle cx="0" cy="537.5" r="6.5" fill="url(#pin)"/>
+      <circle cx="-2" cy="535.3" r="1.1" fill="#fffbe8" opacity="0.85"/>
+    </g>
+    <!-- Old varnish, a little warmer toward the edges -->
+    <radialGradient id="varnish" cx="0.5" cy="0.5" r="0.72">
+      <stop offset="0.45" stop-color="#b89a55" stop-opacity="0"/>
+      <stop offset="1" stop-color="#b89a55" stop-opacity="0.13"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Wall, with the lamp's pool and fan of light and a plaster texture.
+       It runs well past the view box, so that the room fills a window of any shape.
+       It can take focus, so that a tap here lets go of whatever was chosen. -->
+  <g class="backdrop" tabindex="-1" style="isolation:isolate">
+    <rect x="-720" y="-384" width="1840" height="1020" fill="url(#wall)"/>
+    <rect x="-720" y="-384" width="1840" height="1020" filter="url(#mottle)" opacity="0.14" style="mix-blend-mode:soft-light"/>
+    <ellipse class="lit later" cx="200" cy="80" rx="280" ry="280" fill="url(#lamp)" opacity="0.8"/>
+    <path class="lit later" d="M127,-33 H273 C353,10 427,150 456,410 H-56 C-27,150 47,10 127,-33 Z" fill="url(#beam)" filter="url(#beam-soft)"/>
+    <ellipse class="lit" cx="200" cy="-13" rx="170" ry="48" fill="url(#lamp)"/>
+    <!-- Light escaping upward from the back of the hood -->
+    <ellipse class="lit" cx="200" cy="-55" rx="88" ry="14" fill="url(#lamp)" opacity="0.7"/>
+    <rect x="-720" y="-384" width="1840" height="1020" fill="url(#vignette)"/>
+    <rect x="-720" y="-384" width="1840" height="1020" filter="url(#grain)" opacity="0.2" style="mix-blend-mode:soft-light"/>
+  </g>
+
+  <!-- Painted skirting board and oak plank floor -->
+  <g class="backdrop" tabindex="-1" style="isolation:isolate">
+    <rect x="-720" y="566" width="1840" height="18" fill="#34322e"/>
+    <path stroke="#8b857a" stroke-width="1" d="M-720,566.5 H1120"/>
+    <path stroke="#1c1b19" stroke-width="1" d="M-720,570.5 H1120"/>
+    <path stroke="#5a564e" stroke-width="0.7" d="M-720,571.6 H1120"/>
+    <rect x="-720" y="584" width="1840" height="552" fill="url(#oak)"/>
+    <!-- Board-to-board variation in the oak -->
+    <g clip-path="url(#floor-area)">
+      <path fill="#3b260f" opacity="0.16" d="M-24,584 H20 L4.8,608 H-42.9 Z M64,584 H108 L91,636 H39 Z M195.5,613 H243.9 L247,636 H195 Z M284,584 H328 L352,636 H299 Z M372,584 H416 L430.6,603 H383.7 Z"/>
+      <path fill="#ffdca3" opacity="0.1" d="M20,584 H64 L46.2,621 H-3.5 Z M152,584 H196 L195,636 H143 Z M240,584 H284 L288.6,600 H242.2 Z M416,584 H460 L508,636 H456 Z"/>
+    </g>
+    <rect x="-720" y="584" width="1840" height="552" filter="url(#wood-down)" opacity="0.45" style="mix-blend-mode:multiply"/>
+    <!-- Seams run toward a single vanishing point; end joints meet them exactly -->
+    <g clip-path="url(#floor-area)" fill="none" stroke="#2a1d10" stroke-opacity="0.55" stroke-width="0.9">
+      <path d="M-68,584 L-578,1136 M-24,584 L-449,1136 M20,584 L-320,1136 M64,584 L-191,1136 M108,584 L-62,1136 M152,584 L67,1136 M196,584 V1136 M240,584 L325,1136 M284,584 L454,1136 M328,584 L583,1136 M372,584 L712,1136 M416,584 L841,1136 M460,584 L970,1136"/>
+      <path d="M-112,584 L-168,636 M-156,584 L-220,636 M-200,584 L-272,636 M-244,584 L-324,636 M-288,584 L-376,636 M-332,584 L-428,636 M-376,584 L-480,636 M-420,584 L-532,636 M-464,584 L-584,636 M-508,584 L-636,636 M-552,584 L-688,636 M-596,584 L-740,636 M-640,584 L-792,636"/>
+      <path d="M504,584 L560,636 M548,584 L612,636 M592,584 L664,636 M636,584 L716,636 M680,584 L768,636 M724,584 L820,636 M768,584 L872,636 M812,584 L924,636 M856,584 L976,636 M900,584 L1028,636 M944,584 L1080,636 M988,584 L1132,636 M1032,584 L1184,636"/>
+      <path d="M-42.9,608 H4.8 M-3.5,621 H46.2 M103.8,597 H149.8 M195.5,613 H243.9 M242.2,600 H288.6 M346.9,625 H397.2 M383.7,603 H430.6"/>
+    </g>
+    <!-- Nail heads either side of the end joints -->
+    <g fill="#24180c" opacity="0.5">
+      <path stroke="#24180c" stroke-width="1.6" stroke-linecap="round" d="M-31,605 h0 M-7,605 h0 M-33,611 h0 M-9,611 h0 M10,618 h0 M34,618 h0 M8,624 h0 M32,624 h0 M116,594 h0 M138,594 h0 M115,600 h0 M137,600 h0 M208,610 h0 M232,610 h0 M208,616 h0 M232,616 h0 M254,597 h0 M276,597 h0 M255,603 h0 M277,603 h0 M360,622 h0 M384,622 h0 M363,628 h0 M387,628 h0 M395,600 h0 M418,600 h0 M398,606 h0 M421,606 h0"/>
+    </g>
+    <!-- The frame, painted planes and lamplight, softly mirrored in the polish.
+         The foot of the painting reflects nearest the wall. -->
+    <g class="lit later" clip-path="url(#floor-area)" style="mix-blend-mode:screen">
+      <g filter="url(#polish)">
+        <rect x="34" y="588" width="66" height="14" fill="#2b66c4" opacity="0.2"/>
+        <rect x="350" y="587" width="20" height="8" fill="#f6c908" opacity="0.16"/>
+        <rect x="112" y="603" width="254" height="40" fill="#e0301c" opacity="0.13"/>
+        <g fill="#fff0cc">
+          <rect x="60" y="590" width="280" height="10" opacity="0.08"/>
+          <rect x="100" y="606" width="200" height="14" opacity="0.05"/>
+          <rect x="170" y="588" width="60" height="44" opacity="0.08"/>
+        </g>
+      </g>
+    </g>
+    <ellipse class="lit later" cx="200" cy="610" rx="230" ry="30" fill="url(#lamp)" opacity="0.55" style="mix-blend-mode:soft-light"/>
+    <rect x="-720" y="584" width="1840" height="14" fill="url(#floor-shade)"/>
+    <rect x="-720" y="584" width="1840" height="1.5" fill="#120d07" opacity="0.6"/>
+    <rect x="-720" y="566" width="1840" height="570" fill="url(#vignette)"/>
+  </g>
+
+  <!-- Shadows of the hung frame: broad, directional and contact -->
+  <rect x="14" y="38" width="372" height="390" fill="#15130f" opacity="0.38" filter="url(#ambient)"/>
+  <rect class="lit later" x="6" y="18" width="394" height="400" fill="#15130f" opacity="0.44" filter="url(#cast)"/>
+  <rect x="3" y="6" width="402" height="402" fill="#15130f" opacity="0.48" filter="url(#contact)"/>
+
+  <!-- Depth of the frame: its outer right side and underside -->
+  <path fill="#aaa595" d="M400,0 L405,5 V405 L400,400 Z"/>
+  <path fill="#827d6f" d="M0,400 H400 L405,405 H5 Z"/>
+
+  <!-- Strip frame, set back behind the canvas as Mondrian often mounted his work -->
+  <g style="isolation:isolate">
+    <rect width="400" height="400" fill="#d9d5c9"/>
+    <path fill="#ece9df" d="M0,0 H400 L392,8 H8 V392 L0,400 Z"/>
+    <path fill="#b9b4a6" d="M400,0 V400 H0 L8,392 H392 V8 Z"/>
+    <rect x="8" y="8" width="384" height="384" fill="#d3cfc3"/>
+    <g opacity="0.26" style="mix-blend-mode:multiply">
+      <g clip-path="url(#rails)">
+        <rect width="400" height="400" filter="url(#wood-across)"/>
+      </g>
+      <g clip-path="url(#stiles)">
+        <rect width="400" height="400" filter="url(#wood-down)"/>
+      </g>
+    </g>
+    <g opacity="0.6" style="mix-blend-mode:soft-light">
+      <g clip-path="url(#rails)">
+        <rect width="400" height="400" filter="url(#brush-across)"/>
+      </g>
+      <g clip-path="url(#stiles)">
+        <rect width="400" height="400" filter="url(#brush-down)"/>
+      </g>
+    </g>
+    <!-- Faint colour thrown back onto the pale wood by the painted edges -->
+    <g clip-path="url(#frame-flat)">
+      <g opacity="0.3" filter="url(#bounce)">
+        <rect x="374" y="34" width="10" height="244" fill="#d9291a"/>
+        <rect x="374" y="340" width="10" height="34" fill="#f2c80f"/>
+        <rect x="34" y="374" width="68" height="10" fill="#164a91"/>
+      </g>
+    </g>
+    <path fill="none" stroke="#6f6859" stroke-opacity="0.38" stroke-width="0.7" d="M0,0 L28,28 M400,0 L372,28 M0,400 L28,372 M400,400 L372,372"/>
+    <path fill="none" stroke="#fffdf4" stroke-opacity="0.45" stroke-width="0.5" d="M0.8,0 L28.8,28 M400,0.8 L372,28.8 M0.8,400 L28.8,372"/>
+    <rect width="400" height="400" fill="url(#light)"/>
+    <!-- Crisp arrises on the outer edge of the frame -->
+    <path fill="none" stroke="#fffdf4" stroke-opacity="0.8" stroke-width="0.8" d="M0.4,399.6 V0.4 H399.6"/>
+    <path fill="none" stroke="#5f594c" stroke-opacity="0.45" stroke-width="0.8" d="M399.6,0.4 V399.6 H0.4"/>
+  </g>
+  <rect x="34" y="44" width="343" height="343" fill="#2b271e" opacity="0.36" filter="url(#shadow)"/>
+  <rect x="30" y="33" width="346" height="346" fill="#2b271e" opacity="0.36" filter="url(#contact)"/>
+
+  <!-- Sides of the stretcher, with the paint carried round the edges -->
+  <path fill="#bcb8aa" d="M372,28 L377,33 V377 L372,372 Z"/>
+  <path fill="#a7a294" d="M28,372 H372 L377,377 H33 Z"/>
+  <path fill="#ae2416" d="M372,28 L377,33 V287.6 L372,282.6 Z"/>
+  <path fill="#c19f0d" d="M372,333.3 L377,338.3 V377 L372,372 Z"/>
+  <path fill="#0e0e0d" d="M372,282.6 L377,287.6 V299.6 L372,294.6 Z M372,325.6 L377,330.6 V346 L372,341 Z"/>
+  <path fill="#0f3161" d="M28,372 H103.7 L108.7,377 H33 Z"/>
+  <path fill="#a98b0b" d="M353.1,372 H372 L377,377 H358.1 Z"/>
+  <path fill="#0b0b0a" d="M103.7,372 H112.3 L117.3,377 H108.7 Z M344.5,372 H353.1 L358.1,377 H349.5 Z"/>
+  <!-- Tack heads holding the canvas to the stretcher -->
+  <g fill="#4a4235" opacity="0.7">
+    <circle cx="374.5" cy="63" r="0.9"/>
+    <circle cx="374.5" cy="132" r="0.9"/>
+    <circle cx="374.5" cy="200" r="0.9"/>
+    <circle cx="374.5" cy="269" r="0.9"/>
+    <circle cx="374.5" cy="356" r="0.9"/>
+    <circle cx="66" cy="374.5" r="0.9"/>
+    <circle cx="134" cy="374.5" r="0.9"/>
+    <circle cx="202" cy="374.5" r="0.9"/>
+    <circle cx="270" cy="374.5" r="0.9"/>
+    <circle cx="336" cy="374.5" r="0.9"/>
+  </g>
+
+  <!-- The painting, drawn on a 400-unit square and fitted into the frame -->
+  <g transform="translate(28 28) scale(0.86)">
+    <g clip-path="url(#canvas)" style="isolation:isolate">
+      <!-- Off-white ground, with slightly different whites in each plane -->
+      <rect width="400" height="400" fill="#eeede5"/>
+      <path fill="#e4e7e3" d="M0,0 H93 V133 H0 Z"/>
+      <path fill="#f2efe3" d="M93,303 H373 V400 H93 Z"/>
+      <path fill="#ebeae1" d="M0,133 H93 V303 H0 Z"/>
+      <!-- Colour planes: edges run under the bars to avoid seams -->
+      <path fill="#db2414" d="M93,0 H400 V303 H93 Z"/>
+      <path fill="#124590" d="M0,303 H93 V400 H0 Z"/>
+      <path fill="#f6c908" d="M373,355 H400 V400 H373 Z"/>
+      <g fill="url(#glaze)">
+        <rect x="93" y="0" width="307" height="303"/>
+        <rect x="0" y="303" width="93" height="97"/>
+        <rect x="373" y="355" width="27" height="45"/>
+      </g>
+      <!-- Uneven density of the paint -->
+      <rect width="400" height="400" filter="url(#mottle)" opacity="0.16" style="mix-blend-mode:soft-light" pointer-events="none"/>
+      <!-- Brush direction changes from plane to plane; the joins sit under the bars -->
+      <g pointer-events="none" opacity="0.34" style="mix-blend-mode:soft-light">
+        <rect x="93" y="0" width="307" height="303" filter="url(#brush-across)"/>
+        <rect x="0" y="133" width="93" height="170" filter="url(#brush-across)"/>
+        <rect x="93" y="303" width="280" height="97" filter="url(#brush-across)"/>
+        <rect x="0" y="0" width="93" height="133" filter="url(#brush-down)"/>
+        <rect x="0" y="303" width="93" height="97" filter="url(#brush-down)"/>
+        <rect x="373" y="303" width="27" height="97" filter="url(#brush-down)"/>
+      </g>
+      <!-- Craquelure, strongest in the pale planes and barely there in the colours -->
+      <g pointer-events="none" opacity="0.17">
+        <rect x="0" y="0" width="93" height="303" filter="url(#cracks)"/>
+        <rect x="93" y="303" width="280" height="97" filter="url(#cracks)"/>
+      </g>
+      <rect x="93" width="307" height="303" filter="url(#cracks)" opacity="0.07" pointer-events="none"/>
+      <!-- Grid, standing very slightly proud of the colour planes -->
+      <g filter="url(#hand)">
+        <!-- A soft build-up of paint where each plane meets the black -->
+        <use href="#bars" fill="none" stroke="#3a2a10" stroke-width="2.6" opacity="0.1"/>
+        <use href="#bars" x="-0.7" y="-0.7" fill="#fff" opacity="0.3"/>
+        <use href="#bars" x="0.9" y="0.9" fill="#000" opacity="0.22"/>
+        <use href="#bars" fill="#0f0f0e"/>
+        <!-- A faint sheen on the brush ridges of the black paint -->
+        <g pointer-events="none" opacity="0.09" style="mix-blend-mode:screen">
+          <g clip-path="url(#upright-bars)">
+            <rect width="400" height="400" filter="url(#brush-down)"/>
+          </g>
+          <g clip-path="url(#level-bars)">
+            <rect width="400" height="400" filter="url(#brush-across)"/>
+          </g>
+        </g>
+      </g>
+      <!-- The painted monogram and year, small in the lower white plane -->
+      <text x="232" y="389" font-family="Futura, Century Gothic, Arial, sans-serif" font-size="11" letter-spacing="1.5" text-anchor="middle" fill="#24221d" opacity="0.78">PM 30</text>
+      <!-- Surface texture and varnish over paint and bars alike -->
+      <g pointer-events="none">
+        <rect width="400" height="400" filter="url(#weave)" opacity="0.2" style="mix-blend-mode:soft-light"/>
+        <rect width="400" height="400" filter="url(#grain)" opacity="0.12" style="mix-blend-mode:soft-light"/>
+        <rect width="400" height="400" fill="url(#varnish)" style="mix-blend-mode:multiply"/>
+        <rect width="400" height="400" fill="url(#light)"/>
+        <rect class="lit later" width="400" height="400" fill="url(#sheen)" style="mix-blend-mode:screen"/>
+      </g>
+    </g>
+    <!-- Edges of the stretched canvas catching the light -->
+    <path fill="none" stroke="#fff" stroke-opacity="0.6" stroke-width="1.2" d="M0.6,399.4 V0.6 H399.4"/>
+    <path fill="none" stroke="#000" stroke-opacity="0.3" stroke-width="1.2" d="M399.4,0.6 V399.4 H0.6"/>
+  </g>
+
+  <!-- Lamplight washing down over the picture, dimming toward the foot -->
+  <g class="lit later" clip-path="url(#canvas)" style="mix-blend-mode:soft-light" pointer-events="none">
+    <ellipse cx="200" cy="0" rx="260" ry="270" fill="url(#lamp)"/>
+  </g>
+  <g class="lit later" clip-path="url(#canvas)" style="mix-blend-mode:screen" pointer-events="none">
+    <ellipse cx="200" cy="0" rx="220" ry="150" fill="url(#lamp)" opacity="0.12"/>
+  </g>
+  <rect class="lit later" width="400" height="400" fill="url(#falloff)" style="mix-blend-mode:multiply" pointer-events="none"/>
+  <!-- The top edge of the frame, nearest the lamp, catches the most light -->
+  <ellipse class="lit later" cx="200" cy="1" rx="153" ry="1.6" fill="url(#lamp)" pointer-events="none"/>
+
+  <!-- Dust turning slowly in the lamplight; drawn without blending so it animates cheaply -->
+  <g class="lit last" pointer-events="none">
+    <!-- The moth's shadow, thrown down from the lamp: larger and softer than the moth -->
+    <g class="moth">
+      <g transform="translate(4 30) scale(2.2)" opacity="0.2" filter="url(#moth-blur)">
+        <g class="wings">
+          <use href="#moth-wings" fill="#2a1c08"/>
+        </g>
+      </g>
+    </g>
+    <g fill="url(#speck)">
+      <circle class="mote" cx="146" cy="-8" r="1.5"/>
+      <circle class="mote" cx="231" cy="-2" r="1.1"/>
+      <circle class="mote" cx="188" cy="17" r="1.8"/>
+      <circle class="mote" cx="264" cy="31" r="1.3"/>
+      <circle class="mote" cx="112" cy="42" r="1.1"/>
+      <circle class="mote" cx="159" cy="66" r="0.9"/>
+      <circle class="mote" cx="302" cy="73" r="1.6"/>
+      <circle class="mote" cx="221" cy="91" r="1.1"/>
+      <circle class="mote" cx="83" cy="104" r="1.5"/>
+      <circle class="mote" cx="256" cy="132" r="0.9"/>
+      <circle class="mote" cx="133" cy="147" r="1.6"/>
+      <circle class="mote" cx="339" cy="158" r="1.1"/>
+      <circle class="mote" cx="74" cy="181" r="1.1"/>
+      <circle class="mote" cx="197" cy="196" r="1.3"/>
+      <circle class="mote" cx="291" cy="228" r="0.9"/>
+      <circle class="mote" cx="98" cy="62" r="0.9"/>
+      <circle class="mote" cx="334" cy="96" r="1"/>
+      <circle class="mote" cx="174" cy="-18" r="0.9"/>
+      <circle class="mote" cx="246" cy="12" r="0.8"/>
+      <circle class="mote" cx="96" cy="236" r="0.8"/>
+    </g>
+    <!-- The moth, visiting the light -->
+    <g class="moth">
+      <g class="wings">
+        <use href="#moth-wings" fill="#eadfc4"/>
+      </g>
+      <use href="#moth-body"/>
+    </g>
+  </g>
+
+  <!-- Brass picture lamp, sized to the painting, its curved arms rising from behind the frame -->
+  <g transform="translate(200 0) scale(1.18) translate(-200 0)">
+    <g class="lit" opacity="0.34" filter="url(#lamp-shadow)">
+      <path fill="#15130f" d="M132,-8 C132,-18 142,-22 154,-22 H246 C258,-22 268,-18 268,-8 V-5 H132 Z"/>
+      <path fill="none" stroke="#15130f" stroke-width="4" d="M171,0 V-10 M229,0 V-10"/>
+    </g>
+    <!-- Swan-neck arms -->
+    <g fill="none" stroke-linecap="round">
+      <path stroke="#5b441a" stroke-width="3.6" d="M171.7,-1 C171.7,-14 180,-16 180,-33 M228.3,-1 C228.3,-14 220,-16 220,-33"/>
+      <path stroke="#d9bd70" stroke-width="1.2" d="M171.2,-2 C171.2,-14 179.5,-16 179.5,-33 M227.8,-2 C227.8,-14 219.5,-16 219.5,-33"/>
+    </g>
+    <g fill="url(#brass)">
+      <rect x="166" y="-3.5" width="11.4" height="3.5" rx="1.2"/>
+      <rect x="222.6" y="-3.5" width="11.4" height="3.5" rx="1.2"/>
+    </g>
+    <!-- Beaded pull chain, its upper end tucked behind the hood; it dips when the lamp is switched -->
+    <g class="pull">
+      <g class="sway">
+        <path fill="none" stroke="#5b441a" stroke-width="0.7" d="M248,-34 V-11"/>
+        <path fill="none" stroke="#d9bd70" stroke-width="1.9" stroke-linecap="round" stroke-dasharray="0 3" d="M248,-34 V-11"/>
+        <circle cx="248" cy="-9" r="2.6" fill="url(#pin)"/>
+      </g>
+    </g>
+    <!-- Warm glow from the open underside -->
+    <rect class="lit" x="140" y="-30" width="120" height="7" rx="3.5" fill="#ffe3a3" opacity="0.85" filter="url(#glow)"/>
+    <!-- Half-round hood -->
+    <path fill="url(#brass)" d="M134,-29 C134,-39 143,-44 156,-44 H244 C257,-44 266,-39 266,-29 Z"/>
+    <path fill="url(#hood-ends)" d="M134,-29 C134,-39 143,-44 156,-44 H244 C257,-44 266,-39 266,-29 Z"/>
+    <!-- A blurred hint of the painting's red mirrored in the polished brass -->
+    <rect class="lit later" x="202" y="-35" width="48" height="3" rx="1.5" fill="#a5301b" opacity="0.28" filter="url(#glow)"/>
+    <!-- Rolled lower lip and the lit slot beneath it -->
+    <rect x="132.5" y="-30.5" width="135" height="3" rx="1.5" fill="url(#brass)"/>
+    <rect x="142" y="-27.8" width="116" height="1.8" rx="0.9" fill="#8c7a52"/>
+    <rect class="lit" x="142" y="-27.8" width="116" height="1.8" rx="0.9" fill="#fff7df"/>
+    <ellipse class="lit" cx="200" cy="-25" rx="70" ry="5" fill="url(#lamp)"/>
+    <!-- Turned finials -->
+    <g fill="url(#pin)">
+      <circle cx="132" cy="-29" r="2.6"/>
+      <circle cx="268" cy="-29" r="2.6"/>
+    </g>
+    <path fill="none" stroke="#4d3916" stroke-opacity="0.7" stroke-width="0.8" d="M146,-30.5 C146,-38 151,-43 159,-44 M254,-30.5 C254,-38 249,-43 241,-44"/>
+    <!-- Glints on the polished hood -->
+    <path fill="none" stroke="#fffbe8" stroke-linecap="round" stroke-width="1" opacity="0.85" d="M156,-40.5 H185 M190,-40.5 H194"/>
+  </g>
+
+  <!-- Gallery label, centred under the painting and held by two small brass pins -->
+  <g class="card" tabindex="0" role="group" aria-label="Gallery label: After Piet Mondrian, Dutch, 1872 to 1944. Composition with Red, Blue and Yellow. Original: 1930, oil on canvas, 46 by 46 centimetres. Kunsthaus Zürich.">
+    <rect x="72" y="441" width="260" height="96" fill="#15130f" opacity="0.3" filter="url(#card-shadow)"/>
+    <rect x="69" y="437" width="264" height="95" fill="#15130f" opacity="0.34" filter="url(#contact)"/>
+    <!-- Thickness of the card -->
+    <path fill="#a9a498" d="M332,435 L333.5,436.5 V532.5 H69.5 L68,531 H332 Z"/>
+    <g style="isolation:isolate">
+      <rect x="68" y="435" width="264" height="96" rx="0.8" fill="#f1efe8"/>
+      <rect x="68" y="435" width="264" height="96" filter="url(#grain)" opacity="0.18" style="mix-blend-mode:soft-light"/>
+      <rect x="68" y="435" width="264" height="96" rx="0.8" fill="url(#light)"/>
+      <rect class="card-dim" x="68" y="435" width="264" height="96" rx="0.8" fill="url(#card-shade)" style="mix-blend-mode:multiply"/>
+      <path fill="none" stroke="#fffdf4" stroke-opacity="0.7" stroke-width="0.6" d="M68.3,530.7 V435.3 H331.7"/>
+    </g>
+    <rect class="ring" x="65" y="432" width="270" height="102" rx="2" fill="none" stroke="#ffe9bd" stroke-width="1.2"/>
+    <g fill="#2b271e" opacity="0.35">
+      <circle cx="76" cy="443.4" r="2.2"/>
+      <circle cx="326" cy="443.4" r="2.2"/>
+    </g>
+    <g fill="url(#pin)">
+      <circle cx="75" cy="442" r="2.2"/>
+      <circle cx="325" cy="442" r="2.2"/>
+    </g>
+    <!-- Set as a museum label: artist, then work, then the original's details -->
+    <g font-family="EB Garamond, Garamond, Georgia, Times New Roman, serif" text-rendering="geometricPrecision">
+      <text x="86" y="457" font-size="14.5" font-weight="bold" fill="#141310">After Piet Mondrian</text>
+      <text x="86" y="471" font-size="11.5" fill="#38352f">Dutch, 1872–1944</text>
+      <text x="86" y="490" font-size="14.5" font-style="italic" fill="#141310" textLength="228" lengthAdjust="spacingAndGlyphs">Composition with Red, Blue and Yellow</text>
+      <path stroke="#7a7468" stroke-width="0.6" d="M86,498.5 H114"/>
+      <text x="86" y="511.5" font-size="11.5" fill="#2c2a25">Original: 1930, oil on canvas, 46 × 46 cm</text>
+      <text x="86" y="524" font-size="11.5" fill="#2c2a25">Kunsthaus Zürich</text>
+    </g>
+  </g>
+
+  <!-- Dusty paw prints, leading in from under the rope to where the cat sat -->
+  <g class="prints" fill="#f3e7c8" pointer-events="none">
+    <g opacity="0.48">
+      <use href="#paw" transform="translate(411 631) rotate(24)"/>
+      <use href="#paw" transform="translate(399 623) rotate(30)"/>
+      <use href="#paw" transform="translate(386 626) rotate(22)"/>
+      <use href="#paw" transform="translate(375 618) rotate(31)"/>
+      <use href="#paw" transform="translate(362 620) rotate(23)"/>
+      <use href="#paw" transform="translate(352 613) rotate(29)"/>
+    </g>
+  </g>
+
+  <!-- After hours a cat slips under the rope and sits to look at the painting -->
+  <g class="moon" transform="translate(326 608)" pointer-events="none">
+    <g class="visitor">
+      <g class="sitter">
+        <!-- Its moon shadow stretches away from the window, and the floor mirrors it faintly -->
+        <use href="#cat-shape" transform="skewX(65) scale(1 -0.25)" fill="#05060a" opacity="0.35" filter="url(#contact)"/>
+        <use href="#cat-shape" transform="scale(1 -0.45)" fill="#05060a" opacity="0.3" filter="url(#contact)"/>
+        <ellipse cx="10" cy="0" rx="28" ry="4.5" fill="#05060a" opacity="0.6" filter="url(#contact)"/>
+        <path class="cat-tail" fill="none" stroke="#0c0d12" stroke-width="5" stroke-linecap="round" d="M12,-3 C27,0 36,-4 34,-15"/>
+        <g class="cat-body">
+          <!-- The same outline as its shadow, but with one ear free to turn -->
+          <path fill="#0c0d12" d="M-17,0 C-21,-14 -14,-29 -8,-35 C-12,-39 -12,-45 -10,-49 L-11,-59 L-4,-53 Q0,-54.5 4,-53 L10,-49 C12,-45 12,-39 8,-35 C14,-29 21,-14 17,0 Z"/>
+          <path class="cat-prick" fill="#0c0d12" d="M3.5,-52.5 L11,-59 L10.2,-48 Z"/>
+          <!-- Moonlight along the side that faces the window, fading as clouds pass -->
+          <g class="moonlight">
+            <g class="cloud">
+              <path fill="none" stroke="#c9d8fa" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" opacity="0.8" d="M-17,-1 C-21,-14 -14,-29 -8,-35 C-12,-39 -12,-45 -10,-49 L-11,-59 L-4,-53"/>
+            </g>
+          </g>
+        </g>
+      </g>
+      <!-- Later, curled up with its tail drawn round and its eyes shut -->
+      <g class="sleeper">
+        <ellipse cx="7" cy="0" rx="34" ry="4.5" fill="#05060a" opacity="0.6" filter="url(#contact)"/>
+        <g class="cat-asleep">
+          <path fill="#0c0d12" d="M-24,0 C-27,-12 -14,-24 3,-23 C19,-22 28,-12 26,0 Z"/>
+          <circle cx="-16" cy="-10" r="9.5" fill="#0c0d12"/>
+          <path fill="#0c0d12" d="M-24,-15 L-24,-25 L-17,-19 Z"/>
+          <path class="cat-ear" fill="#0c0d12" d="M-14,-19 L-8,-25 L-7,-15 Z"/>
+          <path fill="none" stroke="#0c0d12" stroke-width="5.5" stroke-linecap="round" d="M23,-5 C25,1 8,0.2 -6,-1"/>
+          <path class="cat-tip" fill="none" stroke="#0c0d12" stroke-width="5.5" stroke-linecap="round" d="M-6,-1 Q-10,-1.3 -14,-2.5"/>
+          <g class="moonlight">
+            <g class="cloud">
+              <g fill="none" stroke="#c9d8fa" stroke-linecap="round" stroke-linejoin="round">
+                <path stroke-width="1.1" opacity="0.8" d="M-23,-4 C-27,-8 -26,-13 -24,-16 L-24,-25 L-17,-19 M-7,-20 Q-3,-23 4,-23"/>
+                <path stroke-width="0.6" opacity="0.45" d="M-21,-10 q2,1.6 4,0 M-14,-10 q2,1.6 4,0 M-10,-3.8 Q7,-1.5 22,-7"/>
+              </g>
+            </g>
+          </g>
+        </g>
+      </g>
+    </g>
+  </g>
+
+  <!-- Rope barrier in the foreground, slung low enough to leave the label clear -->
+  <g pointer-events="none">
+    <!-- Shadows of the feet and rope, thrown away from the lamp, and the brass mirrored in the floor -->
+    <g fill="#15100a" filter="url(#card-shadow)">
+      <ellipse cx="-33" cy="623" rx="25" ry="5" opacity="0.5"/>
+      <ellipse cx="439" cy="623" rx="25" ry="5" opacity="0.5"/>
+      <ellipse class="lit later" cx="-52" cy="626" rx="34" ry="4" opacity="0.24"/>
+      <ellipse class="lit later" cx="452" cy="626" rx="34" ry="4" opacity="0.24"/>
+    </g>
+    <path class="lit later" fill="none" stroke="#15100a" stroke-width="7" opacity="0.22" filter="url(#card-shadow)" d="M-36,562 Q200,654 436,562"/>
+    <g opacity="0.24" filter="url(#contact)">
+      <use href="#post" transform="translate(-36 1244) scale(1 -1)"/>
+      <use href="#post" transform="translate(436 1244) scale(1 -1)"/>
+    </g>
+    <!-- Twisted velvet rope -->
+    <g fill="none" stroke-linecap="round">
+      <path stroke="#4c0b12" stroke-width="9" d="M-36,550 Q200,642 436,550"/>
+      <path stroke="#8e1c28" stroke-width="6" d="M-36,549 Q200,641 436,549"/>
+      <path stroke="#35060b" stroke-width="7" stroke-opacity="0.35" stroke-dasharray="1.5 5.5" d="M-36,549.5 Q200,641.5 436,549.5"/>
+      <path stroke="#c2434c" stroke-width="4" stroke-opacity="0.4" stroke-dasharray="1.5 5.5" stroke-dashoffset="3.5" d="M-36,548.5 Q200,640.5 436,548.5"/>
+      <path class="lit later" stroke="#e07a7c" stroke-width="1.2" stroke-opacity="0.7" d="M-36,547 Q200,639 436,547"/>
+    </g>
+    <use href="#post" x="-36"/>
+    <use href="#post" x="436"/>
+    <!-- Brass end fittings and hooks, angled to follow the fall of the rope -->
+    <g transform="translate(-36 550) rotate(21.3)">
+      <path fill="none" stroke="#a5863c" stroke-width="1.8" d="M4,0 H10"/>
+      <rect x="9" y="-5.5" width="13" height="11" rx="2" fill="url(#brass)"/>
+      <path stroke="#4d3916" stroke-width="0.8" d="M12,-5.5 V5.5 M19,-5.5 V5.5"/>
+    </g>
+    <g transform="translate(436 550) rotate(-21.3)">
+      <path fill="none" stroke="#a5863c" stroke-width="1.8" d="M-10,0 H-4"/>
+      <rect x="-22" y="-5.5" width="13" height="11" rx="2" fill="url(#brass)"/>
+      <path stroke="#4d3916" stroke-width="0.8" d="M-19,-5.5 V5.5 M-12,-5.5 V5.5"/>
+    </g>
+  </g>
+
+  <!-- An unseen target over the painting; the shade it summons must stay directly after it -->
+  <rect id="look" tabindex="0" role="img" aria-label="The painting: red, blue and yellow planes divided by black bars on off-white" width="405" height="405" fill="none" pointer-events="all"/>
+  <rect class="hush" x="-720" y="-384" width="1840" height="1520" fill="url(#hush)" pointer-events="none"/>
+  <!-- Raking light for close looking: the ridges of the brush and the craquelure stand out -->
+  <g class="rake" clip-path="url(#picture)" style="mix-blend-mode:soft-light" pointer-events="none">
+    <g transform="translate(28 28) scale(0.86)">
+      <g opacity="0.4">
+        <rect x="93" y="0" width="307" height="303" filter="url(#brush-across)"/>
+        <rect x="0" y="133" width="93" height="170" filter="url(#brush-across)"/>
+        <rect x="93" y="303" width="280" height="97" filter="url(#brush-across)"/>
+        <rect x="0" y="0" width="93" height="133" filter="url(#brush-down)"/>
+        <rect x="0" y="303" width="93" height="97" filter="url(#brush-down)"/>
+        <rect x="373" y="303" width="27" height="97" filter="url(#brush-down)"/>
+      </g>
+      <rect width="400" height="400" filter="url(#cracks)" opacity="0.3"/>
+    </g>
+  </g>
+  <!-- The glint starts just left of the canvas and crosses it once -->
+  <g class="glint" clip-path="url(#picture)" style="mix-blend-mode:screen" pointer-events="none">
+    <g class="band">
+      <path fill="url(#glint-band)" d="M-112,28 H28 L-52,372 H-192 Z"/>
+    </g>
+  </g>
+
+  <!-- By night the eye loses colour: this draws it out of everything beneath -->
+  <rect class="drain" x="-720" y="-384" width="1840" height="1520" fill="#808080" style="mix-blend-mode:saturation" pointer-events="none"/>
+  <!-- Evening light for when the picture lamp is off -->
+  <rect class="dusk" x="-720" y="-384" width="1840" height="1520" fill="#0b1020" pointer-events="none"/>
+  <!-- The night-adapted eye: the red plane sinks toward black, the blue seems to lift -->
+  <g class="adapt" pointer-events="none">
+    <rect x="112.3" y="28" width="259.7" height="254.6" fill="#05060c" opacity="0.4"/>
+    <rect x="28" y="294.6" width="75.7" height="77.4" fill="#4f78d8" opacity="0.18" style="mix-blend-mode:screen"/>
+  </g>
+  <!-- The resting moth's small shadow, cast away from the window -->
+  <g class="moon" pointer-events="none">
+    <g class="moonlight">
+      <g class="cloud">
+        <use href="#moth-wings" transform="translate(-19 116) rotate(28) scale(1.15)" fill="#04060c" opacity="0.6" filter="url(#moth-blur)"/>
+      </g>
+    </g>
+  </g>
+  <!-- Moonlight through an unseen window, its panes slanting across wall and frame -->
+  <g class="moon" style="mix-blend-mode:screen" pointer-events="none">
+    <g class="cloud">
+      <g class="moonlight">
+        <!-- The beam itself, faintly visible on its way down from the window -->
+        <path fill="url(#shaft)" filter="url(#shaft-soft)" d="M-240,-150 L-190,-185 L73,100 V394 L-52,338 Z"/>
+        <g filter="url(#moon-soft)">
+          <path transform="translate(-52 44) skewY(24)" fill="#8ea6dc" opacity="0.15" d="M0,0 H58 V92 H0 Z M67,0 H125 V92 H67 Z M0,101 H58 V193 H0 Z M67,101 H125 V193 H67 Z M0,202 H58 V294 H0 Z M67,202 H125 V294 H67 Z"/>
+        </g>
+        <!-- A cool reflection lingering in the varnish -->
+        <rect x="28" y="28" width="344" height="344" fill="url(#sheen)" opacity="0.7"/>
+        <!-- Dust that the moon finds within its own shaft of light -->
+        <g fill="url(#moon-speck)">
+          <circle class="mote" cx="-34" cy="88" r="1.2"/>
+          <circle class="mote" cx="-8" cy="142" r="0.9"/>
+          <circle class="mote" cx="31" cy="121" r="1.4"/>
+          <circle class="mote" cx="-23" cy="203" r="1"/>
+          <circle class="mote" cx="46" cy="228" r="0.8"/>
+          <circle class="mote" cx="9" cy="261" r="1.3"/>
+          <circle class="mote" cx="-39" cy="297" r="0.9"/>
+          <circle class="mote" cx="57" cy="312" r="1.1"/>
+          <circle class="mote" cx="22" cy="349" r="0.8"/>
+        </g>
+      </g>
+      <!-- The moth has left the cooling lamp and settled in the moonlight -->
+      <g transform="translate(-23 112) rotate(28)" opacity="0.75">
+        <g class="resting">
+          <use href="#moth-wings" fill="#b7c8ee"/>
+        </g>
+        <use href="#moth-body"/>
+      </g>
+      <g class="moonlight">
+        <!-- The last of the window falls across the polished floor -->
+        <path filter="url(#polish)" fill="#8ea6dc" opacity="0.14" d="M-36,592 H18 L48,630 H-14 Z M30,592 H82 L120,630 H62 Z"/>
+        <!-- Cool edges on the side of things that faces the window -->
+        <g fill="none" stroke="#b7c8ee" stroke-linecap="round">
+          <path stroke-width="0.9" stroke-opacity="0.45" d="M0.5,399 V0.5 H130"/>
+          <path stroke-width="1.1" stroke-opacity="0.55" d="M123,-36 C124,-46 134,-51 148,-51.5"/>
+          <path stroke-width="1" stroke-opacity="0.3" d="M-36,547 Q82,593 200,593"/>
+          <path stroke-width="0.9" stroke-opacity="0.4" d="M-39.3,557 V613"/>
+        </g>
+        <!-- A point of light on the chain's knob, the label's pins and each post -->
+        <g fill="#dbe5ff">
+          <g class="knob-glint">
+            <circle cx="255.6" cy="-8.4" r="0.9" opacity="0.8"/>
+          </g>
+          <circle cx="74.3" cy="441.3" r="0.7" opacity="0.7"/>
+          <circle cx="324.3" cy="441.3" r="0.7" opacity="0.45"/>
+          <circle cx="-38.5" cy="535" r="1.2" opacity="0.7"/>
+          <circle cx="433.5" cy="535" r="1.2" opacity="0.45"/>
+        </g>
+      </g>
+    </g>
+  </g>
+
+  <!-- Daybreak, for whoever stays: the window warms and a low sun reaches across the floor -->
+  <g class="dawn" style="mix-blend-mode:screen" pointer-events="none">
+    <rect x="-720" y="-384" width="1840" height="1520" fill="url(#dawn-sky)"/>
+    <path fill="url(#dawn-shaft)" filter="url(#shaft-soft)" d="M-240,-150 L-190,-185 L73,100 V394 L-52,338 Z"/>
+    <g filter="url(#moon-soft)">
+      <path transform="translate(-52 44) skewY(24)" fill="#ffbd7d" opacity="0.24" d="M0,0 H58 V92 H0 Z M67,0 H125 V92 H67 Z M0,101 H58 V193 H0 Z M67,101 H125 V193 H67 Z M0,202 H58 V294 H0 Z M67,202 H125 V294 H67 Z"/>
+    </g>
+    <path filter="url(#polish)" fill="#ffb66e" opacity="0.3" d="M-40,588 H30 L384,604 V630 H300 Z"/>
+    <!-- Warm edges on the frame, the posts and the sleeper's fur -->
+    <g fill="none" stroke="#ffd0a0" stroke-linecap="round" stroke-linejoin="round">
+      <path stroke-width="1.1" stroke-opacity="0.65" d="M0.5,399 V0.5 H190"/>
+      <path stroke-width="1" stroke-opacity="0.55" d="M-39.3,557 V613 M432.7,557 V613"/>
+      <path transform="translate(326 608)" stroke-width="1.3" stroke-opacity="0.8" d="M-23,-4 C-27,-8 -26,-13 -24,-16 L-24,-25 L-17,-19 M-7,-20 Q-3,-23 4,-23"/>
+    </g>
+  </g>
+
+  <!-- The cat's eyes and whiskers, above the evening shade, when it looks round -->
+  <g class="moon" transform="translate(326 608)" pointer-events="none">
+    <g class="visitor">
+      <g class="sitter">
+        <!-- A faint answering shine in the polished floor, blinking in step -->
+        <g class="cat-eyes cat-shine">
+          <g fill="#d9e88a" opacity="0.2">
+            <ellipse cx="-4" cy="20.7" rx="2.4" ry="0.9"/>
+            <ellipse cx="4" cy="20.7" rx="2.4" ry="0.9"/>
+          </g>
+        </g>
+        <g class="cat-body">
+          <g class="cat-eyes">
+            <g fill="#d9e88a">
+              <ellipse cx="-4" cy="-46" rx="2" ry="1.4"/>
+              <ellipse cx="4" cy="-46" rx="2" ry="1.4"/>
+            </g>
+            <path stroke="#10120c" stroke-width="0.8" d="M-4,-47.3 V-44.7 M4,-47.3 V-44.7"/>
+            <g fill="#fbffe8">
+              <circle cx="-4.8" cy="-46.6" r="0.4"/>
+              <circle cx="3.2" cy="-46.6" r="0.4"/>
+            </g>
+            <path fill="none" stroke="#c9d8fa" stroke-width="0.4" stroke-opacity="0.6" stroke-linecap="round" d="M-5,-42.5 Q-10,-44 -16,-43 M-5,-41.5 Q-10,-41.5 -15,-39 M5,-42.5 Q10,-44 16,-43 M5,-41.5 Q10,-41.5 15,-39"/>
+          </g>
+        </g>
+      </g>
+      <!-- Asleep, it dreams in colour, above the shade that drains the room -->
+      <g class="reverie">
+        <g transform="translate(-30 -54)">
+          <g fill="#b7c8ee" opacity="0.55">
+            <circle cx="12" cy="27" r="1.3"/>
+            <circle cx="9" cy="20" r="2.2"/>
+          </g>
+          <circle r="24" fill="url(#moon-speck)" opacity="0.5"/>
+          <g transform="translate(-13 -13) scale(0.065)">
+            <g clip-path="url(#canvas)">
+              <rect width="400" height="400" fill="#eeede5"/>
+              <path fill="#db2414" d="M93,0 H400 V303 H93 Z"/>
+              <path fill="#124590" d="M0,303 H93 V400 H0 Z"/>
+              <path fill="#f6c908" d="M373,355 H400 V400 H373 Z"/>
+              <use href="#bars" fill="#0f0f0e"/>
+            </g>
+          </g>
+          <g transform="translate(12 -14) rotate(24) scale(0.7)">
+            <g class="resting">
+              <use href="#moth-wings" fill="#e4ecff"/>
+            </g>
+            <use href="#moth-body"/>
+          </g>
+        </g>
+      </g>
+    </g>
+  </g>
+
+  <!-- The filament's amber, above the evening shade so it can be seen cooling -->
+  <rect class="ember" x="131.6" y="-32.8" width="136.8" height="2.1" rx="1.05" fill="#ff8a2a" pointer-events="none"/>
+
+  <!-- The lamp's unseen switch, taking in the hood and its pull chain -->
+  <rect id="lamp-switch" tabindex="0" role="button" aria-label="Picture lamp: point at, tap or focus it to switch it off" x="118" y="-58" width="164" height="55" rx="8" fill="none" pointer-events="all">
+    <title>Picture lamp</title>
+  </rect>
+</svg>

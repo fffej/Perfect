@@ -1,0 +1,1038 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="600" viewBox="-10 -10 420 300" style="max-width:100%;height:auto" role="img" aria-labelledby="print-title print-desc">
+  <title id="print-title">The Great Wave off Kanagawa, after Hokusai</title>
+  <desc id="print-desc">A towering wave with claws of foam curls over three rowing boats at dawn. Small in the distance, snow-capped Mount Fuji stands clear above a blue line of coastal hills and a pine-clad headland, where cooking smoke rises from a fishing village, beside a rising red sun whose light lies in a broken path across the sea. A bale and a broken oar, lost overboard, float in the near water. A waning moon, fading stars, drifting clouds and flights of plovers fill the sky. The picture is mounted on a margin of old, lightly foxed paper.</desc>
+  <style>
+    /* A slow swell: the great wave gathers and its claws reach and flicker, water drips from the curl, spray bursts from the lip at the height of each surge, the far swell rolls, the boats pitch and the oars sweep, lost cargo bobs, the sun lifts and its rays breathe, smoke curls from the village, the moon pales, the stars twinkle and one falls, the sea ripples, and the clouds, mist and plovers slide */
+    @media (prefers-reduced-motion: no-preference) {
+      .surge { animation: surge 6s ease-in-out -1s infinite; transform-origin: 0px 280px; }
+      .grasp { animation: grasp 6s ease-in-out -0.4s infinite; transform-origin: 140px 90px; }
+      .flick { animation: flick 2s ease-in-out infinite; }
+      .flick-late { animation-delay: -1s; }
+      .churn { animation: churn 3s ease-in-out -0.8s infinite; }
+      .roll { animation: heave 6s ease-in-out -4s infinite; }
+      .bob { animation: bob 6s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+      .bob-near { animation-delay: -1.5s; }
+      .bob-far { animation-delay: -3.5s; }
+      .heave { animation: heave 6s ease-in-out -2.5s infinite; }
+      .drift { animation: drift 7s ease-in-out infinite; }
+      .drift-late { animation-delay: -3.5s; }
+      .drift-slow { animation-duration: 11s; animation-delay: -2s; }
+      .fall { animation: fall 9s linear infinite; }
+      .fall-late { animation-delay: -4.5s; }
+      .drip { animation: drip 3s ease-in infinite; }
+      .drip-late { animation-delay: -1.5s; }
+      .burst { animation: burst 6s ease-out -1s infinite; }
+      .burst-late { animation-delay: -0.65s; }
+      .sail { animation: sail 24s ease-in-out infinite; }
+      .kasumi { animation: sail 32s ease-in-out -12s infinite; }
+      .flock { animation: flock 40s ease-in-out -8s infinite; }
+      .wing { animation: wing 1.2s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+      .wing-late { animation-delay: -0.5s; }
+      .splash { animation: splash 3s ease-in-out infinite; }
+      .row { animation: row 3s ease-in-out infinite; transform-box: fill-box; transform-origin: 60% 0%; }
+      .lean { animation: lean 3s ease-in-out infinite; }
+      .spume { animation: splash 6s ease-in-out -1s infinite; }
+      .stream { animation: stream 1.8s linear infinite; }
+      .stream-face { animation: stream-face 1.5s linear infinite; }
+      .glint { animation: glint 6s ease-in-out infinite; }
+      .ripple { animation: ripple 5s linear infinite; }
+      .shimmer { animation: splash 4s ease-in-out -2s infinite; }
+      .twinkle { animation: splash 5s ease-in-out infinite; }
+      .twinkle-late { animation-delay: -2.3s; }
+      .veil { animation: veil 6s ease-in-out -1s infinite; }
+      .dawn { animation: splash 16s ease-in-out infinite; }
+      .sunrise { animation: sunrise 32s ease-in-out infinite; }
+      .smoke { animation: smoke 4s linear infinite; }
+      .meteor { animation: meteor 17s ease-in -3s infinite; }
+    }
+    .glint { stroke-dasharray: 26 400; stroke-dashoffset: 26; }
+    .meteor { opacity: 0; }
+    .paper { mix-blend-mode: multiply; }
+    @keyframes surge { 50% { transform: scale(1.012, 1.018); } }
+    @keyframes grasp { 50% { transform: rotate(0.9deg); } }
+    @keyframes flick { 50% { transform: translate(0.8px, 1.1px); } }
+    @keyframes churn { 50% { transform: translate(1.2px, -1.4px); } }
+    @keyframes bob {
+      0%, 100% { transform: translate(0, 0) rotate(-0.7deg); }
+      50% { transform: translate(0, 2.2px) rotate(0.7deg); }
+    }
+    @keyframes heave { 50% { transform: translate(0, 1.6px); } }
+    @keyframes drift { 50% { transform: translate(2px, 3px); opacity: 0.55; } }
+    @keyframes fall {
+      0% { transform: translate(-3px, -7px); opacity: 0; }
+      20%, 70% { opacity: 1; }
+      100% { transform: translate(8px, 22px); opacity: 0; }
+    }
+    @keyframes drip {
+      0% { transform: translate(0, -3px); opacity: 0; }
+      20%, 70% { opacity: 1; }
+      100% { transform: translate(0, 24px); opacity: 0; }
+    }
+    @keyframes burst {
+      0%, 34% { transform: translate(-9px, 1px); opacity: 0; }
+      46% { opacity: 1; }
+      64% { transform: translate(4px, 0); opacity: 0.85; }
+      88%, 100% { transform: translate(10px, 16px); opacity: 0; }
+    }
+    @keyframes sail { 50% { transform: translate(-7px, 0); } }
+    @keyframes flock { 50% { transform: translate(-22px, -5px); } }
+    @keyframes wing { 50% { transform: scale(1, 0.35); } }
+    @keyframes splash { 50% { opacity: 0.35; } }
+    @keyframes row {
+      0%, 100% { transform: rotate(-5deg); }
+      50% { transform: rotate(6deg) translate(0, -1.2px); }
+    }
+    @keyframes lean { 50% { transform: translate(-1.5px, 0.6px); } }
+    @keyframes stream { to { stroke-dashoffset: -7.1; } }
+    @keyframes stream-face { to { stroke-dashoffset: -5.6; } }
+    @keyframes glint { to { stroke-dashoffset: -400; } }
+    @keyframes ripple { to { stroke-dashoffset: -40; } }
+    @keyframes veil { 50% { opacity: 0.3; transform: translate(2px, -3px); } }
+    @keyframes sunrise { 50% { transform: translate(0, -4px); } }
+    @keyframes smoke { to { stroke-dashoffset: -16; } }
+    @keyframes meteor {
+      0%, 88% { transform: translate(0, 0); opacity: 0; }
+      90% { opacity: 0.9; }
+      95%, 100% { transform: translate(-34px, 17px); opacity: 0; }
+    }
+  </style>
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f1e6c9"/>
+      <stop offset="0.3" stop-color="#ecd9b0"/>
+      <stop offset="0.48" stop-color="#e0bf99"/>
+      <stop offset="0.6" stop-color="#b5a596"/>
+      <stop offset="0.72" stop-color="#7c8786"/>
+      <stop offset="0.84" stop-color="#cfc3a4"/>
+      <stop offset="1" stop-color="#eee2c2"/>
+    </linearGradient>
+    <!-- Bokashi: the graded band of ink along the top of the print -->
+    <linearGradient id="bokashi" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#172f4e" stop-opacity="0.94"/>
+      <stop offset="0.45" stop-color="#2d4663" stop-opacity="0.36"/>
+      <stop offset="1" stop-color="#3d4c59" stop-opacity="0"/>
+    </linearGradient>
+    <!-- Storm darkness gathered behind Fuji, so the snow cap stands out -->
+    <radialGradient id="gloom">
+      <stop offset="0" stop-color="#1f3342" stop-opacity="0.9"/>
+      <stop offset="0.6" stop-color="#4f5f66" stop-opacity="0.42"/>
+      <stop offset="1" stop-color="#4f5f66" stop-opacity="0"/>
+    </radialGradient>
+    <!-- A faint warm blush low in the sky -->
+    <radialGradient id="blush">
+      <stop offset="0" stop-color="#d9825f" stop-opacity="0.42"/>
+      <stop offset="1" stop-color="#d98f6a" stop-opacity="0"/>
+    </radialGradient>
+    <!-- First light catching the air around the summit -->
+    <radialGradient id="daybreak">
+      <stop offset="0" stop-color="#f9d29a" stop-opacity="0.7"/>
+      <stop offset="1" stop-color="#f6d3a0" stop-opacity="0"/>
+    </radialGradient>
+    <!-- Rays of first light, dying away with distance from the sun -->
+    <radialGradient id="rays" gradientUnits="userSpaceOnUse" cx="217" cy="192" r="110">
+      <stop offset="0.1" stop-color="#ffe2ad" stop-opacity="0.55"/>
+      <stop offset="0.55" stop-color="#f8cf9c" stop-opacity="0.22"/>
+      <stop offset="1" stop-color="#f8cf9c" stop-opacity="0"/>
+    </radialGradient>
+    <!-- The red sun, softening where it meets the haze -->
+    <linearGradient id="sun" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#b83a2a"/>
+      <stop offset="0.6" stop-color="#d66244"/>
+      <stop offset="1" stop-color="#e9a06c" stop-opacity="0.55"/>
+    </linearGradient>
+    <radialGradient id="sunglow">
+      <stop offset="0" stop-color="#f4a66e" stop-opacity="0.75"/>
+      <stop offset="0.45" stop-color="#e98d62" stop-opacity="0.3"/>
+      <stop offset="1" stop-color="#e98d62" stop-opacity="0"/>
+    </radialGradient>
+    <!-- Thin streaks of rose cloud lit from below -->
+    <linearGradient id="rose" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#c9775f" stop-opacity="0"/>
+      <stop offset="0.5" stop-color="#c9775f" stop-opacity="0.5"/>
+      <stop offset="1" stop-color="#c9775f" stop-opacity="0"/>
+    </linearGradient>
+    <!-- The billowing cloud bank, fading into the haze below -->
+    <linearGradient id="cumulus" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fdf1db"/>
+      <stop offset="0.45" stop-color="#efdcbc" stop-opacity="0.82"/>
+      <stop offset="1" stop-color="#e6d7b3" stop-opacity="0"/>
+    </linearGradient>
+    <!-- Far coastal hills, paling into the morning haze -->
+    <linearGradient id="ridge" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#4f6d82" stop-opacity="0.85"/>
+      <stop offset="1" stop-color="#a7b4ae" stop-opacity="0.55"/>
+    </linearGradient>
+    <!-- The open sea running back to the horizon -->
+    <linearGradient id="offing" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#6f8a93"/>
+      <stop offset="0.35" stop-color="#416b89"/>
+      <stop offset="1" stop-color="#1c4a78"/>
+    </linearGradient>
+    <!-- Sea mist lying at the foot of the mountain -->
+    <radialGradient id="mist">
+      <stop offset="0" stop-color="#eee2c2" stop-opacity="0.75"/>
+      <stop offset="1" stop-color="#eee2c2" stop-opacity="0"/>
+    </radialGradient>
+    <!-- Shadow held in the hollow of the curl -->
+    <radialGradient id="hollow">
+      <stop offset="0" stop-color="#04142b" stop-opacity="0.9"/>
+      <stop offset="1" stop-color="#04142b" stop-opacity="0"/>
+    </radialGradient>
+    <!-- Weight of deep water gathering toward the foot of the great wave -->
+    <linearGradient id="abyss" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#030f24" stop-opacity="0"/>
+      <stop offset="1" stop-color="#030f24" stop-opacity="0.6"/>
+    </linearGradient>
+    <!-- Light showing through the thin water at the top of the wave -->
+    <radialGradient id="glass">
+      <stop offset="0" stop-color="#5fb0ad" stop-opacity="0.65"/>
+      <stop offset="1" stop-color="#5fb0ad" stop-opacity="0"/>
+    </radialGradient>
+    <!-- Fine white mist thrown up where the wave breaks -->
+    <radialGradient id="veil">
+      <stop offset="0" stop-color="#fbf7ea" stop-opacity="0.6"/>
+      <stop offset="1" stop-color="#fbf7ea" stop-opacity="0"/>
+    </radialGradient>
+    <!-- Browning at the edges of old paper -->
+    <radialGradient id="age" cx="0.5" cy="0.5" r="0.72">
+      <stop offset="0.62" stop-color="#8a6430" stop-opacity="0"/>
+      <stop offset="1" stop-color="#8a6430" stop-opacity="0.28"/>
+    </radialGradient>
+    <!-- The faint centre fold of a print once bound into an album -->
+    <linearGradient id="crease" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#6e5130" stop-opacity="0"/>
+      <stop offset="0.45" stop-color="#6e5130" stop-opacity="0.07"/>
+      <stop offset="0.55" stop-color="#fff8e4" stop-opacity="0.09"/>
+      <stop offset="1" stop-color="#fff8e4" stop-opacity="0"/>
+    </linearGradient>
+    <!-- Prussian blue -->
+    <linearGradient id="deep" x1="0" y1="0" x2="0.3" y2="1">
+      <stop offset="0" stop-color="#236aa6"/>
+      <stop offset="0.4" stop-color="#123f75"/>
+      <stop offset="0.75" stop-color="#0a2751"/>
+      <stop offset="1" stop-color="#04122a"/>
+    </linearGradient>
+    <linearGradient id="swell" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#346e9d"/>
+      <stop offset="1" stop-color="#153f6e"/>
+    </linearGradient>
+    <linearGradient id="fore" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#235a8d"/>
+      <stop offset="0.45" stop-color="#154372"/>
+      <stop offset="1" stop-color="#061832"/>
+    </linearGradient>
+    <!-- Foam, cooling to a pale blue-grey where it turns under -->
+    <linearGradient id="foam" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fffaea"/>
+      <stop offset="0.6" stop-color="#f5f0df"/>
+      <stop offset="1" stop-color="#d0dddc"/>
+    </linearGradient>
+    <linearGradient id="fuji" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#112848"/>
+      <stop offset="1" stop-color="#456d96"/>
+    </linearGradient>
+    <!-- Bands of mist in the woodblock manner, fading at both ends -->
+    <linearGradient id="band" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#f4ead0" stop-opacity="0"/>
+      <stop offset="0.3" stop-color="#f4ead0" stop-opacity="0.7"/>
+      <stop offset="0.75" stop-color="#f4ead0" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#f4ead0" stop-opacity="0"/>
+    </linearGradient>
+    <!-- Weathered wood, lit along the gunwale and darkening to the keel -->
+    <linearGradient id="wood-far" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#bd9964"/>
+      <stop offset="1" stop-color="#8b6c42"/>
+    </linearGradient>
+    <linearGradient id="wood-mid" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#d2ad73"/>
+      <stop offset="1" stop-color="#9a7245"/>
+    </linearGradient>
+    <linearGradient id="wood-near" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#e2c088"/>
+      <stop offset="1" stop-color="#ab8250"/>
+    </linearGradient>
+    <!-- The tail of a falling star -->
+    <linearGradient id="trail" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="14" y2="-7">
+      <stop offset="0" stop-color="#fffaea"/>
+      <stop offset="1" stop-color="#fffaea" stop-opacity="0"/>
+    </linearGradient>
+    <clipPath id="frame"><rect width="400" height="280"/></clipPath>
+    <path id="wave-shape" d="M0,280 L0,112 C25,58 78,18 140,20 C188,21 224,48 230,94 C210,68 172,60 147,79 C113,105 116,160 158,195 C198,229 270,232 330,218 C360,210 385,214 400,222 L400,280 Z"/>
+    <clipPath id="wave-clip"><use href="#wave-shape"/></clipPath>
+    <path id="far-shape" d="M110,230 C155,222 195,236 240,224 C285,212 312,218 345,190 C365,174 385,170 404,176 L404,284 L110,284 Z"/>
+    <clipPath id="far-clip"><use href="#far-shape"/></clipPath>
+    <path id="fore-shape" d="M-4,252 C30,240 55,226 80,210 Q92,200 102,208 C125,232 145,252 175,257 C205,262 230,248 262,259 C300,272 350,250 404,239 L404,286 L-4,286 Z"/>
+    <clipPath id="fore-clip"><use href="#fore-shape"/></clipPath>
+    <path id="crest-shape" d="M0,112 C25,58 78,18 140,20 C188,21 224,48 230,94 C218,82 209,76 199,74 Q196,62 186,69 Q180,54 168,63 Q158,47 145,58 Q130,42 118,57 Q100,47 91,68 Q72,63 67,85 Q48,85 45,108 Q27,108 25,130 Q10,132 0,148 Z"/>
+    <path id="swell-foam" d="M42,234 C57,227 68,218 80,210 Q92,200 102,208 C113,218 122,229 132,238 Q122,232 118,240 Q116,225 108,232 Q105,216 97,226 Q92,212 85,227 Q79,218 72,233 Q66,226 60,236 Q52,229 42,234 Z"/>
+    <!-- Slight unevenness, like lines cut by hand into a woodblock -->
+    <filter id="carve" filterUnits="userSpaceOnUse" x="-10" y="-10" width="420" height="300" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency="0.09" numOctaves="2" seed="4" result="noise"/>
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="2.2" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <!-- Uneven pigment, as left by a hand-inked block -->
+    <filter id="mottle" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency="0.035 0.07" numOctaves="3" seed="11"/>
+      <feColorMatrix type="matrix" values="0 0 0 0 0.02  0 0 0 0 0.09  0 0 0 0 0.19  1.5 0 0 0 -0.6"/>
+    </filter>
+    <!-- The grain of the cherry-wood block, printed faintly into the sky -->
+    <filter id="woodgrain" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency="0.006 0.16" numOctaves="3" seed="21"/>
+      <feColorMatrix type="matrix" values="0 0 0 0 0.45  0 0 0 0 0.33  0 0 0 0 0.19  1.4 0 0 0 -0.62"/>
+    </filter>
+    <!-- Woodblock paper grain -->
+    <filter id="grain" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency="0.8 0.45" numOctaves="3" seed="7"/>
+      <feColorMatrix type="matrix" values="0 0 0 0 0.36  0 0 0 0 0.27  0 0 0 0 0.15  0.8 0 0 0 -0.28"/>
+    </filter>
+    <!-- A claw of foam: several hooked fingers, each ending in a droplet -->
+    <g id="claw">
+      <path d="M-10,3 C-8,-7 4,-11 12,-4 C17,1 18,8 15,14 C14,8 12,5 9,4 C11,8 10,12 7,15 C7,9 5,6 2,5 C3,8 2,11 -1,12 C-1,7 -4,4 -10,3 Z" fill="url(#foam)" stroke="#102f59" stroke-width="0.95" stroke-linejoin="round"/>
+      <path d="M-4,-2 C2,-6 9,-3 12,3" fill="none" stroke="#7fa9c9" stroke-width="0.9" stroke-linecap="round"/>
+      <!-- Smaller hooks sprouting from the larger ones -->
+      <g fill="#f7f1df" stroke="#102f59" stroke-width="0.6" stroke-linejoin="round">
+        <path d="M14,0 Q20,1 20,7 Q18,4 15,5 Z"/>
+        <path d="M8,-7 Q14,-10 18,-5 Q14,-6 12,-4 Z"/>
+        <path d="M16,7 Q21,10 19,15 Q18,11 15.5,11 Z"/>
+      </g>
+      <g fill="#f7f1df" stroke="#102f59" stroke-width="0.45">
+        <circle cx="16" cy="17" r="1.3"/><circle cx="8" cy="18.5" r="1"/><circle cx="-1" cy="15" r="0.8"/><circle cx="21" cy="10" r="0.8"/>
+      </g>
+    </g>
+    <!-- A second, longer-fingered claw, so the foam does not repeat itself -->
+    <g id="claw-long">
+      <path d="M-10,2 C-7,-7 3,-10 11,-6 C18,-3 22,4 20,13 C18,7 16,4 12,3 C15,8 14,13 11,18 C11,11 9,7 5,5 C6,9 4,12 1,14 C2,9 0,5 -3,3 C-5,2 -8,1 -10,2 Z" fill="url(#foam)" stroke="#102f59" stroke-width="0.95" stroke-linejoin="round"/>
+      <path d="M-3,-3 C4,-6 12,-2 16,4 M-1,0 C3,-1 6,1 8,3" fill="none" stroke="#7fa9c9" stroke-width="0.8" stroke-linecap="round"/>
+      <g fill="#f7f1df" stroke="#102f59" stroke-width="0.45">
+        <circle cx="21" cy="17" r="1.1"/><circle cx="12" cy="22" r="0.9"/><circle cx="2" cy="18" r="0.7"/><circle cx="24" cy="8" r="0.6"/>
+      </g>
+    </g>
+    <!-- A rower bowed low over the oar -->
+    <g id="rower">
+      <path d="M-7,1 C-7,-6 -1,-8 3,-5 C6,-3 7,0 7,1 Z" fill="#1d466f" stroke="#102c48" stroke-width="0.6"/>
+      <path d="M-3,-5 L2,1 M1,-6 L5,0" stroke="#8fb4cf" stroke-width="0.6" fill="none"/>
+      <!-- Sunrise catching the curve of the back -->
+      <path d="M-1,-6.3 Q4,-6 6,-1" stroke="#e9a983" stroke-width="0.6" fill="none" stroke-linecap="round"/>
+      <circle cx="-4" cy="-6" r="3.2" fill="#e8c9a0" stroke="#173a63" stroke-width="0.8"/>
+      <path d="M-6.8,-7 Q-4,-10 -1.3,-7.4" stroke="#173a63" stroke-width="1.1" fill="none"/>
+      <!-- Twisted towel tied round the head -->
+      <path d="M-6.8,-6.6 Q-4,-8.4 -1.2,-6.8 M-1.2,-6.8 l1.8,-1" stroke="#f7f1df" stroke-width="0.8" fill="none" stroke-linecap="round"/>
+      <path d="M-4,-9 q1,-2 3,-1" stroke="#1d1a16" stroke-width="0.9" fill="none" stroke-linecap="round"/>
+      <path d="M-5.6,-5.4 h0.1 M-3.8,-5.2 h0.1" stroke="#1d1a16" stroke-width="0.7" stroke-linecap="round"/>
+      <path d="M-4,-2 Q-7,0 -9,1" stroke="#e8c9a0" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+      <circle cx="-8.8" cy="0.8" r="1" fill="#e8c9a0" stroke="#173a63" stroke-width="0.4"/>
+    </g>
+    <!-- A companion who has ducked right down, showing only the crown of his head -->
+    <g id="rower-duck">
+      <path d="M-8,1 C-7,-4 -2,-7 3,-6 C7,-4 8,-1 8,1 Z" fill="#285a85" stroke="#102c48" stroke-width="0.6"/>
+      <path d="M-1,-5.5 L2,1 M3,-5 L6,0" stroke="#b9d0dc" stroke-width="0.6" fill="none"/>
+      <circle cx="-5" cy="-3.5" r="2.8" fill="#e8c9a0" stroke="#173a63" stroke-width="0.8"/>
+      <path d="M-7.6,-4.5 Q-5.5,-8 -2.4,-5.3" stroke="#1d1a16" stroke-width="1.3" fill="none" stroke-linecap="round"/>
+    </g>
+    <!-- A straw-wrapped bale of cargo, roped twice round -->
+    <g id="bale">
+      <rect x="-7" y="-4.5" width="14" height="9" rx="3.5" fill="#c7a867" stroke="#4a321c" stroke-width="0.8"/>
+      <path d="M-5.5,-2 H5.5 M-6,0.5 H6 M-5.5,3 H5.5" stroke="#8b6c42" stroke-width="0.4" fill="none"/>
+      <path d="M-3,-4.5 Q-1.8,0 -3,4.5 M3,-4.5 Q4.2,0 3,4.5" stroke="#4a321c" stroke-width="0.8" fill="none"/>
+    </g>
+    <!-- A single hooked tendril of foam, for the finest reach of the crest -->
+    <g id="tendril">
+      <path d="M-7,1.5 C-3,-4 5,-5 8,0 C9.5,3 8,6 6,7 C7,3 5,0 2,0 C-1,-0.5 -4,0 -7,1.5 Z" fill="#f9f4e4" stroke="#102f59" stroke-width="0.7" stroke-linejoin="round"/>
+      <circle cx="5.5" cy="10" r="0.9" fill="#f9f4e4" stroke="#102f59" stroke-width="0.4"/>
+    </g>
+    <!-- A wind-bent shore pine, seen from far off -->
+    <g id="pine">
+      <path d="M0,0 Q0.3,-3 1.2,-5.5" fill="none" stroke="#132b3f" stroke-width="0.6" stroke-linecap="round"/>
+      <path d="M-2,-4.6 q3,-2.2 6.5,-0.6 q-3,0.6 -6.5,0.6 Z M-1,-2.6 q-1.6,-1.6 -3.4,-0.4 q1.8,0.8 3.4,0.4 Z M-0.6,-6.2 q2,-1.8 4,-0.4 q-2,0.8 -4,0.4 Z" fill="#132b3f"/>
+    </g>
+    <!-- A falling bead of water -->
+    <path id="drop" d="M0,-3 C0.4,-1.4 1.4,-0.6 1.4,0.5 A1.4,1.4 0 0 1 -1.4,0.5 C-1.4,-0.6 -0.4,-1.4 0,-3 Z"/>
+    <!-- A plover on the wing -->
+    <path id="plover" d="M-5,-1.5 Q-2,-2.5 0,0.4 Q2,-2.5 5,-1.5 Q2.2,-1 0.7,1.4 L0,2.2 L-0.7,1.4 Q-2.2,-1 -5,-1.5 Z"/>
+    <!-- A four-pointed morning star -->
+    <path id="star" d="M0,-2 Q0.25,-0.25 2,0 Q0.25,0.25 0,2 Q-0.25,0.25 -2,0 Q-0.25,-0.25 0,-2 Z"/>
+  </defs>
+  <!-- The paper margin the block was printed on -->
+  <rect x="-10" y="-10" width="420" height="300" fill="#eee1bf"/>
+  <rect x="-10" y="-10" width="420" height="300" fill="url(#age)"/>
+  <rect class="paper" x="-10" y="-10" width="420" height="300" filter="url(#grain)" opacity="0.55"/>
+  <!-- Foxing: the small rust freckles of an old sheet -->
+  <g fill="#9a6a34" opacity="0.28">
+    <circle cx="-5" cy="34" r="0.9"/><circle cx="-6.5" cy="37" r="0.4"/><circle cx="405" cy="96" r="0.7"/>
+    <circle cx="404" cy="251" r="1.2"/><circle cx="406.5" cy="247" r="0.4"/><circle cx="71" cy="286" r="0.8"/>
+    <circle cx="232" cy="-6" r="0.6"/><circle cx="356" cy="285" r="0.5"/><circle cx="-4" cy="214" r="0.5"/>
+  </g>
+  <g clip-path="url(#frame)">
+    <rect width="400" height="280" fill="url(#sky)"/>
+    <rect width="400" height="230" filter="url(#woodgrain)" opacity="0.4"/>
+    <rect width="400" height="72" fill="url(#bokashi)"/>
+    <!-- The last stars, fading before the sunrise -->
+    <g fill="#fbf7ea">
+      <g class="twinkle">
+        <use href="#star" transform="translate(268,13)"/>
+        <use href="#star" transform="translate(332,21) scale(0.65)"/>
+        <use href="#star" transform="translate(381,11) scale(0.85)"/>
+        <circle cx="301" cy="9" r="0.5"/><circle cx="356" cy="28" r="0.45"/>
+      </g>
+      <g class="twinkle twinkle-late">
+        <use href="#star" transform="translate(296,24) scale(0.55)"/>
+        <use href="#star" transform="translate(354,9) scale(0.7)"/>
+        <circle cx="253" cy="27" r="0.45"/><circle cx="317" cy="12" r="0.5"/><circle cx="388" cy="27" r="0.4"/>
+      </g>
+    </g>
+    <!-- Now and then, a falling star -->
+    <g transform="translate(316,7)">
+      <path class="meteor" d="M0,0 L14,-7" fill="none" stroke="url(#trail)" stroke-width="0.8" stroke-linecap="round"/>
+    </g>
+    <!-- A waning moon, its lit edge turned down toward the coming sun -->
+    <g transform="translate(372,27)">
+      <circle cx="-2" cy="1" r="13" fill="url(#veil)" opacity="0.4"/>
+      <path d="M0,-6 A6,6 0 1 0 0,6 A8,8 0 0 1 0,-6 Z" transform="rotate(-35)" fill="#fbf3dc"/>
+    </g>
+    <ellipse cx="300" cy="140" rx="180" ry="42" fill="url(#blush)"/>
+    <!-- Rose-tinted streaks low in the dawn -->
+    <g class="kasumi" fill="url(#rose)">
+      <rect x="236" y="128" width="150" height="2.4" rx="1.2"/>
+      <rect x="280" y="134" width="132" height="1.4" rx="0.7"/>
+      <rect x="190" y="141" width="96" height="1.2" rx="0.6" opacity="0.7"/>
+    </g>
+    <!-- Thin high cloud, balancing the weight of the wave -->
+    <g class="kasumi" fill="url(#band)">
+      <rect x="276" y="34" width="118" height="3.2" rx="1.6" opacity="0.6"/>
+      <rect x="302" y="39.5" width="104" height="2.2" rx="1.1" opacity="0.5"/>
+      <rect x="254" y="44" width="70" height="1.6" rx="0.8" opacity="0.4"/>
+    </g>
+    <!-- Clouds -->
+    <g class="sail">
+      <path d="M150,112 C172,110 178,96 198,100 C206,84 232,86 240,98 C256,90 270,100 272,108 C292,100 306,106 310,112 C335,104 350,88 372,94 C382,82 396,84 412,90 L412,130 C370,122 352,138 320,130 C285,122 262,140 225,130 C200,122 175,128 150,112 Z" fill="#f6ecd3" opacity="0.9"/>
+      <path d="M232,75 C250,72 258,62 276,67 C288,54 310,58 316,68 C334,62 350,70 352,76 C372,72 392,76 412,68 L412,84 C370,90 340,80 312,86 C282,90 260,78 232,75 Z" fill="#f7efd9" opacity="0.65"/>
+      <path d="M246,108 C266,105 280,112 300,111 M318,120 C340,116 362,122 392,114 M270,72 C284,68 298,74 308,73" fill="none" stroke="#c9b88f" stroke-width="0.7" stroke-linecap="round" opacity="0.7"/>
+    </g>
+    <!-- Plovers crossing the open sky -->
+    <g class="flock" fill="#2f4357">
+      <g transform="translate(318,58) rotate(-8)"><use class="wing" href="#plover"/></g>
+      <g transform="translate(334,66) rotate(-5) scale(0.8)"><use class="wing wing-late" href="#plover"/></g>
+      <g transform="translate(348,55) rotate(-12) scale(0.65)"><use class="wing" href="#plover"/></g>
+      <g transform="translate(362,71) rotate(-6) scale(0.5)"><use class="wing wing-late" href="#plover"/></g>
+      <g transform="translate(377,61) rotate(-10) scale(0.4)"><use class="wing" href="#plover"/></g>
+    </g>
+    <!-- Towering cloud rolling up from the horizon -->
+    <path d="M250,178 C258,166 272,166 278,170 C276,156 292,148 302,156 C300,138 322,130 333,143 C336,124 364,122 369,140 C380,132 396,138 394,152 C402,150 410,153 414,158 L414,200 L250,200 Z" fill="url(#cumulus)" opacity="0.9"/>
+    <!-- Dawn colour caught in the belly of the cloud -->
+    <ellipse class="dawn" cx="300" cy="182" rx="76" ry="22" fill="url(#blush)"/>
+    <path d="M302,156 q6,1 9,7 M333,143 q7,1 10,8 M369,140 q6,3 7,9 M278,170 q5,0 8,4" fill="none" stroke="#c4b088" stroke-width="0.7" stroke-linecap="round" opacity="0.7"/>
+
+    <!-- Mount Fuji, small and distant, lifted so a band of open sea shows above the wave -->
+    <g transform="translate(0,-13)">
+      <ellipse cx="258" cy="200" rx="128" ry="56" fill="url(#gloom)"/>
+      <!-- Faint rays fanning up from the hidden rim of the day -->
+      <path class="dawn" d="M217,192 L325.9,176.7 L323.7,165.4 Z M217,192 L312.3,137 L306,127.3 Z M217,192 L281.7,103 L272,96.7 Z M217,192 L236.1,83.7 L224.7,82.3 Z M217,192 L186.7,86.3 L175.8,90 Z M217,192 L143.4,110.3 L135.3,118.4 Z M217,192 L115,150.8 L111.3,161.7 Z" fill="url(#rays)"/>
+      <ellipse class="dawn" cx="244" cy="182" rx="54" ry="26" fill="url(#daybreak)"/>
+      <!-- The sun lifting out of the haze beside the mountain -->
+      <g transform="translate(0,6)">
+        <g class="sunrise">
+          <circle cx="217" cy="186" r="30" fill="url(#sunglow)"/>
+          <circle cx="217" cy="186" r="11.5" fill="url(#sun)"/>
+        </g>
+        <g class="kasumi" fill="url(#band)">
+          <rect x="192" y="189" width="62" height="2.2" rx="1.1"/>
+          <rect x="206" y="194" width="44" height="1.5" rx="0.75"/>
+        </g>
+      </g>
+      <!-- Low coastal hills, one range behind the other -->
+      <path d="M140,227 L140,216 C154,213 164,219 176,217 C188,214 198,223 214,227 Z M278,227 C294,224 304,214 318,216 C330,218 340,207 354,210 C370,214 382,204 404,209 L404,227 Z" fill="url(#ridge)" opacity="0.6"/>
+      <!-- The mountain, enlarged a little about its base so it holds its own against the wave -->
+      <g transform="translate(256,227) scale(1.1) translate(-256,-227)">
+        <!-- A thin halo of morning air that sets the peak apart from the sky -->
+        <path d="M178,227 C213,216 236,199 251,176 Q253,173.5 256,175 Q259,173 261,176 C276,199 303,217 344,227" fill="none" stroke="#f9e2bd" stroke-width="3" stroke-linejoin="round" opacity="0.4"/>
+        <path d="M178,227 C213,216 236,199 251,176 Q253,173.5 256,175 Q259,173 261,176 C276,199 303,217 344,227 Z" fill="url(#fuji)" stroke="#10243d" stroke-width="0.6"/>
+        <!-- The flank turned away from the sunrise -->
+        <path d="M258,175 L261,176 C276,199 303,217 344,227 L292,227 C280,208 268,191 258,175 Z" fill="#06172e" opacity="0.3"/>
+        <path d="M240,191 L251,176 Q253,173.5 256,175 Q259,173 261,176 L273,192 L267,189 L265,197 L260,188 L256,198 L252,189 L247,195 L246,188 Z" fill="#fbf7ea"/>
+        <path d="M259,177 L273,192 L267,189 L265,197 L262,187 Z" fill="#cfd8da"/>
+        <!-- Rosy first light on the sunward face of the snow -->
+        <path class="dawn" d="M240,191 L251,176 Q253,173.5 256,175 L252,189 L247,195 L246,188 Z" fill="#e9a983" opacity="0.55"/>
+        <!-- Gullies cut into the snow below the summit -->
+        <path d="M253.5,176 L250,184 M256,176 L256.5,186 M258.5,177 L263,184" fill="none" stroke="#8ea6b8" stroke-width="0.5" stroke-linecap="round"/>
+        <path d="M247,195 L242,204 M256,198 L255,209 M265,197 L271,206 M240,191 L233,199 M273,192 L280,200" stroke="#e8e4d6" stroke-width="0.7" stroke-linecap="round" opacity="0.7"/>
+        <path d="M250,200 C240,209 228,216 214,221 M262,201 C274,212 290,219 310,223" fill="none" stroke="#10243d" stroke-width="0.6" stroke-linecap="round" opacity="0.45"/>
+        <!-- Pale light along the windward slope -->
+        <path d="M190,223 C216,213 233,200 242,189" fill="none" stroke="#e9c3a8" stroke-width="0.7" stroke-linecap="round" opacity="0.75"/>
+        <!-- Forest stippled along the lower slopes -->
+        <path d="M207,222 h0.1 M214,221 h0.1 M219,223 h0.1 M224,219 h0.1 M229,222 h0.1 M235,218 h0.1 M241,221 h0.1 M247,219 h0.1 M254,222 h0.1 M261,220 h0.1 M268,222 h0.1 M275,219 h0.1 M282,222 h0.1 M291,221 h0.1 M299,223 h0.1 M309,224 h0.1" fill="none" stroke="#132b3f" stroke-width="1.6" stroke-linecap="round" opacity="0.55"/>
+      </g>
+      <!-- Open water beneath the mountain -->
+      <path d="M140,227 C200,225.5 300,228 404,225 L404,262 L140,262 Z" fill="url(#offing)"/>
+      <!-- A headland with shore pines and the roofs of a fishing village -->
+      <path d="M298,227 C303,223 308,224 312,221.5 C318,220 323,224 332,226.5 Z" fill="#24445c"/>
+      <use href="#pine" transform="translate(309,223) scale(0.8)"/>
+      <use href="#pine" transform="translate(314,221.5)"/>
+      <use href="#pine" transform="translate(319,222.5) scale(0.7)"/>
+      <path d="M300,226.5 l2.2,-2 l2.2,2 Z M304.5,226.8 l2,-1.7 l2,1.7 Z" fill="#e3d3ad" stroke="#24445c" stroke-width="0.3" stroke-linejoin="round"/>
+      <!-- Cooking smoke from the first fires of the day, leaning with the wind -->
+      <g fill="none" stroke="#f4ead0" stroke-linecap="round" opacity="0.75">
+        <path class="smoke" d="M302.2,224 C301,220 304,218 301.5,215 S299,211 294,209" stroke-width="0.8" stroke-dasharray="6 2"/>
+        <path class="smoke" d="M306.5,224.5 C306,222 308,220 306,218 S303,215 300,214" stroke-width="0.5" stroke-dasharray="5 3"/>
+      </g>
+      <!-- Warm glow lying on the sea beneath the sun -->
+      <ellipse class="dawn" cx="217" cy="233" rx="34" ry="11" fill="url(#daybreak)" opacity="0.8"/>
+      <!-- Long low swells running in from the horizon, wider spaced as they near -->
+      <g class="ripple" fill="none" stroke="#a9c0c6" stroke-linecap="round" opacity="0.5">
+        <path d="M142,229 H404" stroke-width="0.35" stroke-dasharray="5 7 2 6"/>
+        <path d="M142,234 H404" stroke-width="0.5" stroke-dasharray="11 9 4 16"/>
+        <path d="M142,241 H404" stroke-width="0.7" stroke-dasharray="14 26"/>
+      </g>
+      <ellipse cx="260" cy="227" rx="100" ry="5" fill="url(#mist)"/>
+      <!-- The mountain's reflection, broken by the ripples -->
+      <path class="shimmer" d="M243,230 h11 M257,230 h16 M248,233 h19 M270,233 h4 M253,236 h9" fill="none" stroke="#17324f" stroke-width="1.2" stroke-linecap="round" opacity="0.7"/>
+      <path d="M252,231.5 h7 M261,234.5 h4" fill="none" stroke="#f4ead0" stroke-width="0.6" stroke-linecap="round" opacity="0.8"/>
+      <!-- The sun's broken path on the water -->
+      <path class="shimmer" d="M205,227.5 h24 M210,230 h15 M202,232.5 h9 M217,232.5 h12 M211,235 h11" fill="none" stroke="#e9a06c" stroke-width="0.9" stroke-linecap="round"/>
+      <!-- Stray sparks of morning light on either side of the path -->
+      <path class="twinkle" d="M189,229 h2.5 M197,236 h3 M233,231 h3 M229,237 h2 M216,238.5 h5" fill="none" stroke="#f9d29a" stroke-width="0.8" stroke-linecap="round"/>
+      <path class="twinkle twinkle-late" d="M193,232.5 h2 M236,227.5 h2.5 M206,238 h3 M224,235.5 h2.5 M281,232 h2" fill="none" stroke="#fbf1d8" stroke-width="0.7" stroke-linecap="round"/>
+      <!-- Two tiny sails far out, to give the distance its scale -->
+      <g class="sail">
+        <path d="M232,229 v-7 q4.5,2.5 3.8,6 Z M289,226 v-5 q3,2 2.6,4 Z" fill="#f4ead0" stroke="#2a3f55" stroke-width="0.4" stroke-linejoin="round"/>
+        <path d="M228.5,229 h9 l-2,1.6 h-5 Z M286,226 h7 l-1.5,1.2 h-4 Z" fill="#2a3f55"/>
+      </g>
+      <!-- Ribbons of mist crossing the distance -->
+      <g class="kasumi" fill="url(#band)">
+        <rect x="262" y="209" width="150" height="4" rx="2"/>
+        <rect x="296" y="214.5" width="120" height="2.6" rx="1.3"/>
+        <rect x="150" y="217" width="92" height="2.4" rx="1.2" opacity="0.7"/>
+      </g>
+      <!-- The ruffled sea far off at the mountain's foot -->
+      <path d="M186,228 q5,-3 10,0 q5,-3 10,0 M222,226 q4,-2.5 8,0 q4,-2.5 8,0 q4,-2.5 8,0 M270,229 q4,-2.5 8,0 q4,-2.5 8,0 M305,228 q3,-2 6,0 q3,-2 6,0" fill="none" stroke="#3d607c" stroke-width="0.6" stroke-linecap="round" opacity="0.75"/>
+    </g>
+
+    <!-- Far swell, rolling gently out of step with the nearer water -->
+    <g class="roll">
+      <g filter="url(#carve)">
+        <use href="#far-shape" fill="url(#swell)" stroke="#0b2748" stroke-width="1"/>
+        <rect x="100" y="160" width="310" height="120" filter="url(#mottle)" clip-path="url(#far-clip)" opacity="0.4"/>
+        <!-- Sea haze, pushing the far swell back into the distance -->
+        <ellipse cx="330" cy="208" rx="100" ry="30" fill="url(#mist)" clip-path="url(#far-clip)" opacity="0.35"/>
+        <!-- Shadow thrown across the sea by the overhanging wave -->
+        <ellipse cx="212" cy="236" rx="112" ry="20" fill="url(#hollow)" clip-path="url(#far-clip)" opacity="0.6"/>
+        <!-- Tapered troughs, swelling in the middle and dying away at the tips -->
+        <path d="M314,227 C345,215 362,190 398,187 C366,197 350,221 314,227 Z M336,236 C358,227 374,206 401,202 C379,212 364,232 336,236 Z" fill="#102f59"/>
+        <g fill="none" stroke="#8fb4cf" stroke-width="0.9" stroke-linecap="round">
+          <path d="M313,222 C340,210 357,188 392,181"/>
+          <path d="M326,232 C350,220 368,199 400,196"/>
+          <path d="M226,232 C250,229 270,224 290,224"/>
+          <path d="M184,235 q8,-3 16,0 M206,241 q10,-4 20,0 M258,233 q8,-3 16,0"/>
+        </g>
+        <!-- A loose net of spent foam riding the trough between the boats -->
+        <path d="M214,244 q7,-5 14,-1 q6,4 13,0 q7,-6 15,-2 q6,3 13,-1 q6,-4 12,-2 M228,243 q-1,6 7,8 q8,1 13,-4 q2,-4 -7,-4 M256,241 q1,7 10,8 q8,0 11,-6 M277,243 q6,6 16,3 M235,251 q4,5 13,4 q8,-1 12,-6" fill="none" stroke="#c9dbe2" stroke-width="0.7" stroke-linecap="round" opacity="0.6"/>
+        <!-- Fine contour cuts that give the swell its roll -->
+        <path d="M150,234 C185,240 215,238 245,230 M262,240 C298,236 330,226 356,204 M350,240 C368,232 382,218 402,214" fill="none" stroke="#b9d0dc" stroke-width="0.5" stroke-linecap="round" opacity="0.6"/>
+        <path d="M308,216 C332,204 345,180 368,173 C382,169 393,172 404,177 L404,190 Q394,184 390,190 Q386,180 378,188 Q374,180 366,190 Q360,186 355,198 Q346,194 342,206 Q332,202 328,213 Q318,208 308,216 Z" fill="url(#foam)" stroke="#102f59" stroke-width="0.9" stroke-linejoin="round"/>
+        <path d="M322,210 C340,200 351,184 370,178 C382,174 392,176 402,181" fill="none" stroke="#8fb4cf" stroke-width="1" stroke-linecap="round"/>
+        <use href="#claw" transform="translate(330,201) rotate(-46) scale(0.22)"/>
+        <use href="#claw-long" transform="translate(348,188) rotate(-42) scale(0.3)"/>
+        <use href="#claw" transform="translate(367,176) rotate(-28) scale(0.45)"/>
+        <use href="#claw-long" transform="translate(385,173) rotate(-8) scale(0.55)"/>
+        <use href="#tendril" transform="translate(357,179) rotate(-48) scale(0.45)"/>
+        <use href="#tendril" transform="translate(376,168) rotate(-22) scale(0.55)"/>
+      </g>
+      <!-- Spindrift running along the far crest -->
+      <path class="stream" d="M316,212 C336,202 350,184 370,177 C384,172 394,175 402,179" fill="none" stroke="#fbf7ea" stroke-width="1.2" stroke-linecap="round" stroke-dasharray="0.1 7"/>
+    </g>
+    <!-- The sun's path carried on toward the viewer -->
+    <path class="shimmer" d="M225,240 h18 M232,244 h14 M222,248.5 h9 M236,251.5 h7" fill="none" stroke="#e9a06c" stroke-width="1" stroke-linecap="round" opacity="0.7"/>
+
+    <!-- Third boat, far off and sinking behind the swell -->
+    <g class="bob bob-far">
+      <path d="M296,221 C318,238 354,236 386,213 C360,242 316,244 296,221 Z" fill="#0d2642" opacity="0.5"/>
+      <path d="M292,208 C314,224 352,222 388,199 L384,209 C356,233 314,235 298,220 Z" fill="url(#wood-far)" stroke="#4a321c" stroke-width="0.9" stroke-linejoin="round"/>
+      <!-- Shaded inside of the hull -->
+      <path d="M294,210 C316,225 353,223 386,202 L386,203 C354,226 318,229 295,213 Z" fill="#4a321c" opacity="0.55"/>
+      <path d="M292,208 L287,200 Q294,203 300,213 Z" fill="#1d3552" stroke="#10243d" stroke-width="0.5" stroke-linejoin="round"/>
+      <use href="#rower" transform="translate(314,217) rotate(8) scale(0.55)"/>
+      <use href="#rower-duck" transform="translate(326,218) scale(0.55)"/>
+      <use href="#rower" transform="translate(338,217) rotate(-8) scale(0.55)"/>
+      <use href="#rower-duck" transform="translate(350,215) rotate(-16) scale(0.55)"/>
+      <use href="#rower" transform="translate(362,211) rotate(-24) scale(0.55)"/>
+      <!-- Near side of the hull, so the crew sit down inside the boat -->
+      <path d="M295,213 C318,229 354,226 386,203 L384,209 C356,233 314,235 298,220 Z" fill="url(#wood-far)"/>
+      <path d="M296,214 C318,230 354,227 385,204" fill="none" stroke="#e0c08a" stroke-width="0.9"/>
+      <!-- Small oars, sweeping in time with the other crews -->
+      <g class="row" fill="none" stroke="#6b4a26" stroke-linecap="round">
+        <path d="M315,222 L309,236 M332,224.5 L327,239 M350,222 L346,237 M366,216.5 L364,230" stroke-width="0.8"/>
+        <path d="M310.7,232 L309,236 M328.4,235 L327,239 M347,233 L346,237 M364.6,226 L364,230" stroke-width="1.6"/>
+      </g>
+      <path d="M300,226 q9,5 18,5 M334,231 q14,-2 25,-9 M366,220 l9,-7" fill="none" stroke="#f7f1df" stroke-width="1" stroke-linecap="round" opacity="0.8"/>
+    </g>
+
+    <!-- Great wave. The moving strokes sit outside the carved layers, so those filters need not be redrawn for them -->
+    <g class="surge">
+      <!-- A breath of pale light that lifts the dark back of the wave away from the sky -->
+      <path d="M0,112 C25,58 78,18 140,20 C188,21 224,48 230,94" fill="none" stroke="#fbf3dc" stroke-width="6" opacity="0.35"/>
+      <g filter="url(#carve)">
+        <use href="#wave-shape" fill="url(#deep)" stroke="#06182f" stroke-width="1.9"/>
+        <rect width="400" height="280" filter="url(#mottle)" clip-path="url(#wave-clip)" opacity="0.6"/>
+        <!-- Water stripes following the curl, held inside the body of the wave -->
+        <g fill="none" stroke-linecap="round" clip-path="url(#wave-clip)">
+          <!-- Broad dark ribbons, tapered like strokes cut with a knife -->
+          <g fill="#071c39" stroke="none">
+            <path d="M2,194 C12,116 58,59 138,47 C68,72 22,129 2,194 Z"/>
+            <path d="M12,250 C19,163 50,99 119,70 C62,112 30,171 12,250 Z"/>
+            <path d="M54,256 C48,190 65,137 105,106 C76,147 61,193 54,256 Z"/>
+            <path d="M105,249 C85,213 84,167 109,135 C98,172 96,212 105,249 Z"/>
+            <path d="M126,220 C178,269 274,261 402,236 C276,251 184,251 126,220 Z"/>
+          </g>
+          <ellipse cx="160" cy="54" rx="84" ry="40" fill="url(#glass)" stroke="none"/>
+          <g fill="#4585b4" stroke="none">
+            <path d="M6,222 C12,141 54,84 125,61 C61,91 19,146 6,222 Z"/>
+            <path d="M38,253 C35,183 58,126 108,94 C64,132 43,187 38,253 Z"/>
+            <path d="M91,250 C75,204 79,160 105,126 C86,164 83,204 91,250 Z"/>
+            <path d="M132,210 C180,252 268,250 402,227 C266,243 182,244 132,210 Z"/>
+          </g>
+          <g stroke="#8fb4cf" stroke-width="1.8">
+            <path d="M4,166 C22,104 70,52 140,40"/>
+            <path d="M2,214 C14,140 55,84 125,60"/>
+            <path d="M30,246 C34,178 58,120 108,87"/>
+            <path d="M78,250 C70,200 78,155 104,119"/>
+            <path d="M134,238 C112,214 103,185 109,156"/>
+            <path d="M165,238 C145,225 130,208 123,190"/>
+            <path d="M150,207 C200,240 280,232 334,224"/>
+          </g>
+          <!-- Beads of foam riding the ridges of the back -->
+          <path d="M5,196 C16,122 60,66 134,51 M16,246 C26,168 55,108 114,76 M57,252 C55,192 70,143 101,112" stroke="#f7f1df" stroke-width="1.2" stroke-dasharray="0.1 4.2" opacity="0.75"/>
+          <!-- Comb-like hatching, cut across the grain of the rising water -->
+          <g stroke="#6f9fc2" stroke-width="4.5" stroke-linecap="butt" stroke-dasharray="0.45 3.8" opacity="0.5">
+            <path d="M20,232 C24,160 56,100 112,74"/>
+            <path d="M68,246 C62,198 74,156 101,124"/>
+          </g>
+          <!-- Fine secondary cuts between the broad bands -->
+          <g stroke="#b9d0dc" stroke-width="0.55" opacity="0.7">
+            <path d="M3,178 C19,112 65,57 137,44"/>
+            <path d="M9,231 C18,153 54,95 118,67"/>
+            <path d="M22,247 C25,174 55,113 112,79"/>
+            <path d="M46,251 C45,188 64,134 104,102"/>
+            <path d="M66,252 C60,196 73,147 101,115"/>
+            <path d="M97,247 C84,208 85,166 105,133"/>
+            <path d="M140,210 C185,240 270,239 370,224"/>
+            <path d="M150,233 C200,256 285,252 390,232"/>
+          </g>
+          <rect x="0" y="150" width="400" height="130" fill="url(#abyss)" stroke="none"/>
+          <!-- Forked tongues of foam running down the back -->
+          <g stroke="#f7f1df" stroke-width="1.3" opacity="0.85">
+            <path d="M14,170 q2,-18 13,-31 m-9,17 q-4,-7 -3,-13 m7,4 q7,-3 9,-9"/>
+            <path d="M48,142 q7,-19 22,-30 m-15,15 q-3,-8 0,-14 m9,6 q8,-1 12,-6"/>
+            <path d="M88,104 q11,-15 28,-20 m-20,9 q-1,-8 4,-12 m9,6 q7,2 12,-1"/>
+            <path d="M28,212 q0,-16 8,-28 m-6,15 q-5,-5 -5,-11"/>
+            <path d="M62,194 q3,-17 14,-29 m-10,16 q-5,-6 -4,-12 m8,3 q6,-2 9,-7"/>
+          </g>
+          <ellipse cx="180" cy="86" rx="72" ry="36" fill="url(#hollow)" stroke="none"/>
+          <!-- Green light showing through the thin underside of the lip -->
+          <path d="M147,80 C172,61 210,69 229,93" stroke="#5fb0ad" stroke-width="6" opacity="0.55"/>
+          <path d="M151,82 C175,67 205,73 222,88 M160,82 C178,73 198,77 212,87" stroke="#b9d0dc" stroke-width="0.6" opacity="0.75"/>
+          <!-- A band of deep shade that rounds the barrel of the curl -->
+          <path d="M141,75 C103,106 107,164 153,201 C195,237 268,241 334,226" stroke="#04142b" stroke-width="9" opacity="0.45"/>
+          <!-- Long cuts wrapping the barrel, so the eye is carried round the curl -->
+          <path d="M136,79 C101,111 104,166 149,204 C190,240 265,245 338,229" stroke="#4585b4" stroke-width="1.6" opacity="0.8"/>
+          <path d="M128,83 C94,118 96,172 140,211 C182,248 262,253 346,235" stroke="#8fb4cf" stroke-width="0.7" stroke-dasharray="34 5 12 4" opacity="0.65"/>
+          <!-- Light catching the inner face of the curl -->
+          <path d="M147,79 C113,105 116,160 158,195 C198,229 270,232 330,218" stroke="#8fb4cf" stroke-width="4.5" opacity="0.75"/>
+          <path d="M149,83 C119,108 122,157 161,190 C200,222 268,226 326,213" stroke="#f7f1df" stroke-width="0.8" opacity="0.6"/>
+          <!-- A warm edge where the face of the curl turns toward the sunrise -->
+          <path d="M146,82 C116,108 119,158 159,193" stroke="#e9a983" stroke-width="0.9" opacity="0.65"/>
+          <path d="M160,204 C200,237 262,240 315,232" stroke="#f7f1df" stroke-width="1.3" stroke-dasharray="0.1 8" opacity="0.7"/>
+        </g>
+      </g>
+      <!-- Running water -->
+      <g fill="none" stroke="#f7f1df" stroke-linecap="round" clip-path="url(#wave-clip)">
+        <g class="stream" stroke-width="1.6" stroke-dasharray="0.1 7">
+          <path d="M8,178 C24,116 66,70 130,54"/>
+          <path d="M24,240 C32,170 60,116 110,82"/>
+          <path d="M66,246 C62,194 76,148 100,120"/>
+          <path d="M118,240 C100,212 95,178 106,150"/>
+        </g>
+        <path class="glint" d="M147,79 C113,105 116,160 158,195 C198,229 270,232 330,218" stroke-width="1.8" opacity="0.7"/>
+        <!-- Churned foam where the face of the wave meets the sea -->
+        <path class="stream-face" d="M145,187 C190,232 270,236 345,218" stroke-width="2.6" stroke-dasharray="0.1 5.5" opacity="0.85"/>
+      </g>
+      <!-- Surf boiling up at the foot of the curl -->
+      <g class="churn">
+        <!-- The tilt sits on a wrapper, so the animation does not overwrite it -->
+        <g transform="rotate(16 208 204)">
+          <ellipse class="veil" cx="208" cy="204" rx="58" ry="22" fill="url(#veil)"/>
+        </g>
+        <g filter="url(#carve)">
+          <path d="M166,202 Q170,193 178,201 Q185,195 190,209 Q198,202 205,216 Q213,208 221,221 Q230,213 238,224 Q248,218 256,227 Q266,221 276,228 Q290,222 308,223 C280,234 228,235 196,223 Q178,214 166,202 Z" fill="url(#foam)" stroke="#102f59" stroke-width="0.9" stroke-linejoin="round"/>
+          <path d="M180,208 C200,224 236,231 282,230" fill="none" stroke="#8fb4cf" stroke-width="1.1" stroke-linecap="round"/>
+          <use href="#claw" transform="translate(176,200) rotate(-24) scale(0.27)"/>
+          <use href="#claw-long" transform="translate(201,210) rotate(-28) scale(0.3)"/>
+          <use href="#claw" transform="translate(232,219) rotate(-34) scale(0.34)"/>
+          <use href="#claw-long" transform="translate(262,223) rotate(-22) scale(0.25)"/>
+          <use href="#tendril" transform="translate(189,200) rotate(-30) scale(0.45)"/>
+          <use href="#tendril" transform="translate(218,213) rotate(-38) scale(0.4)"/>
+          <use href="#tendril" transform="translate(249,220) rotate(-36) scale(0.35)"/>
+        </g>
+        <path class="spume" d="M171,191 h0.1 M184,190 h0.1 M196,199 h0.1 M213,204 h0.1 M229,207 h0.1 M246,212 h0.1 M270,217 h0.1" fill="none" stroke="#fbf7ea" stroke-width="1.4" stroke-linecap="round"/>
+      </g>
+      <g filter="url(#carve)">
+        <!-- Foam flecks scattered down the back of the wave -->
+        <g fill="#f7f1df">
+          <circle cx="16" cy="152" r="1.5"/><circle cx="24" cy="164" r="0.8"/><circle cx="31" cy="139" r="1.1"/>
+          <circle cx="46" cy="125" r="1.6"/><circle cx="55" cy="134" r="0.7"/><circle cx="68" cy="102" r="1.2"/>
+          <circle cx="82" cy="96" r="0.8"/><circle cx="94" cy="80" r="1.5"/><circle cx="111" cy="73" r="0.9"/>
+          <circle cx="128" cy="70" r="1.3"/><circle cx="139" cy="66" r="0.7"/><circle cx="157" cy="70" r="1"/>
+          <circle cx="12" cy="181" r="0.9"/><circle cx="37" cy="156" r="0.6"/><circle cx="77" cy="110" r="0.6"/>
+        </g>
+        <!-- Foam crest, with a shadow under its scalloped edge -->
+        <use href="#crest-shape" transform="translate(1.5,4)" fill="#04142b" opacity="0.5" clip-path="url(#wave-clip)"/>
+        <use href="#crest-shape" fill="url(#foam)" stroke="#102f59" stroke-width="1.15" stroke-linejoin="round"/>
+        <!-- First light warming the sunward shoulder of the crest -->
+        <path d="M150,23 C192,26 220,50 227,86" fill="none" stroke="#eda77c" stroke-width="2.2" stroke-linecap="round" opacity="0.7"/>
+        <!-- Cool shadow where the scallops turn under -->
+        <path d="M216,79 Q208,73 198,71 Q195,61 186,66 Q180,52 168,60 Q158,45 145,55 Q130,40 118,54 Q100,45 91,65 Q72,60 67,82 Q49,82 45,105 Q28,105 25,127 Q11,129 3,141" fill="none" stroke="#b9d0dc" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" opacity="0.85"/>
+        <!-- Foam dripping from each scallop of the crest -->
+        <g fill="none" stroke="#f7f1df" stroke-linecap="round" clip-path="url(#wave-clip)">
+          <path d="M25,131 q-4,6 -5,13 M45,109 q-5,6 -6,13 M67,86 q-6,5 -9,12 M91,69 q-7,4 -11,10 M118,58 q-7,3 -12,8 M145,59 q-6,2 -10,6" stroke-width="1.2"/>
+          <path d="M18,149 h0.1 M37,127 h0.1 M55,103 h0.1 M76,83 h0.1 M102,69 h0.1 M131,68 h0.1" stroke-width="2"/>
+          <!-- A fine lace of beads hanging just below the scalloped edge -->
+          <path d="M199,79 Q193,70 186,74 Q178,60 168,68 Q157,53 145,63 Q130,48 118,62 Q101,53 93,73 Q76,69 71,90 Q52,91 50,113 Q33,113 30,135 Q15,138 4,154" stroke-width="1" stroke-dasharray="0.1 3.4" opacity="0.8"/>
+        </g>
+        <!-- A little hook curling from the point of every scallop -->
+        <use href="#tendril" transform="translate(27,133) rotate(100) scale(0.38)"/>
+        <use href="#tendril" transform="translate(47,111) rotate(96) scale(0.42)"/>
+        <use href="#tendril" transform="translate(69,88) rotate(100) scale(0.45)"/>
+        <use href="#tendril" transform="translate(92,71) rotate(92) scale(0.45)"/>
+        <use href="#tendril" transform="translate(119,60) rotate(86) scale(0.42)"/>
+        <use href="#tendril" transform="translate(146,61) rotate(78) scale(0.38)"/>
+        <use href="#tendril" transform="translate(169,66) rotate(70) scale(0.34)"/>
+        <!-- Shading lines inside the foam -->
+        <path d="M12,112 C34,70 80,34 138,31 M40,92 C62,62 96,44 134,43 M132,28 C172,27 204,45 218,70" fill="none" stroke="#7fa9c9" stroke-width="1.5" stroke-linecap="round"/>
+        <path d="M8,128 C20,96 40,74 62,62 M70,70 C86,54 104,47 122,47 M150,37 C172,39 190,50 202,64" fill="none" stroke="#7fa9c9" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="0.1 6"/>
+        <!-- Little curls rolling within the foam -->
+        <path d="M17,122 q1,-8 7,-8 q5,2 1,5 M40,99 q2,-8 9,-7 q4,3 -1,5 M69,70 q4,-7 10,-5 q3,4 -2,5 M105,47 q5,-6 11,-3 q2,4 -3,4 M140,37 q6,-4 11,0 q1,4 -4,3 M174,45 q7,-2 10,4 q-1,4 -5,1 M201,65 q7,1 8,7 q-3,3 -5,-1" fill="none" stroke="#4a7ea8" stroke-width="0.85" stroke-linecap="round"/>
+        <!-- Lace-like gaps where blue shows through the foam -->
+        <g fill="#1f5c96">
+          <ellipse cx="33" cy="99" rx="3" ry="1.4" transform="rotate(-52 33 99)"/>
+          <ellipse cx="55" cy="78" rx="3.4" ry="1.5" transform="rotate(-42 55 78)"/>
+          <ellipse cx="83" cy="56" rx="3.8" ry="1.6" transform="rotate(-30 83 56)"/>
+          <ellipse cx="113" cy="38" rx="3.2" ry="1.4" transform="rotate(-15 113 38)"/>
+          <ellipse cx="156" cy="44" rx="3.6" ry="1.5" transform="rotate(10 156 44)"/>
+          <ellipse cx="190" cy="57" rx="3" ry="1.3" transform="rotate(30 190 57)"/>
+          <circle cx="61" cy="73" r="0.8"/><circle cx="91" cy="51" r="0.9"/><circle cx="163" cy="50" r="0.8"/>
+        </g>
+        <!-- Small hooks trailing down the back of the crest -->
+        <use href="#claw" transform="translate(9,135) rotate(54) scale(0.28)"/>
+        <use href="#claw-long" transform="translate(23,122) rotate(48) scale(0.33)"/>
+        <use href="#claw" transform="translate(43,101) rotate(44) scale(0.4)"/>
+        <use href="#claw-long" transform="translate(65,79) rotate(36) scale(0.38)"/>
+        <use href="#claw" transform="translate(91,62) rotate(28) scale(0.4)"/>
+        <use href="#claw" transform="translate(52,66) rotate(-44) scale(0.3)"/>
+        <use href="#claw-long" transform="translate(73,49) rotate(-34) scale(0.42)"/>
+        <use href="#claw" transform="translate(97,33) rotate(-22) scale(0.6)"/>
+        <use href="#tendril" transform="translate(62,56) rotate(-52) scale(0.45)"/>
+        <use href="#tendril" transform="translate(85,40) rotate(-38) scale(0.55)"/>
+        <use href="#tendril" transform="translate(110,25) rotate(-24) scale(0.6)"/>
+      </g>
+      <!-- Spindrift blown back off the shoulder of the wave -->
+      <path class="spume" d="M46,38 h0.1 M57,29 h0.1 M68,23 h0.1 M77,15 h0.1 M89,16 h0.1 M101,9 h0.1 M114,12 h0.1 M128,8 h0.1" fill="none" stroke="#fbf7ea" stroke-width="1.3" stroke-linecap="round"/>
+      <!-- The reaching lip -->
+      <g class="grasp">
+        <!-- A breath of blown mist behind the breaking lip -->
+        <ellipse class="veil" cx="226" cy="54" rx="32" ry="48" fill="url(#veil)" opacity="0.6"/>
+        <!-- Water dripping from the lip into the hollow -->
+        <g fill="#f7f1df" stroke="#102f59" stroke-width="0.4">
+          <g class="drip">
+            <use href="#drop" transform="translate(158,84)"/>
+            <use href="#drop" transform="translate(190,86) scale(0.8)"/>
+            <use href="#drop" transform="translate(219,103) scale(0.9)"/>
+          </g>
+          <g class="drip drip-late">
+            <use href="#drop" transform="translate(174,79) scale(0.7)"/>
+            <use href="#drop" transform="translate(206,95)"/>
+          </g>
+        </g>
+        <g filter="url(#carve)">
+          <!-- A rim of blue water behind the claws, so the white foam reads against the pale sky -->
+          <path d="M138,20.5 C196,9 246,46 231,97 C228,58 196,28 138,20.5 Z" fill="url(#deep)" stroke="#06182f" stroke-width="0.9" stroke-linejoin="round"/>
+          <path d="M160,20 C202,24 232,50 234,80" fill="none" stroke="#8fb4cf" stroke-width="0.9" stroke-linecap="round"/>
+          <!-- Fingers hanging from the lip into the hollow -->
+          <use href="#claw-long" transform="translate(211,79) rotate(98) scale(0.45)"/>
+          <use href="#claw" transform="translate(189,68) rotate(92) scale(0.4)"/>
+          <use href="#claw-long" transform="translate(166,62) rotate(84) scale(0.35)"/>
+          <use href="#claw" transform="translate(141,58) rotate(78) scale(0.28)"/>
+          <use href="#claw" transform="translate(222,87) rotate(104) scale(0.3)"/>
+          <use href="#claw" transform="translate(178,63) rotate(96) scale(0.22)"/>
+          <use href="#claw-long" transform="translate(154,56) rotate(90) scale(0.2)"/>
+          <use href="#claw-long" transform="translate(122,24) rotate(-10) scale(0.75)"/>
+          <use href="#claw" transform="translate(148,22) scale(1.1)"/>
+          <use href="#claw-long" transform="translate(176,28) rotate(14) scale(1.2)"/>
+          <use href="#claw" transform="translate(201,43) rotate(28) scale(1.4)"/>
+          <use href="#claw-long" transform="translate(218,65) rotate(46) scale(1.2)"/>
+          <use href="#claw" transform="translate(225,89) rotate(66) scale(1.1)"/>
+        </g>
+        <!-- Claws upon claws: little ones breaking from the big ones, flickering out of step.
+             Each cluster is carved on its own, inside the moving group -->
+        <g class="flick">
+          <g filter="url(#carve)">
+            <use href="#claw" transform="translate(137,19) rotate(-30) scale(0.3)"/>
+            <use href="#claw" transform="translate(195,28) rotate(2) scale(0.45)"/>
+            <use href="#claw" transform="translate(234,72) rotate(34) scale(0.4)"/>
+            <use href="#claw" transform="translate(196,70) rotate(48) scale(0.8)"/>
+            <use href="#claw" transform="translate(144,55) rotate(24) scale(0.6)"/>
+          </g>
+        </g>
+        <g class="flick flick-late">
+          <g filter="url(#carve)">
+            <use href="#claw-long" transform="translate(165,18) rotate(-12) scale(0.36)"/>
+            <use href="#claw-long" transform="translate(220,46) rotate(20) scale(0.42)"/>
+            <use href="#claw-long" transform="translate(212,80) rotate(72) scale(0.6)"/>
+            <use href="#claw-long" transform="translate(170,61) rotate(34) scale(0.65)"/>
+            <use href="#claw" transform="translate(116,56) rotate(12) scale(0.5)"/>
+          </g>
+        </g>
+        <g filter="url(#carve)">
+          <!-- The smallest hooks of all, at the very tips -->
+          <use href="#claw" transform="translate(160,27) rotate(48) scale(0.18)"/>
+          <use href="#claw-long" transform="translate(191,39) rotate(64) scale(0.2)"/>
+          <use href="#claw" transform="translate(216,59) rotate(80) scale(0.2)"/>
+          <use href="#claw-long" transform="translate(236,88) rotate(36) scale(0.22)"/>
+          <use href="#claw" transform="translate(232,108) rotate(98) scale(0.18)"/>
+          <use href="#tendril" transform="translate(152,13) rotate(-14) scale(0.55)"/>
+          <use href="#tendril" transform="translate(183,18) rotate(8) scale(0.65)"/>
+          <use href="#tendril" transform="translate(211,35) rotate(24) scale(0.7)"/>
+          <use href="#tendril" transform="translate(231,58) rotate(42) scale(0.6)"/>
+          <use href="#tendril" transform="translate(238,99) rotate(80) scale(0.5)"/>
+        </g>
+        <!-- Wind tearing fine threads from the lip -->
+        <path class="spume" d="M186,9 q12,0 21,6 M217,22 q10,6 15,15 M236,48 q7,8 8,18" fill="none" stroke="#fbf7ea" stroke-width="0.5" stroke-linecap="round" stroke-dasharray="5 2 1.5 2" opacity="0.8"/>
+        <!-- Fine spume torn from the tips of the claws -->
+        <path class="spume" d="M158,8 h0.1 M172,11 h0.1 M181,7 h0.1 M199,16 h0.1 M213,19 h0.1 M224,28 h0.1 M235,41 h0.1 M241,55 h0.1 M247,70 h0.1 M238,80 h0.1 M245,103 h0.1 M233,117 h0.1" fill="none" stroke="#fbf7ea" stroke-width="1.4" stroke-linecap="round"/>
+        <path class="spume" d="M165,6 h0.1 M190,11 h0.1 M207,13 h0.1 M229,34 h0.1 M240,48 h0.1 M251,63 h0.1 M244,75 h0.1 M236,93 h0.1 M252,111 h0.1" fill="none" stroke="#fbf7ea" stroke-width="0.8" stroke-linecap="round"/>
+        <!-- Spray flung clear of the lip as each surge peaks -->
+        <g fill="none" stroke="#fbf7ea" stroke-linecap="round">
+          <g class="burst">
+            <path d="M205,22 h0.1 M222,34 h0.1 M238,50 h0.1 M248,72 h0.1 M251,96 h0.1" stroke-width="2.4"/>
+            <path d="M214,15 h0.1 M233,29 h0.1 M249,45 h0.1 M258,66 h0.1 M261,88 h0.1" stroke-width="1.3"/>
+          </g>
+          <g class="burst burst-late">
+            <path d="M196,17 h0.1 M229,44 h0.1 M244,63 h0.1 M242,89 h0.1" stroke-width="1.7"/>
+            <path d="M220,24 h0.1 M243,39 h0.1 M256,56 h0.1 M254,81 h0.1 M246,109 h0.1" stroke-width="0.9"/>
+          </g>
+        </g>
+      </g>
+    </g>
+    <!-- Spray, drifting down toward Fuji like snow, thinning out so the summit stays clear -->
+    <g fill="#fbf7ea" stroke="#4f6c8c" stroke-width="0.3" stroke-opacity="0.65" opacity="0.9">
+      <g class="drift">
+        <circle cx="243" cy="60" r="2.1"/><circle cx="252" cy="80" r="1.6"/><circle cx="240" cy="112" r="2.2"/>
+        <circle cx="226" cy="121" r="1.4"/><circle cx="250" cy="100" r="1.1"/><circle cx="228" cy="35" r="1.6"/>
+        <circle cx="239" cy="47" r="1"/><circle cx="213" cy="132" r="1"/><circle cx="260" cy="118" r="1"/>
+        <circle cx="198" cy="103" r="1.4"/><circle cx="210" cy="24" r="0.9"/><circle cx="265" cy="91" r="0.8"/>
+        <circle cx="184" cy="98" r="0.9"/><circle cx="209" cy="112" r="0.7"/><circle cx="231" cy="139" r="0.8"/>
+        <circle cx="191" cy="122" r="0.7"/>
+      </g>
+      <g class="drift drift-late" opacity="0.8">
+        <circle cx="206" cy="146" r="0.7"/><circle cx="171" cy="90" r="0.8"/>
+        <circle cx="160" cy="101" r="0.6"/><circle cx="215" cy="91" r="1.4"/><circle cx="255" cy="68" r="0.8"/>
+        <circle cx="234" cy="97" r="0.9"/><circle cx="218" cy="30" r="0.7"/><circle cx="233" cy="72" r="1"/>
+        <circle cx="246" cy="91" r="0.6"/>
+      </g>
+      <g class="drift drift-slow" opacity="0.65">
+        <circle cx="220" cy="106" r="0.7"/><circle cx="195" cy="88" r="0.7"/><circle cx="282" cy="112" r="0.7"/>
+        <circle cx="181" cy="112" r="0.6"/><circle cx="196" cy="24" r="0.8"/><circle cx="161" cy="10" r="0.7"/>
+        <circle cx="186" cy="13" r="1"/><circle cx="221" cy="19" r="0.6"/><circle cx="244" cy="35" r="0.7"/>
+      </g>
+      <!-- Loose flecks shaken from the lip -->
+      <g class="fall">
+        <circle cx="236" cy="86" r="1.1"/><circle cx="247" cy="115" r="0.8"/><circle cx="224" cy="134" r="0.9"/>
+        <circle cx="262" cy="106" r="0.6"/><circle cx="203" cy="94" r="0.8"/>
+      </g>
+      <g class="fall fall-late">
+        <circle cx="230" cy="102" r="0.9"/><circle cx="253" cy="112" r="0.7"/><circle cx="215" cy="119" r="0.8"/>
+        <circle cx="189" cy="108" r="0.7"/>
+      </g>
+    </g>
+
+    <!-- Second boat, half swallowed by the trough -->
+    <g class="bob">
+      <path d="M110,238 C132,266 176,272 213,247 C184,280 126,278 110,238 Z" fill="#0a203b" opacity="0.55"/>
+      <path d="M104,221 C130,245 172,251 218,233 L211,246 C174,266 130,261 112,238 Z" fill="url(#wood-mid)" stroke="#4a321c" stroke-width="1.2" stroke-linejoin="round"/>
+      <!-- Shaded inside of the hull -->
+      <path d="M106,223 C132,246 173,251 216,234 L215,237 C174,253 134,249 108,227 Z" fill="#4a321c" opacity="0.55"/>
+      <path d="M104,221 L98,212 Q105,215 113,227 Z" fill="#1d3552" stroke="#10243d" stroke-width="0.6" stroke-linejoin="round"/>
+      <use href="#bale" transform="translate(209,235) rotate(-20) scale(0.8)"/>
+      <g class="lean">
+        <use href="#rower" transform="translate(140,240) rotate(16) scale(0.85)"/>
+        <use href="#rower-duck" transform="translate(155,244) rotate(8) scale(0.85)"/>
+        <use href="#rower" transform="translate(170,245) scale(0.85)"/>
+        <use href="#rower-duck" transform="translate(185,243) rotate(-10) scale(0.85)"/>
+        <use href="#rower" transform="translate(200,239) rotate(-18) scale(0.85)"/>
+      </g>
+      <!-- Near side of the hull -->
+      <path d="M108,227 C134,249 174,253 215,237 L211,246 C174,266 130,261 112,238 Z" fill="url(#wood-mid)"/>
+      <path d="M114,238 C133,258 173,262 209,245" fill="none" stroke="#6b4a26" stroke-width="3" stroke-linecap="round" opacity="0.35"/>
+      <path d="M110,232 C136,254 176,257 214,240" fill="none" stroke="#4a321c" stroke-width="0.8"/>
+      <path d="M108,227 C134,249 174,253 215,237" fill="none" stroke="#e6c994" stroke-width="1.6"/>
+      <path class="dawn" d="M109,227 C135,248 174,252 214,236.5" fill="none" stroke="#ffd39a" stroke-width="0.7" stroke-linecap="round"/>
+      <path d="M126,241 l-1,7 M148,249 l-0.5,7 M172,250 l0.5,7 M195,244 l1.5,7" stroke="#6b4a26" stroke-width="0.6" fill="none"/>
+      <!-- Oars, their blades lost behind the near water -->
+      <g class="row" fill="none" stroke-linecap="round">
+        <!-- A dark key line so each shaft reads against hull and sea -->
+        <path d="M158,246 L148,269 M173,247 L165,272 M189,244 L183,270 M202,240 L199,266" stroke="#2e1e10" stroke-width="2"/>
+        <path d="M151.5,261 L148,269 M167.5,264 L165,272 M185,262 L183,270 M200,258 L199,266" stroke="#2e1e10" stroke-width="3.4"/>
+        <path d="M158,246 L148,269 M173,247 L165,272 M189,244 L183,270 M202,240 L199,266" stroke="#a47c48" stroke-width="1.1"/>
+        <path d="M151.5,261 L148,269 M167.5,264 L165,272 M185,262 L183,270 M200,258 L199,266" stroke="#a47c48" stroke-width="2.4"/>
+      </g>
+      <!-- Thole pins where the oars pivot -->
+      <path d="M158,247 v-3 M173,248 v-3 M189,245 v-3 M202,241 v-3" fill="none" stroke="#2e1e10" stroke-width="1.2" stroke-linecap="round"/>
+      <!-- Water washing along the keel -->
+      <path d="M113,246 q10,12 26,16 M148,264 q18,3 34,-3 M194,258 q11,-4 18,-11" fill="none" stroke="#f7f1df" stroke-width="1.4" stroke-linecap="round" opacity="0.85"/>
+      <path d="M117,253 h0.1 M131,263 h0.1 M160,267 h0.1 M188,263 h0.1 M213,252 h0.1" fill="none" stroke="#f7f1df" stroke-width="1.8" stroke-linecap="round"/>
+    </g>
+
+    <!-- Near boat with crouching rowers -->
+    <g class="bob bob-near">
+      <path d="M230,244 C258,268 330,272 384,232 C352,282 258,284 230,244 Z" fill="#0a203b" opacity="0.5"/>
+      <!-- The wake dragged out astern -->
+      <path d="M382,234 q9,-2 18,-9 M378,242 q12,0 24,-7 M366,252 q14,1 28,-5" fill="none" stroke="#c9dbe2" stroke-width="0.9" stroke-linecap="round" stroke-dasharray="7 3 2 3" opacity="0.8"/>
+      <path d="M220,224 C248,250 318,258 392,214 L384,232 C330,272 258,268 230,244 Z" fill="url(#wood-near)" stroke="#4a321c" stroke-width="1.4" stroke-linejoin="round"/>
+      <!-- Shaded inside of the hull -->
+      <path d="M222,226 C250,251 318,259 390,216 L389,219 C320,261 253,254 224,230 Z" fill="#4a321c" opacity="0.55"/>
+      <path d="M220,224 L231,233 L226,236 Z M392,214 L379,223 L386,227 Z" fill="#1d3552"/>
+      <path d="M220,224 L213,214 Q221,217 230,230 Z" fill="#1d3552" stroke="#10243d" stroke-width="0.7" stroke-linejoin="round"/>
+      <use href="#bale" transform="translate(373,224) rotate(-30)"/>
+      <!-- Each rower is placed on the gunwale and tilted with it -->
+      <g class="lean">
+        <use href="#rower" transform="translate(250,242) rotate(18)"/>
+        <use href="#rower-duck" transform="translate(268,247) rotate(10)"/>
+        <use href="#rower" transform="translate(286,248) rotate(2)"/>
+        <use href="#rower" transform="translate(304,247) rotate(-8)"/>
+        <use href="#rower-duck" transform="translate(322,244) rotate(-16)"/>
+        <use href="#rower" transform="translate(340,238) rotate(-22)"/>
+        <use href="#rower-duck" transform="translate(357,231) rotate(-27)"/>
+      </g>
+      <!-- Near side of the hull -->
+      <path d="M224,230 C253,254 320,261 389,219 L384,232 C330,272 258,268 230,244 Z" fill="url(#wood-near)"/>
+      <path d="M232,244 C262,265 326,267 382,232" fill="none" stroke="#6b4a26" stroke-width="3.5" stroke-linecap="round" opacity="0.35"/>
+      <path d="M224,230 C253,254 320,261 389,219" fill="none" stroke="#ecd3a0" stroke-width="2.4"/>
+      <path class="dawn" d="M225,230 C254,253 320,260 388,218.5" fill="none" stroke="#ffd39a" stroke-width="1" stroke-linecap="round"/>
+      <path d="M228,237 C262,260 325,260 387,224" fill="none" stroke="#4a321c" stroke-width="0.9"/>
+      <path d="M235,246 C270,265 326,263 378,233" fill="none" stroke="#8a6638" stroke-width="0.6"/>
+      <path d="M248,246 l-1,8 M277,254 l-0.5,8 M308,254 l0.5,8 M339,247 l2,8 M366,235 l3,7" stroke="#6b4a26" stroke-width="0.7" fill="none"/>
+      <!-- Rope lashings binding the gunwale -->
+      <path d="M239.5,237 l-1.5,4.5 M241.5,238 l-1.5,4.5 M267.5,245.5 l-0.8,4.8 M269.8,246 l-0.8,4.8 M300,246.2 v4.8 M302.3,246.2 v4.8 M337.5,239.8 l1.3,4.6 M339.7,239.2 l1.3,4.6 M367.5,228.5 l2.4,4.2 M369.5,227.4 l2.4,4.2" stroke="#4a321c" stroke-width="0.7" fill="none" stroke-linecap="round"/>
+      <!-- Spray breaking over the prow -->
+      <g class="splash" fill="none" stroke="#f7f1df" stroke-linecap="round">
+        <path d="M213,231 q4,3 7,10 q4,6 10,8" stroke-width="1.3"/>
+        <path d="M208,226 h0.1 M211,237 h0.1 M215,246 h0.1 M221,252 h0.1 M206,233 h0.1" stroke-width="1.7"/>
+      </g>
+      <!-- Oars biting into the sea -->
+      <g class="row" fill="none" stroke-linecap="round">
+        <!-- A dark key line so each shaft reads against hull and sea -->
+        <path d="M253,241 L239,268 M271,246 L259,274 M289,247 L279,275 M307,246 L299,274 M325,243 L320,270" stroke="#2e1e10" stroke-width="2.3"/>
+        <path d="M243.2,259.9 L239,268 M262.6,265.6 L259,274 M282,266.6 L279,275 M301.4,265.6 L299,274 M321.5,261.9 L320,270" stroke="#2e1e10" stroke-width="3.9"/>
+        <path d="M253,241 L239,268 M271,246 L259,274 M289,247 L279,275 M307,246 L299,274 M325,243 L320,270" stroke="#a47c48" stroke-width="1.3"/>
+        <path d="M243.2,259.9 L239,268 M262.6,265.6 L259,274 M282,266.6 L279,275 M301.4,265.6 L299,274 M321.5,261.9 L320,270" stroke="#a47c48" stroke-width="2.8"/>
+      </g>
+      <!-- Thole pins where the oars pivot -->
+      <path d="M253,242.5 v-3.5 M271,247.5 v-3.5 M289,248.5 v-3.5 M307,247.5 v-3.5 M325,244.5 v-3.5" fill="none" stroke="#2e1e10" stroke-width="1.4" stroke-linecap="round"/>
+      <!-- Splashes where the blades enter -->
+      <g class="splash">
+        <path d="M234,267 q4,-4 9,0 M254,273 q4,-4 9,0 M274,274 q4,-4 9,0 M294,273 q4,-4 9,0 M315,269 q4,-4 9,0" fill="none" stroke="#f7f1df" stroke-width="1.2" stroke-linecap="round"/>
+        <path d="M233,264 h0.1 M246,265 h0.1 M253,269 h0.1 M267,271 h0.1 M286,270 h0.1 M306,270 h0.1 M326,265 h0.1" fill="none" stroke="#f7f1df" stroke-width="1.5" stroke-linecap="round"/>
+      </g>
+    </g>
+
+    <!-- Foreground wave, peaked to echo Fuji -->
+    <g class="heave">
+      <g filter="url(#carve)">
+        <use href="#fore-shape" fill="url(#fore)" stroke="#051429" stroke-width="1.4"/>
+        <rect x="-4" y="198" width="408" height="88" filter="url(#mottle)" clip-path="url(#fore-clip)" opacity="0.45"/>
+        <!-- Depth pooling along the bottom edge of the print -->
+        <rect x="-4" y="236" width="408" height="50" fill="url(#abyss)" clip-path="url(#fore-clip)"/>
+        <!-- Tapered ribbons matching those of the great wave -->
+        <path d="M30,263 C56,250 76,232 91,216 C81,237 60,256 30,263 Z M64,269 C80,252 90,238 96,222 C97,241 86,258 64,269 Z M126,267 C110,249 102,236 98,220 C107,234 117,248 126,267 Z M186,273 C212,260 238,261 260,271 C236,266 212,266 186,273 Z M310,276 C340,271 366,259 400,251 C370,265 346,276 310,276 Z" fill="#27649a"/>
+        <!-- The same comb hatching on the small peak, tying the two waves together -->
+        <path d="M14,268 C46,256 72,236 90,214 M150,268 C130,254 112,236 101,216" fill="none" stroke="#6f9fc2" stroke-width="4" stroke-dasharray="0.45 3.6" opacity="0.45" clip-path="url(#fore-clip)"/>
+        <g fill="none" stroke="#8fb4cf" stroke-width="0.6" stroke-linecap="round" opacity="0.7">
+          <path d="M20,262 C48,250 68,236 82,222"/>
+          <path d="M50,270 C70,256 84,240 91,224"/>
+          <path d="M140,267 C124,252 112,238 104,224"/>
+          <path d="M160,268 C142,262 130,252 120,240"/>
+          <path d="M2,268 C30,262 52,252 68,240 M176,266 C204,258 232,254 256,265 M318,269 C346,265 372,254 402,246"/>
+        </g>
+        <!-- A net of thinning foam left lying on the near water -->
+        <path d="M6,277 q7,-6 15,-2 q7,4 14,-1 q8,-5 16,0 q6,5 14,3 q8,-2 14,3 M21,275 q0,4 7,7 M35,274 q-4,-6 3,-10 q7,-3 12,2 q3,4 1,7 M50,266 q7,1 12,-5 M65,277 q3,-7 11,-8 q7,0 10,5 M86,274 q8,-1 14,4 M204,278 q6,-6 13,-4 q7,3 13,-1 M217,274 q-1,-5 5,-8" fill="none" stroke="#b9d0dc" stroke-width="0.7" stroke-linecap="round" opacity="0.55"/>
+        <use href="#swell-foam" transform="translate(0,3.5)" fill="#04142b" opacity="0.5"/>
+        <use href="#swell-foam" fill="url(#foam)" stroke="#102f59" stroke-width="0.95" stroke-linejoin="round"/>
+        <path d="M64,229 C75,223 84,213 94,208 C105,213 112,222 120,229" fill="none" stroke="#7fa9c9" stroke-width="1.1" stroke-linecap="round"/>
+        <!-- Sunrise touching the tip of the small peak -->
+        <path d="M87,206 Q94,202 102,208 C109,215 116,222 124,230" fill="none" stroke="#eda77c" stroke-width="1.4" stroke-linecap="round" opacity="0.75"/>
+        <use href="#claw" transform="translate(77,212) rotate(-38) scale(0.3)"/>
+        <use href="#claw-long" transform="translate(91,204) rotate(-6) scale(0.3)"/>
+        <use href="#claw" transform="translate(106,212) rotate(38) scale(0.45)"/>
+        <use href="#claw-long" transform="translate(119,225) rotate(48) scale(0.38)"/>
+        <use href="#tendril" transform="translate(68,215) rotate(-44) scale(0.4)"/>
+        <use href="#tendril" transform="translate(100,201) rotate(18) scale(0.45)"/>
+        <!-- Foam breaking around the boats -->
+        <use href="#claw" transform="translate(217,256) rotate(-24) scale(0.34)"/>
+        <use href="#claw-long" transform="translate(234,258) rotate(12) scale(0.28)"/>
+        <use href="#claw" transform="translate(356,251) rotate(-34) scale(0.24)"/>
+        <use href="#claw" transform="translate(377,246) rotate(-30) scale(0.34)"/>
+        <use href="#claw-long" transform="translate(393,241) rotate(-20) scale(0.28)"/>
+        <path d="M0,270 C50,254 90,274 140,268 C190,262 220,279 280,274 C330,269 360,263 400,266" fill="none" stroke="#8fb4cf" stroke-width="1.8"/>
+      </g>
+      <!-- A bale and a broken oar swept overboard, riding low in the water -->
+      <g transform="translate(36,259)">
+        <g class="bob bob-far">
+          <use href="#bale" transform="rotate(-14)"/>
+          <path d="M12,6 L28,1" fill="none" stroke="#8a6638" stroke-width="1.3" stroke-linecap="round"/>
+          <path d="M23,2.6 L28,1" fill="none" stroke="#8a6638" stroke-width="2.6" stroke-linecap="round"/>
+          <!-- Water lapping over the lower half of the bale -->
+          <path d="M-9,2.5 q4.5,-2.5 9,0 t9,0 q-2,4 -9,4 t-9,-4 Z" fill="#10365f"/>
+          <path d="M-10,2.8 q5,-2.5 10,0 t10,0 M15,7 q4,-1.5 8,0" fill="none" stroke="#f7f1df" stroke-width="0.8" stroke-linecap="round"/>
+        </g>
+      </g>
+      <!-- Mist and spray lifting off the small peak -->
+      <ellipse class="veil" cx="92" cy="200" rx="36" ry="13" fill="url(#veil)"/>
+      <path class="spume" d="M70,200 h0.1 M79,194 h0.1 M90,190 h0.1 M101,193 h0.1 M112,200 h0.1 M119,210 h0.1 M62,210 h0.1" fill="none" stroke="#fbf7ea" stroke-width="1.2" stroke-linecap="round"/>
+      <!-- Broken reflections of the near hull, and foam running over the water -->
+      <path class="shimmer" d="M252,277 h14 M276,275 h22 M308,276 h9 M326,272 h19 M352,266 h12 M370,260 h10" fill="none" stroke="#d1ab72" stroke-width="1.1" stroke-linecap="round" opacity="0.45"/>
+      <path class="stream" d="M6,262 C34,254 52,246 70,236 M150,262 C172,268 196,262 214,258 M270,266 C300,274 340,266 376,252" fill="none" stroke="#f7f1df" stroke-width="1.8" stroke-linecap="round" stroke-dasharray="0.1 7"/>
+    </g>
+
+    <!-- Title cartouche, read in columns from right to left, with the signature to its left -->
+    <g transform="translate(7.5,1) scale(0.95)">
+      <rect x="9.2" y="8.4" width="31" height="53" fill="#10243d" opacity="0.28"/>
+      <rect x="8" y="7" width="31" height="53" fill="#f4ead0" stroke="#3a2e1f" stroke-width="0.9"/>
+      <rect x="10" y="9" width="27" height="49" fill="none" stroke="#3a2e1f" stroke-width="0.4"/>
+      <g font-family="'Yu Mincho', 'Hiragino Mincho ProN', 'Noto Serif CJK JP', 'Noto Serif JP', serif" fill="#1d1a16" text-anchor="middle" lang="ja">
+        <g font-size="6.5">
+          <text x="32" y="17">冨</text><text x="32" y="24.5">嶽</text><text x="32" y="32">三</text><text x="32" y="39.5">十</text><text x="32" y="47">六</text><text x="32" y="54.5">景</text>
+        </g>
+        <g font-size="7.5">
+          <text x="22.5" y="19">神</text><text x="22.5" y="28">奈</text><text x="22.5" y="37">川</text><text x="22.5" y="46">沖</text>
+          <text x="14.5" y="29">浪</text><text x="14.5" y="38">裏</text>
+        </g>
+        <!-- Signature, set against the darkened sky in a lighter ink halo -->
+        <g font-size="5" stroke="#f4ead0" stroke-width="1.2" stroke-linejoin="round" paint-order="stroke">
+          <text x="3" y="13">北</text><text x="3" y="18.5">斎</text><text x="3" y="24">改</text><text x="3" y="29.5">為</text><text x="3" y="35">一</text><text x="3" y="40.5">筆</text>
+        </g>
+      </g>
+      <!-- Seal -->
+      <rect x="0" y="43" width="6" height="6" rx="0.8" fill="#a63a2b"/>
+      <path d="M1.3,44.5 H4.7 M3,44 V48 M1.3,47 H4.7" stroke="#f4ead0" stroke-width="0.6" fill="none"/>
+    </g>
+
+    <!-- Centre fold, aged edges and paper grain over the whole print -->
+    <rect x="196" width="8" height="280" fill="url(#crease)"/>
+    <rect width="400" height="280" fill="url(#age)"/>
+    <rect class="paper" width="400" height="280" filter="url(#grain)" opacity="0.55"/>
+  </g>
+  <!-- Key-block border where the printed image meets the margin -->
+  <rect width="400" height="280" fill="none" stroke="#3a2e1f" stroke-width="1.4"/>
+  <rect x="-2.6" y="-2.6" width="405.2" height="285.2" fill="none" stroke="#3a2e1f" stroke-width="0.35" opacity="0.4"/>
+  <!-- A collector's pencilled note in the lower margin -->
+  <text x="399" y="288" font-family="Georgia, 'Times New Roman', serif" font-size="4.6" font-style="italic" letter-spacing="0.3" text-anchor="end" fill="#3a2e1f" opacity="0.6">The Great Wave off Kanagawa · after Hokusai</text>
+  <!-- Long plant fibres caught in the handmade sheet -->
+  <path d="M-7,72 q3,2 2,7 M-4,158 q-2,4 1,8 M403,44 q4,1 5,6 M407,176 q-4,3 -3,8 M48,-7 q5,2 9,0 M178,285 q4,-3 9,-1 M309,-5 q3,-3 8,-2 M118,93 q4,1 6,5 M364,104 q-5,0 -7,4 M262,46 q2,4 7,4" fill="none" stroke="#8a6430" stroke-width="0.3" stroke-linecap="round" opacity="0.4"/>
+</svg>
