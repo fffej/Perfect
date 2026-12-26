@@ -12,6 +12,7 @@ import glob
 import heapq
 import io
 import itertools
+import json
 import os
 import re
 import string
@@ -45,6 +46,9 @@ examples:
   # show each word's share of the text
   %(prog)s --percent book.txt
 
+  # produce JSON for another program to read
+  %(prog)s --json book.txt
+
   # read standard input, on its own or along with files
   cat notes.txt | %(prog)s
   cat notes.txt | %(prog)s intro.txt -
@@ -59,6 +63,9 @@ output:
   it is shown as >99.9%%.
   Words with equal counts are listed in code point order.
   Nothing is printed if there are no words to show.
+  With --json, the output is instead an array of objects, each with a "word"
+  and a "count", in the same order. --percent adds a "share" to each, as an
+  unrounded fraction from 0 to 1. The array is empty if there are no words.
   The output is UTF-8 text.
 
 what counts as a word:
@@ -454,13 +461,25 @@ def format_line(word: str, count: int, total: int | None) -> str:
     return f"{word} {count} {format_share(count, total)}\n"
 
 
+def format_json(items: Iterable[tuple[str, int]], total: int | None) -> str:
+    """Format the results as a JSON array, adding shares if a total is given."""
+    records: list[dict[str, str | int | float]] = []
+    for word, count in items:
+        record: dict[str, str | int | float] = {"word": word, "count": count}
+        if total is not None:
+            record["share"] = count / total
+        records.append(record)
+    return json.dumps(records, ensure_ascii=False, indent=2) + "\n"
+
+
 def write_counts(
     items: Iterable[tuple[str, int]],
     stream: TextIO | None,
     *,
     total: int | None = None,
+    as_json: bool = False,
 ) -> None:
-    """Write each result to the stream, as UTF-8 where possible."""
+    """Write the results to the stream, as UTF-8 where possible."""
     # Python sets sys.stdout to None if it was closed before startup.
     if stream is None:
         raise OSError("standard output is closed")
@@ -470,7 +489,10 @@ def write_counts(
     if isinstance(stream, io.TextIOWrapper):
         stream.reconfigure(encoding="utf-8")
 
-    stream.writelines(format_line(word, count, total) for word, count in items)
+    if as_json:
+        stream.write(format_json(items, total))
+    else:
+        stream.writelines(format_line(word, count, total) for word, count in items)
     stream.flush()  # report any failure now, not during interpreter shutdown
 
 
@@ -631,6 +653,11 @@ def build_parser() -> argparse.ArgumentParser:
         action="store_true",
         help="also show each word's share of all words read",
     )
+    parser.add_argument(
+        "--json",
+        action="store_true",
+        help="print the results as JSON",
+    )
     add_selection_options(parser)
     return parser
 
@@ -722,7 +749,12 @@ def run(argv: Sequence[str] | None) -> None:
 
     results, total = selected
     with handle_output_errors(parser):
-        write_counts(results, sys.stdout, total=total if args.percent else None)
+        write_counts(
+            results,
+            sys.stdout,
+            total=total if args.percent else None,
+            as_json=args.json,
+        )
 
 
 def main(argv: Sequence[str] | None = None) -> None:
