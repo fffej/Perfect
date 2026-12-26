@@ -532,9 +532,8 @@ static bool print_given_samples(int count, char *const *texts)
     for (int i = 0; i < count; i++) {
         float unused;
 
-        if (!read_input(texts[i], &unused)) {
-            all_valid = false;
-        }
+        /* Read first, so that an earlier failure does not skip the check. */
+        all_valid = read_input(texts[i], &unused) && all_valid;
     }
     if (!all_valid) {
         return false;
