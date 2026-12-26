@@ -6,11 +6,11 @@
  * This program measures the accuracy of the original and a few variants, with
  * 1.0f / sqrtf(x) as a baseline. Worst relative errors are roughly:
  *
- *     first guess only                   3.4%
- *     original (one step)                0.175%
- *     one step with Lomont's magic       0.175%
- *     one step with tuned constants      0.065%
- *     two steps                          0.0005%
+ *     guess       first guess only                   3.4%
+ *     classic     original (one step)                0.175%
+ *     lomont      one step with Lomont's magic       0.175%
+ *     tuned       one step with tuned constants      0.065%
+ *     classic2    two steps                          0.0005%
  *
  * The approximations support only positive, normal, finite floats. For real
  * work on modern hardware, 1.0f / sqrtf(x) or a dedicated reciprocal square
@@ -486,8 +486,9 @@ static void print_usage(void)
            format_float(FLT_MIN, min_text), format_float(FLT_MAX, max_text));
     printf("\nExamples:\n"
            "  %s 2 10 0x1p-4\n"
-           "  %s --range 1 2\n\n",
-           program_name, program_name);
+           "  %s --range 1 2\n"
+           "  %s --all\n\n",
+           program_name, program_name, program_name);
     print_variants();
     puts("Errors are relative to 1/sqrt(x) computed in double precision, and "
          "shown in\n"
