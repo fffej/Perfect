@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 400 300" role="img" aria-labelledby="title desc">
   <title id="title">The Starry Night, after Van Gogh</title>
-  <desc id="desc">A swirling night sky with slowly turning whirlpools of paint, radiant stars, a haloed crescent moon casting soft beams, the Milky Way and shooting stars, above moonlit snowy peaks and layered blue mountains dotted with far-off farm lights. A waterfall splashes into a river that runs under a stone bridge to a lamplit village with a church steeple, where warm light spills from the doorways, while paper lanterns rise, a windmill turns, wind ripples the meadows, carries leaves from the trees and sheep sleep on the hills. A fox, a heron, a rowboat, a rooftop cat, two villagers with a lantern and a painter at his easel share the night, and an owl blinks from a tall moonlit cypress that flickers like a dark green flame.</desc>
+  <desc id="desc">A swirling night sky with slowly turning whirlpools of paint, radiant stars, a haloed crescent moon casting soft beams while a skein of wild geese crosses it, the Milky Way and shooting stars, above moonlit snowy peaks and layered blue mountains dotted with far-off farm lights. A waterfall splashes into a river that runs under a stone bridge to a lamplit village with a church steeple, where warm light spills from the doorways, while paper lanterns rise, a windmill turns, wind ripples the meadows, carries leaves from the trees and sheep sleep on the hills. A fox, a heron, a rowboat, a rooftop cat, two villagers with a lantern and a painter at his easel share the night, and an owl blinks from a tall moonlit cypress that flickers like a dark green flame.</desc>
   <style>
     @media (prefers-reduced-motion: no-preference) {
       .f10 { animation: f10 2.4s linear infinite; }
@@ -40,6 +40,8 @@
       .blink { animation: blink 2.3s ease-in-out var(--delay, 0s) infinite alternate; }
       .flit { animation: flit 9s ease-in-out var(--delay, 0s) infinite alternate; }
       .flap { animation: flap 0.42s ease-in-out var(--delay, 0s) infinite alternate; transform-box: fill-box; transform-origin: 50% 50%; }
+      .wingbeat { animation: wingbeat 0.9s ease-in-out var(--delay, 0s) infinite alternate; transform-box: fill-box; transform-origin: 50% 70%; }
+      .migrate { animation: migrate 46s linear -4s infinite; }
       .wink { animation: wink 5.5s linear infinite; transform-box: fill-box; transform-origin: 50% 50%; }
       .rise { animation: rise 42s linear var(--delay, 0s) infinite; }
       .leap { animation: leap 13s linear 2s infinite; }
@@ -83,6 +85,14 @@
       100% { transform: translate(43px, -12px); }
     }
     @keyframes flap { from { transform: scaleY(1); } to { transform: scaleY(-0.45); } }
+    @keyframes wingbeat { from { transform: scaleY(1); } to { transform: scaleY(-0.5); } }
+    @keyframes migrate {
+      0% { transform: translate(72px, 8px); opacity: 0; }
+      5% { opacity: 1; }
+      35% { transform: translate(-104px, -5px); }
+      65% { transform: translate(-255px, 5px); opacity: 0.9; }
+      90%, 100% { transform: translate(-390px, -8px); opacity: 0; }
+    }
     @keyframes wink { 0%, 91%, 97%, 100% { transform: scaleY(1); } 94% { transform: scaleY(0.1); } }
     @keyframes shoot {
       0% { stroke-dashoffset: 24; opacity: 0; }
@@ -365,6 +375,10 @@
       <path d="M-1.6,-3.4 Q-2,0 -1,3" fill="none" stroke="#ffd98a" stroke-width="0.8" stroke-linecap="round"/>
       <ellipse class="flicker-b" cy="2.6" rx="1.4" ry="1" fill="#fff6b8"/>
     </g>
+
+    <!-- A wild goose in flight, heading west -->
+    <path id="goose-wings" d="M-7,-4 Q-2,-3 0,0 Q2,-3 7,-4 Q3,-1 1,1 H-1 Q-3,-1 -7,-4 Z"/>
+    <path id="goose-body" d="M-6,-0.6 L-3,0 Q0,-1 3,0.4 L5,0.2 L3,1.6 Q0,2.4 -3,1 Z"/>
   </defs>
 
   <g clip-path="url(#frame)">
@@ -765,6 +779,32 @@
     </g>
 
     <g filter="url(#fine)">
+      <!-- Wild geese crossing the face of the moon -->
+      <g transform="translate(348 48)" fill="#1b1a45">
+        <g class="migrate">
+          <g transform="translate(-13 0)">
+            <use class="wingbeat" href="#goose-wings"/>
+            <use href="#goose-body"/>
+          </g>
+          <g transform="translate(-1 -6) scale(0.85)">
+            <use class="wingbeat" style="--delay:-0.25s" href="#goose-wings"/>
+            <use href="#goose-body"/>
+          </g>
+          <g transform="translate(1 8) scale(0.85)">
+            <use class="wingbeat" style="--delay:-0.4s" href="#goose-wings"/>
+            <use href="#goose-body"/>
+          </g>
+          <g transform="translate(11 -11) scale(0.7)">
+            <use class="wingbeat" style="--delay:-0.55s" href="#goose-wings"/>
+            <use href="#goose-body"/>
+          </g>
+          <g transform="translate(14 14) scale(0.7)">
+            <use class="wingbeat" style="--delay:-0.7s" href="#goose-wings"/>
+            <use href="#goose-body"/>
+          </g>
+        </g>
+      </g>
+
       <!-- Paper lanterns released from the valley -->
       <g transform="translate(202 196)"><g class="rise" style="--delay:-6s"><use href="#sky-lantern"/></g></g>
       <g transform="translate(174 184) scale(0.7)"><g class="rise" style="--delay:-19s"><use href="#sky-lantern"/></g></g>
@@ -1145,15 +1185,15 @@
       <path class="pulse" d="M350,50 L63,112 L70,137 Z M350,50 L193,268 L229,285 Z"/>
       <path class="pulse" style="--delay:-2.2s" d="M350,50 L106,174 L125,204 Z M350,50 L291,312 L322,315 Z"/>
     </g>
-    <rect width="400" height="300" filter="url(#impasto)" opacity="0.34" style="mix-blend-mode:multiply"/>
-    <rect width="400" height="300" filter="url(#gloss)" opacity="0.16" style="mix-blend-mode:screen"/>
+    <rect width="400" height="300" filter="url(#impasto)" opacity="0.29" style="mix-blend-mode:multiply"/>
+    <rect width="400" height="300" filter="url(#gloss)" opacity="0.18" style="mix-blend-mode:screen"/>
     <rect width="400" height="300" fill="url(#grade)" opacity="0.32" style="mix-blend-mode:soft-light"/>
     <rect width="400" height="300" fill="url(#vignette)"/>
 
     <!-- Bloom: gives the lights back the brilliance the canvas texture takes away -->
     <g style="mix-blend-mode:screen">
       <g fill="url(#bloom-warm)">
-        <g opacity="0.7"><circle class="pulse" cx="350" cy="50" r="48"/></g>
+        <g opacity="0.6"><circle class="pulse" cx="350" cy="50" r="48"/></g>
         <circle class="pulse" cx="30" cy="34" r="20"/>
         <circle class="pulse" style="--delay:-2.7s" cx="146" cy="31" r="21"/>
         <circle class="pulse" style="--delay:-4.4s" cx="277" cy="66" r="24"/>
