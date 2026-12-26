@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 400 300" style="max-width:100%;height:auto" role="img" aria-labelledby="title desc">
   <title id="title">The Starry Night, after Van Gogh</title>
-  <desc id="desc">A swirling night sky with slowly turning whirlpools and small eddies of paint, radiant stars, a haloed crescent moon casting soft beams while a skein of wild geese crosses it, the Milky Way and shooting stars, above moonlit snowy peaks and layered blue mountains dotted with far-off farm lights. A waterfall splashes into a river that mirrors the moon and lanterns and runs under a stone bridge to a lamplit village with a church steeple and a cobbled street, where warm light spills from the doorways and a window or two goes dark for bed, while paper lanterns rise, a windmill turns, wind ripples the meadows, carries leaves from the trees and sheep sleep on the hills. A fox, a heron, a rowboat, a rooftop cat, two villagers with a lantern and a painter at his easel, whose picture of the night takes shape stroke by stroke, with his dog beside him share the night, and an owl blinks from a tall moonlit cypress that flickers like a dark green flame.</desc>
+  <desc id="desc">A swirling night sky of turning whirlpools, radiant stars, the Milky Way, shooting stars and a haloed crescent moon crossed by wild geese, above snowy peaks and layered blue mountains dotted with farm lights. A waterfall feeds a river that mirrors the moon and lanterns and runs under a stone bridge to a lamplit village with a church steeple and a cobbled street, where warm light spills from doorways and a few windows go dark for bed. Paper lanterns rise, a windmill turns, wind ripples the meadows and carries leaves from the trees, and sheep sleep on the hills. A fox, a heron, a rowboat, a rooftop cat, two villagers with a lantern, and a painter with his dog share the night. The painter's picture takes shape stroke by stroke, and an owl blinks from a tall moonlit cypress that flickers like a dark green flame.</desc>
   <style>
     @media (prefers-reduced-motion: no-preference) {
       .f10 { animation: f10 2.4s linear infinite; }
@@ -218,6 +218,12 @@
       <stop offset="0.7" stop-color="#8fbbd8" stop-opacity="0.35"/>
       <stop offset="1" stop-color="#8fbbd8" stop-opacity="0"/>
     </radialGradient>
+    <!-- The crescent burns palest along its outer edge -->
+    <linearGradient id="moon-body" x1="1" y1="1" x2="0" y2="0">
+      <stop offset="0" stop-color="#fff29a"/>
+      <stop offset="0.4" stop-color="#ffc82e"/>
+      <stop offset="1" stop-color="#f28e18"/>
+    </linearGradient>
     <!-- Soft light laid over the finished paint -->
     <radialGradient id="bloom-warm">
       <stop offset="0" stop-color="#fff4a8" stop-opacity="0.75"/>
@@ -726,13 +732,15 @@
         </g>
       </g>
       <!-- Faint earthshine filling out the moon's dark side -->
-      <circle cx="349" cy="49" r="21" fill="#b8a44e" opacity="0.45"/>
-      <g fill="#8f8448" opacity="0.4">
+      <circle cx="349" cy="49" r="21" fill="#a3944e" opacity="0.55"/>
+      <g fill="#7d7648" opacity="0.45">
         <ellipse cx="340" cy="42" rx="4.5" ry="3.5"/>
         <ellipse cx="337" cy="53" rx="2.5" ry="3"/>
         <circle cx="348" cy="39" r="1.8"/>
       </g>
-      <path d="M347,28 A23,23 0 1 1 330,61 C352,68 366,45 347,28 Z" fill="#ffae22"/>
+      <!-- A soft rim of light, then the crescent itself -->
+      <path d="M347,28 A23,23 0 1 1 330,61 C352,68 366,45 347,28 Z" fill="none" stroke="#fff6b8" stroke-width="3.5" stroke-linejoin="round" opacity="0.45"/>
+      <path d="M347,28 A23,23 0 1 1 330,61 C352,68 366,45 347,28 Z" fill="url(#moon-body)"/>
       <g fill="none" stroke-linecap="round">
         <path d="M358,33 C375,48 367,69 343,69" stroke="#ffe36a" stroke-width="4"/>
         <path d="M361,43 C365,55 358,62 347,63" stroke="#f08a1c" stroke-width="2" stroke-dasharray="5 3"/>
@@ -1096,6 +1104,8 @@
       </g>
       <!-- Rows of tiles -->
       <path fill="none" stroke="#0f1b3b" stroke-width="0.8" stroke-linecap="round" stroke-dasharray="3 2" opacity="0.7" d="M145,264 h10 M209,263 h10 M270,259 h30 M278,254 h14 M364,265 h18 M174,255 h22 M180,249 h10 M326,253 h20 M332,247 h9 M229,254 h22"/>
+      <!-- A pale breath of air that lifts the steeple off the dark hills -->
+      <path d="M232,250 V221 H230 L238,160 L246,221 H244 V250" fill="none" stroke="#b9d8d8" stroke-width="5" stroke-linejoin="round" opacity="0.2"/>
       <!-- Church tower and steeple, reaching into the sky -->
       <g stroke="#0a1430" stroke-width="1.2" stroke-linejoin="round">
         <path fill="#162750" d="M232,250 V220 H244 V250 Z"/>
