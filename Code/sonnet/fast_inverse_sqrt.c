@@ -74,7 +74,7 @@
 /* The magic number proposed by Chris Lomont as an improvement. */
 #define LOMONT_MAGIC UINT32_C(0x5f375a86)
 
-/* The magic number and step coefficients of the tuned variant. */
+/* Jan Kadlec's magic number and step coefficients. */
 #define TUNED_MAGIC UINT32_C(0x5f1ffff9)
 #define TUNED_SCALE 0.703952253F
 #define TUNED_OFFSET 2.38924456F
@@ -162,9 +162,9 @@ static float classic2_rsqrt(float x)
     return newton_step(x, classic_rsqrt(x));
 }
 
-/* As many arithmetic operations as the original, but Jan Kadlec tuned the
- * magic number and step coefficients together, which makes the worst error
- * about 2.7 times smaller. */
+/* As many arithmetic operations as the original, but tuning the magic number
+ * and step coefficients together makes the worst error about 2.7 times
+ * smaller. */
 static float tuned_rsqrt(float x)
 {
     const float y = initial_guess(x, TUNED_MAGIC);
@@ -183,36 +183,12 @@ static const struct variant {
     rsqrt_fn rsqrt;
     const char *description;
 } variants[] = {
-    {
-        .name = "guess",
-        .rsqrt = guess_rsqrt,
-        .description = "Quake III first guess, unrefined",
-    },
-    {
-        .name = "classic",
-        .rsqrt = classic_rsqrt,
-        .description = "Quake III, one Newton-Raphson step",
-    },
-    {
-        .name = "lomont",
-        .rsqrt = lomont_rsqrt,
-        .description = "Chris Lomont's magic number, one step",
-    },
-    {
-        .name = "classic2",
-        .rsqrt = classic2_rsqrt,
-        .description = "Quake III, two Newton-Raphson steps",
-    },
-    {
-        .name = "tuned",
-        .rsqrt = tuned_rsqrt,
-        .description = "Jan Kadlec's constants, one tuned step",
-    },
-    {
-        .name = "sqrtf",
-        .rsqrt = library_rsqrt,
-        .description = "1.0f / sqrtf(x), the accuracy baseline",
-    },
+    { "guess", guess_rsqrt, "Quake III first guess, unrefined" },
+    { "classic", classic_rsqrt, "Quake III, one Newton-Raphson step" },
+    { "lomont", lomont_rsqrt, "Chris Lomont's magic number, one step" },
+    { "classic2", classic2_rsqrt, "Quake III, two Newton-Raphson steps" },
+    { "tuned", tuned_rsqrt, "Jan Kadlec's constants, one tuned step" },
+    { "sqrtf", library_rsqrt, "1.0f / sqrtf(x), the accuracy baseline" },
 };
 
 #define VARIANT_COUNT ARRAY_LEN(variants)
