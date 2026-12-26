@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="840" height="600" viewBox="-10 -10 420 300" role="img" aria-labelledby="print-title print-desc">
   <title id="print-title">The Great Wave off Kanagawa, after Hokusai</title>
-  <desc id="print-desc">A towering wave with claws of foam curls over three rowing boats at dawn. Small in the distance, snow-capped Mount Fuji stands beside a rising red sun, whose light lies in a broken path across the sea. A waning moon, fading stars, drifting clouds and a flight of plovers fill the sky. The picture is mounted on a margin of old, lightly foxed paper.</desc>
+  <desc id="print-desc">A towering wave with claws of foam curls over three rowing boats at dawn. Small in the distance, snow-capped Mount Fuji stands above a blue line of coastal hills and a pine-clad headland, beside a rising red sun whose light lies in a broken path across the sea. A waning moon, fading stars, drifting clouds and flights of plovers fill the sky. The picture is mounted on a margin of old, lightly foxed paper.</desc>
   <style>
     /* A slow swell: the great wave gathers and its claws reach and flicker, water drips from the curl, spray bursts from the lip at the height of each surge, the boats pitch and the oars sweep, the sun lifts and its rays breathe, the moon pales, the stars twinkle, the sea ripples, and the clouds, mist and plovers slide */
     @media (prefers-reduced-motion: no-preference) {
@@ -144,6 +144,11 @@
       <stop offset="0" stop-color="#fdf1db"/>
       <stop offset="0.45" stop-color="#efdcbc" stop-opacity="0.82"/>
       <stop offset="1" stop-color="#e6d7b3" stop-opacity="0"/>
+    </linearGradient>
+    <!-- Far coastal hills, paling into the morning haze -->
+    <linearGradient id="ridge" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#4f6d82" stop-opacity="0.85"/>
+      <stop offset="1" stop-color="#a7b4ae" stop-opacity="0.55"/>
     </linearGradient>
     <!-- The open sea running back to the horizon -->
     <linearGradient id="offing" x1="0" y1="0" x2="0" y2="1">
@@ -316,6 +321,11 @@
       <path d="M-7,1.5 C-3,-4 5,-5 8,0 C9.5,3 8,6 6,7 C7,3 5,0 2,0 C-1,-0.5 -4,0 -7,1.5 Z" fill="#f9f4e4" stroke="#173a63" stroke-width="0.6" stroke-linejoin="round"/>
       <circle cx="5.5" cy="10" r="0.9" fill="#f9f4e4" stroke="#173a63" stroke-width="0.35"/>
     </g>
+    <!-- A wind-bent shore pine, seen from far off -->
+    <g id="pine">
+      <path d="M0,0 Q0.3,-3 1.2,-5.5" fill="none" stroke="#132b3f" stroke-width="0.6" stroke-linecap="round"/>
+      <path d="M-2,-4.6 q3,-2.2 6.5,-0.6 q-3,0.6 -6.5,0.6 Z M-1,-2.6 q-1.6,-1.6 -3.4,-0.4 q1.8,0.8 3.4,0.4 Z M-0.6,-6.2 q2,-1.8 4,-0.4 q-2,0.8 -4,0.4 Z" fill="#132b3f"/>
+    </g>
     <!-- A falling bead of water -->
     <path id="drop" d="M0,-3 C0.4,-1.4 1.4,-0.6 1.4,0.5 A1.4,1.4 0 0 1 -1.4,0.5 C-1.4,-0.6 -0.4,-1.4 0,-3 Z"/>
     <!-- A plover on the wing -->
@@ -381,6 +391,7 @@
       <g transform="translate(334,66) rotate(-5) scale(0.8)"><use class="wing wing-late" href="#plover"/></g>
       <g transform="translate(348,55) rotate(-12) scale(0.65)"><use class="wing" href="#plover"/></g>
       <g transform="translate(362,71) rotate(-6) scale(0.5)"><use class="wing wing-late" href="#plover"/></g>
+      <g transform="translate(377,61) rotate(-10) scale(0.4)"><use class="wing" href="#plover"/></g>
     </g>
     <!-- Towering cloud rolling up from the horizon -->
     <path d="M250,178 C258,166 272,166 278,170 C276,156 292,148 302,156 C300,138 322,130 333,143 C336,124 364,122 369,140 C380,132 396,138 394,152 C402,150 410,153 414,158 L414,200 L250,200 Z" fill="url(#cumulus)" opacity="0.9"/>
@@ -405,6 +416,8 @@
           <rect x="206" y="194" width="44" height="1.5" rx="0.75"/>
         </g>
       </g>
+      <!-- Low coastal hills, one range behind the other -->
+      <path d="M140,227 L140,216 C154,213 164,219 176,217 C188,214 198,223 214,227 Z M278,227 C294,224 304,214 318,216 C330,218 340,207 354,210 C370,214 382,204 404,209 L404,227 Z" fill="url(#ridge)" opacity="0.6"/>
       <path d="M178,227 C213,216 236,199 251,176 Q253,173.5 256,175 Q259,173 261,176 C276,199 303,217 344,227 Z" fill="url(#fuji)" stroke="#10243d" stroke-width="0.6"/>
       <!-- The flank turned away from the sunrise -->
       <path d="M258,175 L261,176 C276,199 303,217 344,227 L292,227 C280,208 268,191 258,175 Z" fill="#06172e" opacity="0.3"/>
@@ -420,6 +433,12 @@
       <path d="M190,223 C216,213 233,200 242,189" fill="none" stroke="#e9c3a8" stroke-width="0.7" stroke-linecap="round" opacity="0.75"/>
       <!-- Open water beneath the mountain -->
       <path d="M140,227 C200,225.5 300,228 404,225 L404,262 L140,262 Z" fill="url(#offing)"/>
+      <!-- A headland with shore pines and the roofs of a fishing village -->
+      <path d="M298,227 C303,223 308,224 312,221.5 C318,220 323,224 332,226.5 Z" fill="#24445c"/>
+      <use href="#pine" transform="translate(309,223) scale(0.8)"/>
+      <use href="#pine" transform="translate(314,221.5)"/>
+      <use href="#pine" transform="translate(319,222.5) scale(0.7)"/>
+      <path d="M300,226.5 l2.2,-2 l2.2,2 Z M304.5,226.8 l2,-1.7 l2,1.7 Z" fill="#e3d3ad" stroke="#24445c" stroke-width="0.3" stroke-linejoin="round"/>
       <!-- Warm glow lying on the sea beneath the sun -->
       <ellipse class="dawn" cx="217" cy="233" rx="34" ry="11" fill="url(#daybreak)" opacity="0.8"/>
       <!-- Long low swells running in from the horizon, wider spaced as they near -->
@@ -941,6 +960,8 @@
   <!-- Key-block border where the printed image meets the margin -->
   <rect width="400" height="280" fill="none" stroke="#3a2e1f" stroke-width="1.4"/>
   <rect x="-2.6" y="-2.6" width="405.2" height="285.2" fill="none" stroke="#3a2e1f" stroke-width="0.35" opacity="0.4"/>
+  <!-- A collector's pencilled note in the lower margin -->
+  <text x="399" y="288" font-family="Georgia, 'Times New Roman', serif" font-size="4.6" font-style="italic" letter-spacing="0.3" text-anchor="end" fill="#3a2e1f" opacity="0.6">The Great Wave off Kanagawa · after Hokusai</text>
   <!-- Long plant fibres caught in the handmade sheet -->
   <path d="M-7,72 q3,2 2,7 M-4,158 q-2,4 1,8 M403,44 q4,1 5,6 M407,176 q-4,3 -3,8 M48,-7 q5,2 9,0 M178,285 q4,-3 9,-1 M309,-5 q3,-3 8,-2 M118,93 q4,1 6,5 M364,104 q-5,0 -7,4 M262,46 q2,4 7,4" fill="none" stroke="#8a6430" stroke-width="0.3" stroke-linecap="round" opacity="0.4"/>
 </svg>
