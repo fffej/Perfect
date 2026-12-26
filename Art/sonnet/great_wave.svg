@@ -1,8 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="840" height="600" viewBox="-10 -10 420 300" role="img" aria-labelledby="print-title print-desc">
   <title id="print-title">The Great Wave off Kanagawa, after Hokusai</title>
-  <desc id="print-desc">A towering wave with flickering claws and fine lace of foam curls over three rowing boats, dripping into its own hollow and flinging spray as it breaks into churning surf at its foot, with snow-capped Mount Fuji small in the distance, one flank in shadow and its reflection broken on a band of moving open sea where two tiny sails pass, against a dark sky where the last stars fade and a red sun lifts out of the haze, fanning faint rays across the sky, warming the crest and the gunwales and laying a broken path of light across the water toward the viewer, beneath banks of pale cloud and drifting mist, while a small flight of plovers crosses the sky and the rowers pull at their oars, their straw-wrapped cargo lashed in the sterns. The picture is mounted on a margin of old, lightly foxed paper flecked with fibres.</desc>
+  <desc id="print-desc">A towering wave with flickering claws and fine lace of foam curls over three rowing boats, dripping into its own hollow and flinging spray as it breaks into churning surf at its foot, with snow-capped Mount Fuji small in the distance, one flank in shadow and its reflection broken on a band of moving open sea where two tiny sails pass, against a dark sky where a thin waning moon and the last stars fade and a red sun lifts out of the haze, fanning faint rays across the sky, warming the crest and the gunwales and laying a broken path of light across the water toward the viewer, beneath banks of pale cloud and drifting mist, while a small flight of plovers crosses the sky and the rowers pull at their oars through a net of drifting foam, their straw-wrapped cargo lashed in the sterns. The picture is mounted on a margin of old, lightly foxed paper flecked with fibres.</desc>
   <style>
-    /* A slow swell: the great wave gathers and its claws reach and flicker, water drips from the curl, spray bursts from the lip at the height of each surge, the boats pitch and the oars sweep, the sun lifts and its rays breathe, the stars twinkle, the sea ripples, and the clouds, mist and plovers slide */
+    /* A slow swell: the great wave gathers and its claws reach and flicker, water drips from the curl, spray bursts from the lip at the height of each surge, the boats pitch and the oars sweep, the sun lifts and its rays breathe, the moon pales, the stars twinkle, the sea ripples, and the clouds, mist and plovers slide */
     @media (prefers-reduced-motion: no-preference) {
       .surge { animation: surge 6s ease-in-out -1s infinite; transform-origin: 0px 280px; }
       .grasp { animation: grasp 6s ease-in-out -0.4s infinite; transform-origin: 140px 90px; }
@@ -351,6 +351,11 @@
         <circle cx="253" cy="27" r="0.45"/><circle cx="317" cy="12" r="0.5"/><circle cx="388" cy="27" r="0.4"/>
       </g>
     </g>
+    <!-- A waning moon, its lit edge turned down toward the coming sun -->
+    <g transform="translate(372,27)">
+      <circle cx="-2" cy="1" r="13" fill="url(#veil)" opacity="0.4"/>
+      <path d="M0,-6 A6,6 0 1 0 0,6 A8,8 0 0 1 0,-6 Z" transform="rotate(-35)" fill="#fbf3dc"/>
+    </g>
     <ellipse cx="300" cy="140" rx="180" ry="42" fill="url(#blush)"/>
     <!-- Rose-tinted streaks low in the dawn -->
     <g class="kasumi" fill="url(#rose)">
@@ -459,6 +464,8 @@
         <path d="M226,232 C250,229 270,224 290,224"/>
         <path d="M184,235 q8,-3 16,0 M206,241 q10,-4 20,0 M258,233 q8,-3 16,0"/>
       </g>
+      <!-- A loose net of spent foam riding the trough between the boats -->
+      <path d="M214,244 q7,-5 14,-1 q6,4 13,0 q7,-6 15,-2 q6,3 13,-1 q6,-4 12,-2 M228,243 q-1,6 7,8 q8,1 13,-4 q2,-4 -7,-4 M256,241 q1,7 10,8 q8,0 11,-6 M277,243 q6,6 16,3 M235,251 q4,5 13,4 q8,-1 12,-6" fill="none" stroke="#c9dbe2" stroke-width="0.7" stroke-linecap="round" opacity="0.6"/>
       <!-- Fine contour cuts that give the swell its roll -->
       <path d="M150,234 C185,240 215,238 245,230 M262,240 C298,236 330,226 356,204 M350,240 C368,232 382,218 402,214" fill="none" stroke="#b9d0dc" stroke-width="0.5" stroke-linecap="round" opacity="0.6"/>
       <path d="M308,216 C332,204 345,180 368,173 C382,169 393,172 404,177 L404,190 Q394,184 390,190 Q386,180 378,188 Q374,180 366,190 Q360,186 355,198 Q346,194 342,206 Q332,202 328,213 Q318,208 308,216 Z" fill="url(#foam)" stroke="#173a63" stroke-width="0.8" stroke-linejoin="round"/>
@@ -617,6 +624,14 @@
           <!-- A fine lace of beads hanging just below the scalloped edge -->
           <path d="M199,79 Q193,70 186,74 Q178,60 168,68 Q157,53 145,63 Q130,48 118,62 Q101,53 93,73 Q76,69 71,90 Q52,91 50,113 Q33,113 30,135 Q15,138 4,154" stroke-width="1" stroke-dasharray="0.1 3.4" opacity="0.8"/>
         </g>
+        <!-- A little hook curling from the point of every scallop -->
+        <use href="#tendril" transform="translate(27,133) rotate(100) scale(0.38)"/>
+        <use href="#tendril" transform="translate(47,111) rotate(96) scale(0.42)"/>
+        <use href="#tendril" transform="translate(69,88) rotate(100) scale(0.45)"/>
+        <use href="#tendril" transform="translate(92,71) rotate(92) scale(0.45)"/>
+        <use href="#tendril" transform="translate(119,60) rotate(86) scale(0.42)"/>
+        <use href="#tendril" transform="translate(146,61) rotate(78) scale(0.38)"/>
+        <use href="#tendril" transform="translate(169,66) rotate(70) scale(0.34)"/>
         <!-- Shading lines inside the foam -->
         <path d="M12,112 C34,70 80,34 138,31 M40,92 C62,62 96,44 134,43 M132,28 C172,27 204,45 218,70" fill="none" stroke="#8fb4cf" stroke-width="1.5" stroke-linecap="round"/>
         <path d="M8,128 C20,96 40,74 62,62 M70,70 C86,54 104,47 122,47 M150,37 C172,39 190,50 202,64" fill="none" stroke="#8fb4cf" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="0.1 6"/>
