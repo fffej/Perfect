@@ -205,6 +205,11 @@ static double relative_error(float approx, double exact)
     return ((double)approx - exact) / exact;
 }
 
+static double to_percent(double fraction)
+{
+    return 100.0 * fraction;
+}
+
 /* Writes a float with at least FLT_DIG significant digits, adding more only
  * if needed to tell it apart from its neighbors. Returns text. */
 static const char *format_float(float x, char text[FLOAT_TEXT_SIZE])
@@ -253,7 +258,7 @@ static void print_sample(float x)
         /* %g keeps very small errors from being shown as zero. Two digits
          * keep the table within 80 columns. */
         printf(" %+*.2g", NAME_WIDTH,
-               100.0 * relative_error(approx, exact));
+               to_percent(relative_error(approx, exact)));
     }
     putchar('\n');
 }
@@ -397,11 +402,11 @@ static void print_summary_row(const char *name,
 
     /* Two digits in the last four columns keep rows within 80 columns. */
     printf("%-*s %9.4g %4.1f %14s %8.2g %8.2g %+8.2g %+8.2g\n",
-           NAME_WIDTH, name, 100.0 * stats->worst, -log2(stats->worst),
+           NAME_WIDTH, name, to_percent(stats->worst), -log2(stats->worst),
            format_float(stats->worst_x, worst_text),
-           100.0 * stats->total / count,
-           100.0 * sqrt(stats->total_squared / count),
-           100.0 * stats->lowest, 100.0 * stats->highest);
+           to_percent(stats->total / count),
+           to_percent(sqrt(stats->total_squared / count)),
+           to_percent(stats->lowest), to_percent(stats->highest));
 }
 
 /* Summarizes the errors over every float from first to last, inclusive. Both
