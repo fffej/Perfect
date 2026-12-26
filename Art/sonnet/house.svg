@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="400" height="300" viewBox="0 0 400 300" role="img" aria-labelledby="title desc">
   <title id="title">Cottage from golden hour to twilight</title>
-  <desc id="desc">An animated stone cottage with candlelit windows, climbing roses and a smoking chimney, set in a garden with a swing tree and duck pond below snow-capped mountains. A child flies a kite through the golden afternoon, which sinks into a rose sunset, then a starry night with the Plough, lanterns, fireflies, an aurora and fireworks, before a misty dawn.</desc>
+  <desc id="desc">An animated stone cottage with candlelit windows, climbing roses that shed their petals and a smoking chimney, set in a garden with a swing tree and duck pond below snow-capped mountains. A child flies a kite through the golden afternoon, which sinks into a rose sunset, then a starry night with the Plough, lanterns, fireflies, a trotting fox, an aurora and fireworks, before a misty dawn when a deer and her fawn come out to graze.</desc>
   <defs>
     <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0" stop-color="#1f3774"/>
@@ -238,6 +238,19 @@
     <g id="swallow">
       <path d="M-6 -5 Q-1 -4 2 0 Q-1 4 -6 5 Q-3 1 -3 0 Q-3 -1 -6 -5 Z" fill="#243a5e"/>
       <path d="M-7 -2 L-2 0 L-7 2 M-2 0 H4" fill="none" stroke="#243a5e" stroke-width="1.2" stroke-linecap="round"/>
+    </g>
+    <!-- A grazing deer, facing right, feet at the origin -->
+    <g id="deer">
+      <path d="M-6 -6 L-7 0 M-3 -6 L-3 0 M4 -6 L4 0 M7 -6 L8 0" stroke="#7a4a2e" stroke-width="1.3" stroke-linecap="round"/>
+      <ellipse cy="-8.5" rx="9" ry="4.5" fill="#b5754a"/>
+      <path d="M-8 -11 l-3 1 l2 3 Z" fill="#fff0dc"/>
+      <g>
+        <path d="M5 -10 L10 -18 L13 -17 L10 -7 Z" fill="#b5754a"/>
+        <ellipse cx="13" cy="-18" rx="3.8" ry="2.6" fill="#b5754a"/>
+        <path d="M10 -20 L8 -24 L12 -21 Z" fill="#7a4a2e"/>
+        <path d="M14 -19h0 M16.5 -17.5h0" stroke="#2b1b14" stroke-width="1.1" stroke-linecap="round"/>
+        <animateTransform attributeName="transform" type="rotate" values="0 7 -10;0 7 -10;72 7 -10;72 7 -10;0 7 -10" keyTimes="0;0.3;0.45;0.8;1" dur="7s" repeatCount="indefinite"/>
+      </g>
     </g>
   </defs>
 
@@ -495,6 +508,30 @@
     </ellipse>
   </g>
 
+  <!-- A deer and her fawn, out only while the morning is quiet -->
+  <g>
+    <animate attributeName="opacity" values="1;1;0;0;1" keyTimes="0;0.14;0.22;0.88;1" dur="48s" repeatCount="indefinite"/>
+    <use href="#deer" transform="translate(17 212)"/>
+    <use href="#deer" transform="translate(51 213) scale(-0.6 0.6)"/>
+  </g>
+
+  <!-- A fox trotting through after dark, passing behind the cottage -->
+  <g opacity="0">
+    <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.55;0.57;0.83;0.85;1" dur="48s" repeatCount="indefinite"/>
+    <g>
+      <path d="M-5 -4 L-7 0 M-2 -4 L-1 0 M4 -4 L3 0 M6 -4 L8 0" stroke="#5a2a18" stroke-width="1.4" stroke-linecap="round">
+        <animate attributeName="d" values="M-5 -4 L-7 0 M-2 -4 L-1 0 M4 -4 L3 0 M6 -4 L8 0;M-5 -4 L-3 0 M-2 -4 L-5 0 M4 -4 L7 0 M6 -4 L4 0;M-5 -4 L-7 0 M-2 -4 L-1 0 M4 -4 L3 0 M6 -4 L8 0" dur="0.5s" repeatCount="indefinite"/>
+      </path>
+      <path d="M-7 -7 Q-14 -12 -19 -6 Q-13 -3 -7 -5 Z" fill="#e8702a"/>
+      <path d="M-19 -6 Q-16 -9 -14 -8 L-15 -4.5 Z" fill="#fff0dc"/>
+      <ellipse cy="-6" rx="8.5" ry="3.8" fill="#e8702a"/>
+      <path d="M5 -9 L6 -15 L9 -11 L11 -14 L12 -10 L17 -7 L10 -5 Z" fill="#e8702a"/>
+      <path d="M10 -7 L17 -7 L10 -5 Z" fill="#fff0dc"/>
+      <path d="M11 -9h0 M17 -7h0" stroke="#2b1b14" stroke-width="1.3" stroke-linecap="round"/>
+      <animateTransform attributeName="transform" type="translate" values="-24 220;-24 220;424 215;424 215" keyTimes="0;0.55;0.85;1" dur="48s" repeatCount="indefinite"/>
+    </g>
+  </g>
+
   <!-- Path -->
   <path d="M129 232 H151 C155 254 224 266 218 300 H112 C160 270 123 254 129 232 Z" fill="#e8d3a2" stroke="#b99c6b" stroke-width="1.5"/>
   <g fill="#c4a976">
@@ -688,6 +725,18 @@
   <use href="#bush" x="92" y="227"/>
   <use href="#bush" x="188" y="227"/>
 
+  <!-- Rose petals loosened by the breeze -->
+  <g fill="#ff8fab">
+    <ellipse rx="2" ry="1.2" opacity="0">
+      <animateMotion path="M202 193 q10 8 4 17 t10 25" dur="7s" rotate="auto" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.1;0.85;1" dur="7s" repeatCount="indefinite"/>
+    </ellipse>
+    <ellipse rx="1.7" ry="1" opacity="0">
+      <animateMotion path="M200 150 q16 18 6 36 t14 50" dur="11s" begin="-4s" rotate="auto" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.1;0.85;1" dur="11s" begin="-4s" repeatCount="indefinite"/>
+    </ellipse>
+  </g>
+
   <!-- Nodding sunflowers -->
   <ellipse cx="230" cy="235" rx="25" ry="3" fill="#123d1c" opacity="0.3"/>
   <g>
@@ -798,15 +847,18 @@
   <path d="M290 205 L262 182 M293 195 L312 174" stroke="#795548" stroke-width="6" stroke-linecap="round"/>
   <g>
     <path d="M258 180 V215 M272 188 V215" stroke="#5d4037" stroke-width="1.2"/>
-    <!-- Child on the swing -->
-    <path d="M262 214 L261 224 M268 214 L270 223" stroke="#3f5f8f" stroke-width="2.6" stroke-linecap="round"/>
-    <path d="M261 224 h-2.5 M270 223 h2.5" stroke="#6d3b12" stroke-width="2.4" stroke-linecap="round"/>
-    <path d="M260 214 L262 204 Q265 201 268 204 L270 214 Z" fill="#e8604c"/>
-    <path d="M262 206 L258.5 202 M268 206 L271.5 202" stroke="#f2c29b" stroke-width="1.8" stroke-linecap="round"/>
-    <circle cx="265" cy="198" r="4.2" fill="#f2c29b"/>
-    <path d="M260.8 198 Q260 192 266 193 Q271 194 269.5 199 Q267 195 260.8 198 Z" fill="#7a3f22"/>
-    <path d="M263.5 198h0 M266.8 198h0" stroke="#2b1b14" stroke-width="1" stroke-linecap="round"/>
-    <path d="M263.8 200 q1.4 1.2 2.8 0" fill="none" stroke="#a8463a" stroke-width="0.7"/>
+    <!-- Child on the swing, called indoors at night -->
+    <g>
+      <animate attributeName="opacity" values="1;1;0;0;1" keyTimes="0;0.48;0.53;0.88;1" dur="48s" repeatCount="indefinite"/>
+      <path d="M262 214 L261 224 M268 214 L270 223" stroke="#3f5f8f" stroke-width="2.6" stroke-linecap="round"/>
+      <path d="M261 224 h-2.5 M270 223 h2.5" stroke="#6d3b12" stroke-width="2.4" stroke-linecap="round"/>
+      <path d="M260 214 L262 204 Q265 201 268 204 L270 214 Z" fill="#e8604c"/>
+      <path d="M262 206 L258.5 202 M268 206 L271.5 202" stroke="#f2c29b" stroke-width="1.8" stroke-linecap="round"/>
+      <circle cx="265" cy="198" r="4.2" fill="#f2c29b"/>
+      <path d="M260.8 198 Q260 192 266 193 Q271 194 269.5 199 Q267 195 260.8 198 Z" fill="#7a3f22"/>
+      <path d="M263.5 198h0 M266.8 198h0" stroke="#2b1b14" stroke-width="1" stroke-linecap="round"/>
+      <path d="M263.8 200 q1.4 1.2 2.8 0" fill="none" stroke="#a8463a" stroke-width="0.7"/>
+    </g>
     <rect x="254" y="214" width="22" height="4" rx="1" fill="#a0673f"/>
     <animateTransform attributeName="transform" type="rotate" values="-6 265 184;6 265 184;-6 265 184" dur="3.2s" calcMode="spline" keySplines="0.4 0 0.6 1;0.4 0 0.6 1" repeatCount="indefinite"/>
   </g>
