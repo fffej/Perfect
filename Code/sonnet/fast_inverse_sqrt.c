@@ -255,7 +255,8 @@ static void print_variants(void)
 
 static void print_sample_header(void)
 {
-    puts("Signed relative error in percent at each input:");
+    puts("Signed relative error in percent at each input, where exact is "
+         "1/sqrt(x):");
     printf("%*s %*s", FLOAT_WIDTH, "x", EXACT_WIDTH, "exact");
     for (size_t v = 0; v < VARIANT_COUNT; v++) {
         printf(" %*s", NAME_WIDTH, variants[v].name);
@@ -339,8 +340,8 @@ static bool read_input(const char *text, float *x)
 }
 
 struct error_stats {
-    double lowest;        /* most negative signed error */
-    double highest;       /* most positive signed error */
+    double lowest;        /* minimum signed error */
+    double highest;       /* maximum signed error */
     double total;         /* sum of error magnitudes */
     double total_squared; /* sum of squared errors */
     double worst;         /* largest error magnitude */
@@ -490,14 +491,19 @@ static void print_usage(void)
     print_variants();
     puts("Errors are relative to 1/sqrt(x) computed in double precision, and "
          "shown in\n"
-         "percent. A positive signed error means the result is too large. The "
-         "bits\n"
-         "column is -log2 of the worst error as a fraction, or inf if no "
-         "error was\n"
-         "measured. The mean column averages error magnitudes, and RMS is the "
-         "root mean\n"
-         "square error. Long measurements report their progress on standard "
-         "error.\n");
+         "percent. A positive signed error means the result is too large.\n"
+         "\n"
+         "Summary columns:\n"
+         "  worst       largest error magnitude\n"
+         "  bits        -log2 of the worst error as a fraction (inf if no "
+         "error)\n"
+         "  worst at x  first input with the worst error\n"
+         "  mean        average error magnitude\n"
+         "  RMS         root mean square error\n"
+         "  lowest      minimum signed error\n"
+         "  highest     maximum signed error\n"
+         "\n"
+         "Long measurements report their progress on standard error.\n");
     printf("Exit status: %d on success, %d if the output could not be written "
            "or the\n"
            "float format is unsupported, %d for invalid arguments.\n",
