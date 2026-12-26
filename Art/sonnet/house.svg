@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="400" height="300" viewBox="0 0 400 300" role="img" aria-labelledby="title desc">
   <title id="title">Cottage from golden hour to twilight</title>
-  <desc id="desc">A cozy cottage clad in ivy and climbing roses, with candlelit windows, a stone-arched fanlit door, twinkling string lights, a swinging rooster weathervane and a smoking chimney, beside a lantern-lit path and nodding sunflowers. By day, warm low sunlight washes the valley, a soft rainbow fades over the hills, swallows swoop, cloud shadows glide over the meadows and dew sparkles on the lawn. The sun slowly sinks in an arc, the clouds blush pink, the snowy peaks catch a rosy alpenglow, the sky, tree and pond flush rose and violet, and the scene deepens into a starry, lamp-lit twilight with an aurora, a rising moon mirrored in the pond, the Milky Way, fireworks that shed falling glitter, tint the sky, roof, snow and pond with their colours and end in a small finale, village windows, glowing balloon burners, rising sky lanterns, chimney sparks, a neighbour waving from the window, fireflies, bats, a shooting star, a warm glow on the cottage walls and moonlight on the roof, tree and pond before a misty dawn. A moth circles the porch lamp. A robin sings on the fence, near a cat on a red cushion that opens its eyes after dark, a listening rabbit, a turning hedgehog, a creeping snail, a blinking owl and a swaying jar lantern above a child on a tree swing, and a duck with her duckling on a glinting pond where a frog flicks its tongue at a darting dragonfly and a fish leaps. An apple drops from the tree, bees hum around a straw hive and foreground grasses sway in the breeze. Sheep graze by a little village church, a lamb hops and a windmill turns on hedged hills before layered snow-capped mountains, while geese flap across the sky in formation and hot air balloons drift by.</desc>
+  <desc id="desc">A cozy stone cottage clad in ivy and climbing roses, with candlelit windows, a stone-arched fanlit door, twinkling string lights, a swinging rooster weathervane and a smoking chimney, beside a lantern-lit path and nodding sunflowers. By day, warm low sunlight washes the valley, a soft rainbow fades over the hills, swallows swoop, cloud shadows glide over the meadows and dew sparkles on the lawn. The sun slowly sinks in an arc, the clouds blush pink, the snowy peaks catch a rosy alpenglow, the sky, tree and pond flush rose and violet, and the scene deepens into a starry, lamp-lit twilight with an aurora, a rising moon mirrored in the pond, the Milky Way, fireworks that shed falling glitter, tint the sky, roof, snow and pond with their colours and end in a small finale, village windows, glowing balloon burners, rising sky lanterns, chimney sparks, a neighbour waving from the window, fireflies, bats, a shooting star, a warm glow on the cottage walls and moonlight on the roof, tree and pond before a misty dawn. A moth circles the porch lamp. A robin sings on the fence, near a cat on a red cushion that opens its eyes after dark, a listening rabbit, a turning hedgehog, a creeping snail, a blinking owl and a swaying jar lantern above a child on a tree swing, and a duck with her duckling on a glinting pond with water lilies, where a frog flicks its tongue at a darting dragonfly and a fish leaps. An apple drops from the tree, bees hum around a straw hive and foreground grasses sway in the breeze. Sheep graze by a little village church, a lamb hops and a windmill turns on hedged hills before layered snow-capped mountains, while geese flap across the sky in formation and hot air balloons drift by.</desc>
   <defs>
     <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0" stop-color="#1f3774"/>
@@ -137,6 +137,10 @@
     <pattern id="shingles" width="14" height="9" patternUnits="userSpaceOnUse">
       <path d="M0 0 Q0 8 7 8 Q14 8 14 0" fill="none" stroke="#7d201c" stroke-width="1" opacity="0.45"/>
     </pattern>
+    <pattern id="mortar" x="80" y="144" width="24" height="28" patternUnits="userSpaceOnUse">
+      <path d="M6 0 V14 M18 14 V28" stroke="#9c5a2c" stroke-width="0.9"/>
+      <path d="M8 2 h7 M20 16 h3" stroke="#ffe6bd" stroke-width="0.8" stroke-linecap="round"/>
+    </pattern>
     <pattern id="stones" x="77" y="222" width="18" height="9" patternUnits="userSpaceOnUse">
       <rect width="18" height="9" fill="#8d6e63"/>
       <path d="M0 4.5 H18 M5 0 V4.5 M14 4.5 V9" stroke="#64493f" stroke-width="0.8"/>
@@ -158,6 +162,16 @@
         <circle cx="320" cy="160" r="29"/>
         <circle cx="290" cy="134" r="37"/>
         <circle cx="292" cy="164" r="28"/>
+      </g>
+    </mask>
+    <!-- Keeps the night-time window light on the lawn, behind the cat -->
+    <mask id="behind-cat" maskUnits="userSpaceOnUse" x="0" y="0" width="400" height="300">
+      <rect width="400" height="300" fill="#fff"/>
+      <g fill="#000">
+        <ellipse cx="101" cy="256" rx="18" ry="4.5"/>
+        <path d="M93 257 Q91 241 101 241 Q113 243 113 257 Z"/>
+        <path d="M92 237 L92 227 L97 232 H101 L106 227 L106 237 Q105 243 99 243 Q93 243 92 237 Z"/>
+        <path d="M110 254 Q121 255 118 244" fill="none" stroke="#000" stroke-width="3.5" stroke-linecap="round"/>
       </g>
     </mask>
     <g id="daisy">
@@ -345,6 +359,8 @@
   <path d="M0 184 L55 122 L105 174 L196 108 L266 182 L338 128 L400 178 V240 H0 Z" fill="url(#far)"/>
   <path d="M55 122 L0 184 V200 L40 176 L48 148 Z M196 108 L105 174 L130 196 L182 154 Z M338 128 L266 182 L290 196 L326 162 Z" fill="#465d91" opacity="0.28"/>
   <path d="M55 122 L105 174 L84 164 L66 142 Z M196 108 L266 182 L238 168 L212 140 Z M338 128 L400 178 L376 170 L352 148 Z" fill="#ffd2b0" opacity="0.22"/>
+  <!-- Gullies running down from the peaks -->
+  <path d="M53 141 L49 152 L52 160 L43 172 M58 140 L66 155 L65 163 M195 129 L189 145 L193 156 L183 172 M200 128 L211 150 L209 160 L220 170 M337 148 L331 158 L334 166 L326 178 M343 144 L354 162" fill="none" stroke="#465d91" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" opacity="0.4"/>
   <!-- Snow caps, catching the alpenglow and then the moon -->
   <path d="M40 139 L55 122 L71 139 L63 136 L57 143 L52 135 L47 139 Z M176 122 L196 108 L215 128 L205 124 L199 133 L193 123 L185 126 L182 120 Z M321 141 L338 128 L355 142 L346 140 L340 147 L334 138 L328 141 Z" fill="#fff6f0">
     <animate attributeName="fill" values="#fff6f0;#fff6f0;#ffb3b8;#d5dcff;#d5dcff;#ffd0c4;#fff6f0" keyTimes="0;0.28;0.45;0.62;0.8;0.91;1" dur="48s" repeatCount="indefinite"/>
@@ -503,6 +519,7 @@
   <!-- House -->
   <rect x="80" y="140" width="120" height="90" fill="url(#wall)"/>
   <path d="M80 158 H200 M80 172 H200 M80 186 H200 M80 200 H200 M80 214 H200" stroke="#b8713a" opacity="0.35"/>
+  <rect x="80" y="144" width="120" height="78" fill="url(#mortar)" opacity="0.28"/>
   <path d="M80 142 H200 V153 H80 Z" fill="#5a2318" opacity="0.28"/>
   <path d="M80 142 V230 M200 142 V230" stroke="#fff3e0" stroke-width="4"/>
   <path d="M201.5 143 V222" stroke="#ffd36b" stroke-width="1.2"/>
@@ -857,6 +874,10 @@
     <animate attributeName="opacity" values="0.65;0.25;0.65" dur="3.2s" repeatCount="indefinite"/>
     <animateTransform attributeName="transform" type="translate" values="-2 0;3 0;-2 0" dur="6.4s" repeatCount="indefinite"/>
   </path>
+  <!-- A water lily in the quiet corner -->
+  <path d="M281 270 a7 2.6 0 1 0 4 -2 l-3 2 Z" fill="#4c9a45"/>
+  <path d="M282 269 Q277 267 278 264.5 Q281 265 282 267 Q282 263.5 284 263 Q286 264 285 267 Q287 265 289 265 Q288 268.5 284 269 Z" fill="#fff0f5" stroke="#ff9ec0" stroke-width="0.6" stroke-linejoin="round"/>
+  <circle cx="283.5" cy="268" r="1" fill="#ffc928"/>
   <ellipse cx="339" cy="266" rx="9" ry="3.5" fill="none" stroke="#fff" stroke-width="0.8" opacity="0">
     <animate attributeName="rx" values="8;14" dur="4s" repeatCount="indefinite"/>
     <animate attributeName="ry" values="3;5" dur="4s" repeatCount="indefinite"/>
@@ -1330,7 +1351,9 @@
       <ellipse cx="181" cy="175" rx="24" ry="26"/>
       <ellipse cx="140" cy="184" rx="18" ry="14"/>
     </g>
-    <use href="#lawn-light"/>
+    <g mask="url(#behind-cat)">
+      <use href="#lawn-light"/>
+    </g>
     <use href="#attic"/>
     <use href="#windows"/>
     <use href="#fanlight"/>
