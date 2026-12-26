@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="400" height="300" viewBox="0 0 400 300" role="img" aria-labelledby="title desc">
   <title id="title">Cottage from golden hour to twilight</title>
-  <desc id="desc">A cozy stone cottage clad in ivy and climbing roses, with candlelit windows, a stone-arched fanlit door, twinkling string lights, a swinging rooster weathervane and a smoking chimney, beside a lantern-lit path and nodding sunflowers. By day, warm low sunlight washes the valley, a soft rainbow fades over the hills, swallows swoop, cloud shadows glide over the meadows and dew sparkles on the lawn. The sun slowly sinks in an arc, the clouds blush pink, the snowy peaks catch a rosy alpenglow, the sky, tree and pond flush rose and violet, and the scene deepens into a starry, lamp-lit twilight with an aurora, a rising moon mirrored in the pond, the Milky Way, fireworks that shed falling glitter, tint the sky, roof, snow and pond with their colours and end in a small finale, village windows, glowing balloon burners, rising sky lanterns, chimney sparks, a neighbour waving from the window, fireflies, bats, a shooting star, a warm glow on the cottage walls and moonlight on the roof, tree and pond before a misty dawn. A moth circles the porch lamp. A robin sings on the fence, near a cat on a red cushion that opens its eyes after dark, a listening rabbit, a turning hedgehog, a creeping snail, a blinking owl and a swaying jar lantern above a child on a tree swing, and a duck with her duckling on a glinting pond with water lilies, where a frog flicks its tongue at a darting dragonfly and a fish leaps. An apple drops from the tree, bees hum around a straw hive and foreground grasses sway in the breeze. Sheep graze by a little village church, a lamb hops and a windmill turns on hedged hills before layered snow-capped mountains, while geese flap across the sky in formation and hot air balloons drift by.</desc>
+  <desc id="desc">A cozy stone cottage clad in ivy and climbing roses, with candlelit windows, a stone-arched fanlit door, twinkling string lights, a swinging rooster weathervane and a smoking chimney, beside a lantern-lit path and nodding sunflowers. By day, warm low sunlight washes the valley, a soft rainbow fades over the hills, swallows swoop, cloud shadows glide over the meadows and dew sparkles on the lawn. The sun slowly sinks in an arc with a blazing glow along the horizon, the clouds blush pink, the snowy peaks catch a rosy alpenglow, the sky, tree and pond flush rose and violet, and the scene deepens into a starry, lamp-lit twilight with an aurora, moonlit summits, a rising moon mirrored in the pond, the Milky Way, fireworks that shed falling glitter, tint the sky, roof, snow and pond with their colours and end in a small finale, village windows, glowing balloon burners, rising sky lanterns, chimney sparks, a neighbour waving from the window, fireflies, bats, shooting stars, a warm glow on the cottage walls and moonlight on the roof, tree and pond before a rosy, misty dawn. A moth circles the porch lamp. A robin sings on the fence, near a cat on a red cushion that opens its eyes after dark, a listening rabbit, a turning hedgehog, a creeping snail, a blinking owl and a swaying jar lantern above a child on a tree swing, and a duck with her duckling on a glinting pond with water lilies, where a frog flicks its tongue at a darting dragonfly and a fish leaps. An apple drops from the tree, bees hum around a straw hive and foreground grasses sway in the breeze. Sheep graze by a little village church, a lamb hops and a windmill turns on hedged hills before layered snow-capped mountains, while geese flap across the sky in formation and hot air balloons drift by.</desc>
   <defs>
     <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0" stop-color="#1f3774"/>
@@ -23,6 +23,12 @@
       <stop offset="0.55" stop-color="#58568f"/>
       <stop offset="0.7" stop-color="#a7779c"/>
     </linearGradient>
+    <radialGradient id="horizon">
+      <stop offset="0" stop-color="#fff0a6" stop-opacity="0.95"/>
+      <stop offset="0.35" stop-color="#ffab55" stop-opacity="0.7"/>
+      <stop offset="0.7" stop-color="#ff6f7d" stop-opacity="0.3"/>
+      <stop offset="1" stop-color="#ff6f7d" stop-opacity="0"/>
+    </radialGradient>
     <linearGradient id="aurora" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0" stop-color="#9a7cff" stop-opacity="0"/>
       <stop offset="0.45" stop-color="#63d9d0" stop-opacity="0.22"/>
@@ -238,6 +244,11 @@
     <animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;0.42;0.6;0.8;1" dur="48s" repeatCount="indefinite"/>
   </rect>
 
+  <!-- A blaze along the horizon where the sun sets and rises -->
+  <ellipse cx="350" cy="155" rx="210" ry="80" fill="url(#horizon)" opacity="0.15">
+    <animate attributeName="opacity" values="0.15;0.3;1;0;0;0.85;0.15" keyTimes="0;0.28;0.44;0.6;0.8;0.91;1" dur="48s" repeatCount="indefinite"/>
+  </ellipse>
+
   <!-- Stars, coming out as the light goes -->
   <g fill="#fff" opacity="0">
     <animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;0.3;0.55;0.8;1" dur="48s" repeatCount="indefinite"/>
@@ -272,7 +283,7 @@
     </path>
     <animate attributeName="opacity" values="1;1;0;0;1" keyTimes="0;0.3;0.48;0.82;1" dur="48s" repeatCount="indefinite"/>
   </g>
-  <!-- Sun, sinking to the right and rising again from the left -->
+  <!-- Sun, sinking to the right and rising again a little to the left -->
   <g>
     <animate attributeName="opacity" values="1;1;0;0;1" keyTimes="0;0.42;0.6;0.8;1" dur="48s" repeatCount="indefinite"/>
     <circle cx="338" cy="58" r="82" fill="url(#glow)">
@@ -1131,6 +1142,9 @@
         <ellipse cx="210" cy="38" rx="200" ry="28" fill="url(#milky)"/>
         <path d="M48 40h0 M72 33h0 M91 46h0 M118 36h0 M137 44h0 M155 29h0 M171 39h0 M188 47h0 M197 32h0 M213 41h0 M226 35h0 M239 48h0 M252 29h0 M268 40h0 M289 34h0 M307 45h0 M331 37h0 M356 42h0" stroke="#e6eaff" stroke-width="0.8" stroke-linecap="round" opacity="0.75"/>
       </g>
+      <!-- Summits shining in the moonlight -->
+      <path d="M40 139 L55 122 L71 139 L63 136 L57 143 L52 135 L47 139 Z M176 122 L196 108 L215 128 L205 124 L199 133 L193 123 L185 126 L182 120 Z M321 141 L338 128 L355 142 L346 140 L340 147 L334 138 L328 141 Z" fill="#cdd8ff" opacity="0.4"/>
+      <path d="M40 139 L55 122 M176 122 L196 108 M321 141 L338 128" fill="none" stroke="#eef2ff" stroke-width="1.1" stroke-linecap="round" opacity="0.8"/>
     </g>
     <g>
       <circle cx="124" cy="22" r="28" fill="url(#moonhalo)"/>
@@ -1261,12 +1275,18 @@
         <animate attributeName="opacity" values="0;0;1;0.85;0;0" keyTimes="0;0.77;0.773;0.79;0.815;1" dur="48s" repeatCount="indefinite"/>
       </g>
     </g>
-    <!-- Shooting star -->
+    <!-- Shooting stars -->
     <g opacity="0">
       <path d="M0 0 L22 -9" stroke="url(#streak)" stroke-width="1.5" stroke-linecap="round"/>
       <circle r="1.3" fill="#fff"/>
       <animateTransform attributeName="transform" type="translate" values="232 12;232 12;166 39;166 39" keyTimes="0;0.8;0.9;1" dur="8s" repeatCount="indefinite"/>
       <animate attributeName="opacity" values="0;0;1;0;0" keyTimes="0;0.8;0.83;0.9;1" dur="8s" repeatCount="indefinite"/>
+    </g>
+    <g opacity="0">
+      <path d="M0 0 L16 -7" stroke="url(#streak)" stroke-width="1" stroke-linecap="round"/>
+      <circle r="0.9" fill="#fff"/>
+      <animateTransform attributeName="transform" type="translate" values="384 24;384 24;336 44;336 44" keyTimes="0;0.4;0.49;1" dur="13s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0;0;1;0;0" keyTimes="0;0.4;0.43;0.49;1" dur="13s" repeatCount="indefinite"/>
     </g>
     <!-- Sparks from the hearth -->
     <g fill="#ffb457">
